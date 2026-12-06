@@ -1,0 +1,29 @@
+
+state= {
+	id=1015
+	name="STATE_1015"
+	manpower = 231602
+	resources={
+
+	}
+	
+	state_category = town
+
+	history= {
+		owner = TUR
+		victory_points = {
+			6895 2 
+		}
+		buildings = {
+			infrastructure = 2
+			
+		}
+		add_core_of = TUR
+
+	}
+	provinces=
+	{
+ 		6895 13344 13345	}
+
+	local_supplies=0.0 
+}

@@ -1,0 +1,26 @@
+state = {
+	id = 1004
+	name = "Gorno-Badakhshan"
+	
+	state_category = pastoral
+	manpower = 237258
+
+	history = {
+
+		owner = SOV
+		add_core_of = TAJ
+		victory_points = {
+			10417 1 # Khorough
+		}
+
+		buildings = {
+			infrastructure = 1 #was: 5
+		}
+	}
+	
+	provinces = {
+		12218 7224 8027 10417 12805
+	}
+	buildings_max_level_factor = 1.000
+	local_supplies = 0.000
+}

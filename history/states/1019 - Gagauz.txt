@@ -1,0 +1,27 @@
+
+state={
+	id=1019
+	name="STATE_1019"
+
+	history={
+		add_core_of = MOL
+		owner = SOV
+		victory_points = {
+			9683 1 
+		}
+		buildings = {
+			infrastructure = 2
+
+		}
+		add_core_of = ROM
+
+	}
+
+	provinces={
+	9683
+	}
+	local_supplies=4.0 
+	manpower=87065
+	buildings_max_level_factor=1.000
+	state_category=rural
+}

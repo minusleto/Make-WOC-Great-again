@@ -1,0 +1,38 @@
+﻿capital = 448
+#oob = "LBA_1936"
+# Starting tech
+set_technology = {
+	}
+add_ideas = {
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		}
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = left_auth
+	last_election = "1979.3.2"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	left_auth = 60
+	islamism = 20
+	autocracy = 15
+	democratic_conservatism = 5
+}
+create_country_leader = {
+	name = "Muammar Gaddafi"
+	desc = ""
+	picture = "gfx/leaders/LBA/LBA_Muammar_Gaddafi.dds"
+	expire = "2100.5.11"
+	ideology = auth_socialism
+	traits = {
+	}
+}

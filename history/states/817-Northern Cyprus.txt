@@ -1,0 +1,31 @@
+state={
+	id=817
+	name="Northern Cyprus"
+	provinces={
+		13317
+	}
+	history={
+		owner = NCY
+		add_core_of = NCY
+		add_core_of = CYP
+		add_core_of = GRE
+		add_core_of = TUR
+		victory_points = {
+			13317 1
+		}
+
+		buildings = {
+			infrastructure = 2
+
+			13317 = {
+				naval_base = 2
+
+			}
+
+		}
+
+	}
+	manpower=134000
+	state_category = rural
+	buildings_max_level_factor=1.000
+}

@@ -1,0 +1,24 @@
+state={
+	id=661
+	name="STATE_661"
+	manpower = 37617
+	
+	state_category = wasteland
+	
+	history={
+		owner = LBA
+		victory_points = {
+			4051 2 
+		}
+		buildings = {
+			infrastructure = 1
+		}
+		add_core_of = LBA
+	}
+	
+	provinces={
+		1041 1118 1174 4051 4117 4176 4962 7066 7154 7194 10037 10067 11940 12009 12039 
+	}
+
+	local_supplies=0.0 
+}

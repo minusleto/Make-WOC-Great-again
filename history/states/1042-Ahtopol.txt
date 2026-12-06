@@ -1,0 +1,20 @@
+state={
+	id=1042
+	name="STATE_1042"
+	manpower = 33712
+	state_category=enclave
+	provinces={ 13390 }
+
+	history={
+		victory_points = {
+		13390 1 
+		}
+		owner=BUL
+		add_core_of=TUR
+		add_core_of=BUL
+		buildings={
+			infrastructure = 2
+		}
+	}
+	
+}

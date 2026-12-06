@@ -1,0 +1,69 @@
+
+state={
+	id=187
+	name="STATE_187"
+	manpower = 322600
+	
+	state_category = small_island
+	
+	resources={
+		chromium=7 # was: 10
+	}
+
+	history={
+		owner = GRE
+		buildings = {
+			infrastructure = 1
+			dockyard = 1
+			8435 = {
+				naval_base = 1
+			}
+			13385 = {
+				naval_base = 1
+			}
+			13386 = {
+				naval_base = 1
+			}
+			13387 = {
+				naval_base = 1
+			}
+			13388 = {
+				naval_base = 1
+			}
+			13389 = {
+				naval_base = 1
+			}
+			6550 = {
+				naval_base = 1
+			}
+		}
+		victory_points = {
+			6550 1
+		}
+		victory_points = {
+			8435 1
+		}
+		victory_points = {
+			13385 1
+		}
+		victory_points = {
+			13386 1
+		}
+		victory_points = {
+			13387 1
+		}
+		victory_points = {
+			13388 1
+		}
+		victory_points = {
+			13389 1
+		}
+		add_core_of = GRE
+	}
+
+	provinces={
+		6550 8435 13385 13386 13387 13388 13389
+	}
+
+	local_supplies=9.0 
+}

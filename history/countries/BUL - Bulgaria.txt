@@ -1,0 +1,44 @@
+﻿capital = 48
+
+#TROOPS
+#oob = "BUL_1936" #VANILLA & DLC
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "BUL_1936_air_bba"
+	else = {
+		#set_air_#oob = "BUL_1936_air_legacy"
+	}
+}
+set_convoys = 5 #VANILLA & DLC
+set_technology = {
+	}
+set_politics = {
+	ruling_party = communism
+	last_election = "1945.5.9"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 28
+	fascism = 2
+	communism = 50
+	neutrality = 20
+}
+create_country_leader = {
+	name = "Georgi Atanasov"
+	desc = ""
+	picture = "gfx/leaders/BUL/BUL_Georgi_Atanasov.dds"
+	expire = "2100.5.11"
+	ideology = leninism
+	traits = {
+	}
+}
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "By Blood Alone"
+		}
+	}
+	set_technology = {
+		}
+}

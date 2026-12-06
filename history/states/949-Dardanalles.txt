@@ -1,0 +1,36 @@
+state={
+	id=949
+	name="Dardanelles"
+	provinces={
+		6864 849 9887
+	}
+	history={
+		add_core_of = TUR
+		owner = TUR
+		victory_points = {
+			849 1 
+		}
+		victory_points = {
+			6864 3 
+		}
+		buildings = {
+			infrastructure = 2
+			849 = {
+				naval_base = 3
+				coastal_bunker = 2
+			}
+			6864 = {
+				naval_base = 3
+			}
+
+		}
+			if = {
+			limit = { has_dlc = "Battle for the Bosporus" }
+			set_demilitarized_zone = yes
+		}
+		
+	}
+	manpower=69800
+	state_category = rural
+	buildings_max_level_factor=1.000
+}

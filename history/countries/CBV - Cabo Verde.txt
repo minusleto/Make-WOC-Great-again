@@ -1,0 +1,33 @@
+﻿capital = 702
+
+##oob = "POR_1936"
+
+set_research_slots = 3
+
+set_technology = {
+	}
+
+IF = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		}
+}
+IF = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		}
+}
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	fascism = 5
+	communism = 50
+	neutrality = 5
+	democratic = 40
+}
+

@@ -1,0 +1,32 @@
+state=
+{
+	id=859
+	name="STATE_859"
+	manpower = 792537
+	resources={
+		tungsten=6 # was: 20
+		chromium = 4 # was: 4
+	}
+	state_category = town
+	history=
+	{
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			dockyard = 1
+			industrial_complex = 2
+			4096 = {
+				naval_base = 10
+			}
+		}
+		victory_points = {
+			4096 3
+		}
+
+	}
+	provinces={
+		1175 4096 9955 
+		}
+}

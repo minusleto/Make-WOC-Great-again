@@ -1,0 +1,42 @@
+﻿capital = 446
+send_embargo = ISR
+#oob = "EGY_1900"
+# Starting tech
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "EGY_1936_air_bba"
+	else = {
+		#set_air_#oob = "EGY_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+# Starting tech
+set_technology = {
+	}
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = {
+		}
+}
+
+set_convoys = 20
+add_ideas = { 
+
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 25
+	fascism = 20
+	communism = 5
+	neutrality = 50
+}

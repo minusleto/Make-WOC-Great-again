@@ -1,0 +1,48 @@
+state=
+{
+	id=524
+	name="STATE_524"
+	manpower = 4092537
+	resources={
+		tungsten=25 # was: 20
+		steel= 20 # was: 20
+		chromium = 4 # was: 4
+		oil = 3 #1m barrels annually
+	}
+	state_category = metropolis
+	history=
+	{
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 3
+			arms_factory = 3
+			dockyard = 2
+			industrial_complex = 4
+			air_base = 6
+			12068 = {
+				naval_base = 10
+			}
+		}
+		victory_points = {
+			7186 15 
+		}
+		victory_points = {
+			12068 5
+		}
+		victory_points = {
+			1091 3
+		}
+		victory_points = {
+			11959 1
+		}
+		victory_points = {
+			7214 1
+		}
+
+	}
+	provinces={
+		1091 7186 7214 11914 11959 12027 12068
+		}
+}

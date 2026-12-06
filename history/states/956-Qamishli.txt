@@ -1,0 +1,29 @@
+
+state={
+	id=956
+	name="Al-Hasakah"
+	resources={
+		oil=3
+	}
+	history={
+		owner = SYR
+		victory_points = {
+			1549 1 
+		}
+		buildings = {
+			infrastructure = 1
+			
+			
+
+		}
+		add_core_of = KUR
+		add_core_of = SYR
+	}
+
+	provinces={
+		1549 1578 10882 901
+	}
+	manpower=456000
+	buildings_max_level_factor=1.000
+	state_category=town
+}

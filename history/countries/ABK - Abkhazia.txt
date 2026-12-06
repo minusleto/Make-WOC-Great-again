@@ -1,0 +1,23 @@
+﻿capital = 958 #Sukhumi
+
+#oob = "ABK_1936"
+give_military_access = SOV
+set_research_slots = 3
+add_ideas = {
+}
+# Starting tech
+set_technology = {
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 60
+	communism = 30
+	fascism = 10
+	democratic = 0
+}

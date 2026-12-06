@@ -1,0 +1,45 @@
+state = {
+
+	id = 1024
+	name = "STATE_1024"
+
+	manpower = 249800
+
+	resources = {
+		oil = 12 # was: 18
+	}
+	
+	state_category = rural
+
+	history = {
+
+		owner = BRN
+		add_core_of = MAL
+		add_core_of = BRN
+
+		victory_points = {
+			13383 2 # Brunei Town
+		}
+
+		buildings = {
+
+			infrastructure = 2
+
+			13383 = {
+				naval_base = 1
+			}
+
+			13384 = {
+				naval_base = 1
+			}
+
+		}
+		
+	}
+
+	provinces = {
+		13384 7387 13383
+	}
+
+	local_supplies = 0.0 
+}

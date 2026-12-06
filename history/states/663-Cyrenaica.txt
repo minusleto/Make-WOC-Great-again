@@ -1,0 +1,29 @@
+state={
+	id=663
+	name="STATE_663"
+	manpower = 63808
+	resources={
+		oil=5.000
+	}
+	state_category = pastoral
+
+	history={
+		victory_points = {
+			1060 2 
+		}
+		victory_points = {
+			7082 1
+		}
+		owner = LBA
+		buildings = {
+			infrastructure = 1
+		}
+		add_core_of = LBA
+	}
+
+	provinces={
+		4200 1060 1062 1127 1186 1204 4060 4063 4133 4151 7063 7082 7139 7206 9977 10049 10120 10785 11951 12025 12079 12094 13078 
+	}
+
+	local_supplies=0.0 
+}

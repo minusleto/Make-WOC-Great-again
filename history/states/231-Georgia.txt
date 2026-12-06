@@ -1,0 +1,41 @@
+
+state={
+	id=231
+	name="STATE_231"
+
+	history={
+		owner = SOV
+		victory_points = {
+			3658 3 
+		}
+		victory_points = {
+			772 1 
+		}
+		victory_points = {
+			1599 5 
+		}
+		victory_points = {
+			6671 1 
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			arms_factory = 1
+			air_base = 3
+			dockyard = 1
+			772 = {
+				naval_base = 2
+			}
+		}
+		add_core_of = GEO
+		
+	}
+
+	provinces={
+		1599 6669 6671 9702 4534 4605 6436 12309 654 672 772 3656 3658 9626 13368 
+	}
+	manpower=2274110
+	buildings_max_level_factor=3.000
+	state_category=town
+	local_supplies=0.000
+}

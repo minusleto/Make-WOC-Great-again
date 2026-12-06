@@ -1,0 +1,166 @@
+﻿capital = 43 # Budapest (Northern Hungary)
+
+IF = {
+	limit = {
+		has_dlc = "Gotterdammerung"
+	}
+	#set_#oob = "HUN_wuw_1936"
+	ELSE_IF = {
+		limit = {
+			NOT = {
+				has_dlc = "Gotterdammerung"
+			}
+		}
+		#set_#oob = "HUN_1936"
+	}
+}
+
+IF = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "HUN_1936_air_bba"
+		set_technology = {
+			}
+	ELSE = {
+		#set_air_#oob = "HUN_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+IF = {
+	limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			}
+	ELSE = {
+		set_technology = {
+			}
+	}
+}
+set_research_slots = 3
+
+### SETUP STABILITY AND WAR SUPPORT ###
+IF = {
+	limit = {
+		NOT = {
+			has_dlc = "Gotterdammerung"
+		}
+	}
+	set_stability = 0.7
+	set_war_support = 0.6
+	ELSE = {
+		set_stability = 0.3
+		set_war_support = 0.4
+	}
+}
+
+set_technology = {
+	}
+
+IF = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = {
+		}
+}
+IF = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		}
+}
+### PLANE VARIANTS ###
+IF = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	create_equipment_variant = {
+		name = "Weiss WM-16 Budapest"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "Weiss WM-10 Ölyv"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+}
+
+### TANK VARIANTS ###
+IF = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	create_equipment_variant = {
+		name = "Straussler V-4"
+		type = light_tank_chassis_0
+		parent_version = 0
+		obsolete = no
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_one_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_hmg
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 1
+		}
+		#icon = "GFX_gwtank_medium"
+	}
+
+	add_equipment_to_stockpile = {
+		type = light_tank_chassis_0
+		amount = 4
+		variant_name = "Straussler V-4"
+	}
+}
+
+### AH DYNAMIC MODIFIERS ###
+add_opinion_modifier = { 
+	target = CZE
+	modifier = BFTB_incongruous_neighbors
+}
+add_opinion_modifier = { 
+	target = ROM
+	modifier = BFTB_incongruous_neighbors
+}
+add_opinion_modifier = { 
+	target = YUG
+	modifier = BFTB_incongruous_neighbors
+}
+
+# SETUP HUNGARIAN POLITICS
+set_politics = {
+	ruling_party = communism
+	last_election = "1945.5.9"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 35
+	communism = 50
+	neutrality = 15
+}
+create_country_leader = {
+	name = "Németh Károly"
+	desc = ""
+	picture = "gfx/leaders/HUN/HUN_Nemeth_Karoly.dds"
+	expire = "2100.8.8"
+	ideology = leninism
+	traits = {
+	}
+}

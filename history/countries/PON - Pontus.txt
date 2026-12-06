@@ -1,0 +1,26 @@
+﻿capital = 871
+
+set_research_slots = 4
+set_stability = 0.4
+set_war_support = 0.6
+set_convoys = 2
+
+
+set_technology = {
+	}
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1910.1.1" 
+	election_frequency = 48 
+	elections_allowed = yes 
+}	
+set_popularities = {
+	fascism = 2
+	communism = 4
+	democratic = 48
+	neutrality = 46
+}
+
+add_ideas = {
+}

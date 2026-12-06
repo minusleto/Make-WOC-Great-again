@@ -1,0 +1,38 @@
+
+state={
+	id=541
+	name="STATE_541"
+	resources={
+		steel=3.000
+		oil=1.000
+	}
+
+	history={
+		owner = SAF
+		buildings = {
+			industrial_complex = 2
+			arms_factory = 1
+			infrastructure = 2
+			2207 = {
+				naval_base = 3
+
+			}
+
+		}
+
+		victory_points = {
+			2207 2 
+		}
+		add_core_of = NMB
+		add_claim_by = SAF
+
+	}
+
+	provinces={
+		2207 2229 
+	}
+	manpower=46200
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

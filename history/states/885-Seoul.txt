@@ -1,0 +1,33 @@
+state={
+	id=885
+	name="Seoul"
+	provinces={
+		1100 4103 7125 7175 7204 7221 9936 10036 10115 11992 
+	}
+	history={
+		owner = KOR
+		buildings = {
+			infrastructure = 3
+			arms_factory = 2
+			industrial_complex = 2
+			dockyard = 1
+			air_base = 5
+			7125 = {
+				bunker = 3
+				naval_base = 4
+ 			}
+
+		}
+		
+		victory_points = {
+			7125 5
+		}
+		add_core_of = KOR
+		
+		add_core_of = KPA
+
+	}
+	manpower=7300000
+	state_category = large_city
+	buildings_max_level_factor=1.000
+}

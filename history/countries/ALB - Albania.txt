@@ -1,0 +1,41 @@
+﻿capital = 44
+add_ideas = {
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		#set_naval_#oob = "ALB_1936_Naval"
+	else = {
+		#set_naval_#oob = "ALB_1936_Naval_Legacy"
+	}
+}
+
+#oob = "ALB_1936"
+set_technology = {
+	}
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	communism = 100
+}
+
+set_convoys = 5
+if = {
+	limit = {
+		not = { has_dlc = "Man the Guns" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		}
+}

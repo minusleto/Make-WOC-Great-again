@@ -1,0 +1,40 @@
+﻿capital = 979
+set_research_slots = 2
+#oob = "KUR_1936"
+add_ideas = {
+}
+
+set_technology = {
+	}
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		}
+}
+
+# There were many Kurdish uprisings in Iraq, Iran, and Turkey in the 20th century, it's difficult to define a "ruling party". Democratic has been chosen since the Dersim Rebellion is the closest uprising to HoI's start date.
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.2.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 2
+	communism = 0
+	fascism = 0
+	neutrality = 98
+}

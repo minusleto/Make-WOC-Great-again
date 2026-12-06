@@ -1,0 +1,32 @@
+﻿capital = 592 # Guangdong province, Guangzhou city
+
+#oob = "GDC_1936_sea"
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "GDC_1936_air_bba"
+		set_technology = {
+			}
+	else = {
+		#set_air_#oob = "GDC_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+set_stability = 0.6
+set_war_support = 0.4
+
+# Starting tech
+set_technology = {
+	}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}

@@ -1,0 +1,28 @@
+
+state={
+	id=858
+	name="Hims"
+
+	history={
+		owner = SYR
+		victory_points = {
+			7513 1 
+		}
+		victory_points = {
+			4550 2
+		}
+		buildings = {
+			infrastructure = 1
+
+		}
+		add_core_of = SYR
+	}
+
+	provinces={
+		4550 7513 10383 12316 12442 
+	}
+	manpower=379000
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+	local_supplies=0.000
+}

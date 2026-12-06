@@ -1,0 +1,39 @@
+
+state={
+	id=109
+	name="STATE_109"
+	resources = {
+		coal = 1 #initial distribution
+	}
+	history={
+		owner = YUG
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 3
+			arms_factory = 2
+
+		}
+		victory_points = {
+			11581 3 
+		}
+		victory_points = {
+			3592 1 
+		}
+		victory_points = {
+			6647 1 
+		}
+		victory_points = {
+			9595 1 
+		}
+		add_core_of = CRO
+		add_core_of = YUG
+	}
+
+	provinces={
+		9608 624 3592 3596 3627 6647 9595 9611 11581 11594 13307 
+	}
+	manpower=2624400
+	buildings_max_level_factor=1.000
+	state_category=large_town
+	local_supplies=0.000
+}

@@ -1,0 +1,29 @@
+﻿capital = 937
+
+#oob = "SNG_1936"
+set_research_slots = 3
+add_ideas = {
+	
+}
+set_technology = {
+	}
+
+set_convoys = 100
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.6.9"
+	election_frequency = 12
+	elections_allowed = yes # none after offset 1
+}
+set_popularities = {
+	neutrality = 100
+}
+
+
+
+
+
+
+
+

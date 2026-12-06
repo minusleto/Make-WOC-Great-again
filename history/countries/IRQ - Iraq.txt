@@ -1,0 +1,53 @@
+﻿capital = 291 # Baghdad
+
+declare_war_on = {
+	target = PER
+	type = take_state_focus
+}
+#oob = "IRQ_1936"
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "IRQ_1936_air_bba"
+	else = {
+		#set_air_#oob = "IRQ_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+# Starting tech
+set_technology = {
+	}
+
+set_convoys = 5
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = {}
+}
+set_politics = {
+	ruling_party = fascism
+	last_election = "1979.7.16"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	fascism = 55
+	islamism = 20
+	communism = 8
+	left_auth = 10
+	autocracy = 5
+	neutrality = 2
+}
+create_country_leader = {
+	name = "Saddam Hussein"
+	desc = ""
+	picture = "gfx/leaders/IRQ/IRQ_Saddam_Hussein.dds"
+	expire = "2100.5.11"
+	ideology = nationalism
+	traits = {
+	}
+}

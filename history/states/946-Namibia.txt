@@ -1,0 +1,28 @@
+
+state={
+	id=946
+	name="Namibia"
+
+	history={
+		owner = SAF
+		buildings = {
+			industrial_complex = 1
+			infrastructure = 2
+
+		}
+		victory_points = {
+			4879 3 
+		}
+		add_core_of = NMB
+		add_core_of = SAF
+
+	}
+
+	provinces={
+		4879 5154 5189 7605 10963 
+	}
+	manpower=401969
+	buildings_max_level_factor=1.000
+	state_category=rural
+	local_supplies=0.000
+}

@@ -1,0 +1,29 @@
+
+state={
+	id=554
+	name="STATE_554"
+
+	history={
+		owner = SYR
+		victory_points = {
+			4111 10 
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			arms_factory = 1
+			air_base = 1
+
+		}
+		add_core_of = SYR
+
+	}
+
+	provinces={
+		4111 7184 13353 13352
+	}
+	manpower=747797
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

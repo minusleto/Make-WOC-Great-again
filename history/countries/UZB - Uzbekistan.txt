@@ -1,0 +1,33 @@
+﻿capital = 405
+set_cosmetic_tag = UZB_SSR
+#oob = "UZB_1936"
+set_stability = 0.68
+set_war_support = 0.8
+set_research_slots = 3
+# Starting tech
+set_technology = {
+	}
+add_ideas = {
+}
+set_convoys = 0
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1985.12.9"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 20
+	communism = 60
+	democratic = 20
+}
+create_country_leader = {
+	name = "Rafik Nishanov"
+	desc = ""
+	picture = "gfx/leaders/UZB/UZB_Rafik_Nishanov.dds"
+	expire = "2100.12.9"
+	ideology = leninism
+	traits = {
+	}
+}

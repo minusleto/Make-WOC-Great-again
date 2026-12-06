@@ -1,0 +1,37 @@
+﻿capital = 677
+#oob = "SYR_1939"
+# Starting tech
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		}
+}
+set_technology = {
+	}
+add_ideas = {
+}
+set_convoys = 15
+set_stability = 0.3
+set_war_support = 1
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 85
+	fascism = 10
+	communism = 5
+	democratic = 0
+}

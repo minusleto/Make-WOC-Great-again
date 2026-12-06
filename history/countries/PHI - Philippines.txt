@@ -1,0 +1,109 @@
+﻿capital = 327
+
+IF = {
+	limit = { 
+		has_dlc = "No Compromise, No Surrender"
+	}
+	set_technology = {
+		}
+	#set_#oob = "PHI_1936_ncns"
+	ELSE_IF = {
+		limit = {
+			NOT = {
+				has_dlc = "No Compromise, No Surrender"
+			}
+		}
+		#set_#oob = "PHI_1936"
+	}
+}
+
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "PHI_1936_air_bba"
+	else = {
+		#set_air_#oob = "PHI_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+set_stability = 0.50
+set_war_support = 0.15 
+
+# Starting tech
+set_technology = {
+	}
+
+if = {
+	limit = {
+		has_dlc = "No Compromise, No Surrender"
+		has_dlc = "Arms Against Tyranny"
+	}
+		create_equipment_variant = {
+			name = "Casco Convoy"
+			type = convoy_1
+			parent_version = 0
+			show_position = no
+			mark_older_equipment_obsolete = yes
+		}
+
+		create_equipment_variant = {
+			name = "Clemson Class"				# represents Sampson, Caldwell, Clemson, and Wickes classes
+			type = ship_hull_light_1
+			name_group = PHI_DD_HISTORICAL
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = ship_light_battery_1
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = light_ship_engine_1
+				fixed_ship_torpedo_slot = ship_torpedo_1
+				mid_1_custom_slot = ship_torpedo_1
+				rear_1_custom_slot = ship_depth_charge_1
+			}
+		}
+	else = {
+		create_equipment_variant = {
+			name = "Casco Convoy"
+			type = convoy_1
+			parent_version = 0
+			show_position = no
+			mark_older_equipment_obsolete = yes
+		}
+
+		create_equipment_variant = {
+			name = "Clemson Class"				# represents Sampson, Caldwell, Clemson, and Wickes classes
+			type = ship_hull_light_1
+			name_group = PHI_DD_HISTORICAL
+			parent_version = 0
+			show_position = no
+			mark_older_equipment_obsolete = yes
+			modules = {
+				fixed_ship_battery_slot = ship_light_battery_1
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = light_ship_engine_1
+				fixed_ship_torpedo_slot = ship_torpedo_1
+				mid_1_custom_slot = ship_torpedo_1
+				rear_1_custom_slot = ship_depth_charge_1
+			}
+		}
+	}
+}
+
+set_convoys = 50
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.9.15"
+	election_frequency = 72
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 82
+	fascism = 9
+	communism = 9
+}

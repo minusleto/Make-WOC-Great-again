@@ -1,0 +1,25 @@
+﻿capital = 902
+#TECH/OOBS
+#oob = "ADO_1936"
+
+set_technology = {
+	}
+
+
+set_convoys = 0
+
+add_ideas = {
+}
+set_popularities = { 
+	neutrality = 70
+	communism = 5
+	fascism = 5
+	democratic = 20		
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}

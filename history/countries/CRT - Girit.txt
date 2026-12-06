@@ -1,0 +1,37 @@
+﻿capital = 1
+
+#oob = "GRE_1936"
+
+
+set_research_slots = 3
+
+add_ideas = {
+	limited_conscription
+}
+set_technology = {
+	}
+
+
+
+set_convoys = 10
+
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.6.9"
+	election_frequency = 12
+	elections_allowed = no # none after offset 1
+}
+set_popularities = {
+
+	neutrality = 100
+}
+
+
+
+
+
+
+
+
+

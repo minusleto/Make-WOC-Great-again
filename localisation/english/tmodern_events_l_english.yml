@@ -1,0 +1,38 @@
+﻿l_english:
+ ############
+ #MONTENEGRIN WAR
+ tmodern_news.1.t:0 "Echoes of the Christmas Uprising"
+ tmodern_news.1.desc:0 "The echoes of a past rebellion have returned with force. Serbia has launched a full-scale blitzkrieg against Montenegro, driven by the memory of the Christmas Uprising that once defied its authority. Tanks roll across borders, aircraft dominate the skies, and the region once again finds itself on the brink of wider instability. Whether this marks the end of a long-standing grievance, or the beginning of a new chapter of conflict, remains uncertain."
+ tmodern_news.1.a:0 "Okay."
+ #
+ tmodern_news.4.t:0 "Serbian Offensive Collapses in Montenegro" #monte wins
+ tmodern_news.4.desc:0 "Serbia’s long-awaited campaign of revenge for the successful Christmas Uprising has ended in failure, as its blitzkrieg against Montenegro collapses under fierce resistance. What was intended to be a swift and decisive operation has instead turned into a costly defeat, with Montenegrin forces holding their ground and pushing back the attackers. Despite initial speed and coordination, Serbian advances stalled, exposing weaknesses in planning and execution. Montenegro’s resilience and determined defense have not only preserved its sovereignty but also dealt a significant blow to Serbian ambitions. This defeat marks a turning point in the region, proving that the legacy of the Christmas Uprising still shapes the balance of power in the Balkans."
+ tmodern_news.4.a:0 "Okay."
+ ############
+ #KOSOVAN WAR
+ tmodern_news.2.t:0 "War Erupts in Kosovo"
+ tmodern_news.2.desc:0 "Tensions in Kosovo have erupted into open war as Albanian forces rise against Serbian authority, declaring a full-scale struggle for independence. Backed by support from Albania, the conflict has rapidly escalated beyond a local uprising into a wider regional confrontation. Serbian forces have mobilized to suppress the rebellion, while Albanian fighters, bolstered by external aid, continue to resist with growing coordination. What began as unrest has now transformed into a dangerous war that threatens to engulf the Balkans once again, with Kosovo at its center and Albania directly involved in shaping the course of the conflict."
+ tmodern_news.2.a:0 "Okay."
+ #
+ tmodern_news.3.t:0 "Albanians Secures Independence" #albania wins
+ tmodern_news.3.desc:0 "Tensions in Kosovo have erupted into open war as Albanian forces rise against Serbian authority, declaring a full-scale struggle for independence. Backed by support from Albania, the conflict has rapidly escalated beyond a local uprising into a wider regional confrontation. Serbian forces have mobilized to suppress the rebellion, while Albanian fighters, bolstered by external aid, continue to resist with growing coordination. What began as unrest has now transformed into a dangerous war that threatens to engulf the Balkans once again, with Kosovo at its center and Albania directly involved in shaping the course of the conflict."
+ tmodern_news.3.a:0 "Okay."
+ #
+ #NORTHERN MACEDONIA WAR 
+ tmodern_news.5.t:0 "Serbia Declares War on Macedonia"
+ tmodern_news.5.desc:0 "Rising tensions along the Serbian–North Macedonian border have erupted into open war as Serbia launches a military offensive in response to escalating IMRO militant attacks. Serbian authorities claim that repeated terrorist assaults and cross-border instability have left them with no choice but to act decisively. In recent weeks, reports of coordinated strikes attributed to IMRO elements have increased, targeting infrastructure and security forces near the frontier. Belgrade has accused North Macedonia of failing to contain these groups and warned that continued inaction would lead to direct intervention. Now Serbian forces are mobilizing in full and crossing the border in what officials describe as a necessary operation to eliminate militant threats and restore stability. North Macedonia condemns the move as an act of aggression and vows to defend its sovereignty against the advancing forces. As the conflict unfolds, concerns grow that this confrontation could further destabilize the Balkans and draw wider regional attention."
+ tmodern_news.5.a:0 "Okay."
+ #
+ #ALBANIA ASKED FOR KOSOVO SUPPORT
+ toykan.21.t:0 "Kosovo Seeks Albanian Support"
+ toykan.21.d:0 "Facing war for independence, Kosovar leaders turn to King Mustafa Zog, asking whether Albania will provide military support against Serbia."
+ toykan.21.a:0 "Yes!"
+ toykan.21.b:0 "No."
+ #
+ toykan.22.t:0 "Albania Joins the Struggle"
+ toykan.22.d:0 "King Mustafa Zog has approved military support for Kosovo. Albanian forces are preparing to assist in the fight against Serbia, turning the conflict into a wider war."
+ toykan.22.a:0 "Okay."
+ #
+ toykan.23.t:0 "Kosovo Stands Alone"
+ toykan.23.d:0 "Albania has refused to intervene. Kosovo must now face Serbia alone, with no external military support in its struggle for independence."
+ toykan.23.a:0 "Okay."

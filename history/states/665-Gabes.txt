@@ -1,0 +1,25 @@
+state={
+	id=665
+	name="STATE_665"
+
+	history={
+		owner = TUN
+		add_core_of = TUN
+		victory_points = {
+			7005 2 
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			7005 = { naval_base = 1 }
+		}
+	}
+	
+	state_category = rural
+
+	provinces={
+		10026 7005 11957
+	}
+	manpower=327824
+	buildings_max_level_factor=1.000
+}

@@ -1,0 +1,30 @@
+
+state={
+	id=1017
+	name="STATE_1017" #berane
+	resources={
+		
+	}
+
+	history={
+		victory_points = {
+			6913 1 
+		}
+		owner = YUG
+		add_core_of = MNT
+		add_core_of = YUG
+		buildings = {
+			infrastructure = 1
+
+		}
+		
+
+	}
+
+	provinces={
+		13381 937 6913
+	}
+	manpower=103784
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+}

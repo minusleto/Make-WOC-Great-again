@@ -1,0 +1,34 @@
+﻿capital = 78
+set_cosmetic_tag = MOL_SSR
+
+#oob = "MOL_1936"
+add_ideas = {
+
+}
+# Starting tech
+set_technology = {
+	}
+
+set_convoys = 5
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1985.12.24"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 20
+	communism = 65
+	neutrality = 15
+}
+create_country_leader = {
+	name = "Alexandru Mocanu"
+	desc = ""
+	picture = "gfx/leaders/MOL/MOL_Alexandru_Mocanu.dds"
+	expire = "2100.12.24"
+	ideology = leninism
+	traits = {
+	}
+}
+

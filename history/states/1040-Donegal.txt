@@ -1,0 +1,25 @@
+
+state=
+{
+	id=1040
+	name="STATE_1040"
+	manpower = 142310
+	
+	state_category = town
+
+	history=
+	{
+	victory_points = {
+			337 3 #Donegal
+		}
+		owner = IRE
+		buildings = {
+			infrastructure = 3
+		}
+		add_core_of = IRE
+	}
+local_supplies=13.0 
+	provinces=
+	{ 337 }
+ 
+}

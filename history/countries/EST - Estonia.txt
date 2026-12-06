@@ -1,0 +1,56 @@
+﻿capital = 812
+
+set_cosmetic_tag = EST_SSR
+
+#oob = "EST_1936"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "EST_1936_air_bba"
+	else = {
+		#set_air_#oob = "EST_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+create_country_leader = {
+	name = "Karl Vaino"
+	desc = ""
+	picture = "gfx/leaders/EST/EST_Karl_Vaino.dds"
+	expire = "2100.4.27"
+	ideology = leninism
+	traits = {
+	}
+}
+
+set_research_slots = 3
+
+add_ideas = {
+}
+
+set_technology = {
+	}
+
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		}
+}
+
+set_convoys = 5
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1978.4.27"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 30
+	communism = 55
+	neutrality = 15
+}

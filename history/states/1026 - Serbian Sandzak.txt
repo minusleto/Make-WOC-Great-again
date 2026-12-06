@@ -1,0 +1,24 @@
+state={
+	id=1026
+	name="STATE_1026"
+	history={
+		victory_points = {
+			13293 3 
+		}
+		owner = YUG
+		add_core_of = YUG
+		buildings = {
+			infrastructure = 2
+
+		}
+		
+
+	}
+
+	provinces={
+		3922 13293
+	}
+	manpower=234568
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+}

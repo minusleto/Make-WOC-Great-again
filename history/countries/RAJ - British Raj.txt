@@ -1,0 +1,100 @@
+capital = 439
+add_ideas = {
+}
+if = {
+	limit = {
+		has_dlc = "Graveyard of Empires"
+	}
+	#set_#oob = "RAJ_1936_GOE"
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "Graveyard of Empires" }
+	}
+	#set_#oob = "RAJ_1936"	
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "RAJ_1936_air_bba"
+		set_technology = {
+			}
+	else = {
+		#set_air_#oob = "RAJ_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+set_stability = 0.6
+set_war_support = 0.1
+# Starting tech
+set_technology = {
+	}
+
+if = {
+	limit = {
+		not = { has_dlc =  "Man the Guns" }
+	}
+	set_technology = {
+		}
+}
+
+if = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		}
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = {}
+}
+
+if = {
+	limit = { 
+		has_dlc = "Together for Victory" 
+		
+	}
+
+	if = {
+		limit = { NOT = { has_dlc = "Graveyard of Empires" } }
+		
+		
+	}
+	add_to_tech_sharing_group = commonwealth_research
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		}
+}
+
+set_convoys = 20
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.11.14"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 17
+	fascism = 2
+	communism = 1
+	democratic = 80
+}

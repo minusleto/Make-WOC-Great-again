@@ -1,0 +1,23 @@
+state={
+	id=1039
+	name="STATE_1039"
+
+	history={
+		owner = TUN
+		add_core_of = TUN
+		victory_points = {
+			3987 1 
+		}
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	
+	state_category = wasteland
+
+	provinces={
+		1105 3987 4992 9983 10082 11935 12000 13145 13179 
+	}
+	manpower=117824
+	buildings_max_level_factor=1.000
+}

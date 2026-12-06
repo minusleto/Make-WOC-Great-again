@@ -1,0 +1,29 @@
+state={
+	id=872
+	name="Adjara"
+	provinces={
+		3653 
+	}
+	history={
+		owner = SOV
+		victory_points = {
+			3653 3 
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			dockyard = 1
+			3653 = {
+				naval_base = 4
+				coastal_bunker = 2
+
+			}
+
+		}
+		add_core_of = GEO
+	}
+	manpower=227714
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+	state_category = rural
+}

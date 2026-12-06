@@ -1,0 +1,17 @@
+﻿capital = 817
+#oob = "NCY_2000"
+set_convoys = 10
+set_technology = {
+	}
+
+set_popularities = {
+	democratic = 38
+	communism = 3
+	fascism = 0
+	neutrality = 59
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.2.8"
+	elections_allowed = yes
+}

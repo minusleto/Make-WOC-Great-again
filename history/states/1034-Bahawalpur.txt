@@ -1,0 +1,20 @@
+state={
+	id=1034
+	name="STATE_989"
+	provinces={
+		10772 10847 10866 12041 12718 12876 13342 13341 13340
+	}
+
+	history={
+		owner = RAJ
+		add_core_of = RJP
+		buildings = {
+			infrastructure = 1
+		}
+
+	}
+	manpower=984612
+	state_category = rural
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

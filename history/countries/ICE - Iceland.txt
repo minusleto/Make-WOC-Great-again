@@ -1,0 +1,40 @@
+﻿capital = 100 #Iceland
+
+#set_#oob = "ICE_1936"
+
+set_research_slots = 2
+
+set_technology = {
+	}
+IF = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		}
+}
+IF = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		}
+}
+IF = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		}
+}
+
+set_convoys = 30
+set_stability = 0.65
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1933.10.16"
+	election_frequency = 36
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 96
+	fascism = 2
+	communism = 2
+}

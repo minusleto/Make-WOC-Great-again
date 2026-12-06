@@ -1,0 +1,41 @@
+
+state={
+	id=230
+	name="STATE_230"
+
+	history={
+		owner = SOV
+		victory_points = {
+			12320 3 
+		}
+		victory_points = {
+			12441 1 
+		}
+			victory_points = {
+			12450 1 
+		}
+		victory_points = {
+			4660 1 
+		}
+		victory_points = {
+			11708 1 
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			arms_factory = 1
+			air_base = 2
+
+		}
+		add_core_of = ARM
+	
+	}
+
+	provinces={
+		3564 12320 12380 12441 13123 4660 6642 11708 12450 
+	}
+	manpower=1285082
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

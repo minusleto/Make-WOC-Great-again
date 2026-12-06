@@ -1,0 +1,34 @@
+
+state={
+	resources={
+		oil=26.000
+	}
+	id=830
+	name="Bahrain"
+	history={
+		add_core_of = BHR
+		owner = BHR
+		victory_points = {
+			1086 1 
+		}
+		buildings = {
+			industrial_complex = 1
+			infrastructure = 1
+			1086 = {
+				naval_base = 1
+
+			}
+
+		}
+
+	}
+	
+
+	provinces={
+		1086 
+	}
+	manpower=89970
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+	local_supplies=0.000
+}

@@ -1,0 +1,30 @@
+﻿capital = 584
+set_cosmetic_tag = TMS_SSR
+#oob = "TMS_1936"
+# Starting tech
+set_technology = {
+	}
+add_ideas = {
+}
+set_convoys = 5
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1940.5.21"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 2
+	communism = 80
+	neutrality = 18
+}
+create_country_leader = {
+	name = "Balli Yazkuliev"
+	desc = ""
+	picture = "gfx/leaders/TMS/TMS_Balli_Yazkuliev.dds"
+	expire = "2100.8.8"
+	ideology = leninism
+	traits = {
+	}
+}

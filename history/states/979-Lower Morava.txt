@@ -1,0 +1,43 @@
+
+state={
+	id=979
+	name="STATE_979"
+	resources={
+		oil=6.000
+	}
+
+	history={
+		victory_points = {
+			3916 3 
+		}
+		victory_points = {
+			6826 1 
+		}
+		victory_points = {
+			10811 1 
+		}
+		owner = IRQ
+		PER = {
+			set_province_controller = 6826
+			set_province_controller = 5014
+		}
+		buildings = {
+			industrial_complex = 2
+			arms_factory = 1
+			infrastructure = 2
+
+		}
+		add_core_of = KUR
+		add_core_of = IRQ
+		add_core_of = ASY
+
+	}
+
+	provinces={
+		3916 5014 6826 10811 
+	}
+	manpower=876000
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

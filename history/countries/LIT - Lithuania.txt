@@ -1,0 +1,41 @@
+﻿capital = 784
+set_cosmetic_tag = LIT_SSR
+
+#oob = "LIT_1936"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "LIT_1936_air_bba"
+	else = {
+		#set_air_#oob = "LIT_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+set_research_slots = 3
+
+set_technology = {
+	}
+
+set_convoys = 10
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1987.12.7"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 30
+	communism = 55
+	neutrality = 15
+}
+create_country_leader = {
+	name = "Vytautas Astrauskas"
+	desc = ""
+	picture = "gfx/leaders/LIT/LIT_Vytautas_Astrauskas.dds"
+	expire = "2100.12.7"
+	ideology = leninism
+	traits = {
+	}
+}

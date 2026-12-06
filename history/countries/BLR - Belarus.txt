@@ -1,0 +1,77 @@
+﻿capital = 206 #Minsk
+set_cosmetic_tag = BLR_SSR
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	#set_#oob = "BLR_1936"
+	add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 130 producer = GER } 
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	#set_#oob = "BLR_1936_nsb"
+	add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 130 producer = GER } 
+}
+
+set_research_slots = 3
+add_ideas = {
+
+}
+
+# Starting tech
+set_technology = {
+	}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "BLR_1936_air_bba"
+		set_technology = {
+			}
+	else = {
+		#set_air_#oob = "BLR_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		
+		has_dlc = "No Step Back"
+		
+	}
+	set_technology = {
+		}
+}
+set_politics = {
+	ruling_party = communism
+	last_election = "1987.12.7"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 20
+	communism = 75
+	neutrality = 5
+}
+create_country_leader = {
+	name = "Georgy Tarazevich"
+	desc = ""
+	picture = "gfx/leaders/BLR/BLR_Georgy_Tarazevich.dds"
+	expire = "2100.12.7"
+	ideology = leninism
+	traits = {
+	}
+}

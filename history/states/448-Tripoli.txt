@@ -1,0 +1,35 @@
+
+state={
+	id=448
+	name="STATE_448"
+	manpower = 569136
+	
+	state_category = town
+
+	history={
+		owner = LBA
+		
+		victory_points = {
+			1149 10 
+		}
+		victory_points = {
+			9980 3
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			arms_factory = 1
+			air_base = 6
+			1149 = {
+				naval_base = 5
+			}
+		}
+		add_core_of = LBA
+	}
+
+	provinces={
+		1149 1189 4194 7209 9980 
+	}
+
+	local_supplies=0.0 
+}

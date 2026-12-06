@@ -1,0 +1,27 @@
+﻿capital = 302
+
+#oob = "BOL_1936"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "BOL_1936_air_bba"
+	else = {
+		#set_air_#oob = "BOL_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+# Starting tech
+set_technology = {
+	}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1934.11.11"
+	election_frequency = 72
+	elections_allowed = yes
+}
+
+set_popularities = {
+	neutrality = 100
+}

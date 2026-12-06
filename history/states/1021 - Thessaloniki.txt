@@ -1,0 +1,35 @@
+state = {
+	id = 1021
+	name = "STATE_1021" # mangalia
+	manpower = 273635
+	resources = {
+	}
+
+	state_category = city
+
+	history={
+		owner = GRE
+		victory_points = {
+			11818 10 
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 3
+			air_base = 2
+			11818 = {
+				naval_base = 3
+
+			}
+
+		}
+		add_core_of = GRE
+		add_claim_by = BUL
+
+	}
+
+	provinces = {
+		11818
+	}
+
+	local_supplies = 0.0 
+}

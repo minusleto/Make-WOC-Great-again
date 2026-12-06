@@ -1,0 +1,6 @@
+spriteTypes = {
+    spriteType = {
+		name = "GFX_autonomy_soviet_republic_icon"
+		textureFile = "gfx/interface/autonomy/autonomy_soviet_republic_icon.dds"
+	}
+}

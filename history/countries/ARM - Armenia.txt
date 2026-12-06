@@ -1,0 +1,65 @@
+﻿capital = 230 #Yerevan, Armenia
+set_cosmetic_tag = ARM_SSR
+#oob = "ARM_2000"
+add_ideas = {
+}
+set_research_slots = 2
+
+# Starting tech
+set_technology = {
+	}
+
+if = {
+	limit = {
+		NOT = {
+			has_dlc = "No Step Back"
+		}
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		
+		has_dlc = "No Step Back"
+		
+	}
+	set_technology = {
+		}
+}
+
+if = {
+	limit = {
+		not = { has_dlc = "Man the Guns" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		}
+}
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1985.12.6"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 30
+	communism = 45
+	neutrality = 25
+}
+create_country_leader = {
+	name = "Grant Voskanyan"
+	desc = ""
+	picture = "gfx/leaders/ARM/ARM_Grant_Voskanyan.dds"
+	expire = "2100.12.6"
+	ideology = leninism
+	traits = {
+	}
+}

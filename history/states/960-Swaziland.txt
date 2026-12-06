@@ -1,0 +1,22 @@
+state={
+	id=960
+	name="Swaziland"
+	provinces={
+		7900 
+	}
+	history={
+		victory_points = {
+			7900 1
+		}
+		owner = ESW
+		add_core_of = ESW
+		buildings = {
+			infrastructure = 2
+		}
+
+	}
+	manpower=278000
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+	state_category = rural
+}

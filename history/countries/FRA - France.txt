@@ -1,0 +1,111 @@
+﻿capital = 16
+if = {
+	limit = {
+		OR = {
+			has_dlc = "Together for Victory"
+			has_dlc = "Man the Guns"
+		}
+	}
+	set_autonomy = {
+		target = RCG
+		autonomous_state = autonomy_integrated_puppet
+	}
+	set_autonomy = {
+		target = TAH
+		autonomous_state = autonomy_dominion
+		freedom_level = 0.60
+	}
+	else = {
+		puppet = TAH
+		puppet = RCG
+	}
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		}
+}
+set_research_slots = 3
+set_stability = 0.5
+
+
+# Starting tech
+set_technology = {
+	}
+set_convoys = 300
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1981.5.21"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 64
+	fascism = 1
+	neutrality = 15
+	communism = 20
+}
+create_country_leader = {
+	name = "Francois Mitterrand"
+	desc = ""
+	picture = "gfx/leaders/FRA/FRA_Francois_Mitterrand.dds"
+	expire = "2100.5.11"
+	ideology = socialism
+	traits = {
+	}
+}
+
+add_ideas = {
+}
+
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Jeannie Rousseau"
+		GFX = GFX_portrait_jennie_rousseau
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { FRA }
+	}
+
+	create_operative_leader = {
+		name = "Odette Samson"
+		GFX = GFX_portrait_odette_samson
+		traits = { operative_tough }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { FRA }
+	}
+
+	create_operative_leader = {
+		name = "René Joyeuse"
+		GFX = GFX_portrait_rene_joyeuse
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { FRA }
+	}
+
+	create_operative_leader = {
+		name = "Gilbert Renault"
+		GFX = GFX_portrait_gilbert_renault
+		traits = { }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { FRA }
+	}
+}

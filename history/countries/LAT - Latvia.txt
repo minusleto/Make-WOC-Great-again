@@ -1,0 +1,84 @@
+﻿capital = 808
+
+set_cosmetic_tag = LAT_SSR
+
+#oob = "LAT_1936"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		#set_naval_#oob = "LAT_1936_naval_mtg"
+	else = {
+		#set_naval_#oob = "LAT_1936_naval_legacy"
+	}
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "LAT_1936_air_bba"
+	else = {
+		#set_air_#oob = "LAT_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+add_ideas = {
+}
+
+set_technology = {
+	}
+
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		}
+}
+
+set_research_slots = 3
+
+set_convoys = 10
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1985.7.22"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 30
+	communism = 55
+	neutrality = 15
+}
+create_country_leader = {
+	name = "Jānis Vagris"
+	desc = ""
+	picture = "gfx/leaders/LAT/LAT_Janis_Vagris.dds"
+	expire = "2100.7.22"
+	ideology = leninism
+	traits = {
+	}
+}
+### VARIANTS ###
+# 1936 Start #
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	### Ship Variants ###
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	# Submarines #
+	create_equipment_variant = {
+		name = "Ronis Class"								
+		type = ship_hull_submarine_1
+		name_group = LAT_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+	}
+}

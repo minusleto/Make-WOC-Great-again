@@ -1,0 +1,48 @@
+﻿capital = 554
+#oob = "SYR_1936"
+send_embargo = ISR
+# Starting tech
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		}
+}
+set_technology = {
+	}
+
+add_ideas = {
+}
+set_convoys = 15
+set_stability = 0.15
+set_war_support = 0.5
+
+set_politics = {
+	ruling_party = left_auth
+	last_election = "1971.3.14"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	left_auth = 45
+	islamism = 30
+	democratic_conservatism = 15
+	autocracy = 10
+}
+create_country_leader = {
+	name = "Hafez al-Assad"
+	desc = ""
+	picture = "gfx/leaders/SYR/Hafez_al-Assad.dds"
+	expire = "2100.5.11"
+	ideology = auth_socialism
+	traits = {
+	}
+}

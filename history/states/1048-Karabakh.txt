@@ -1,0 +1,28 @@
+
+state = {
+	id = 1048
+	name = "STATE_1048"
+	resources = {
+		
+	}
+
+	history = {
+		owner = SOV
+		victory_points = {
+			1610 20
+		}
+
+		buildings = {
+			infrastructure = 1
+		}
+		add_core_of = AZR
+		add_core_of = ARM
+	}
+
+	provinces = {
+		1610 1467 9715
+	}
+	manpower = 189085
+	state_category = rural
+	local_supplies = 0.000
+}

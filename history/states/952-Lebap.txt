@@ -1,0 +1,28 @@
+
+state={
+	id=952
+	name="STATE_952"
+
+	history={
+		owner = SOV
+		victory_points = {
+			9605 2 
+		}
+		buildings = {
+			infrastructure = 1
+			
+
+		}
+		add_core_of = KHI
+		add_core_of = TMS
+
+	}
+
+	provinces={
+		756 1632 4482 4549 5003 7924 9605 10414 10742 
+	}
+	manpower=281458
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+	local_supplies=4.000
+}

@@ -1,0 +1,31 @@
+﻿capital = 269
+
+#oob = "SML_1936"
+set_research_slots = 2
+
+add_ideas = {
+}
+set_technology = {
+	}
+
+set_convoys = 3
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.6.9"
+	election_frequency = 12
+	elections_allowed = no # none after offset 1
+}
+set_popularities = {
+
+	neutrality = 100
+}
+
+
+
+
+
+
+
+
+

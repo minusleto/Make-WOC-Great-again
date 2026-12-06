@@ -1,0 +1,23 @@
+state={
+	id=959
+	name="Lesotho"
+	provinces={
+		4556 
+	}
+	history={
+		victory_points = {
+			4556 1
+		}
+		owner = LES
+		add_core_of = LES
+		buildings = {
+			infrastructure = 2
+
+		}
+
+	}
+	manpower=423000
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+	state_category = rural
+}

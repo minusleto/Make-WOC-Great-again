@@ -1,0 +1,41 @@
+
+state={
+	id=1016
+	name="STATE_1016" #KOTOR
+	resources={
+	chromium=5.000
+	}
+
+	history={
+		victory_points = {
+			9809 3 
+		}
+		victory_points = {
+			13378 1
+		}
+		victory_points = {
+			9821 2 
+		}
+
+		owner = YUG
+		add_core_of = MNT
+		add_core_of = YUG
+		buildings = {
+			infrastructure = 2
+			dockyard = 1
+			9809 = {
+				naval_base = 3
+			}
+			9821 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		9809 9821 13378
+	}
+	manpower=95500
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+}

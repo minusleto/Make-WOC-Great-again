@@ -1,0 +1,30 @@
+
+state={
+	id=804
+	name="Srpska"
+		resources={
+		aluminium=7 # was: 10
+	}
+	history={
+		owner = YUG
+		victory_points = {
+			606 1 
+		}
+		victory_points = {
+			6983 3 
+		}
+		buildings = {
+			infrastructure = 3
+
+		}
+		add_core_of = YUG
+	}
+
+	provinces={
+		606 953 982 6619 6983 9588 11741 11845 
+	}
+	manpower=1054876
+	buildings_max_level_factor=1.000
+	state_category=large_town
+	local_supplies=0.000
+}

@@ -1,0 +1,27 @@
+﻿capital = 295 # Leopoldville/Kinshaasa
+
+#set_#oob = "COG_1936"
+
+# Starting tech
+set_technology = {
+	}
+
+### Set Base Values ###
+set_war_support = 0.4 
+set_stability = 0.35
+
+
+# Starting Convoys
+set_convoys = 5
+
+# Setup 1936 politics 
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 80
+	democratic = 20
+}

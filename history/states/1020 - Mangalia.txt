@@ -1,0 +1,36 @@
+state = {
+	id = 1020
+	name = "STATE_1020" # mangalia
+	manpower = 31950
+	resources = {
+	}
+
+	state_category = city
+
+	history = {
+
+		owner = ROM
+		add_core_of = ROM
+		add_claim_by = BUL
+
+		victory_points = { 
+			657 3 
+		}
+
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+			657 = {
+				naval_base = 8
+			}
+			dockyard = 1
+		}
+		
+	}
+
+	provinces = {
+		657
+	}
+
+	local_supplies = 0.0 
+}

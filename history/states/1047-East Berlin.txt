@@ -1,0 +1,32 @@
+
+state = {
+	id = 1047
+	name = "STATE_1047"
+	resources = {
+		
+	}
+
+	history = {
+		owner = PRE
+		victory_points = {
+			6521 30
+		}
+
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+
+		}
+		add_core_of = GER
+		add_core_of = PRE
+
+	}
+
+	provinces = {
+		6521
+	}
+	manpower = 1280000
+	buildings_max_level_factor = 1.000
+	state_category = megalopolis
+	local_supplies = 20.000
+}

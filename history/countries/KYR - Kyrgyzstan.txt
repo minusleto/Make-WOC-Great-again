@@ -1,0 +1,31 @@
+﻿capital = 732
+set_cosmetic_tag = KYR_SSR
+#oob = "KYR_1936"
+
+# Starting tech
+set_technology = {
+	}
+add_ideas = {
+}
+set_convoys = 5
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1987.8.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 5
+	communism = 80
+	neutrality = 15
+}
+create_country_leader = {
+	name = "Tashtanbek Akmatov"
+	desc = ""
+	picture = "gfx/leaders/KYR/KYR_Tashtanbek_Akmatov.dds"
+	expire = "2100.8.8"
+	ideology = leninism
+	traits = {
+	}
+}

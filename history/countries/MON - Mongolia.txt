@@ -1,0 +1,22 @@
+﻿capital = 330
+
+#oob = "MON_1939"
+
+# Starting tech
+set_technology = {
+	}
+add_ideas = {
+}
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1936.1.1"
+
+}
+set_popularities = {
+	communism = 60
+	fascism = 15
+	neutrality = 20
+	democratic = 5
+}
+

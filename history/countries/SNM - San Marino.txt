@@ -1,0 +1,27 @@
+﻿capital = 900
+
+
+#TECH/OOBS
+#oob = "SNM_1936"
+
+
+set_technology = {
+	}
+
+set_convoys = 0
+
+add_ideas = {
+}
+set_popularities = { 
+	democratic = 85
+	communism = 5
+	fascism = 10
+	neutrality = 0
+}
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}

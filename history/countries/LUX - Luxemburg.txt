@@ -1,0 +1,32 @@
+﻿capital = 8 # Luxembourg City
+
+#oob = "LUX_1936"
+
+# Starting tech
+set_technology = {
+	}
+
+IF = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		}
+}
+
+set_war_support = 0.15
+set_stability = 0.7
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1934.6.3"
+	election_frequency = 36
+	elections_allowed = yes
+}
+
+set_popularities = {
+	democratic = 70
+	neutrality = 15
+	fascism = 12
+	communism = 3
+}

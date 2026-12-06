@@ -1,0 +1,35 @@
+
+state={
+	id=659
+	name="STATE_659"
+	manpower=671202
+
+	history={
+		owner = FSA
+		victory_points = {
+			5074 3 
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 0
+			air_base = 4
+			5074 = {
+				naval_base = 3
+
+			}
+			
+		}
+		add_core_of = YEM
+		add_core_of = FSA
+
+	}
+
+	provinces={
+		5074 13371 13372
+	}
+	
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

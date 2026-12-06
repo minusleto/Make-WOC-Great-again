@@ -1,0 +1,19 @@
+﻿capital = 611 # Pailingmiao
+
+#oob = "MEN_1936"
+
+set_technology = {
+	}
+add_ideas = {
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	fascism = 50
+	neutrality = 50
+}

@@ -1,0 +1,31 @@
+
+state={
+	id=942
+	name="STATE_942"
+	resources={
+		oil=7.000
+	}
+
+	history={
+		owner = OMA
+		add_core_of = IMO
+		#add_core_of = OMA
+		buildings = {
+			infrastructure = 1
+			
+
+		}
+		victory_points = {
+			5049 2 
+		}
+
+	}
+
+	provinces={
+		2018 2059 5049 
+	}
+	manpower=129000
+	buildings_max_level_factor=1.000
+	state_category=pastoral
+	local_supplies=0.000
+}

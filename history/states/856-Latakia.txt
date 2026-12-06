@@ -1,0 +1,32 @@
+state={
+	id=856
+	name="Latakia"
+	provinces={
+		1088 10087 
+	}
+	history={
+		owner = SYR
+
+		victory_points = {
+			1088 3 
+		}
+		victory_points = {
+			10087 1 
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			dockyard = 1
+			1088 = {
+				naval_base = 2
+
+			}
+
+		}
+		add_core_of = SYR
+
+	}
+	manpower=520000
+	state_category = town
+	buildings_max_level_factor=1.000
+}

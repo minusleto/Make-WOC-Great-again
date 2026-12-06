@@ -1,0 +1,52 @@
+﻿capital = 266
+
+#oob = "PER_1936"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		#set_air_#oob = "PER_1936_air_bba"
+	else = {
+		#set_air_#oob = "PER_1936_air_legacy"
+		set_technology = {
+			}
+	}
+}
+
+# Starting tech
+
+IF = {
+	limit = {
+		has_dlc = "Graveyard of Empires"
+	}
+
+	set_technology = {
+		}
+
+	ELSE = {
+		set_technology = {
+			}
+	}
+}
+
+set_convoys = 10
+set_politics = {
+	ruling_party = islamism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	islamism = 70
+	left_auth = 15
+	fascism = 8
+	democratic_liberalism = 4
+	communism = 3
+}
+create_country_leader = {
+	name = "Ruhollah Khomeini"
+	desc = ""
+	picture = "gfx/leaders/PER/PER_Ruhollah_Khomeini.dds"
+	expire = "2100.5.11"
+	ideology = ayatollism
+	traits = {
+	}
+}
