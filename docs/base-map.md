@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 2796 файлов, 21.4 МБ, ≈ 6.4M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 2797 файлов, 21.5 МБ, ≈ 6.4M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -38,6 +38,7 @@
 | `localisation/english` | 15 |  | 1.0 МБ | 300k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
+| `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
 
 Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
@@ -113,8 +114,8 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 0 из 2795 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2135.
+- Окончания строк: CRLF в 0 из 2796 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2136.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
