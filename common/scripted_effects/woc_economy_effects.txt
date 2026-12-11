@@ -1,17 +1,20 @@
-# WOC economy skeleton: treasury, debt, monthly budget, four law levels.
+# WOC economy skeleton: treasury, debt, monthly budget, four laws as 0..100 percent levels.
 # Everything is country scope. All variables are prefixed woc_econ_.
 # Units: billions of USD. woc_econ_gdp is annual, income/expense are per month.
 # Numbers here are PLACEHOLDERS for the skeleton, not calibrated to 1988.
+# The constants base/span of each law are mirrored in tools/woc_economy_gui_gen.py (tooltip texts);
+# python3 -I tools/woc_economy_gui_gen.py --check compares them.
 #
 # Cost model (the point of the design):
 #  - No state/country loops anywhere. Everything is a handful of variable ops per country.
 #  - Rates (income, expense, interest) are recalculated only when an input changes:
 #    a law click, a debt click, init, or the monthly tick. Not weekly, not daily.
-#  - Laws are plain integer variables (0..4), not ideas: no swap_ideas ladders.
+#  - Laws are plain numbers (0..100), not ideas: no swap_ideas ladders.
 #  - The UI refresh counter is bumped only for human players.
 
-# Inputs (temp variables) for the modify effects:
-#   woc_econ_treasury_delta, woc_econ_debt_delta
+# Inputs (temp variables):
+#   woc_econ_treasury_delta, woc_econ_debt_delta   for the modify effects
+#   woc_econ_value (set) and woc_econ_step (add)   for the law effects
 
 woc_econ_init = {
 	if = {
@@ -19,10 +22,13 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_gdp value = 100 } # TODO seed per country
 		set_variable = { var = woc_econ_treasury value = 0 }
 		set_variable = { var = woc_econ_debt value = 0 }
-		set_variable = { var = woc_econ_law_tax value = 2 }
-		set_variable = { var = woc_econ_law_social value = 2 }
-		set_variable = { var = woc_econ_law_military value = 2 }
-		set_variable = { var = woc_econ_law_invest value = 2 }
+	}
+	if = {
+		limit = { NOT = { has_variable = woc_econ_pct_tax } }
+		set_variable = { var = woc_econ_pct_tax value = 50 }
+		set_variable = { var = woc_econ_pct_social value = 50 }
+		set_variable = { var = woc_econ_pct_military value = 50 }
+		set_variable = { var = woc_econ_pct_invest value = 50 }
 		woc_econ_recalc = yes
 	}
 }
@@ -37,18 +43,36 @@ woc_econ_modify_debt = {
 	clamp_variable = { var = woc_econ_debt min = 0 max = 1000000 }
 }
 
-# Recalculates income, expense, interest and balance from GDP, debt and laws.
+# Recalculates every budget line from GDP, debt and law levels.
 woc_econ_recalc = {
 	# monthly GDP
 	set_temp_variable = { t_m = woc_econ_gdp }
 	divide_temp_variable = { t_m = 12 }
 
-	# income = m * (0.14 + 0.04 * tax)
-	set_temp_variable = { t_s = woc_econ_law_tax }
-	multiply_temp_variable = { t_s = 0.04 }
-	add_to_temp_variable = { t_s = 0.14 }
+	# share of GDP = base + span * pct / 100   (tax 14..30%, social 4..12%, military 2..6%, invest 0..8%)
+	set_variable = { var = woc_econ_share_tax value = woc_econ_pct_tax }
+	multiply_variable = { woc_econ_share_tax = 0.0016 }
+	add_to_variable = { woc_econ_share_tax = 0.14 }
+	set_variable = { var = woc_econ_share_social value = woc_econ_pct_social }
+	multiply_variable = { woc_econ_share_social = 0.0008 }
+	add_to_variable = { woc_econ_share_social = 0.04 }
+	set_variable = { var = woc_econ_share_military value = woc_econ_pct_military }
+	multiply_variable = { woc_econ_share_military = 0.0004 }
+	add_to_variable = { woc_econ_share_military = 0.02 }
+	set_variable = { var = woc_econ_share_invest value = woc_econ_pct_invest }
+	multiply_variable = { woc_econ_share_invest = 0.0008 }
+
+	# income and expense lines per month (administration is a flat 5% of GDP)
 	set_variable = { var = woc_econ_income value = t_m }
-	multiply_variable = { woc_econ_income = t_s }
+	multiply_variable = { woc_econ_income = woc_econ_share_tax }
+	set_variable = { var = woc_econ_exp_admin value = t_m }
+	multiply_variable = { woc_econ_exp_admin = 0.05 }
+	set_variable = { var = woc_econ_exp_social value = t_m }
+	multiply_variable = { woc_econ_exp_social = woc_econ_share_social }
+	set_variable = { var = woc_econ_exp_military value = t_m }
+	multiply_variable = { woc_econ_exp_military = woc_econ_share_military }
+	set_variable = { var = woc_econ_exp_invest value = t_m }
+	multiply_variable = { woc_econ_exp_invest = woc_econ_share_invest }
 
 	# debt ratio and interest rate (annual fraction), 4% .. 10%
 	set_variable = { var = woc_econ_debt_ratio value = woc_econ_debt }
@@ -63,25 +87,26 @@ woc_econ_recalc = {
 	multiply_variable = { woc_econ_interest = woc_econ_interest_rate }
 	divide_variable = { woc_econ_interest = 12 }
 
-	# expense = m * (admin 0.05 + social + military + invest) + interest
-	# social   = 0.04 + 0.02 * level
-	# military = 0.02 + 0.01 * level
-	# invest   = 0.02 * level
-	set_temp_variable = { t_s = woc_econ_law_social }
-	multiply_temp_variable = { t_s = 0.02 }
-	add_to_temp_variable = { t_s = 0.11 } # admin 0.05 + social base 0.04 + military base 0.02
-	set_temp_variable = { t_x = woc_econ_law_military }
-	multiply_temp_variable = { t_x = 0.01 }
-	add_to_temp_variable = { t_s = t_x }
-	set_temp_variable = { t_x = woc_econ_law_invest }
-	multiply_temp_variable = { t_x = 0.02 }
-	add_to_temp_variable = { t_s = t_x }
-	set_variable = { var = woc_econ_expense value = t_m }
-	multiply_variable = { woc_econ_expense = t_s }
+	# totals
+	set_variable = { var = woc_econ_expense value = woc_econ_exp_admin }
+	add_to_variable = { woc_econ_expense = woc_econ_exp_social }
+	add_to_variable = { woc_econ_expense = woc_econ_exp_military }
+	add_to_variable = { woc_econ_expense = woc_econ_exp_invest }
 	add_to_variable = { woc_econ_expense = woc_econ_interest }
-
 	set_variable = { var = woc_econ_balance value = woc_econ_income }
 	subtract_from_variable = { woc_econ_balance = woc_econ_expense }
+
+	# GDP growth per month = 0.0015 + 0.000032 * (invest - 50) - 0.000024 * (tax - 50)
+	set_variable = { var = woc_econ_growth value = woc_econ_pct_invest }
+	subtract_from_variable = { woc_econ_growth = 50 }
+	multiply_variable = { woc_econ_growth = 0.000032 }
+	set_temp_variable = { t_x = woc_econ_pct_tax }
+	subtract_from_temp_variable = { t_x = 50 }
+	multiply_temp_variable = { t_x = 0.000024 }
+	subtract_from_variable = { woc_econ_growth = t_x }
+	add_to_variable = { woc_econ_growth = 0.0015 }
+	set_variable = { var = woc_econ_growth_year value = woc_econ_growth }
+	multiply_variable = { woc_econ_growth_year = 12 }
 }
 
 # Monthly tick: apply balance, grow GDP, auto-borrow, recalc once.
@@ -91,15 +116,9 @@ woc_econ_monthly = {
 	set_temp_variable = { woc_econ_treasury_delta = woc_econ_balance }
 	woc_econ_modify_treasury = yes
 
-	# GDP growth per month = 0.0015 + 0.0008 * (invest - 2) - 0.0006 * (tax - 2)
-	set_temp_variable = { t_g = woc_econ_law_invest }
-	subtract_from_temp_variable = { t_g = 2 }
-	multiply_temp_variable = { t_g = 0.0008 }
-	set_temp_variable = { t_x = woc_econ_law_tax }
-	subtract_from_temp_variable = { t_x = 2 }
-	multiply_temp_variable = { t_x = 0.0006 }
-	subtract_from_temp_variable = { t_g = t_x }
-	add_to_temp_variable = { t_g = 1.0015 }
+	# GDP grows by woc_econ_growth per month
+	set_temp_variable = { t_g = woc_econ_growth }
+	add_to_temp_variable = { t_g = 1 }
 	multiply_variable = { woc_econ_gdp = t_g }
 	clamp_variable = { var = woc_econ_gdp min = 1 max = 1000000 }
 
@@ -130,31 +149,59 @@ woc_econ_ui_dirty = {
 	}
 }
 
-# Law steps. Input: temp variable woc_econ_step (+1 or -1). Level is clamped to 0..4.
+# Law effects. woc_econ_set_* takes temp woc_econ_value (0..100), woc_econ_step_* takes temp woc_econ_step.
+woc_econ_set_tax = {
+	set_variable = { var = woc_econ_pct_tax value = woc_econ_value }
+	clamp_variable = { var = woc_econ_pct_tax min = 0 max = 100 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
 woc_econ_step_tax = {
-	add_to_variable = { woc_econ_law_tax = woc_econ_step }
-	clamp_variable = { var = woc_econ_law_tax min = 0 max = 4 }
+	add_to_variable = { woc_econ_pct_tax = woc_econ_step }
+	clamp_variable = { var = woc_econ_pct_tax min = 0 max = 100 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_set_social = {
+	set_variable = { var = woc_econ_pct_social value = woc_econ_value }
+	clamp_variable = { var = woc_econ_pct_social min = 0 max = 100 }
 	woc_econ_recalc = yes
 	woc_econ_ui_dirty = yes
 }
 
 woc_econ_step_social = {
-	add_to_variable = { woc_econ_law_social = woc_econ_step }
-	clamp_variable = { var = woc_econ_law_social min = 0 max = 4 }
+	add_to_variable = { woc_econ_pct_social = woc_econ_step }
+	clamp_variable = { var = woc_econ_pct_social min = 0 max = 100 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_set_military = {
+	set_variable = { var = woc_econ_pct_military value = woc_econ_value }
+	clamp_variable = { var = woc_econ_pct_military min = 0 max = 100 }
 	woc_econ_recalc = yes
 	woc_econ_ui_dirty = yes
 }
 
 woc_econ_step_military = {
-	add_to_variable = { woc_econ_law_military = woc_econ_step }
-	clamp_variable = { var = woc_econ_law_military min = 0 max = 4 }
+	add_to_variable = { woc_econ_pct_military = woc_econ_step }
+	clamp_variable = { var = woc_econ_pct_military min = 0 max = 100 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_set_invest = {
+	set_variable = { var = woc_econ_pct_invest value = woc_econ_value }
+	clamp_variable = { var = woc_econ_pct_invest min = 0 max = 100 }
 	woc_econ_recalc = yes
 	woc_econ_ui_dirty = yes
 }
 
 woc_econ_step_invest = {
-	add_to_variable = { woc_econ_law_invest = woc_econ_step }
-	clamp_variable = { var = woc_econ_law_invest min = 0 max = 4 }
+	add_to_variable = { woc_econ_pct_invest = woc_econ_step }
+	clamp_variable = { var = woc_econ_pct_invest min = 0 max = 100 }
 	woc_econ_recalc = yes
 	woc_econ_ui_dirty = yes
 }
