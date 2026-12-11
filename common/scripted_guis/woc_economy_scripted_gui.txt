@@ -2,6 +2,33 @@
 # Element name + _click in effects = click handler for that button.
 scripted_gui = {
 
+	# TEST BUTTON in the screen center. Visible always, so it shows whether scripted GUI works at all.
+	woc_economy_test = {
+		context_type = player_context
+		window_name = "woc_economy_test"
+
+		visible = {
+			always = yes
+		}
+
+		effects = {
+			woc_econ_test_button_click = {
+				log = "woc_econ: test button clicked"
+				ROOT = {
+					woc_econ_init = yes
+					if = {
+						limit = { has_country_flag = woc_econ_panel_open }
+						clr_country_flag = woc_econ_panel_open
+					}
+					else = {
+						set_country_flag = woc_econ_panel_open
+					}
+					woc_econ_ui_dirty = yes
+				}
+			}
+		}
+	}
+
 	# Always-visible bar: treasury / debt / balance. Click toggles the panel.
 	woc_economy_bar = {
 		context_type = player_context

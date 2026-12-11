@@ -16,3 +16,5 @@
  WOC_ECON_REPAY_TEXT:0 "Repay 10"
  WOC_ECON_REPAY_TOOLTIP:0 "Repays up to 10 from the treasury, limited by the treasury and by the debt."
  WOC_ECON_SUMMARY_TEXT:0 "GDP: [?woc_econ_gdp|1]  Income: [?woc_econ_income|1]\nExpense: [?woc_econ_expense|1]  Interest: [?woc_econ_interest|1]\nInterest rate: [?woc_econ_interest_rate|%1]  Debt/GDP: [?woc_econ_debt_ratio|%0]"
+ WOC_ECON_TEST_TEXT:0 "Economy test"
+ WOC_ECON_TEST_TOOLTIP:0 "Test button. Opens or closes the economy panel and writes a line to game.log."

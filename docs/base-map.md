@@ -121,7 +121,7 @@
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19338.
+Языки: english. Файлов: 17, ключей: 19340.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -141,4 +141,4 @@
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
-| `english/woc_economy_l_english.yml` | 17 | 1 КБ |
+| `english/woc_economy_l_english.yml` | 19 | 2 КБ |

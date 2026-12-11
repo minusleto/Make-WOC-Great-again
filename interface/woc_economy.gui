@@ -5,6 +5,24 @@
 
 guiTypes = {
 
+	# TEST BUTTON: always visible in the screen center, independent of any variable.
+	# Click = init economy, toggle the panel, write a line to game.log. Remove after the GUI is confirmed in game.
+	containerWindowType = {
+		name = "woc_economy_test"
+		orientation = center
+		position = { x = -74 y = -17 }
+		size = { width = 148 height = 34 }
+
+		buttonType = {
+			name = "woc_econ_test_button"
+			spriteType = "GFX_button_148x34"
+			position = { x = 0 y = 0 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_TEST_TEXT"
+			pdx_tooltip = "WOC_ECON_TEST_TOOLTIP"
+		}
+	}
+
 	containerWindowType = {
 		name = "woc_economy_bar"
 		position = { x = 20 y = 56 }

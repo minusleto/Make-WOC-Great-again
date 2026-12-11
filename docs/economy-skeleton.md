@@ -10,11 +10,15 @@
 |---|---|
 | `common/scripted_effects/woc_economy_effects.txt` | 12 эффектов: инициализация, пересчёт, месячный такт, шаги законов, взять/вернуть долг |
 | `common/on_actions/woc_economy_on_actions.txt` | `on_startup` (инициализация) и `on_monthly` (бюджет раз в месяц) |
-| `common/scripted_guis/woc_economy_scripted_gui.txt` | привязка двух окон и 10 обработчиков кликов |
-| `interface/woc_economy.gui` | строка «казна / долг / баланс» и панель с четырьмя законами |
-| `localisation/english/woc_economy_l_english.yml` | 17 ключей, английский текст как в остальных yml WOC |
+| `common/scripted_guis/woc_economy_scripted_gui.txt` | привязка трёх окон и 11 обработчиков кликов (в том числе тестовой кнопки) |
+| `interface/woc_economy.gui` | тестовая кнопка «Economy test» по центру экрана (всегда видна, временная), строка «казна / долг / баланс» и панель с четырьмя законами |
+| `localisation/english/woc_economy_l_english.yml` | 19 ключей, английский текст как в остальных yml WOC |
 
 `common/scripted_effects` и `common/on_actions` перекрыты `replace_path` и до этого были пусты (WOC, `descriptor.mod`, `docs/base-map.md`), поэтому файлы здесь первые в своих каталогах.
+
+## Тестовая кнопка
+
+Кнопка «Economy test» по центру экрана (`GFX_button_148x34`, ориентация `center`) всегда видна и не зависит от переменных. Клик: `woc_econ_init`, переключение флага панели, строка `woc_econ: test button clicked` в `game.log`. Нужна, чтобы понять, работает ли scripted GUI вообще; после проверки в игре удалить. Не проверено в игре: ни отрисовка, ни ориентация `center` (в `interface/*.gui` WOC она не встречается, там только `center_up`), ни `always = yes` в `visible`.
 
 ## Переменные (область: страна, префикс `woc_econ_`)
 
