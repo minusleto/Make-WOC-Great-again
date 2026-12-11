@@ -1,0 +1,197 @@
+# WOC economy skeleton: top bar (treasury / debt / balance) and a law panel.
+# Wired in common/scripted_guis/woc_economy_scripted_gui.txt.
+# Sprites are reused from existing WOC .gfx files; positions are not checked in game.
+# TODO: real slider look (needs a decision from the owner), own icons for treasury and debt.
+
+guiTypes = {
+
+	containerWindowType = {
+		name = "woc_economy_bar"
+		position = { x = 20 y = 56 }
+		size = { width = 330 height = 30 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_plain_bg"
+		}
+
+		instantTextBoxType = {
+			name = "woc_econ_bar_text"
+			position = { x = 8 y = 6 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_BAR_TEXT"
+			format = left
+			maxWidth = 290
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_BAR_TOOLTIP"
+		}
+
+		buttonType = {
+			name = "woc_econ_toggle"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 308 y = 8 }
+			pdx_tooltip = "WOC_ECON_TOGGLE_TOOLTIP"
+		}
+	}
+
+	containerWindowType = {
+		name = "woc_economy_panel"
+		position = { x = 20 y = 90 }
+		size = { width = 330 height = 290 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_plain_bg"
+		}
+
+		instantTextBoxType = {
+			name = "woc_econ_panel_title"
+			position = { x = 8 y = 8 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_PANEL_TITLE"
+			format = left
+			maxWidth = 310
+			maxHeight = 24
+			fixedsize = yes
+		}
+
+		# --- Tax ---
+		instantTextBoxType = {
+			name = "woc_econ_tax_label"
+			position = { x = 8 y = 40 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_TAX_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_TAX_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_tax_minus"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 240 y = 40 }
+		}
+		buttonType = {
+			name = "woc_econ_tax_plus"
+			spriteType = "GFX_arrow_up_small"
+			position = { x = 280 y = 40 }
+		}
+
+		# --- Social ---
+		instantTextBoxType = {
+			name = "woc_econ_social_label"
+			position = { x = 8 y = 68 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_SOCIAL_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_SOCIAL_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_social_minus"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 240 y = 68 }
+		}
+		buttonType = {
+			name = "woc_econ_social_plus"
+			spriteType = "GFX_arrow_up_small"
+			position = { x = 280 y = 68 }
+		}
+
+		# --- Military ---
+		instantTextBoxType = {
+			name = "woc_econ_military_label"
+			position = { x = 8 y = 96 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_MILITARY_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_MILITARY_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_military_minus"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 240 y = 96 }
+		}
+		buttonType = {
+			name = "woc_econ_military_plus"
+			spriteType = "GFX_arrow_up_small"
+			position = { x = 280 y = 96 }
+		}
+
+		# --- Investment ---
+		instantTextBoxType = {
+			name = "woc_econ_invest_label"
+			position = { x = 8 y = 124 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_INVEST_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_INVEST_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_invest_minus"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 240 y = 124 }
+		}
+		buttonType = {
+			name = "woc_econ_invest_plus"
+			spriteType = "GFX_arrow_up_small"
+			position = { x = 280 y = 124 }
+		}
+
+		# --- Debt ---
+		instantTextBoxType = {
+			name = "woc_econ_borrow_label"
+			position = { x = 8 y = 160 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_BORROW_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "woc_econ_borrow"
+			spriteType = "GFX_arrow_up_small"
+			position = { x = 280 y = 160 }
+			pdx_tooltip = "WOC_ECON_BORROW_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_repay_label"
+			position = { x = 8 y = 188 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_REPAY_TEXT"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "woc_econ_repay"
+			spriteType = "GFX_arrow_down_small"
+			position = { x = 280 y = 188 }
+			pdx_tooltip = "WOC_ECON_REPAY_TOOLTIP"
+		}
+
+		# --- Summary ---
+		instantTextBoxType = {
+			name = "woc_econ_summary"
+			position = { x = 8 y = 222 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_SUMMARY_TEXT"
+			format = left
+			maxWidth = 310
+			maxHeight = 60
+			fixedsize = yes
+		}
+	}
+}

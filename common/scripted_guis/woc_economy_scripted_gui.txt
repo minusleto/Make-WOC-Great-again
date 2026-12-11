@@ -1,0 +1,101 @@
+# WOC economy skeleton GUI wiring. Windows are defined in interface/woc_economy.gui.
+# Element name + _click in effects = click handler for that button.
+scripted_gui = {
+
+	# Always-visible bar: treasury / debt / balance. Click toggles the panel.
+	woc_economy_bar = {
+		context_type = player_context
+		window_name = "woc_economy_bar"
+		dirty = global.woc_econ_ui
+
+		visible = {
+			ROOT = { has_variable = woc_econ_gdp }
+		}
+
+		effects = {
+			woc_econ_toggle_click = {
+				ROOT = {
+					if = {
+						limit = { has_country_flag = woc_econ_panel_open }
+						clr_country_flag = woc_econ_panel_open
+					}
+					else = {
+						set_country_flag = woc_econ_panel_open
+					}
+					woc_econ_ui_dirty = yes
+				}
+			}
+		}
+	}
+
+	# Panel: four law levels and debt buttons.
+	woc_economy_panel = {
+		context_type = player_context
+		window_name = "woc_economy_panel"
+		dirty = global.woc_econ_ui
+
+		visible = {
+			ROOT = {
+				has_variable = woc_econ_gdp
+				has_country_flag = woc_econ_panel_open
+			}
+		}
+
+		effects = {
+			woc_econ_tax_minus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = -1 }
+					woc_econ_step_tax = yes
+				}
+			}
+			woc_econ_tax_plus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = 1 }
+					woc_econ_step_tax = yes
+				}
+			}
+			woc_econ_social_minus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = -1 }
+					woc_econ_step_social = yes
+				}
+			}
+			woc_econ_social_plus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = 1 }
+					woc_econ_step_social = yes
+				}
+			}
+			woc_econ_military_minus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = -1 }
+					woc_econ_step_military = yes
+				}
+			}
+			woc_econ_military_plus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = 1 }
+					woc_econ_step_military = yes
+				}
+			}
+			woc_econ_invest_minus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = -1 }
+					woc_econ_step_invest = yes
+				}
+			}
+			woc_econ_invest_plus_click = {
+				ROOT = {
+					set_temp_variable = { woc_econ_step = 1 }
+					woc_econ_step_invest = yes
+				}
+			}
+			woc_econ_borrow_click = {
+				ROOT = { woc_econ_borrow = yes }
+			}
+			woc_econ_repay_click = {
+				ROOT = { woc_econ_repay = yes }
+			}
+		}
+	}
+}

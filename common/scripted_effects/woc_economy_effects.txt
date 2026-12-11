@@ -1,0 +1,196 @@
+# WOC economy skeleton: treasury, debt, monthly budget, four law levels.
+# Everything is country scope. All variables are prefixed woc_econ_.
+# Units: billions of USD. woc_econ_gdp is annual, income/expense are per month.
+# Numbers here are PLACEHOLDERS for the skeleton, not calibrated to 1988.
+#
+# Cost model (the point of the design):
+#  - No state/country loops anywhere. Everything is a handful of variable ops per country.
+#  - Rates (income, expense, interest) are recalculated only when an input changes:
+#    a law click, a debt click, init, or the monthly tick. Not weekly, not daily.
+#  - Laws are plain integer variables (0..4), not ideas: no swap_ideas ladders.
+#  - The UI refresh counter is bumped only for human players.
+
+# Inputs (temp variables) for the modify effects:
+#   woc_econ_treasury_delta, woc_econ_debt_delta
+
+woc_econ_init = {
+	if = {
+		limit = { NOT = { has_variable = woc_econ_gdp } }
+		set_variable = { var = woc_econ_gdp value = 100 } # TODO seed per country
+		set_variable = { var = woc_econ_treasury value = 0 }
+		set_variable = { var = woc_econ_debt value = 0 }
+		set_variable = { var = woc_econ_law_tax value = 2 }
+		set_variable = { var = woc_econ_law_social value = 2 }
+		set_variable = { var = woc_econ_law_military value = 2 }
+		set_variable = { var = woc_econ_law_invest value = 2 }
+		woc_econ_recalc = yes
+	}
+}
+
+woc_econ_modify_treasury = {
+	add_to_variable = { woc_econ_treasury = woc_econ_treasury_delta }
+	clamp_variable = { var = woc_econ_treasury min = -1000000 max = 1000000 }
+}
+
+woc_econ_modify_debt = {
+	add_to_variable = { woc_econ_debt = woc_econ_debt_delta }
+	clamp_variable = { var = woc_econ_debt min = 0 max = 1000000 }
+}
+
+# Recalculates income, expense, interest and balance from GDP, debt and laws.
+woc_econ_recalc = {
+	# monthly GDP
+	set_temp_variable = { t_m = woc_econ_gdp }
+	divide_temp_variable = { t_m = 12 }
+
+	# income = m * (0.14 + 0.04 * tax)
+	set_temp_variable = { t_s = woc_econ_law_tax }
+	multiply_temp_variable = { t_s = 0.04 }
+	add_to_temp_variable = { t_s = 0.14 }
+	set_variable = { var = woc_econ_income value = t_m }
+	multiply_variable = { woc_econ_income = t_s }
+
+	# debt ratio and interest rate (annual fraction), 4% .. 10%
+	set_variable = { var = woc_econ_debt_ratio value = woc_econ_debt }
+	divide_variable = { woc_econ_debt_ratio = woc_econ_gdp }
+	clamp_variable = { var = woc_econ_debt_ratio min = 0 max = 1.5 }
+	set_variable = { var = woc_econ_interest_rate value = woc_econ_debt_ratio }
+	multiply_variable = { woc_econ_interest_rate = 0.04 }
+	add_to_variable = { woc_econ_interest_rate = 0.04 }
+
+	# interest per month = debt * rate / 12
+	set_variable = { var = woc_econ_interest value = woc_econ_debt }
+	multiply_variable = { woc_econ_interest = woc_econ_interest_rate }
+	divide_variable = { woc_econ_interest = 12 }
+
+	# expense = m * (admin 0.05 + social + military + invest) + interest
+	# social   = 0.04 + 0.02 * level
+	# military = 0.02 + 0.01 * level
+	# invest   = 0.02 * level
+	set_temp_variable = { t_s = woc_econ_law_social }
+	multiply_temp_variable = { t_s = 0.02 }
+	add_to_temp_variable = { t_s = 0.11 } # admin 0.05 + social base 0.04 + military base 0.02
+	set_temp_variable = { t_x = woc_econ_law_military }
+	multiply_temp_variable = { t_x = 0.01 }
+	add_to_temp_variable = { t_s = t_x }
+	set_temp_variable = { t_x = woc_econ_law_invest }
+	multiply_temp_variable = { t_x = 0.02 }
+	add_to_temp_variable = { t_s = t_x }
+	set_variable = { var = woc_econ_expense value = t_m }
+	multiply_variable = { woc_econ_expense = t_s }
+	add_to_variable = { woc_econ_expense = woc_econ_interest }
+
+	set_variable = { var = woc_econ_balance value = woc_econ_income }
+	subtract_from_variable = { woc_econ_balance = woc_econ_expense }
+}
+
+# Monthly tick: apply balance, grow GDP, auto-borrow, recalc once.
+woc_econ_monthly = {
+	woc_econ_init = yes
+
+	set_temp_variable = { woc_econ_treasury_delta = woc_econ_balance }
+	woc_econ_modify_treasury = yes
+
+	# GDP growth per month = 0.0015 + 0.0008 * (invest - 2) - 0.0006 * (tax - 2)
+	set_temp_variable = { t_g = woc_econ_law_invest }
+	subtract_from_temp_variable = { t_g = 2 }
+	multiply_temp_variable = { t_g = 0.0008 }
+	set_temp_variable = { t_x = woc_econ_law_tax }
+	subtract_from_temp_variable = { t_x = 2 }
+	multiply_temp_variable = { t_x = 0.0006 }
+	subtract_from_temp_variable = { t_g = t_x }
+	add_to_temp_variable = { t_g = 1.0015 }
+	multiply_variable = { woc_econ_gdp = t_g }
+	clamp_variable = { var = woc_econ_gdp min = 1 max = 1000000 }
+
+	# negative treasury turns into debt
+	if = {
+		limit = { check_variable = { woc_econ_treasury < 0 } }
+		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury }
+		multiply_temp_variable = { woc_econ_debt_delta = -1 }
+		woc_econ_modify_debt = yes
+		set_variable = { var = woc_econ_treasury value = 0 }
+	}
+
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+# Bumps the UI refresh counter for human players only.
+woc_econ_ui_dirty = {
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { NOT = { has_variable = global.woc_econ_ui } }
+			set_variable = { global.woc_econ_ui = 0 }
+		}
+		else = {
+			add_to_variable = { global.woc_econ_ui = 1 }
+		}
+	}
+}
+
+# Law steps. Input: temp variable woc_econ_step (+1 or -1). Level is clamped to 0..4.
+woc_econ_step_tax = {
+	add_to_variable = { woc_econ_law_tax = woc_econ_step }
+	clamp_variable = { var = woc_econ_law_tax min = 0 max = 4 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_social = {
+	add_to_variable = { woc_econ_law_social = woc_econ_step }
+	clamp_variable = { var = woc_econ_law_social min = 0 max = 4 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_military = {
+	add_to_variable = { woc_econ_law_military = woc_econ_step }
+	clamp_variable = { var = woc_econ_law_military min = 0 max = 4 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_invest = {
+	add_to_variable = { woc_econ_law_invest = woc_econ_step }
+	clamp_variable = { var = woc_econ_law_invest min = 0 max = 4 }
+	woc_econ_recalc = yes
+	woc_econ_ui_dirty = yes
+}
+
+# Borrow 10 (allowed while debt ratio is below 1.5).
+woc_econ_borrow = {
+	if = {
+		limit = { check_variable = { woc_econ_debt_ratio < 1.5 } }
+		set_temp_variable = { woc_econ_treasury_delta = 10 }
+		woc_econ_modify_treasury = yes
+		set_temp_variable = { woc_econ_debt_delta = 10 }
+		woc_econ_modify_debt = yes
+		woc_econ_recalc = yes
+		woc_econ_ui_dirty = yes
+	}
+}
+
+# Repay up to 10, limited by treasury and by debt.
+woc_econ_repay = {
+	set_temp_variable = { t_r = 10 }
+	if = {
+		limit = { check_variable = { t_r > woc_econ_treasury } }
+		set_temp_variable = { t_r = woc_econ_treasury }
+	}
+	if = {
+		limit = { check_variable = { t_r > woc_econ_debt } }
+		set_temp_variable = { t_r = woc_econ_debt }
+	}
+	if = {
+		limit = { check_variable = { t_r > 0 } }
+		set_temp_variable = { woc_econ_treasury_delta = t_r }
+		multiply_temp_variable = { woc_econ_treasury_delta = -1 }
+		woc_econ_modify_treasury = yes
+		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury_delta }
+		woc_econ_modify_debt = yes
+		woc_econ_recalc = yes
+		woc_econ_ui_dirty = yes
+	}
+}
