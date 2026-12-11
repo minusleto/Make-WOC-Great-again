@@ -14,12 +14,12 @@ guiTypes = {
 		
 		background = {
 			name = "Background"		
-			quadTextureSprite ="GFX_tiled_plain_bg"
+			quadTextureSprite ="GFX_woc_pol_window_bg"
 		}
 
 		iconType ={
 			name ="production_header_bg"
-			spriteType = "GFX_header_bg"
+			spriteType = "GFX_woc_pol_header_bg"
 			position = { x= 5 y = 07 }
 			Orientation = "UPPER_LEFT"
 		}	
@@ -137,7 +137,7 @@ guiTypes = {
 
 					buttonType = {
 						name = "new_faction_button"
-						quadTextureSprite = "GFX_factions_button"
+						quadTextureSprite = "GFX_woc_pol_factions_button"
 						position = { x = -8 y = -12 }
 						buttonFont = "hoi_16mbs"
 						buttonText = ""
@@ -210,7 +210,7 @@ guiTypes = {
 
 					buttonType = {
 						name = "open_faction_button"
-						quadTextureSprite = "GFX_factions_button"
+						quadTextureSprite = "GFX_woc_pol_factions_button"
 						position = { x = -9 y = -13 }
 						buttonFont = "hoi_16mbs"
 						Orientation = "UPPER_LEFT"
@@ -302,7 +302,7 @@ guiTypes = {
 	
 			background = {
 				name = "Background"		
-				quadTextureSprite ="GFX_tiled_window_1b_border"
+				quadTextureSprite ="GFX_woc_pol_panel"
 			}
 			containerWindowType = {
 				name = "backgroundwrapper"
@@ -310,7 +310,7 @@ guiTypes = {
 				size = { width = 230 height = 50 }
 			background = {
 				name = "Background"		
-				quadTextureSprite ="GFX_mini_bg"
+				quadTextureSprite ="GFX_woc_pol_mini_bg"
 			}
 		}
 		
@@ -576,7 +576,7 @@ guiTypes = {
 		
 		iconType = {
 			name = "leader_frame2"
-			spriteType = "GFX_pol_leader_frame"
+			spriteType = "GFX_woc_pol_leader_frame"
 			position = { x = 10 y = 44 }		
 			alwaystransparent = yes
 		}
@@ -603,9 +603,9 @@ guiTypes = {
 		
 			background = {
 				name = "Background"
-				#quadTextureSprite ="GFX_tiled_window_2b_border"
-				#quadTextureSprite ="GFX_tiled_window_1b_border"
-				quadTextureSprite ="GFX_tiled_window_1b_border"
+				#quadTextureSprite ="GFX_woc_pol_panel"
+				#quadTextureSprite ="GFX_woc_pol_panel"
+				quadTextureSprite ="GFX_woc_pol_panel"
 			}
 			
 			gridBoxType = {
@@ -786,7 +786,7 @@ guiTypes = {
 		
 		background = {
 			name = "Background"		
-			quadTextureSprite ="GFX_tiled_plain_bg"
+			quadTextureSprite ="GFX_woc_pol_window_bg"
 		}
 		
 		instantTextboxType = {
@@ -823,7 +823,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					quadTextureSprite ="GFX_tiled_window2_1b_border"
+					quadTextureSprite ="GFX_woc_pol_panel"
 				}
 
 				background = {
@@ -876,7 +876,7 @@ guiTypes = {
 		iconType = {
 			name = "title_bar"
 			position = { x = 244 y = 0 }
-			quadTextureSprite = "GFX_idea_group_header"
+			quadTextureSprite = "GFX_woc_pol_idea_group_header"
 			centerposition = yes			
 		}
 		
@@ -963,7 +963,7 @@ guiTypes = {
 		buttonType = {
 			name = "idea_entry_bg"
 			position = { x = 3 y = 0 }
-			spriteType = "GFX_idea_entry_bg_2"
+			spriteType = "GFX_woc_pol_idea_entry_bg_2"
 		}
 			
 		iconType = {
@@ -1045,7 +1045,7 @@ guiTypes = {
 		buttonType = {
 			name = "idea_entry_bg"
 			position = { x = 3 y = 0 }
-			spriteType = "GFX_idea_entry_bg_3"
+			spriteType = "GFX_woc_pol_idea_entry_bg_3"
 		}
 			
 		iconType = {
@@ -1176,7 +1176,7 @@ guiTypes = {
 
 			background = {
 				name = "Background"
-				quadTextureSprite = "GFX_tiled_plain_bg"
+				quadTextureSprite = "GFX_woc_pol_window_bg"
 			}
 		
 		containerWindowType = {
@@ -1194,7 +1194,7 @@ guiTypes = {
 		
 			background = {
 				name = "Background"
-				quadTextureSprite = "GFX_tiled_window_1b_border"
+				quadTextureSprite = "GFX_woc_pol_panel"
 			}
 
 			gridboxtype = {
@@ -1209,7 +1209,7 @@ guiTypes = {
 		
 		iconType ={
 			name ="manage_occupied_header_bg"
-			spriteType = "GFX_header_bg"
+			spriteType = "GFX_woc_pol_header_bg"
 			position = { x= 7 y = 5 }
 			Orientation = "UPPER_LEFT"
 		}
@@ -1247,7 +1247,7 @@ guiTypes = {
 		
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_subjects_entry_bg"
+			quadTextureSprite = "GFX_woc_pol_card"
 		}
 		
 		buttonType = {
@@ -1361,7 +1361,7 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_plain_bg"
+			quadTextureSprite = "GFX_woc_pol_window_bg"
 		}
 	
 		containerWindowType = {
@@ -1379,7 +1379,7 @@ guiTypes = {
 		
 			background = {
 				name = "Background"
-				quadTextureSprite = "GFX_tiled_window_1b_border"
+				quadTextureSprite = "GFX_woc_pol_panel"
 			}
 
 			gridboxtype = {
@@ -1394,7 +1394,7 @@ guiTypes = {
 		
 		iconType ={
 			name ="title_bg"
-			spriteType = "GFX_header_bg"
+			spriteType = "GFX_woc_pol_header_bg"
 			position = { x= 7 y = 5 }
 			Orientation = "UPPER_LEFT"
 		}
@@ -1431,7 +1431,7 @@ guiTypes = {
 		
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_collaboration_entry_bg"
+			quadTextureSprite = "GFX_woc_pol_card"
 		}
 		
 		buttonType = {
@@ -1510,7 +1510,7 @@ guiTypes = {
 		
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_government_in_exile_entry_bg"
+			quadTextureSprite = "GFX_woc_pol_card"
 		}
 		
 		buttonType = {
@@ -1724,12 +1724,12 @@ guiTypes = {
 
 			background = {
 				name = "Background"
-				quadTextureSprite = "GFX_tiled_window_1b_border"
+				quadTextureSprite = "GFX_woc_pol_panel"
 			}
 		
 		iconType ={
 			name ="manage_occupied_header_bg"
-			spriteType = "GFX_header_bg"
+			spriteType = "GFX_woc_pol_header_bg"
 			position = { x= 5 y = 3 }
 			Orientation = "UPPER_LEFT"
 		}
@@ -1769,7 +1769,7 @@ guiTypes = {
 		
 			background = {
 				name = "Background"
-				quadTextureSprite = "GFX_tiled_window_1b_border"
+				quadTextureSprite = "GFX_woc_pol_panel"
 			}
 
 			gridboxtype = {
@@ -1791,13 +1791,13 @@ guiTypes = {
 		
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_occupied_territory"
+			quadTextureSprite = "GFX_woc_pol_card"
 		}
 		
 		buttonType = {
 			name = "release"
 			position = { x = 323 y = 36 }
-			quadTextureSprite = "GFX_sort_button_171x35"
+			quadTextureSprite = "GFX_woc_pol_sort_button_171x35"
 	 		buttonFont = "hoi_18mbs"
 			Orientation = "UPPER_LEFT"
 			buttonText = "RELEASE"

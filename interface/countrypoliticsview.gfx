@@ -404,6 +404,82 @@ spriteTypes = {
 		noOfFrames = 1
 		effectFile = "gfx/FX/buttonstate.lua"
 	}
+
+	# Political, проход 05: собственные масштабируемые тайлы и плоские текстуры вместо общих ванильных.
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_window_bg"
+		size = { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_window_bg.dds"
+		borderSize = { x=4 y=4 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_panel"
+		size = { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_panel.dds"
+		borderSize = { x=5 y=5 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_card"
+		size = { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_card.dds"
+		borderSize = { x=5 y=5 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_mini_bg"
+		size = { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_card.dds"
+		borderSize = { x=5 y=5 }
+		tilingCenter = yes
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_header_bg"
+		texturefile = "gfx/interface/woc_pol_header_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_leader_frame"
+		textureFile = "gfx//interface//woc_pol_leader_frame.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_factions_button"
+		texturefile = "gfx/interface/woc_pol_factions_button.dds"
+		noOfFrames = 3
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_idea_entry_bg_2"
+		texturefile = "gfx/interface/woc_pol_idea_entry_bg_2.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_idea_entry_bg_3"
+		texturefile = "gfx/interface/woc_pol_idea_entry_bg_3.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_idea_group_header"
+		textureFile = "gfx/interface/woc_pol_idea_group_header.dds"
+	}
+
+	textSpriteType = {
+		name = "GFX_woc_pol_sort_button_171x35"
+		texturefile = "gfx//interface//woc_pol_sort_button_171x35.dds"
+		noOfFrames = 2
+	}
 	
 	spriteType = {
 		name = "GFX_pol_win_idea_header"
