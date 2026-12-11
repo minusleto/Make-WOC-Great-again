@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 2796 файлов, 21.4 МБ, ≈ 6.4M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21068 файлов, 639.3 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -38,6 +38,8 @@
 | `localisation/english` | 15 |  | 1.0 МБ | 300k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
+| `gfx` | 18271 |  | 617.8 МБ | 185.1M |  |
+| `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
 
 Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
@@ -59,7 +61,6 @@
 | `common/scripted_localisation` | нет файлов |  |
 | `common/technology_sharing` | нет файлов |  |
 | `events` | нет файлов | каталога `events` нет в репозитории |
-| `gfx/interface/technologies` | нет файлов | каталога `gfx` нет в репозитории |
 | `history/general` | нет файлов |  |
 | `history/units` | нет файлов |  |
 | `map/strategicregions` | нет файлов | каталога `map` нет в репозитории |
@@ -76,11 +77,12 @@
 | `common/raids` | 8 |  |
 | `common/scripted_triggers` | 7 |  |
 | `common/technologies` | 12 |  |
+| `gfx/interface/technologies` | 41 |  |
 | `history/countries` | 368 |  |
 | `history/states` | 1048 |  |
 | `portraits` | 3 |  |
 
-Нет в репозитории (каталоги верхнего уровня): events, gfx, map, music, sound.
+Нет в репозитории (каталоги верхнего уровня): events, map, music, sound.
 
 Файлов-заглушек (0 байт) во всей базе: 191; больше всего: common/ai_strategy_plans 122, common/ai_strategy 45, common/special_projects 11, common/abilities 5, common/units 2, common 1, common/doctrines 1, common/equipment_graphic_database 1.
 
@@ -113,8 +115,8 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 0 из 2795 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2135.
+- Окончания строк: CRLF в 3 из 2799 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2138.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
