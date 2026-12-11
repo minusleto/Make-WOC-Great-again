@@ -390,6 +390,20 @@ spriteTypes = {
 		name = "GFX_category_header"
 		textureFile = "gfx/interface/category_header.dds"
 	}	
+
+	# Political: локальные варианты вместо общих GFX_category_header и GFX_government_button,
+	# которые используются ещё в окнах решений, дипломатии, фракций, технологий и рынка.
+	spriteType = {
+		name = "GFX_woc_pol_category_header"
+		textureFile = "gfx/interface/woc_pol_category_header.dds"
+	}
+
+	textSpriteType = {
+		name = "GFX_woc_pol_government_button"
+		texturefile = "gfx//interface//woc_pol_government_button.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
 	
 	spriteType = {
 		name = "GFX_pol_win_idea_header"
