@@ -497,6 +497,199 @@ spriteTypes = {
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 		alwaystransparent = yes
 	}
+
+	# Political, проход 07: локальные копии спрайтов с текстурами, перекрашенными по ванильным файлам игры.
+	# Остальные атрибуты (кадры, эффекты, размеры) скопированы из ванильных определений без изменений.
+
+	spriteType = {
+		name = "GFX_woc_pol_accept_decline_icon"
+		textureFile = "gfx/interface/woc_pol_accept_decline_icon.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+		noOfFrames = 3
+	}
+
+	progressbartype = {
+		name = "GFX_woc_pol_activegoal_progress"
+		color = { 0.0 0.5 0.0 }
+		colortwo = { 1.0 0.0 0.0 }
+		textureFile1 = "gfx/interface/woc_pol_pol_goal_progress.dds"
+		textureFile2 = "gfx//interface//pol_goal_progress_bg.dds"
+		size = { x = 237 y = 6 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_add_pol_idea_button"
+		textureFile = "gfx/interface/woc_pol_add_pol_idea_button.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_closebutton"
+		texturefile = "gfx/interface/woc_pol_closebutton.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.shader"
+	}
+
+	progressbartype = {
+		name = "GFX_woc_pol_collaboration_bar_large"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/woc_pol_collaboration_bar_large.dds"
+		textureFile2 = "gfx/interface/occupation/large_bar_empty.dds"
+		size = { x = 166 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_collaboration_bar_large_bg"
+		textureFile = "gfx/interface/woc_pol_collaboration_bar_large_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_dismantle_faction_button"
+		textureFile = "gfx/interface/woc_pol_dismantle_faction_button.dds"
+	}
+
+	progressbartype = {
+		name = "GFX_woc_pol_exile_legitimacy_progressbar_long"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/woc_pol_legitimacy_progress_bar_long.dds"
+		textureFile2 = "gfx/interface/woc_pol_legitimacy_progress_bar_long_bg.dds"
+		size = { x = 212 y = 17 }
+		effectFile = "gfx/FX/progress.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_government_in_exile_progressbar_bg"
+		texturefile = "gfx/interface/woc_pol_government_in_exile_progressbar_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_government_in_exile_reinstate_button_bg"
+		texturefile = "gfx/interface/woc_pol_reinstate_button.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_icon_button_32x32"
+		texturefile = "gfx/interface/woc_pol_icon_button_32x32.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_icon_exiled_governments"
+		texturefile = "gfx/interface/woc_pol_icon_exiled_governments.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_icon_manage_subjects"
+		texturefile = "gfx/interface/woc_pol_icon_manage_subjects.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_icon_occupied_territories"
+		texturefile = "gfx/interface/woc_pol_icon_occupied_territories.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_idea_categories"
+		texturefile = "gfx/interface/woc_pol_idea_categories.dds"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_large_flag_frame"
+		texturefile = "gfx/interface/woc_pol_large_flag_frame.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_leading_pol_party_bg"
+		textureFile = "gfx/interface/woc_pol_leading_pol_party_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_main_screens_bottom"
+		texturefile = "gfx/interface/woc_pol_main_screens_bottom.dds"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_woc_pol_nat_spirit_glow_overlay"
+		texturefile = "gfx/interface/woc_pol_nat_spirit_glow_overlay.dds"
+		noOfFrames = 2
+		animation_rate_fps = 1
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_nf_close_button"
+		texturefile = "gfx/interface/woc_pol_nf_close_button.dds"
+		noOfFrames = 1
+		clicksound = click_chat
+	}
+
+	textSpriteType = {
+		name = "GFX_woc_pol_occupation_policy_button"
+		textureFile = "gfx/interface/woc_pol_occupation_policy_button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_occupation_policy_button_selected"
+		textureFile = "gfx/interface/woc_pol_occupation_policy_button_selected.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_occupation_policy_icon_strip"
+		textureFile = "gfx/interface/woc_pol_occupation_policy_icon_strip.dds"
+		noOfFrames = 17
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_ongoing_focus_goal_icon"
+		textureFile = "gfx/interface/woc_pol_ongoing_focus_goal_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_pol_goal_progress_frame"
+		textureFile = "gfx/interface/woc_pol_pol_goal_progress_frame.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_pol_party_colour_bg"
+		textureFile = "gfx/interface/woc_pol_pol_party_colour_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_pol_power_icon"
+		texturefile = "gfx/interface/woc_pol_pol_power_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_rules_sum_icon"
+		textureFile = "gfx/interface/woc_pol_rules_sum_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_show_power_balance_button"
+		textureFile = "gfx/interface/woc_pol_countryview_government_in_exile_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_small_flag_frame_thin"
+		texturefile = "gfx/interface/woc_pol_small_flag_frame_thin.dds"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_small_flag_frame_thin2"
+		texturefile = "gfx/interface/woc_pol_small_flag_frame_thin2.dds"
+	}
 	
 	spriteType = {
 		name = "GFX_pol_win_idea_header"
