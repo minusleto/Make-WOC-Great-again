@@ -25,16 +25,34 @@ class GeneratedFilesTest(unittest.TestCase):
     def test_effect_constants_match_laws(self):
         self.assertEqual(gen.check_effects(), [])
 
-    def test_every_segment_has_click_and_fill(self):
+    def test_every_zone_has_click_and_every_block_has_frame(self):
         gui = gen.gen_gui()
         sg = gen.gen_scripted_gui()
+        eff = gen.gen_law_effects()
         for law in gen.LAWS:
-            for k in range(gen.SEGMENTS):
-                self.assertIn(f'name = "woc_econ_{law["id"]}_seg_{k}"', gui)
-                self.assertIn(f"woc_econ_{law['id']}_seg_{k}_click = {{", sg)
-            for k in range(1, gen.SEGMENTS):
-                self.assertIn(f'name = "woc_econ_{law["id"]}_fill_{k}"', gui)
-                self.assertIn(f"woc_econ_{law['id']}_fill_{k}_visible = {{", sg)
+            lid = law["id"]
+            for k in range(gen.ZONES):
+                self.assertIn(f'name = "woc_econ_{lid}_z_{k}"', gui)
+                self.assertIn(f"woc_econ_{lid}_z_{k}_click = {{", sg)
+            for b in range(gen.BLOCKS):
+                self.assertIn(f'name = "woc_econ_{lid}_fill_{b}"', gui)
+                self.assertIn(f"frame = woc_econ_fr_{lid}_{b}", sg)
+                self.assertIn(f"var = woc_econ_fr_{lid}_{b} ", eff)
+            self.assertIn(f"woc_econ_set_{lid} = {{", eff)
+            self.assertIn(f"woc_econ_step_{lid} = {{", eff)
+
+    def test_zones_cover_the_track_without_gaps(self):
+        xs = [gen.zone_x(k) for k in range(gen.ZONES)]
+        self.assertEqual(xs[0], gen.TRACK_X)
+        self.assertEqual(xs[1], gen.TRACK_X + gen.TRACK_PAD)
+        for a, b in zip(xs[1:], xs[2:]):
+            self.assertEqual(b - a, gen.STEP_PX)
+        self.assertLessEqual(xs[-1] + gen.STEP_PX, gen.TRACK_X + gen.TRACK_W)
+
+    def test_columns_do_not_overlap(self):
+        self.assertLess(gen.COL_ARR_X + gen.ARROW_W, gen.COL_SHARE_X)
+        self.assertLessEqual(gen.COL_SHARE_X + gen.COL_SHARE_W, gen.COL_MONEY_X)
+        self.assertLessEqual(gen.COL_MONEY_X + gen.COL_MONEY_W, gen.PANEL_W)
 
 
 if __name__ == "__main__":

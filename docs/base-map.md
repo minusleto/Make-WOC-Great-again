@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21069 файлов, 639.1 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21072 файлов, 639.3 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -34,11 +34,11 @@
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
-| `interface` | 623 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
+| `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 16 |  | 1.0 МБ | 301k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 18266 |  | 617.5 МБ | 185.0M |  |
+| `gfx` | 18268 |  | 617.6 МБ | 185.0M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
 
@@ -74,7 +74,7 @@
 | `common/on_actions` | 1 |  |
 | `common/peace_conference` | 34 | из них пустых 1 |
 | `common/raids` | 8 |  |
-| `common/scripted_effects` | 1 |  |
+| `common/scripted_effects` | 2 |  |
 | `common/scripted_triggers` | 7 |  |
 | `common/technologies` | 12 |  |
 | `gfx/interface/technologies` | 41 |  |
@@ -115,13 +115,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2805 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2141.
+- Окончания строк: CRLF в 3 из 2806 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2142.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19368.
+Языки: english. Файлов: 17, ключей: 19373.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -140,5 +140,5 @@
 | `english/research_l_english.yml` | 146 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
-| `english/woc_economy_l_english.yml` | 47 | 5 КБ |
+| `english/woc_economy_l_english.yml` | 52 | 6 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |

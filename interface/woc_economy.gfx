@@ -2,11 +2,6 @@
 spriteTypes = {
 
 	spriteType = {
-		name = "GFX_woc_slider_off"
-		texturefile = "gfx/interface/woc_economy/slider_off.tga"
-	}
-
-	spriteType = {
 		name = "GFX_woc_arrow_left"
 		texturefile = "gfx/interface/woc_economy/arrow_left.tga"
 	}
@@ -17,23 +12,43 @@ spriteTypes = {
 	}
 
 	spriteType = {
-		name = "GFX_woc_slider_on_tax"
-		texturefile = "gfx/interface/woc_economy/slider_on_tax.tga"
+		name = "GFX_woc_track"
+		texturefile = "gfx/interface/woc_economy/track.tga"
 	}
 
 	spriteType = {
-		name = "GFX_woc_slider_on_social"
-		texturefile = "gfx/interface/woc_economy/slider_on_social.tga"
+		name = "GFX_woc_hit"
+		texturefile = "gfx/interface/woc_economy/hit.tga"
 	}
 
 	spriteType = {
-		name = "GFX_woc_slider_on_military"
-		texturefile = "gfx/interface/woc_economy/slider_on_military.tga"
+		name = "GFX_woc_fill_tax"
+		texturefile = "gfx/interface/woc_economy/fill_tax.tga"
+		noOfFrames = 6
 	}
 
 	spriteType = {
-		name = "GFX_woc_slider_on_invest"
-		texturefile = "gfx/interface/woc_economy/slider_on_invest.tga"
+		name = "GFX_woc_fill_corp"
+		texturefile = "gfx/interface/woc_economy/fill_corp.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_social"
+		texturefile = "gfx/interface/woc_economy/fill_social.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_military"
+		texturefile = "gfx/interface/woc_economy/fill_military.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_invest"
+		texturefile = "gfx/interface/woc_economy/fill_invest.tga"
+		noOfFrames = 6
 	}
 
 }
