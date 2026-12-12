@@ -7,6 +7,16 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_arrow_left"
+		texturefile = "gfx/interface/woc_economy/arrow_left.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_arrow_right"
+		texturefile = "gfx/interface/woc_economy/arrow_right.tga"
+	}
+
+	spriteType = {
 		name = "GFX_woc_slider_on_tax"
 		texturefile = "gfx/interface/woc_economy/slider_on_tax.tga"
 	}

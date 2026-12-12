@@ -4,14 +4,14 @@
 # Slider segment k sets the law to k * 5 percent; fill_k is lit while the value is above k * 5 - 0.5.
 scripted_gui = {
 
-	# Always-visible bar: treasury / debt / balance. Click toggles the panel.
+	# Always-visible bar (does not depend on variables): treasury / debt / balance. Arrow toggles the panel.
 	woc_economy_bar = {
 		context_type = player_context
 		window_name = "woc_economy_bar"
 		dirty = global.woc_econ_ui
 
 		visible = {
-			ROOT = { has_variable = woc_econ_gdp }
+			always = yes
 		}
 
 		effects = {
