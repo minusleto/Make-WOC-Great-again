@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21056 файлов, 639.0 МБ, ≈ 191.4M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21069 файлов, 639.1 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -34,15 +34,15 @@
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
-| `interface` | 621 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 15 |  | 1.0 МБ | 300k | локализация, язык english |
+| `interface` | 623 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
+| `localisation/english` | 16 |  | 1.0 МБ | 301k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 18259 |  | 617.5 МБ | 185.0M |  |
+| `gfx` | 18266 |  | 617.5 МБ | 185.0M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
 
-Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
+Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, on_actions, resistance_activity, resistance_compliance_modifiers, scientist_traits, scripted_effects, scripted_guis, technology_tags, unit_medals, unit_tags.
 
 ## Что вычищено и чего нет
 
@@ -56,8 +56,6 @@
 | `common/decisions` | нет файлов |  |
 | `common/decisions/categories` | нет файлов | внутри `common/decisions` |
 | `common/focus_inlay_windows` | нет файлов |  |
-| `common/on_actions` | нет файлов |  |
-| `common/scripted_effects` | нет файлов |  |
 | `common/scripted_localisation` | нет файлов |  |
 | `common/technology_sharing` | нет файлов |  |
 | `events` | нет файлов | каталога `events` нет в репозитории |
@@ -73,8 +71,10 @@
 | `common/ideas` | 5 |  |
 | `common/military_industrial_organization/organizations` | 5 |  |
 | `common/national_focus` | 2 |  |
+| `common/on_actions` | 1 |  |
 | `common/peace_conference` | 34 | из них пустых 1 |
 | `common/raids` | 8 |  |
+| `common/scripted_effects` | 1 |  |
 | `common/scripted_triggers` | 7 |  |
 | `common/technologies` | 12 |  |
 | `gfx/interface/technologies` | 41 |  |
@@ -115,13 +115,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2799 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2138.
+- Окончания строк: CRLF в 3 из 2805 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2141.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 16, ключей: 19321.
+Языки: english. Файлов: 17, ключей: 19368.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -140,4 +140,5 @@
 | `english/research_l_english.yml` | 146 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
+| `english/woc_economy_l_english.yml` | 47 | 5 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
