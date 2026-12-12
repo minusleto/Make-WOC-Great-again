@@ -366,7 +366,7 @@ guiTypes = {
 			iconType = {
 				name = "prev_autonomy_level_icon"
 				position = { x = 330 y = 18 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 			}
 			
 			iconType = {
@@ -393,7 +393,7 @@ guiTypes = {
 			iconType = {
 				name = "next_autonomy_level_icon"
 				position = { x = 465 y = 18 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 				alwaystransparent = yes
 			}
 
@@ -408,7 +408,7 @@ guiTypes = {
 			iconType = {
 				name = "current_autonomy_level_icon"
 				position = { x = 290 y = 19 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 			}
 		}
 		
@@ -828,7 +828,7 @@ guiTypes = {
 
 				background = {
 					name = "Background"
-					quadTextureSprite ="GFX_tiled_generic_overlay_bg1_small"
+					quadTextureSprite ="GFX_woc_pol_overlay"
 					position = { x = -1 y = 0 }					
 				}
 
@@ -1309,7 +1309,7 @@ guiTypes = {
 			iconType = {
 				name = "prev_autonomy_level_icon"
 				position = { x = 77 y = 0 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 				alwaystransparent = yes
 			}
 			
@@ -1337,13 +1337,13 @@ guiTypes = {
 			iconType = {
 				name = "next_autonomy_level_icon"
 				position = { x = 219 y = 0 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 			}
 			
 			iconType = {
 				name = "current_autonomy_level_icon"
 				position = { x = 31 y = -16 }
-				quadTextureSprite = "GFX_autonomy_unknown_icon"
+				quadTextureSprite = "GFX_woc_pol_autonomy_unknown_icon"
 			}
 		}
 	}

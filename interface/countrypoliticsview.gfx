@@ -480,6 +480,23 @@ spriteTypes = {
 		texturefile = "gfx//interface//woc_pol_sort_button_171x35.dds"
 		noOfFrames = 2
 	}
+
+	# Political, проход 06: локальные копии вместо общих (знак вопроса есть и в окне развёртывания,
+	# орнаментальная подложка tiled_generic_overlay_bg1_small используется ещё в 13 окнах).
+	spriteType = {
+		name = "GFX_woc_pol_autonomy_unknown_icon"
+		textureFile = "gfx/interface/woc_pol_autonomy_unknown_icon.dds"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_overlay"
+		size = { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_overlay.dds"
+		borderSize = { x=5 y=5 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+		alwaystransparent = yes
+	}
 	
 	spriteType = {
 		name = "GFX_pol_win_idea_header"
