@@ -408,16 +408,16 @@ spriteTypes = {
 	# Political, проход 05: собственные масштабируемые тайлы и плоские текстуры вместо общих ванильных.
 	corneredTileSpriteType = {
 		name = "GFX_woc_pol_window_bg"
-		size = { x=16 y=16 }
+		size = { x=64 y=64 }
 		textureFile = "gfx/interface/woc_pol_window_bg.dds"
-		borderSize = { x=4 y=4 }
+		borderSize = { x=5 y=5 }
 		tilingCenter = yes
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
 
 	corneredTileSpriteType = {
 		name = "GFX_woc_pol_panel"
-		size = { x=16 y=16 }
+		size = { x=64 y=64 }
 		textureFile = "gfx/interface/woc_pol_panel.dds"
 		borderSize = { x=5 y=5 }
 		tilingCenter = yes
@@ -426,7 +426,7 @@ spriteTypes = {
 
 	corneredTileSpriteType = {
 		name = "GFX_woc_pol_card"
-		size = { x=16 y=16 }
+		size = { x=64 y=64 }
 		textureFile = "gfx/interface/woc_pol_card.dds"
 		borderSize = { x=5 y=5 }
 		tilingCenter = yes
@@ -435,7 +435,7 @@ spriteTypes = {
 
 	corneredTileSpriteType = {
 		name = "GFX_woc_pol_mini_bg"
-		size = { x=16 y=16 }
+		size = { x=64 y=64 }
 		textureFile = "gfx/interface/woc_pol_card.dds"
 		borderSize = { x=5 y=5 }
 		tilingCenter = yes
@@ -1027,4 +1027,43 @@ spriteTypes = {
 		effectFile = "gfx/FX/buttonstate_blendframes.lua"
 	}
 	
+
+	# Political, проход 08: локальные копии последних ванильных спрайтов (значки черт, кольцо диаграммы, свечение цели, метка партии, заглушка).
+
+	SpriteType = {
+		name = "GFX_woc_pol_idea_traits_strip"
+		texturefile = "gfx/interface/woc_pol_idea_traits_strip.dds"
+		noOfFrames = 18
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_pol_piechart_overlay_63x63"
+		textureFile = "gfx/interface/woc_pol_pol_piechart_overlay_63x63.dds"
+		alwaystransparent = yes
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_woc_pol_ongoing_focus_goal_polview"
+		texturefile = "gfx/interface/woc_pol_ongoing_focus_goal_polview.dds"
+		noOfFrames = 3
+		animation_rate_fps = 1
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_pol_pol_party_colour"
+		textureFile = "gfx/interface/woc_pol_pol_party_colour.dds"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_woc_pol_placeholder_bordered"
+		size= { x=16 y=16 }
+		textureFile = "gfx/interface/woc_pol_placeholder_bordered.dds"
+		borderSize = { x=5 y=5 }
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
 }
