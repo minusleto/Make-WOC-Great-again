@@ -1,23 +1,73 @@
-# WOC economy skeleton: treasury, debt, monthly budget, five laws as 0..100 percent levels.
-# Everything is country scope. All variables are prefixed woc_econ_.
+# WOC economy: treasury, debt, monthly budget, five budget laws as 0..100 percent levels,
+# inflation, policy rate, one dynamic modifier. Everything is country scope, all variables are woc_econ_*.
 # Units: billions of USD. woc_econ_gdp is annual, income/expense are per month.
 # Shares of GDP and rates are in percentage points (22 means 22%), not fractions: the engine keeps
 # few decimals in variables, so small constants like 0.000032 are avoided on purpose.
-# Numbers here are PLACEHOLDERS for the skeleton, not calibrated to 1988.
-# The constants base/span/growth of each law are mirrored in tools/woc_economy_gui_gen.py (tooltip texts);
-# python3 -I tools/woc_economy_gui_gen.py --check compares them.
-# Law effects (set/step/fill for each law) are generated: woc_economy_law_effects.txt.
+# Numbers here are PLACEHOLDERS, not calibrated to 1988. Not checked in game.
+# The budget math (calc_*), law effects (set/step/fill/apply/reset/inertia) and the dynamic modifier are
+# GENERATED from tools/woc_economy_gui_gen.py: woc_economy_calc_effects.txt, woc_economy_law_effects.txt.
+# The generator's --check compares the constants used here (periods, lock, rate limits, inflation steps).
+#
+# Law levels, per law <l> in tax corp social military invest:
+#   woc_econ_tgt_<l>  draft (edited by the bars)      woc_econ_goal_<l>  applied target
+#   woc_econ_pct_<l>  level in force, moves toward the goal by at most 5 points per month
 #
 # Cost model (the point of the design):
 #  - No state/country loops anywhere. Everything is a handful of variable ops per country.
-#  - Rates (income, expense, interest) are recalculated only when an input changes:
-#    a law click, a debt click, init, or the monthly tick. Not weekly, not daily.
-#  - Laws are plain numbers (0..100), not ideas: no swap_ideas ladders.
-#  - The UI refresh counter and the bar fill variables exist for human players only.
+#  - Budget lines are recalculated once a month for human countries and once a quarter for the rest, and on debt
+#    clicks. A law click only changes the draft and the preview (human players only).
+#  - Inflation, the cycle and the AI budget rule run once per quarter.
+#  - The dynamic modifier exists only for human countries and major powers (one modifier, variable values).
+#  - The UI refresh counter, the draft variables of the bars and the preview exist for human players only in use.
 
 # Inputs (temp variables):
 #   woc_econ_treasury_delta, woc_econ_debt_delta   for the modify effects
-#   woc_econ_value (set) and woc_econ_step (add)   for the law effects
+#   woc_econ_value (set) and woc_econ_step (add)   for the law effects and the policy rate
+
+# Seeds: usual inflation level (anchor) and the planned-economy flag by tag.
+# Inflation 1988 (External source: global-rates.com annual averages) for USA, ENG, FRA, ITA, GER, JAP, HUN, TUR, MEX, BRA;
+# every other tag gets 3 (Hypothesis). SOV and the CMEA tags below are planned economies: the anchor is the level of
+# shortages, 3 (Hypothesis), and they have no policy rate.
+woc_econ_seed = {
+	set_variable = { var = woc_econ_infl_base value = 3 }
+	if = {
+		limit = {
+			OR = {
+				original_tag = SOV
+				original_tag = DDR
+				original_tag = POL
+				original_tag = CZE
+				original_tag = BUL
+				original_tag = ROM
+			}
+		}
+		set_country_flag = woc_econ_planned
+	}
+	else_if = { limit = { original_tag = USA } set_variable = { var = woc_econ_infl_base value = 4.1 } }
+	else_if = { limit = { original_tag = ENG } set_variable = { var = woc_econ_infl_base value = 4.15 } }
+	else_if = { limit = { original_tag = FRA } set_variable = { var = woc_econ_infl_base value = 2.7 } }
+	else_if = { limit = { original_tag = ITA } set_variable = { var = woc_econ_infl_base value = 5.1 } }
+	else_if = { limit = { original_tag = GER } set_variable = { var = woc_econ_infl_base value = 1.3 } }
+	else_if = { limit = { original_tag = JAP } set_variable = { var = woc_econ_infl_base value = 0.65 } }
+	else_if = { limit = { original_tag = HUN } set_variable = { var = woc_econ_infl_base value = 15.8 } }
+	else_if = { limit = { original_tag = TUR } set_variable = { var = woc_econ_infl_base value = 68.6 } }
+	else_if = { limit = { original_tag = MEX } set_variable = { var = woc_econ_infl_base value = 125.4 } }
+	else_if = { limit = { original_tag = BRA } set_variable = { var = woc_econ_infl_base value = 554.2 } }
+	set_variable = { var = woc_econ_infl value = woc_econ_infl_base }
+	set_variable = { var = woc_econ_cycle value = 0 }
+	# policy rate = 4 + 1.5 * (inflation - 2), 0 .. 20; planned economies stay at 4
+	set_variable = { var = woc_econ_rate value = woc_econ_infl_base }
+	subtract_from_variable = { woc_econ_rate = 2 }
+	multiply_variable = { woc_econ_rate = 1.5 }
+	add_to_variable = { woc_econ_rate = 4 }
+	clamp_variable = { var = woc_econ_rate min = 0 max = 20 }
+	if = {
+		limit = { has_country_flag = woc_econ_planned }
+		set_variable = { var = woc_econ_rate value = 4 }
+	}
+	# neutral rate of the country: the rate effects are measured from it
+	set_variable = { var = woc_econ_rate_n value = woc_econ_rate }
+}
 
 woc_econ_init = {
 	if = {
@@ -27,14 +77,48 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_debt value = 0 }
 	}
 	if = {
-		limit = { NOT = { has_variable = woc_econ_pct_invest } }
+		limit = { NOT = { has_variable = woc_econ_goal_invest } }
+		woc_econ_seed = yes
 		set_variable = { var = woc_econ_pct_tax value = 50 }
 		set_variable = { var = woc_econ_pct_corp value = 50 }
 		set_variable = { var = woc_econ_pct_social value = 50 }
 		set_variable = { var = woc_econ_pct_military value = 50 }
 		set_variable = { var = woc_econ_pct_invest value = 50 }
+		set_variable = { var = woc_econ_goal_tax value = 50 }
+		set_variable = { var = woc_econ_goal_corp value = 50 }
+		set_variable = { var = woc_econ_goal_social value = 50 }
+		set_variable = { var = woc_econ_goal_military value = 50 }
+		set_variable = { var = woc_econ_goal_invest value = 50 }
+		set_variable = { var = woc_econ_tgt_tax value = 50 }
+		set_variable = { var = woc_econ_tgt_corp value = 50 }
+		set_variable = { var = woc_econ_tgt_social value = 50 }
+		set_variable = { var = woc_econ_tgt_military value = 50 }
+		set_variable = { var = woc_econ_tgt_invest value = 50 }
+		set_variable = { var = woc_econ_apply_cd value = 0 }
+		set_variable = { var = woc_econ_rate_cd value = 0 }
+		set_variable = { var = woc_econ_budget_month value = 0 }
+		set_variable = { var = woc_econ_bd_left value = 12 }
+		set_variable = { var = woc_econ_q value = 0 }
 		woc_econ_recalc = yes
 		woc_econ_fill_all = yes
+		woc_econ_calc_pv = yes
+	}
+	woc_econ_mod_setup = yes
+}
+
+# Adds the dynamic modifier to human countries and major powers, once.
+woc_econ_mod_setup = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = woc_econ_has_mod }
+			OR = {
+				is_ai = no
+				is_major = yes
+			}
+		}
+		set_country_flag = woc_econ_has_mod
+		woc_econ_calc_mods = yes
+		add_dynamic_modifier = { modifier = woc_econ_dm }
 	}
 }
 
@@ -48,89 +132,19 @@ woc_econ_modify_debt = {
 	clamp_variable = { var = woc_econ_debt min = 0 max = 1000000 }
 }
 
-# Recalculates every budget line from GDP, debt and law levels.
+# Recalculates every budget line from GDP, debt, levels in force, inflation and the policy rate.
 woc_econ_recalc = {
-	# monthly GDP
-	set_temp_variable = { t_m = woc_econ_gdp }
-	divide_temp_variable = { t_m = 12 }
-
-	# share of GDP in points = base + span * pct / 100
-	# (income tax 10..22, corporate tax 2..10, social 4..12, military 2..6, investment 0..8)
-	set_variable = { var = woc_econ_share_tax value = woc_econ_pct_tax }
-	multiply_variable = { woc_econ_share_tax = 0.12 }
-	add_to_variable = { woc_econ_share_tax = 10 }
-	set_variable = { var = woc_econ_share_corp value = woc_econ_pct_corp }
-	multiply_variable = { woc_econ_share_corp = 0.08 }
-	add_to_variable = { woc_econ_share_corp = 2 }
-	set_variable = { var = woc_econ_share_social value = woc_econ_pct_social }
-	multiply_variable = { woc_econ_share_social = 0.08 }
-	add_to_variable = { woc_econ_share_social = 4 }
-	set_variable = { var = woc_econ_share_military value = woc_econ_pct_military }
-	multiply_variable = { woc_econ_share_military = 0.04 }
-	add_to_variable = { woc_econ_share_military = 2 }
-	set_variable = { var = woc_econ_share_invest value = woc_econ_pct_invest }
-	multiply_variable = { woc_econ_share_invest = 0.08 }
-
-	# income and expense lines per month = monthly GDP * share / 100 (administration is a flat 5% of GDP)
-	set_variable = { var = woc_econ_inc_tax value = t_m }
-	multiply_variable = { woc_econ_inc_tax = woc_econ_share_tax }
-	divide_variable = { woc_econ_inc_tax = 100 }
-	set_variable = { var = woc_econ_inc_corp value = t_m }
-	multiply_variable = { woc_econ_inc_corp = woc_econ_share_corp }
-	divide_variable = { woc_econ_inc_corp = 100 }
-	set_variable = { var = woc_econ_income value = woc_econ_inc_tax }
-	add_to_variable = { woc_econ_income = woc_econ_inc_corp }
-	set_variable = { var = woc_econ_exp_admin value = t_m }
-	multiply_variable = { woc_econ_exp_admin = 0.05 }
-	set_variable = { var = woc_econ_exp_social value = t_m }
-	multiply_variable = { woc_econ_exp_social = woc_econ_share_social }
-	divide_variable = { woc_econ_exp_social = 100 }
-	set_variable = { var = woc_econ_exp_military value = t_m }
-	multiply_variable = { woc_econ_exp_military = woc_econ_share_military }
-	divide_variable = { woc_econ_exp_military = 100 }
-	set_variable = { var = woc_econ_exp_invest value = t_m }
-	multiply_variable = { woc_econ_exp_invest = woc_econ_share_invest }
-	divide_variable = { woc_econ_exp_invest = 100 }
-
-	# debt ratio (fraction) and interest rate in points per year, 4 .. 10
-	set_variable = { var = woc_econ_debt_ratio value = woc_econ_debt }
-	divide_variable = { woc_econ_debt_ratio = woc_econ_gdp }
-	clamp_variable = { var = woc_econ_debt_ratio min = 0 max = 1.5 }
-	set_variable = { var = woc_econ_interest_rate value = woc_econ_debt_ratio }
-	multiply_variable = { woc_econ_interest_rate = 4 }
-	add_to_variable = { woc_econ_interest_rate = 4 }
-
-	# interest per month = debt * rate / 1200
-	set_variable = { var = woc_econ_interest value = woc_econ_debt }
-	multiply_variable = { woc_econ_interest = woc_econ_interest_rate }
-	divide_variable = { woc_econ_interest = 1200 }
-
-	# totals
-	set_variable = { var = woc_econ_expense value = woc_econ_exp_admin }
-	add_to_variable = { woc_econ_expense = woc_econ_exp_social }
-	add_to_variable = { woc_econ_expense = woc_econ_exp_military }
-	add_to_variable = { woc_econ_expense = woc_econ_exp_invest }
-	add_to_variable = { woc_econ_expense = woc_econ_interest }
-	set_variable = { var = woc_econ_balance value = woc_econ_income }
-	subtract_from_variable = { woc_econ_balance = woc_econ_expense }
-
-	# GDP growth per year in points = 1.8 + 0.04 * (invest - 50) - 0.02 * (tax - 50) - 0.04 * (corp - 50)
-	set_variable = { var = woc_econ_growth_year value = 1.8 }
-	set_temp_variable = { t_g_invest = woc_econ_pct_invest }
-	subtract_from_temp_variable = { t_g_invest = 50 }
-	multiply_temp_variable = { t_g_invest = 0.04 }
-	add_to_variable = { woc_econ_growth_year = t_g_invest }
-	set_temp_variable = { t_g_tax = woc_econ_pct_tax }
-	subtract_from_temp_variable = { t_g_tax = 50 }
-	multiply_temp_variable = { t_g_tax = 0.02 }
-	subtract_from_variable = { woc_econ_growth_year = t_g_tax }
-	set_temp_variable = { t_g_corp = woc_econ_pct_corp }
-	subtract_from_temp_variable = { t_g_corp = 50 }
-	multiply_temp_variable = { t_g_corp = 0.04 }
-	subtract_from_variable = { woc_econ_growth_year = t_g_corp }
+	woc_econ_calc_base = yes
+	woc_econ_calc_cur = yes
+	if = {
+		limit = { has_country_flag = woc_econ_has_mod }
+		woc_econ_calc_mods = yes
+	}
 }
 
-# Monthly tick: apply balance, grow GDP, auto-borrow, recalc once.
+# Monthly tick. Everyone: apply the balance, grow GDP, negative treasury becomes debt, quarter counter.
+# Human countries also: move levels toward goals, locks and Budget Day, recalc, preview, UI refresh.
+# Other countries recalc only once per quarter (levels move with a 3-fold step), see woc_econ_quarterly.
 woc_econ_monthly = {
 	woc_econ_init = yes
 
@@ -153,8 +167,136 @@ woc_econ_monthly = {
 		set_variable = { var = woc_econ_treasury value = 0 }
 	}
 
-	woc_econ_recalc = yes
-	woc_econ_ui_dirty = yes
+	if = {
+		limit = { is_ai = no }
+		woc_econ_inertia = yes
+		# locks and Budget Day
+		if = {
+			limit = { check_variable = { woc_econ_apply_cd > 0 } }
+			subtract_from_variable = { woc_econ_apply_cd = 1 }
+		}
+		if = {
+			limit = { check_variable = { woc_econ_rate_cd > 0 } }
+			subtract_from_variable = { woc_econ_rate_cd = 1 }
+		}
+		add_to_variable = { woc_econ_budget_month = 1 }
+		if = {
+			limit = { check_variable = { woc_econ_budget_month > 11 } }
+			set_variable = { var = woc_econ_budget_month value = 0 }
+			set_variable = { var = woc_econ_apply_cd value = 0 }
+			set_variable = { var = woc_econ_rate_cd value = 0 }
+		}
+		set_variable = { var = woc_econ_bd_left value = 12 }
+		subtract_from_variable = { woc_econ_bd_left = woc_econ_budget_month }
+	}
+
+	# quarter
+	add_to_variable = { woc_econ_q = 1 }
+	if = {
+		limit = { check_variable = { woc_econ_q > 2 } }
+		set_variable = { var = woc_econ_q value = 0 }
+		woc_econ_quarterly = yes
+		if = {
+			limit = { is_ai = yes }
+			woc_econ_inertia_q = yes
+			woc_econ_recalc = yes
+		}
+	}
+
+	if = {
+		limit = { is_ai = no }
+		woc_econ_recalc = yes
+		woc_econ_calc_pv = yes
+		woc_econ_ui_dirty = yes
+	}
+}
+
+# Quarterly: inflation (or shortages), cycle decay, AI decisions.
+woc_econ_quarterly = {
+	# deficit in points of GDP per year = -balance * 1200 / gdp, clamped -10 .. 30
+	set_temp_variable = { t_d = woc_econ_balance }
+	multiply_temp_variable = { t_d = -1200 }
+	divide_temp_variable = { t_d = woc_econ_gdp }
+	clamp_temp_variable = { var = t_d min = -10 max = 30 }
+	# target = usual level + 0.4 * deficit - 0.4 * (policy rate - neutral rate)
+	set_temp_variable = { t_t = t_d }
+	multiply_temp_variable = { t_t = 0.4 }
+	add_to_temp_variable = { t_t = woc_econ_infl_base }
+	set_temp_variable = { t_r = woc_econ_rate }
+	subtract_from_temp_variable = { t_r = woc_econ_rate_n }
+	multiply_temp_variable = { t_r = 0.4 }
+	subtract_from_temp_variable = { t_t = t_r }
+	# inflation moves 30% of the way to the target per quarter
+	subtract_from_temp_variable = { t_t = woc_econ_infl }
+	multiply_temp_variable = { t_t = 0.3 }
+	add_to_variable = { woc_econ_infl = t_t }
+	clamp_variable = { var = woc_econ_infl min = 0 max = 1000 }
+	# the business cycle shock fades by 0.3 points per quarter
+	if = {
+		limit = { check_variable = { woc_econ_cycle > 0.3 } }
+		subtract_from_variable = { woc_econ_cycle = 0.3 }
+	}
+	else_if = {
+		limit = { check_variable = { woc_econ_cycle < -0.3 } }
+		add_to_variable = { woc_econ_cycle = 0.3 }
+	}
+	else = {
+		set_variable = { var = woc_econ_cycle value = 0 }
+	}
+	if = {
+		limit = { is_ai = yes }
+		woc_econ_ai_quarter = yes
+	}
+}
+
+# AI placeholders (Hypothesis): taxes up while indebted or in deficit, investment up with a surplus and low debt,
+# policy rate follows neutral + 1.5 * (inflation - usual level), at most 1 point per quarter. AI has no draft: it sets the goal.
+woc_econ_ai_quarter = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { woc_econ_debt_ratio > 0.6 }
+				check_variable = { woc_econ_balance < 0 }
+			}
+		}
+		add_to_variable = { woc_econ_goal_tax = 5 }
+		clamp_variable = { var = woc_econ_goal_tax min = 0 max = 75 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { woc_econ_balance > 0 }
+			check_variable = { woc_econ_debt_ratio < 0.3 }
+		}
+		add_to_variable = { woc_econ_goal_invest = 5 }
+		clamp_variable = { var = woc_econ_goal_invest min = 0 max = 70 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = woc_econ_planned } }
+		set_temp_variable = { t_a = woc_econ_infl }
+		subtract_from_temp_variable = { t_a = woc_econ_infl_base }
+		multiply_temp_variable = { t_a = 1.5 }
+		add_to_temp_variable = { t_a = woc_econ_rate_n }
+		clamp_temp_variable = { var = t_a min = 0 max = 20 }
+		subtract_from_temp_variable = { t_a = woc_econ_rate }
+		clamp_temp_variable = { var = t_a min = -1 max = 1 }
+		add_to_variable = { woc_econ_rate = t_a }
+	}
+}
+
+# Human policy rate: step is temp woc_econ_step (+1 or -1). Locked for 3 months afterwards.
+woc_econ_rate_step = {
+	if = {
+		limit = {
+			check_variable = { woc_econ_rate_cd < 1 }
+			NOT = { has_country_flag = woc_econ_planned }
+		}
+		add_to_variable = { woc_econ_rate = woc_econ_step }
+		clamp_variable = { var = woc_econ_rate min = 0 max = 20 }
+		set_variable = { var = woc_econ_rate_cd value = 3 }
+		woc_econ_recalc = yes
+		woc_econ_calc_pv = yes
+		woc_econ_ui_dirty = yes
+	}
 }
 
 # Bumps the UI refresh counter for human players only.
@@ -180,6 +322,7 @@ woc_econ_borrow = {
 		set_temp_variable = { woc_econ_debt_delta = 10 }
 		woc_econ_modify_debt = yes
 		woc_econ_recalc = yes
+		woc_econ_calc_pv = yes
 		woc_econ_ui_dirty = yes
 	}
 }
@@ -203,6 +346,7 @@ woc_econ_repay = {
 		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury_delta }
 		woc_econ_modify_debt = yes
 		woc_econ_recalc = yes
+		woc_econ_calc_pv = yes
 		woc_econ_ui_dirty = yes
 	}
 }

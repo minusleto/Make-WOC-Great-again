@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21072 файлов, 639.3 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21074 файлов, 639.3 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -24,6 +24,7 @@
 | `common/ai_templates` | 14 |  | 90 КБ | 26k | шаблоны дивизий ИИ |
 | `common/ideas` | 5 |  | 71 КБ | 20k | идеи и национальные духи |
 | `common/scripted_triggers` | 7 |  | 57 КБ | 16k | скриптовые триггеры |
+| `common/scripted_effects` | 3 |  | 51 КБ | 15k |  |
 | `common/ai_strategy` | 48 | 45 | 42 КБ | 12k | стратегии ИИ |
 | `common/special_projects` | 17 | 11 | 40 КБ | 11k | особые проекты |
 | `common/countries` | 19 |  | 33 КБ | 9k | цвета, косметика и графическая культура стран |
@@ -35,14 +36,14 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 301k | локализация, язык english |
+| `localisation/english` | 16 |  | 1.0 МБ | 303k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 18268 |  | 617.6 МБ | 185.0M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
 
-Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, on_actions, resistance_activity, resistance_compliance_modifiers, scientist_traits, scripted_effects, scripted_guis, technology_tags, unit_medals, unit_tags.
+Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, on_actions, resistance_activity, resistance_compliance_modifiers, scientist_traits, scripted_guis, technology_tags, unit_medals, unit_tags.
 
 ## Что вычищено и чего нет
 
@@ -67,14 +68,14 @@
 | `common/autonomous_states` | 20 |  |
 | `common/defines` | 3 |  |
 | `common/doctrines` | 27 | из них пустых 1 |
-| `common/dynamic_modifiers` | 1 |  |
+| `common/dynamic_modifiers` | 2 |  |
 | `common/ideas` | 5 |  |
 | `common/military_industrial_organization/organizations` | 5 |  |
 | `common/national_focus` | 2 |  |
 | `common/on_actions` | 1 |  |
 | `common/peace_conference` | 34 | из них пустых 1 |
 | `common/raids` | 8 |  |
-| `common/scripted_effects` | 2 |  |
+| `common/scripted_effects` | 3 |  |
 | `common/scripted_triggers` | 7 |  |
 | `common/technologies` | 12 |  |
 | `gfx/interface/technologies` | 41 |  |
@@ -115,13 +116,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2806 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2142.
+- Окончания строк: CRLF в 3 из 2808 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2144.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19373.
+Языки: english. Файлов: 17, ключей: 19393.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -137,8 +138,8 @@
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
+| `english/woc_economy_l_english.yml` | 72 | 10 КБ |
 | `english/research_l_english.yml` | 146 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
-| `english/woc_economy_l_english.yml` | 52 | 6 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
