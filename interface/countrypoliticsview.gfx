@@ -279,7 +279,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/rules_sum_icon.dds"
 	}
 
-
 	spriteType = {
 		name = "GFX_idea_slot_high_command"
 		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
@@ -483,10 +482,6 @@ spriteTypes = {
 
 	# Political, проход 06: локальные копии вместо общих (знак вопроса есть и в окне развёртывания,
 	# орнаментальная подложка tiled_generic_overlay_bg1_small используется ещё в 13 окнах).
-	spriteType = {
-		name = "GFX_woc_pol_autonomy_unknown_icon"
-		textureFile = "gfx/interface/woc_pol_autonomy_unknown_icon.dds"
-	}
 
 	corneredTileSpriteType = {
 		name = "GFX_woc_pol_overlay"
@@ -500,13 +495,6 @@ spriteTypes = {
 
 	# Political, проход 07: локальные копии спрайтов с текстурами, перекрашенными по ванильным файлам игры.
 	# Остальные атрибуты (кадры, эффекты, размеры) скопированы из ванильных определений без изменений.
-
-	spriteType = {
-		name = "GFX_woc_pol_accept_decline_icon"
-		textureFile = "gfx/interface/woc_pol_accept_decline_icon.dds"
-		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
-		noOfFrames = 3
-	}
 
 	progressbartype = {
 		name = "GFX_woc_pol_activegoal_progress"
@@ -546,11 +534,6 @@ spriteTypes = {
 		textureFile = "gfx/interface/woc_pol_collaboration_bar_large_bg.dds"
 	}
 
-	spriteType = {
-		name = "GFX_woc_pol_dismantle_faction_button"
-		textureFile = "gfx/interface/woc_pol_dismantle_faction_button.dds"
-	}
-
 	progressbartype = {
 		name = "GFX_woc_pol_exile_legitimacy_progressbar_long"
 		color = { 1.0 1.0 1.0 }
@@ -576,27 +559,6 @@ spriteTypes = {
 		name = "GFX_woc_pol_icon_button_32x32"
 		texturefile = "gfx/interface/woc_pol_icon_button_32x32.dds"
 		noOfFrames = 2
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_icon_exiled_governments"
-		texturefile = "gfx/interface/woc_pol_icon_exiled_governments.dds"
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_icon_manage_subjects"
-		texturefile = "gfx/interface/woc_pol_icon_manage_subjects.dds"
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_icon_occupied_territories"
-		texturefile = "gfx/interface/woc_pol_icon_occupied_territories.dds"
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_idea_categories"
-		texturefile = "gfx/interface/woc_pol_idea_categories.dds"
-		noOfFrames = 6
 	}
 
 	spriteType = {
@@ -646,17 +608,6 @@ spriteTypes = {
 	}
 
 	spriteType = {
-		name = "GFX_woc_pol_occupation_policy_icon_strip"
-		textureFile = "gfx/interface/woc_pol_occupation_policy_icon_strip.dds"
-		noOfFrames = 17
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_ongoing_focus_goal_icon"
-		textureFile = "gfx/interface/woc_pol_ongoing_focus_goal_icon.dds"
-	}
-
-	spriteType = {
 		name = "GFX_woc_pol_pol_goal_progress_frame"
 		textureFile = "gfx/interface/woc_pol_pol_goal_progress_frame.dds"
 	}
@@ -664,16 +615,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_woc_pol_pol_party_colour_bg"
 		textureFile = "gfx/interface/woc_pol_pol_party_colour_bg.dds"
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_pol_power_icon"
-		texturefile = "gfx/interface/woc_pol_pol_power_icon.dds"
-	}
-
-	spriteType = {
-		name = "GFX_woc_pol_rules_sum_icon"
-		textureFile = "gfx/interface/woc_pol_rules_sum_icon.dds"
 	}
 
 	spriteType = {
@@ -888,7 +829,6 @@ spriteTypes = {
 		alwaystransparent = yes			
 	}
 
-
 	spriteType = {
 		name = "GFX_add_goal_button"
 		textureFile = "gfx//interface//add_goal_button.dds"
@@ -1030,28 +970,10 @@ spriteTypes = {
 
 	# Political, проход 08: локальные копии последних ванильных спрайтов (значки черт, кольцо диаграммы, свечение цели, метка партии, заглушка).
 
-	SpriteType = {
-		name = "GFX_woc_pol_idea_traits_strip"
-		texturefile = "gfx/interface/woc_pol_idea_traits_strip.dds"
-		noOfFrames = 18
-	}
-
 	spriteType = {
 		name = "GFX_woc_pol_pol_piechart_overlay_63x63"
 		textureFile = "gfx/interface/woc_pol_pol_piechart_overlay_63x63.dds"
 		alwaystransparent = yes
-	}
-
-	frameAnimatedSpriteType = {
-		name = "GFX_woc_pol_ongoing_focus_goal_polview"
-		texturefile = "gfx/interface/woc_pol_ongoing_focus_goal_polview.dds"
-		noOfFrames = 3
-		animation_rate_fps = 1
-		looping = yes
-		play_on_show = yes
-		pause_on_loop = 0.0
-		alwaystransparent = yes
-		effectFile = "gfx/FX/buttonstate_blendframes.lua"
 	}
 
 	spriteType = {
