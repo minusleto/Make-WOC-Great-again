@@ -70,6 +70,23 @@ RATE_INFL = 0.4             # пунктов инфляции за пункт с
 DEFICIT_INFL = 0.4          # пунктов целевой инфляции за пункт дефицита (% ВВП в год)
 INFL_SMOOTH = 0.3           # доля разрыва с целью, закрываемая за квартал
 CYCLE_DECAY = 0.3           # затухание шока цикла за квартал, пунктов роста
+DEBT_RATIO_MAX = 5          # предел показателя долг/ВВП в расчётах (до этого дефолт срабатывает давно)
+DEBT_CAP = 1.5              # потолок долга, доля ВВП: выше при квартальной проверке страна объявляет дефолт
+DEBT_CAP_RESERVE = 2.5      # потолок для эмитентов резервных валют (USA, JAP, GER, ENG, FRA), Внешнее: Democracy 4
+DEFAULT_HAIRCUT = 0.5       # после дефолта остаётся такая доля долга
+DEFAULT_QUARTERS = 8        # сколько кварталов длятся последствия дефолта
+DEFAULT_INTEREST = 3        # пунктов к ставке по долгу в эти кварталы
+DEFAULT_GROWTH = 1          # пунктов роста, которые отнимает дефолт в эти кварталы
+DEFAULT_PENALTY = {"stab": -5, "build": -5}
+WAR_COST = 1.5              # во сколько раз дороже военные расходы, пока страна воюет (has_war = yes)
+PRINT_PCT_GDP = 1          # «Печать денег»: сколько процентов ВВП добавляет в казну за раз
+PRINT_INFL = 4              # и на сколько пунктов сразу поднимает инфляцию
+PRINT_LOCK = 3              # месяцев до следующей печати у игрока
+INFL_BUILD_PENALTY = 0.3    # пунктов скорости строительства за пункт инфляции выше обычной (+INFL_FREE)
+INFL_CG = 0.2               # пунктов доли потребительских товаров за пункт инфляции выше обычной (+INFL_FREE)
+AI_PRINT_DEBT = 0.8         # ИИ печатает деньги при дефиците, если долг выше этой доли потолка...
+AI_PRINT_EXCESS = 10        # ...и инфляция выше обычной меньше чем на столько пунктов
+AI_WAR_MILITARY_MAX = 80    # потолок цели военных расходов ИИ на войне
 # пороги долга (доля ВВП) -> штрафы к стабильности и скорости строительства, пункты
 DEBT_TIERS = [(0.6, {"stab": -2}), (0.9, {"stab": -3, "build": -5}), (1.2, {"stab": -5, "build": -5})]
 # Модификаторы: ключ, название, имя модификатора движка (все есть в common/dynamic_modifiers/0_dynamic_modifiers.txt)
@@ -80,22 +97,23 @@ MODS = [
     ("morale", "Army morale", "army_morale_factor"),
     ("train", "Training time", "training_time_factor"),
     ("ws", "War support", "war_support_factor"),
+    ("cg", "Consumer goods", "consumer_goods_factor"),
 ]
 DM_NAME = "woc_econ_dm"
 DM_ICON = "GFX_idea_man_five_year_plan_industry"
 
 # id, название, код цвета текста (§), цвет заливки RGB, доля ВВП при 0% (base) и размах до 100% (span) в
 # процентных пунктах ВВП, kind: income или expense, growth: пункты роста ВВП в год на 1% уровня выше 50,
-# mods: пункты модификатора на 1% уровня выше 50 (Гипотеза, числа-заглушки).
+# mods: пункты модификатора на 1% уровня выше 50 (Гипотеза, числа-заглушки), war: множитель стоимости на войне.
 LAWS = [
     dict(id="tax", title="Income tax", code="Y", rgb=(230, 200, 60), base=10, span=12, kind="income",
-         growth=-0.01, mods={"stab": -0.05}),
+         growth=-0.01, mods={"stab": -0.05, "cg": -0.03}),
     dict(id="corp", title="Corporate tax", code="O", rgb=(235, 135, 45), base=2, span=8, kind="income",
          growth=-0.02, mods={"build": -0.1}),
     dict(id="social", title="Social spending", code="G", rgb=(80, 200, 90), base=4, span=8, kind="expense",
-         growth=0, mods={"stab": 0.05}),
+         growth=0, mods={"stab": 0.05, "cg": 0.03}),
     dict(id="military", title="Military spending", code="R", rgb=(210, 70, 60), base=2, span=4, kind="expense",
-         growth=0, mods={"ws": 0.08, "morale": 0.1, "train": -0.1}),
+         growth=0, mods={"ws": 0.08, "morale": 0.1, "train": -0.1}, war=WAR_COST),
     dict(id="invest", title="Investment", code="C", rgb=(80, 170, 240), base=0, span=8, kind="expense",
          growth=0.03, mods={"build": 0.2, "res": 0.1}),
 ]
@@ -182,7 +200,7 @@ def panel_layout():
     y = ROW_Y0 + ROW_STEP * len(LAWS) + 4
     L = {}
     for key, step in (("adm", 24), ("int", 24), ("inf", 24), ("rate", 26), ("bal", 26), ("grw", 26), ("eff", 46),
-                      ("btn1", 40), ("btn2", 40)):
+                      ("btn1", 40), ("sum", 30)):
         L[key] = y
         y += step
     L["height"] = y + 4
@@ -292,12 +310,10 @@ def gen_gui():
          text="WOC_ECON_APPLY_TEXT", font="hoi_16mbs")
     _btn(w, "woc_econ_reset", "GFX_button_148x34", 168, L["btn1"], tip="WOC_ECON_RESET_TOOLTIP",
          text="WOC_ECON_RESET_TEXT", font="hoi_16mbs")
-    _tb(w, "woc_econ_apply_hint", 330, L["btn1"] + 6, 262, 22, "WOC_ECON_APPLY_HINT", fmt="right")
-    _btn(w, "woc_econ_borrow", "GFX_button_148x34", 12, L["btn2"], tip="WOC_ECON_BORROW_TOOLTIP",
-         text="WOC_ECON_BORROW_TEXT", font="hoi_16mbs")
-    _btn(w, "woc_econ_repay", "GFX_button_148x34", 168, L["btn2"], tip="WOC_ECON_REPAY_TOOLTIP",
-         text="WOC_ECON_REPAY_TEXT", font="hoi_16mbs")
-    _tb(w, "woc_econ_summary", 330, L["btn2"] + 6, 262, 22, "WOC_ECON_SUMMARY_TEXT", fmt="right")
+    _btn(w, "woc_econ_print", "GFX_button_148x34", 324, L["btn1"], tip="WOC_ECON_PRINT_TOOLTIP",
+         text="WOC_ECON_PRINT_TEXT", font="hoi_16mbs")
+    _tb(w, "woc_econ_summary", COL_NAME_X, L["sum"], PANEL_W - 24, 24, "WOC_ECON_SUMMARY_TEXT",
+        tip="WOC_ECON_SUMMARY_TOOLTIP", font="hoi_16mbs")
     w("\t}")
     w("}")
     return "\n".join(o) + "\n"
@@ -343,7 +359,7 @@ def gen_scripted_gui():
     w("\t\t}")
     w("\t}")
     w("")
-    w("\t# Panel: draft bars, apply/reset, policy rate, debt buttons.")
+    w("\t# Panel: draft bars, apply/reset, policy rate, print money.")
     w("\twoc_economy_panel = {")
     w("\t\tcontext_type = player_context")
     w('\t\twindow_name = "woc_economy_panel"')
@@ -390,8 +406,7 @@ def gen_scripted_gui():
         w("\t\t\t\t\twoc_econ_rate_step = yes")
         w("\t\t\t\t}")
         w("\t\t\t}")
-    for name, eff in (("apply", "woc_econ_apply"), ("reset", "woc_econ_reset_draft"),
-                      ("borrow", "woc_econ_borrow"), ("repay", "woc_econ_repay")):
+    for name, eff in (("apply", "woc_econ_apply"), ("reset", "woc_econ_reset_draft"), ("print", "woc_econ_print")):
         w(f"\t\t\twoc_econ_{name}_click = {{")
         w(f"\t\t\t\tROOT = {{ {eff} = yes }}")
         w("\t\t\t}")
@@ -501,6 +516,11 @@ def _shares(w, level_pfx, share_fn, money_fn):
         w(f"\tset_variable = {{ var = {mv} value = t_m }}")
         w(f"\tmultiply_variable = {{ {mv} = {sv} }}")
         w(f"\tdivide_variable = {{ {mv} = 100 }}")
+        if law.get("war"):
+            w("\tif = {")
+            w("\t\tlimit = { has_war = yes }")
+            w(f"\t\tmultiply_variable = {{ {mv} = {g(law['war'])} }}")
+            w("\t}")
 
 
 def _growth(w, level_pfx, dst):
@@ -531,7 +551,7 @@ def gen_calc_effects():
     w("\tdivide_temp_variable = { t_m = 12 }")
     w("\tset_variable = { var = woc_econ_debt_ratio value = woc_econ_debt }")
     w("\tdivide_variable = { woc_econ_debt_ratio = woc_econ_gdp }")
-    w("\tclamp_variable = { var = woc_econ_debt_ratio min = 0 max = 1.5 }")
+    w(f"\tclamp_variable = {{ var = woc_econ_debt_ratio min = 0 max = {DEBT_RATIO_MAX} }}")
     w("\t# interest rate = 4 + 4 * debt ratio + %s * (policy rate - neutral rate), points per year" % g(RATE_INTEREST))
     w("\tset_variable = { var = woc_econ_interest_rate value = woc_econ_debt_ratio }")
     w("\tmultiply_variable = { woc_econ_interest_rate = 4 }")
@@ -540,6 +560,11 @@ def gen_calc_effects():
     w("\tsubtract_from_temp_variable = { t_r = woc_econ_rate_n }")
     w(f"\tmultiply_temp_variable = {{ t_r = {g(RATE_INTEREST)} }}")
     w("\tadd_to_variable = { woc_econ_interest_rate = t_r }")
+    w("\t# after a default the rate is higher for a while")
+    w("\tif = {")
+    w("\t\tlimit = { check_variable = { woc_econ_default_q > 0 } }")
+    w(f"\t\tadd_to_variable = {{ woc_econ_interest_rate = {DEFAULT_INTEREST} }}")
+    w("\t}")
     w("\tclamp_variable = { var = woc_econ_interest_rate min = 0.5 max = 40 }")
     w("\t# interest per month = debt * rate / 1200")
     w("\tset_variable = { var = woc_econ_interest value = woc_econ_debt }")
@@ -547,9 +572,12 @@ def gen_calc_effects():
     w("\tdivide_variable = { woc_econ_interest = 1200 }")
     w("\tset_variable = { var = woc_econ_exp_admin value = t_m }")
     w("\tmultiply_variable = { woc_econ_exp_admin = 0.05 }")
+    w("\t# amount added to the treasury by one press of Print money (PRINT% of GDP)")
+    w("\tset_variable = { var = woc_econ_print_amt value = woc_econ_gdp }")
+    w(f"\tmultiply_variable = {{ woc_econ_print_amt = {g(PRINT_PCT_GDP / 100)} }}")
     w("\t# growth outside the budget laws: cycle - %s * clamp(inflation - usual - %d, 0, %d) - %s * (policy rate - neutral)"
       % (g(INFL_GROWTH_PENALTY), INFL_FREE, INFL_CAP, g(RATE_GROWTH)))
-    w("\t# and - %d * clamp(debt ratio - %s, 0, 0.9)" % (DEBT_GROWTH, g(DEBT_GROWTH_FROM)))
+    w("\t# and - %d * clamp(debt ratio - %s, 0, 0.9), and - %d during the default aftermath" % (DEBT_GROWTH, g(DEBT_GROWTH_FROM), DEFAULT_GROWTH))
     w("\tset_variable = { var = woc_econ_g_ext value = woc_econ_cycle }")
     w("\tset_temp_variable = { t_i = woc_econ_infl }")
     w("\tsubtract_from_temp_variable = { t_i = woc_econ_infl_base }")
@@ -566,6 +594,10 @@ def gen_calc_effects():
     w("\tclamp_temp_variable = { var = t_i min = 0 max = 0.9 }")
     w(f"\tmultiply_temp_variable = {{ t_i = {DEBT_GROWTH} }}")
     w("\tsubtract_from_variable = { woc_econ_g_ext = t_i }")
+    w("\tif = {")
+    w("\t\tlimit = { check_variable = { woc_econ_default_q > 0 } }")
+    w(f"\t\tsubtract_from_variable = {{ woc_econ_g_ext = {DEFAULT_GROWTH} }}")
+    w("\t}")
     w("}")
     w("")
     w("woc_econ_calc_cur = {")
@@ -624,12 +656,21 @@ def gen_calc_effects():
         for key, val in effects.items():
             w(f"\t\tadd_to_variable = {{ woc_econ_m_{key}_pp = {g(val)} }}")
         w("\t}")
-    w("\tset_temp_variable = { t_i = woc_econ_infl }")
-    w("\tsubtract_from_temp_variable = { t_i = woc_econ_infl_base }")
-    w(f"\tsubtract_from_temp_variable = {{ t_i = {INFL_FREE} }}")
-    w(f"\tclamp_temp_variable = {{ var = t_i min = 0 max = {INFL_CAP} }}")
-    w(f"\tmultiply_temp_variable = {{ t_i = {g(INFL_STAB_PENALTY)} }}")
-    w("\tsubtract_from_variable = { woc_econ_m_stab_pp = t_i }")
+    w("\tif = {")
+    w("\t\tlimit = { check_variable = { woc_econ_default_q > 0 } }")
+    for key, val in DEFAULT_PENALTY.items():
+        w(f"\t\tadd_to_variable = {{ woc_econ_m_{key}_pp = {g(val)} }}")
+    w("\t}")
+    w("\t# inflation above the usual level (plus %d points): stability, construction, consumer goods" % INFL_FREE)
+    w("\tset_temp_variable = { t_x = woc_econ_infl }")
+    w("\tsubtract_from_temp_variable = { t_x = woc_econ_infl_base }")
+    w(f"\tsubtract_from_temp_variable = {{ t_x = {INFL_FREE} }}")
+    w(f"\tclamp_temp_variable = {{ var = t_x min = 0 max = {INFL_CAP} }}")
+    for key, coef, sign in (("stab", INFL_STAB_PENALTY, "subtract_from"), ("build", INFL_BUILD_PENALTY, "subtract_from"),
+                            ("cg", INFL_CG, "add_to")):
+        w("\tset_temp_variable = { t_c = t_x }")
+        w(f"\tmultiply_temp_variable = {{ t_c = {g(coef)} }}")
+        w(f"\t{sign}_variable = {{ woc_econ_m_{key}_pp = t_c }}")
     for key, _, _ in MODS:
         w(f"\tset_variable = {{ var = woc_econ_m_{key} value = woc_econ_m_{key}_pp }}")
         w(f"\tmultiply_variable = {{ woc_econ_m_{key} = 0.01 }}")
@@ -666,7 +707,7 @@ def gen_yml():
     tip += ["Interest on debt: §R-[?woc_econ_interest|2]§!", "", "§YBalance§!: [?woc_econ_balance|+2]",
             "§YInflation§!: [?woc_econ_infl|1]% per year", "§YPolicy rate§!: [?woc_econ_rate|1]%"]
     a(' WOC_ECON_BAR_TOOLTIP:0 "' + "\\n".join(tip) + '"')
-    a(' WOC_ECON_BAR_TOOLTIP_DELAYED:0 "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt.\\n\\nClick the arrow to open the budget table. The table can be moved with the mouse."')
+    a(' WOC_ECON_BAR_TOOLTIP_DELAYED:0 "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt; a positive treasury repays the debt first.\\n\\nClick the arrow to open the budget table. The table can be moved with the mouse."')
     a(' WOC_ECON_TOGGLE_TOOLTIP:0 "Open or close the budget table."')
     a(' WOC_ECON_PANEL_TITLE:0 "§YBudget§!"')
     a(' WOC_ECON_PANEL_TOOLTIP:0 "Drag the window with the mouse. Click anywhere on a bar to set the §YDRAFT§! level from 0% to 100%. Nothing changes until you press Apply."')
@@ -691,7 +732,8 @@ def gen_yml():
         a(f' WOC_ECON_{up}_TOOLTIP:0 "§{c}{t}§!\\nDraft: §Y[?woc_econ_tgt_{lid}|0]%§!   Goal: §Y[?woc_econ_goal_{lid}|0]%§!   In force: §Y[?woc_econ_pct_{lid}|0]%§!\\nShare of GDP at the draft: §Y[?woc_econ_pv_share_{lid}|1]%§!\\n{money}\\n\\nClick anywhere on the bar to set the draft. Arrows: §Y1%§!, §YShift§! 5%, §YCtrl§! 10%.\\nThe draft takes effect after Apply."')
         verb = "take" if law["kind"] == "income" else "cost"
         extra = f" Each +10% of level gives: {mods_text(law)}." if law["mods"] else ""
-        a(f' WOC_ECON_{up}_TOOLTIP_DELAYED:0 "{t} {verb} {lo:g}% of GDP at 0% and {hi:g}% at 100%. {growth_text(law)}{extra}"')
+        war = f" While the country is at war the cost is x{g(law['war'])}." if law.get("war") else ""
+        a(f' WOC_ECON_{up}_TOOLTIP_DELAYED:0 "{t} {verb} {lo:g}% of GDP at 0% and {hi:g}% at 100%. {growth_text(law)}{extra}{war}"')
     a(' WOC_ECON_ADMIN_LABEL:0 "§RAdministration§!"')
     a(' WOC_ECON_ADMIN_NOTE:0 "fixed 5% of GDP"')
     a(' WOC_ECON_ADMIN_SHARE:0 "§H5.0%§!"')
@@ -699,10 +741,10 @@ def gen_yml():
     a(' WOC_ECON_INTEREST_LABEL:0 "§RInterest on debt§!"')
     a(' WOC_ECON_INTEREST_NOTE:0 "rate §Y[?woc_econ_interest_rate|1]%§! per year"')
     a(' WOC_ECON_INTEREST_MONEY:0 "§R-[?woc_econ_interest|2]§!"')
-    a(f' WOC_ECON_INTEREST_TOOLTIP:0 "Interest is §Y[?woc_econ_interest_rate|1]%§! of the debt per year: 4% plus 4 points per 100% of debt to GDP ([?woc_econ_debt_ratio|%0] now), plus {g(RATE_INTEREST)} points per point of the policy rate above neutral ([?woc_econ_rate_n|1]%)."')
+    a(f' WOC_ECON_INTEREST_TOOLTIP:0 "Interest is §Y[?woc_econ_interest_rate|1]%§! of the debt per year: 4% plus 4 points per 100% of debt to GDP ([?woc_econ_debt_ratio|%0] now), plus {g(RATE_INTEREST)} points per point of the policy rate above neutral ([?woc_econ_rate_n|1]%).\\nA positive treasury repays the debt every month.\\n§RDebt ceiling§!: [?woc_econ_debt_cap|%0] of GDP. If the debt is above it at the end of a quarter, the country defaults: the debt is cut by {int((1 - DEFAULT_HAIRCUT) * 100)}%, but for {DEFAULT_QUARTERS} quarters interest is +{DEFAULT_INTEREST} points, stability {DEFAULT_PENALTY["stab"]}%, construction speed {DEFAULT_PENALTY["build"]}% and yearly growth -{DEFAULT_GROWTH} point. Reserve-currency issuers have a higher ceiling."')
     a(' WOC_ECON_INFL_LABEL:0 "§YInflation§!"')
     a(' WOC_ECON_INFL_NOTE:0 "§Y[?woc_econ_infl|1]%§! per year, usual level §Y[?woc_econ_infl_base|1]%§!"')
-    a(f' WOC_ECON_INFL_TOOLTIP:0 "Price growth (in planned economies: shortages and the money overhang), recalculated every {QUARTER_MONTHS} months.\\nIt moves toward the usual level of the country, plus {g(DEFICIT_INFL)} points per point of deficit (percent of GDP), minus {g(RATE_INFL)} points per point of the policy rate above neutral.\\nMore than {INFL_FREE} points above the usual level it takes {g(INFL_GROWTH_PENALTY)} points from yearly growth and {g(INFL_STAB_PENALTY)}% from stability per point (up to {INFL_CAP} points)."')
+    a(f' WOC_ECON_INFL_TOOLTIP:0 "Price growth (in planned economies: shortages and the money overhang), recalculated every {QUARTER_MONTHS} months.\\nIt moves toward the usual level of the country, plus {g(DEFICIT_INFL)} points per point of deficit (percent of GDP), minus {g(RATE_INFL)} points per point of the policy rate above neutral.\\nMore than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): yearly growth -{g(INFL_GROWTH_PENALTY)}, stability -{g(INFL_STAB_PENALTY)}%, construction speed -{g(INFL_BUILD_PENALTY)}%, consumer goods +{g(INFL_CG)}%."')
     a(' WOC_ECON_RATE_LABEL:0 "§YPolicy rate§!"')
     a(' WOC_ECON_RATE_VALUE:0 "§Y[?woc_econ_rate|1]%§!"')
     a(' WOC_ECON_RATE_NOTE:0 "next change in §Y[?woc_econ_rate_cd|0]§! mo"')
@@ -714,20 +756,21 @@ def gen_yml():
     a(' WOC_ECON_GROWTH_LABEL:0 "§YGDP growth§!"')
     a(' WOC_ECON_GROWTH_NOTE:0 "now §Y[?woc_econ_growth_year|1]%§!   draft §Y[?woc_econ_pv_growth|1]%§!   (GDP §Y[?woc_econ_gdp|1]§! bn)"')
     a(f' WOC_ECON_GROWTH_TOOLTIP:0 "Yearly GDP growth: {g(GROWTH_BASE)}% at all levels of 50%, changed by investment and taxes, the business cycle ([?woc_econ_cycle|+1]), inflation, the policy rate and debt above {int(DEBT_GROWTH_FROM * 100)}% of GDP. The draft column assumes the draft is already in force."')
-    a(' WOC_ECON_EFFECTS_TEXT:0 "§HIn force:§! Stability §Y[?woc_econ_m_stab_pp|+1]%§!  Construction §Y[?woc_econ_m_build_pp|+1]%§!  Research §Y[?woc_econ_m_res_pp|+1]%§!  Morale §Y[?woc_econ_m_morale_pp|+1]%§!  Training time §Y[?woc_econ_m_train_pp|+1]%§!  War support §Y[?woc_econ_m_ws_pp|+1]%§!"')
+    a(' WOC_ECON_EFFECTS_TEXT:0 "§HIn force:§! Stability §Y[?woc_econ_m_stab_pp|+1]%§!  Construction §Y[?woc_econ_m_build_pp|+1]%§!  Research §Y[?woc_econ_m_res_pp|+1]%§!  Morale §Y[?woc_econ_m_morale_pp|+1]%§!  Training time §Y[?woc_econ_m_train_pp|+1]%§!  War support §Y[?woc_econ_m_ws_pp|+1]%§!  Consumer goods §Y[?woc_econ_m_cg_pp|+1]%§!"')
     tiers = "; ".join(f"debt above {int(thr * 100)}% of GDP: " + ", ".join(
         f"{n} {v:+g}%" for k, n, _ in MODS for kk, v in eff.items() if kk == k) for thr, eff in DEBT_TIERS)
-    a(f' WOC_ECON_EFFECTS_TOOLTIP:0 "Modifiers from the levels in force (not the draft): see each bar. Also: {tiers}; inflation more than {INFL_FREE} points above the usual level takes {g(INFL_STAB_PENALTY)}% of stability per point (up to {INFL_CAP} points). Countries that are not human or major powers have only the numeric budget."')
+    a(f' WOC_ECON_EFFECTS_TOOLTIP:0 "Modifiers from the levels in force (not the draft): see each bar. Also: {tiers}; default aftermath: Stability {DEFAULT_PENALTY["stab"]:+g}%, Construction speed {DEFAULT_PENALTY["build"]:+g}%; inflation more than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): Stability -{g(INFL_STAB_PENALTY)}%, Construction speed -{g(INFL_BUILD_PENALTY)}%, Consumer goods +{g(INFL_CG)}%. Positive Consumer goods means more of industry goes to civilian needs. Countries that are not human or major powers have only the numeric budget."')
     a(' WOC_ECON_APPLY_TEXT:0 "Apply budget"')
     a(f' WOC_ECON_APPLY_TOOLTIP:0 "Makes the draft the new goal. Levels in force move toward the goal by {INERTIA} points a month.\\nAfter applying, the next change is locked for {LOCK_MONTHS} months (Budget Day unlocks it). Does nothing while locked or when the draft equals the goal.\\nNext change in: §Y[?woc_econ_apply_cd|0]§! mo."')
     a(' WOC_ECON_RESET_TEXT:0 "Reset draft"')
     a(' WOC_ECON_RESET_TOOLTIP:0 "Returns the draft bars to the goal that was applied last."')
-    a(f' WOC_ECON_APPLY_HINT:0 "§HIn force moves {INERTIA} points a month toward the goal§!"')
-    a(' WOC_ECON_BORROW_TEXT:0 "Borrow 10 bn"')
-    a(' WOC_ECON_BORROW_TOOLTIP:0 "Adds §Y10§! to the treasury and to the debt.\\nInterest rate now: §Y[?woc_econ_interest_rate|1]%§!\\nNot possible at a debt of 150% of GDP or more."')
-    a(' WOC_ECON_REPAY_TEXT:0 "Repay 10 bn"')
-    a(' WOC_ECON_REPAY_TOOLTIP:0 "Repays up to §Y10§! from the treasury, limited by the treasury and by the debt.\\nDebt: §R[?woc_econ_debt|1]§! bn, treasury: §Y[?woc_econ_treasury|1]§! bn."')
-    a(' WOC_ECON_SUMMARY_TEXT:0 "Treasury §Y[?woc_econ_treasury|1]§!   Debt §R[?woc_econ_debt|1]§!"')
+    a(' WOC_ECON_PRINT_TEXT:0 "Print money"')
+    a(f' WOC_ECON_PRINT_TOOLTIP:0 "Adds §Y[?woc_econ_print_amt|1]§! bn ({g(PRINT_PCT_GDP)}% of GDP) to the treasury at once and raises inflation by §R{g(PRINT_INFL)}§! points. While there is debt, the money repays it first.\\nOnce in {PRINT_LOCK} months. Next press in: §Y[?woc_econ_print_cd|0]§! mo.\\nUse it for a war or a crisis: the price is inflation (growth, stability, construction speed, consumer goods)."')
+    a(' WOC_ECON_SUMMARY_TEXT:0 "Treasury §Y[?woc_econ_treasury|1]§!   Debt §R[?woc_econ_debt|1]§! (ceiling [?woc_econ_debt_cap|%0] of GDP)   Default aftermath §R[?woc_econ_default_q|0]§! q"')
+    a(' woc_econ.1.t:0 "Default on the national debt"')
+    a(f' woc_econ.1.d:0 "The debt has grown beyond what the creditors will carry. The government has announced that it cannot meet its obligations.\\n\\nHalf of the debt is written off. For the next {DEFAULT_QUARTERS} quarters lenders charge §R{DEFAULT_INTEREST}§! points more, stability is §R{DEFAULT_PENALTY["stab"]}%§!, construction speed §R{DEFAULT_PENALTY["build"]}%§! and yearly growth §R-{DEFAULT_GROWTH}§! point. The budget table shows how long it lasts."')
+    a(' woc_econ.1.a:0 "The books are cleaner, the bill comes later."')
+    a(' WOC_ECON_SUMMARY_TOOLTIP:0 "Treasury: money we can spend. Debt: borrowed money, interest is in the budget. Ceiling: above it, at the end of a quarter, the country defaults. Default aftermath: quarters of penalties left (0 means none)."')
     return "\n".join(L) + "\n"
 
 
@@ -820,7 +863,8 @@ OUTPUTS = {
     "localisation/english/woc_economy_l_english.yml": (gen_yml, "utf-8-sig"),
 }
 HAND_EFFECTS = "common/scripted_effects/woc_economy_effects.txt"
-SCRIPT_FILES = [HAND_EFFECTS, "common/on_actions/woc_economy_on_actions.txt"]
+HAND_EVENTS = "events/woc_economy_events.txt"
+SCRIPT_FILES = [HAND_EFFECTS, "common/on_actions/woc_economy_on_actions.txt", HAND_EVENTS]
 
 
 def _all_text():
@@ -859,10 +903,31 @@ def check_effects():
         f"max = {RATE_MAX} }}",
         f"set_variable = {{ var = woc_econ_rate_cd value = {LOCK_MONTHS} }}",
         f"subtract_from_variable = {{ woc_econ_cycle = {g(CYCLE_DECAY)} }}",
+        f"set_variable = {{ var = woc_econ_debt_cap value = {g(DEBT_CAP)} }}",
+        f"set_variable = {{ var = woc_econ_debt_cap value = {g(DEBT_CAP_RESERVE)} }}",
+        f"multiply_variable = {{ woc_econ_debt = {g(DEFAULT_HAIRCUT)} }}",
+        f"set_variable = {{ var = woc_econ_default_q value = {DEFAULT_QUARTERS} }}",
+        f"set_variable = {{ var = woc_econ_print_cd value = {PRINT_LOCK} }}",
+        f"add_to_variable = {{ woc_econ_infl = {g(PRINT_INFL)} }}",
+        f"multiply_temp_variable = {{ t_p = {g(AI_PRINT_DEBT)} }}",
+        f"check_variable = {{ t_a < {AI_PRINT_EXCESS} }}",
+        f"check_variable = {{ woc_econ_goal_military < {AI_WAR_MILITARY_MAX} }}",
+        f"clamp_variable = {{ var = woc_econ_goal_military min = 0 max = {AI_WAR_MILITARY_MAX} }}",
     ]
     for n in need:
         if n not in hand:
             bad.append(f"hand effects: no '{n}'")
+    # событие «дефолт»: пространство имён, id, is_triggered_only, вызов из эффекта, ключи локализации
+    ev = texts[HAND_EVENTS]
+    for n in ("add_namespace = woc_econ", "id = woc_econ.1", "is_triggered_only = yes"):
+        if n not in ev:
+            bad.append(f"events: no '{n}'")
+    if "country_event = { id = woc_econ.1 }" not in hand:
+        bad.append("hand effects: no call of event woc_econ.1")
+    yml = OUTPUTS["localisation/english/woc_economy_l_english.yml"][0]()
+    for key in ("woc_econ.1.t", "woc_econ.1.d", "woc_econ.1.a"):
+        if f" {key}:0 " not in yml:
+            bad.append(f"localisation: no key {key}")
     # переменные, которые читает локализация и модификатор, должны где-то задаваться
     setters = "\n".join(texts[r] for r in texts if r.endswith(".txt") and "scripted_effects" in r)
     used = set()

@@ -8,7 +8,7 @@ woc_econ_calc_base = {
 	divide_temp_variable = { t_m = 12 }
 	set_variable = { var = woc_econ_debt_ratio value = woc_econ_debt }
 	divide_variable = { woc_econ_debt_ratio = woc_econ_gdp }
-	clamp_variable = { var = woc_econ_debt_ratio min = 0 max = 1.5 }
+	clamp_variable = { var = woc_econ_debt_ratio min = 0 max = 5 }
 	# interest rate = 4 + 4 * debt ratio + 0.3 * (policy rate - neutral rate), points per year
 	set_variable = { var = woc_econ_interest_rate value = woc_econ_debt_ratio }
 	multiply_variable = { woc_econ_interest_rate = 4 }
@@ -17,6 +17,11 @@ woc_econ_calc_base = {
 	subtract_from_temp_variable = { t_r = woc_econ_rate_n }
 	multiply_temp_variable = { t_r = 0.3 }
 	add_to_variable = { woc_econ_interest_rate = t_r }
+	# after a default the rate is higher for a while
+	if = {
+		limit = { check_variable = { woc_econ_default_q > 0 } }
+		add_to_variable = { woc_econ_interest_rate = 3 }
+	}
 	clamp_variable = { var = woc_econ_interest_rate min = 0.5 max = 40 }
 	# interest per month = debt * rate / 1200
 	set_variable = { var = woc_econ_interest value = woc_econ_debt }
@@ -24,8 +29,11 @@ woc_econ_calc_base = {
 	divide_variable = { woc_econ_interest = 1200 }
 	set_variable = { var = woc_econ_exp_admin value = t_m }
 	multiply_variable = { woc_econ_exp_admin = 0.05 }
+	# amount added to the treasury by one press of Print money (PRINT% of GDP)
+	set_variable = { var = woc_econ_print_amt value = woc_econ_gdp }
+	multiply_variable = { woc_econ_print_amt = 0.01 }
 	# growth outside the budget laws: cycle - 0.15 * clamp(inflation - usual - 3, 0, 30) - 0.1 * (policy rate - neutral)
-	# and - 3 * clamp(debt ratio - 0.6, 0, 0.9)
+	# and - 3 * clamp(debt ratio - 0.6, 0, 0.9), and - 1 during the default aftermath
 	set_variable = { var = woc_econ_g_ext value = woc_econ_cycle }
 	set_temp_variable = { t_i = woc_econ_infl }
 	subtract_from_temp_variable = { t_i = woc_econ_infl_base }
@@ -42,6 +50,10 @@ woc_econ_calc_base = {
 	clamp_temp_variable = { var = t_i min = 0 max = 0.9 }
 	multiply_temp_variable = { t_i = 3 }
 	subtract_from_variable = { woc_econ_g_ext = t_i }
+	if = {
+		limit = { check_variable = { woc_econ_default_q > 0 } }
+		subtract_from_variable = { woc_econ_g_ext = 1 }
+	}
 }
 
 woc_econ_calc_cur = {
@@ -71,6 +83,10 @@ woc_econ_calc_cur = {
 	set_variable = { var = woc_econ_exp_military value = t_m }
 	multiply_variable = { woc_econ_exp_military = woc_econ_share_military }
 	divide_variable = { woc_econ_exp_military = 100 }
+	if = {
+		limit = { has_war = yes }
+		multiply_variable = { woc_econ_exp_military = 1.5 }
+	}
 	set_variable = { var = woc_econ_share_invest value = woc_econ_pct_invest }
 	multiply_variable = { woc_econ_share_invest = 0.08 }
 	set_variable = { var = woc_econ_exp_invest value = t_m }
@@ -128,6 +144,10 @@ woc_econ_calc_pv = {
 	set_variable = { var = woc_econ_pv_money_military value = t_m }
 	multiply_variable = { woc_econ_pv_money_military = woc_econ_pv_share_military }
 	divide_variable = { woc_econ_pv_money_military = 100 }
+	if = {
+		limit = { has_war = yes }
+		multiply_variable = { woc_econ_pv_money_military = 1.5 }
+	}
 	set_variable = { var = woc_econ_pv_share_invest value = woc_econ_tgt_invest }
 	multiply_variable = { woc_econ_pv_share_invest = 0.08 }
 	set_variable = { var = woc_econ_pv_money_invest value = t_m }
@@ -185,6 +205,13 @@ woc_econ_calc_mods = {
 	set_variable = { var = woc_econ_m_ws_pp value = woc_econ_pct_military }
 	subtract_from_variable = { woc_econ_m_ws_pp = 50 }
 	multiply_variable = { woc_econ_m_ws_pp = 0.08 }
+	set_variable = { var = woc_econ_m_cg_pp value = woc_econ_pct_tax }
+	subtract_from_variable = { woc_econ_m_cg_pp = 50 }
+	multiply_variable = { woc_econ_m_cg_pp = -0.03 }
+	set_temp_variable = { t_c = woc_econ_pct_social }
+	subtract_from_temp_variable = { t_c = 50 }
+	multiply_temp_variable = { t_c = 0.03 }
+	add_to_variable = { woc_econ_m_cg_pp = t_c }
 	if = {
 		limit = { check_variable = { woc_econ_debt_ratio > 0.6 } }
 		add_to_variable = { woc_econ_m_stab_pp = -2 }
@@ -199,12 +226,25 @@ woc_econ_calc_mods = {
 		add_to_variable = { woc_econ_m_stab_pp = -5 }
 		add_to_variable = { woc_econ_m_build_pp = -5 }
 	}
-	set_temp_variable = { t_i = woc_econ_infl }
-	subtract_from_temp_variable = { t_i = woc_econ_infl_base }
-	subtract_from_temp_variable = { t_i = 3 }
-	clamp_temp_variable = { var = t_i min = 0 max = 30 }
-	multiply_temp_variable = { t_i = 0.1 }
-	subtract_from_variable = { woc_econ_m_stab_pp = t_i }
+	if = {
+		limit = { check_variable = { woc_econ_default_q > 0 } }
+		add_to_variable = { woc_econ_m_stab_pp = -5 }
+		add_to_variable = { woc_econ_m_build_pp = -5 }
+	}
+	# inflation above the usual level (plus 3 points): stability, construction, consumer goods
+	set_temp_variable = { t_x = woc_econ_infl }
+	subtract_from_temp_variable = { t_x = woc_econ_infl_base }
+	subtract_from_temp_variable = { t_x = 3 }
+	clamp_temp_variable = { var = t_x min = 0 max = 30 }
+	set_temp_variable = { t_c = t_x }
+	multiply_temp_variable = { t_c = 0.1 }
+	subtract_from_variable = { woc_econ_m_stab_pp = t_c }
+	set_temp_variable = { t_c = t_x }
+	multiply_temp_variable = { t_c = 0.3 }
+	subtract_from_variable = { woc_econ_m_build_pp = t_c }
+	set_temp_variable = { t_c = t_x }
+	multiply_temp_variable = { t_c = 0.2 }
+	add_to_variable = { woc_econ_m_cg_pp = t_c }
 	set_variable = { var = woc_econ_m_stab value = woc_econ_m_stab_pp }
 	multiply_variable = { woc_econ_m_stab = 0.01 }
 	set_variable = { var = woc_econ_m_build value = woc_econ_m_build_pp }
@@ -217,4 +257,6 @@ woc_econ_calc_mods = {
 	multiply_variable = { woc_econ_m_train = 0.01 }
 	set_variable = { var = woc_econ_m_ws value = woc_econ_m_ws_pp }
 	multiply_variable = { woc_econ_m_ws = 0.01 }
+	set_variable = { var = woc_econ_m_cg value = woc_econ_m_cg_pp }
+	multiply_variable = { woc_econ_m_cg = 0.01 }
 }

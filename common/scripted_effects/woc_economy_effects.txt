@@ -1,5 +1,6 @@
 # WOC economy: treasury, debt, monthly budget, five budget laws as 0..100 percent levels,
-# inflation, policy rate, one dynamic modifier. Everything is country scope, all variables are woc_econ_*.
+# inflation, policy rate, debt ceiling and default, one dynamic modifier. Everything is country scope, all variables
+# are woc_econ_*.
 # Units: billions of USD. woc_econ_gdp is annual, income/expense are per month.
 # Shares of GDP and rates are in percentage points (22 means 22%), not fractions: the engine keeps
 # few decimals in variables, so small constants like 0.000032 are avoided on purpose.
@@ -14,9 +15,9 @@
 #
 # Cost model (the point of the design):
 #  - No state/country loops anywhere. Everything is a handful of variable ops per country.
-#  - Budget lines are recalculated once a month for human countries and once a quarter for the rest, and on debt
-#    clicks. A law click only changes the draft and the preview (human players only).
-#  - Inflation, the cycle and the AI budget rule run once per quarter.
+#  - Budget lines are recalculated once a month for human countries and once a quarter for the rest, and on the
+#    Print money click. A law click only changes the draft and the preview (human players only).
+#  - Inflation, the cycle, the default check and the AI budget rule run once per quarter.
 #  - The dynamic modifier exists only for human countries and major powers (one modifier, variable values).
 #  - The UI refresh counter, the draft variables of the bars and the preview exist for human players only in use.
 
@@ -30,6 +31,21 @@
 # shortages, 3 (Hypothesis), and they have no policy rate.
 woc_econ_seed = {
 	set_variable = { var = woc_econ_infl_base value = 3 }
+	# debt ceiling, share of GDP; issuers of reserve currencies borrow more (Hypothesis, External source: Democracy 4 gives
+	# the USA a special reserve-currency rule)
+	set_variable = { var = woc_econ_debt_cap value = 1.5 }
+	if = {
+		limit = {
+			OR = {
+				original_tag = USA
+				original_tag = JAP
+				original_tag = GER
+				original_tag = ENG
+				original_tag = FRA
+			}
+		}
+		set_variable = { var = woc_econ_debt_cap value = 2.5 }
+	}
 	if = {
 		limit = {
 			OR = {
@@ -96,6 +112,8 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_tgt_invest value = 50 }
 		set_variable = { var = woc_econ_apply_cd value = 0 }
 		set_variable = { var = woc_econ_rate_cd value = 0 }
+		set_variable = { var = woc_econ_print_cd value = 0 }
+		set_variable = { var = woc_econ_default_q value = 0 }
 		set_variable = { var = woc_econ_budget_month value = 0 }
 		set_variable = { var = woc_econ_bd_left value = 12 }
 		set_variable = { var = woc_econ_q value = 0 }
@@ -132,6 +150,34 @@ woc_econ_modify_debt = {
 	clamp_variable = { var = woc_econ_debt min = 0 max = 1000000 }
 }
 
+# A negative treasury becomes debt; a positive treasury repays the debt (they never coexist).
+# Uses temp woc_econ_treasury_delta / woc_econ_debt_delta as its own scratch values.
+woc_econ_settle = {
+	if = {
+		limit = { check_variable = { woc_econ_treasury < 0 } }
+		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury }
+		multiply_temp_variable = { woc_econ_debt_delta = -1 }
+		woc_econ_modify_debt = yes
+		set_variable = { var = woc_econ_treasury value = 0 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { woc_econ_treasury > 0 }
+			check_variable = { woc_econ_debt > 0 }
+		}
+		set_temp_variable = { t_p = woc_econ_treasury }
+		if = {
+			limit = { check_variable = { t_p > woc_econ_debt } }
+			set_temp_variable = { t_p = woc_econ_debt }
+		}
+		set_temp_variable = { woc_econ_debt_delta = t_p }
+		multiply_temp_variable = { woc_econ_debt_delta = -1 }
+		woc_econ_modify_debt = yes
+		set_temp_variable = { woc_econ_treasury_delta = woc_econ_debt_delta }
+		woc_econ_modify_treasury = yes
+	}
+}
+
 # Recalculates every budget line from GDP, debt, levels in force, inflation and the policy rate.
 woc_econ_recalc = {
 	woc_econ_calc_base = yes
@@ -142,7 +188,7 @@ woc_econ_recalc = {
 	}
 }
 
-# Monthly tick. Everyone: apply the balance, grow GDP, negative treasury becomes debt, quarter counter.
+# Monthly tick. Everyone: apply the balance, grow GDP, settle treasury against debt, quarter counter.
 # Human countries also: move levels toward goals, locks and Budget Day, recalc, preview, UI refresh.
 # Other countries recalc only once per quarter (levels move with a 3-fold step), see woc_econ_quarterly.
 woc_econ_monthly = {
@@ -158,14 +204,8 @@ woc_econ_monthly = {
 	add_to_variable = { woc_econ_gdp = t_d }
 	clamp_variable = { var = woc_econ_gdp min = 1 max = 1000000 }
 
-	# negative treasury turns into debt
-	if = {
-		limit = { check_variable = { woc_econ_treasury < 0 } }
-		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury }
-		multiply_temp_variable = { woc_econ_debt_delta = -1 }
-		woc_econ_modify_debt = yes
-		set_variable = { var = woc_econ_treasury value = 0 }
-	}
+	# negative treasury turns into debt, positive treasury repays debt
+	woc_econ_settle = yes
 
 	if = {
 		limit = { is_ai = no }
@@ -178,6 +218,10 @@ woc_econ_monthly = {
 		if = {
 			limit = { check_variable = { woc_econ_rate_cd > 0 } }
 			subtract_from_variable = { woc_econ_rate_cd = 1 }
+		}
+		if = {
+			limit = { check_variable = { woc_econ_print_cd > 0 } }
+			subtract_from_variable = { woc_econ_print_cd = 1 }
 		}
 		add_to_variable = { woc_econ_budget_month = 1 }
 		if = {
@@ -211,7 +255,7 @@ woc_econ_monthly = {
 	}
 }
 
-# Quarterly: inflation (or shortages), cycle decay, AI decisions.
+# Quarterly: inflation (or shortages), cycle decay, default check (debt ceiling), AI decisions.
 woc_econ_quarterly = {
 	# deficit in points of GDP per year = -balance * 1200 / gdp, clamped -10 .. 30
 	set_temp_variable = { t_d = woc_econ_balance }
@@ -243,15 +287,46 @@ woc_econ_quarterly = {
 	else = {
 		set_variable = { var = woc_econ_cycle value = 0 }
 	}
+	# default: the aftermath counts down; otherwise a debt above the ceiling triggers a default
+	set_temp_variable = { t_q = woc_econ_debt }
+	divide_temp_variable = { t_q = woc_econ_gdp }
+	if = {
+		limit = { check_variable = { woc_econ_default_q > 0 } }
+		subtract_from_variable = { woc_econ_default_q = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { t_q > woc_econ_debt_cap } }
+		woc_econ_default = yes
+	}
 	if = {
 		limit = { is_ai = yes }
 		woc_econ_ai_quarter = yes
 	}
 }
 
+# Default: half of the debt is written off, then 8 quarters of penalties (interest, stability, construction, growth
+# are applied in calc_base and calc_mods while woc_econ_default_q > 0). The human player gets an event.
+woc_econ_default = {
+	multiply_variable = { woc_econ_debt = 0.5 }
+	set_variable = { var = woc_econ_default_q value = 8 }
+	if = {
+		limit = { is_ai = no }
+		country_event = { id = woc_econ.1 }
+	}
+}
+
 # AI placeholders (Hypothesis): taxes up while indebted or in deficit, investment up with a surplus and low debt,
+# military spending up by 5 points a quarter at war (to 80), prints money when deep in debt with a deficit,
 # policy rate follows neutral + 1.5 * (inflation - usual level), at most 1 point per quarter. AI has no draft: it sets the goal.
 woc_econ_ai_quarter = {
+	if = {
+		limit = {
+			has_war = yes
+			check_variable = { woc_econ_goal_military < 80 }
+		}
+		add_to_variable = { woc_econ_goal_military = 5 }
+		clamp_variable = { var = woc_econ_goal_military min = 0 max = 80 }
+	}
 	if = {
 		limit = {
 			OR = {
@@ -280,6 +355,19 @@ woc_econ_ai_quarter = {
 		subtract_from_temp_variable = { t_a = woc_econ_rate }
 		clamp_temp_variable = { var = t_a min = -1 max = 1 }
 		add_to_variable = { woc_econ_rate = t_a }
+	}
+	# printing money: debt above 80% of the ceiling, a deficit, and inflation less than 10 points above the usual level
+	set_temp_variable = { t_p = woc_econ_debt_cap }
+	multiply_temp_variable = { t_p = 0.8 }
+	set_temp_variable = { t_a = woc_econ_infl }
+	subtract_from_temp_variable = { t_a = woc_econ_infl_base }
+	if = {
+		limit = {
+			check_variable = { woc_econ_debt_ratio > t_p }
+			check_variable = { woc_econ_balance < 0 }
+			check_variable = { t_a < 10 }
+		}
+		woc_econ_print_do = yes
 	}
 }
 
@@ -313,40 +401,24 @@ woc_econ_ui_dirty = {
 	}
 }
 
-# Borrow 10 (allowed while debt ratio is below 1.5).
-woc_econ_borrow = {
+# Print money (human click): needs the cooldown to be over. The treasury gets 1% of GDP at once, inflation jumps.
+woc_econ_print = {
 	if = {
-		limit = { check_variable = { woc_econ_debt_ratio < 1.5 } }
-		set_temp_variable = { woc_econ_treasury_delta = 10 }
-		woc_econ_modify_treasury = yes
-		set_temp_variable = { woc_econ_debt_delta = 10 }
-		woc_econ_modify_debt = yes
+		limit = { check_variable = { woc_econ_print_cd < 1 } }
+		woc_econ_print_do = yes
+		set_variable = { var = woc_econ_print_cd value = 3 }
 		woc_econ_recalc = yes
 		woc_econ_calc_pv = yes
 		woc_econ_ui_dirty = yes
 	}
 }
 
-# Repay up to 10, limited by treasury and by debt.
-woc_econ_repay = {
-	set_temp_variable = { t_r = 10 }
-	if = {
-		limit = { check_variable = { t_r > woc_econ_treasury } }
-		set_temp_variable = { t_r = woc_econ_treasury }
-	}
-	if = {
-		limit = { check_variable = { t_r > woc_econ_debt } }
-		set_temp_variable = { t_r = woc_econ_debt }
-	}
-	if = {
-		limit = { check_variable = { t_r > 0 } }
-		set_temp_variable = { woc_econ_treasury_delta = t_r }
-		multiply_temp_variable = { woc_econ_treasury_delta = -1 }
-		woc_econ_modify_treasury = yes
-		set_temp_variable = { woc_econ_debt_delta = woc_econ_treasury_delta }
-		woc_econ_modify_debt = yes
-		woc_econ_recalc = yes
-		woc_econ_calc_pv = yes
-		woc_econ_ui_dirty = yes
-	}
+# The money itself (also used by the AI): treasury + woc_econ_print_amt (1% of GDP), inflation + 4 points,
+# then settle against debt.
+woc_econ_print_do = {
+	set_temp_variable = { woc_econ_treasury_delta = woc_econ_print_amt }
+	woc_econ_modify_treasury = yes
+	add_to_variable = { woc_econ_infl = 4 }
+	clamp_variable = { var = woc_econ_infl min = 0 max = 1000 }
+	woc_econ_settle = yes
 }

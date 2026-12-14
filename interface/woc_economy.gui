@@ -40,7 +40,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "woc_economy_panel"
 		position = { x = 20 y = 90 }
-		size = { width = 600 height = 576 }
+		size = { width = 600 height = 566 }
 		moveable = yes
 
 		background = {
@@ -4224,41 +4224,24 @@ guiTypes = {
 			buttonText = "WOC_ECON_RESET_TEXT"
 			pdx_tooltip = "WOC_ECON_RESET_TOOLTIP"
 		}
-		instantTextBoxType = {
-			name = "woc_econ_apply_hint"
-			position = { x = 330 y = 498 }
-			font = "hoi_18mbs"
-			text = "WOC_ECON_APPLY_HINT"
-			format = right
-			maxWidth = 262
-			maxHeight = 22
-			fixedsize = yes
-		}
 		buttonType = {
-			name = "woc_econ_borrow"
+			name = "woc_econ_print"
 			spriteType = "GFX_button_148x34"
-			position = { x = 12 y = 532 }
+			position = { x = 324 y = 492 }
 			buttonFont = "hoi_16mbs"
-			buttonText = "WOC_ECON_BORROW_TEXT"
-			pdx_tooltip = "WOC_ECON_BORROW_TOOLTIP"
-		}
-		buttonType = {
-			name = "woc_econ_repay"
-			spriteType = "GFX_button_148x34"
-			position = { x = 168 y = 532 }
-			buttonFont = "hoi_16mbs"
-			buttonText = "WOC_ECON_REPAY_TEXT"
-			pdx_tooltip = "WOC_ECON_REPAY_TOOLTIP"
+			buttonText = "WOC_ECON_PRINT_TEXT"
+			pdx_tooltip = "WOC_ECON_PRINT_TOOLTIP"
 		}
 		instantTextBoxType = {
 			name = "woc_econ_summary"
-			position = { x = 330 y = 538 }
-			font = "hoi_18mbs"
+			position = { x = 12 y = 532 }
+			font = "hoi_16mbs"
 			text = "WOC_ECON_SUMMARY_TEXT"
-			format = right
-			maxWidth = 262
-			maxHeight = 22
+			format = left
+			maxWidth = 576
+			maxHeight = 24
 			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_SUMMARY_TOOLTIP"
 		}
 	}
 }

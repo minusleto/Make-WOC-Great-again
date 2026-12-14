@@ -13,4 +13,5 @@ woc_econ_dm = {
 	army_morale_factor = woc_econ_m_morale
 	training_time_factor = woc_econ_m_train
 	war_support_factor = woc_econ_m_ws
+	consumer_goods_factor = woc_econ_m_cg
 }

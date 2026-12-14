@@ -33,7 +33,7 @@ scripted_gui = {
 		}
 	}
 
-	# Panel: draft bars, apply/reset, policy rate, debt buttons.
+	# Panel: draft bars, apply/reset, policy rate, print money.
 	woc_economy_panel = {
 		context_type = player_context
 		window_name = "woc_economy_panel"
@@ -3578,11 +3578,8 @@ scripted_gui = {
 			woc_econ_reset_click = {
 				ROOT = { woc_econ_reset_draft = yes }
 			}
-			woc_econ_borrow_click = {
-				ROOT = { woc_econ_borrow = yes }
-			}
-			woc_econ_repay_click = {
-				ROOT = { woc_econ_repay = yes }
+			woc_econ_print_click = {
+				ROOT = { woc_econ_print = yes }
 			}
 		}
 	}
