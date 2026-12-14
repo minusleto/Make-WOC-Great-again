@@ -87,6 +87,7 @@ INFL_CG = 0.2               # пунктов доли потребительск
 AI_PRINT_DEBT = 0.8         # ИИ печатает деньги при дефиците, если долг выше этой доли потолка...
 AI_PRINT_EXCESS = 10        # ...и инфляция выше обычной меньше чем на столько пунктов
 AI_WAR_MILITARY_MAX = 80    # потолок цели военных расходов ИИ на войне
+AI_PEACE_MILITARY = 50      # в мирное время ИИ возвращает цель военных расходов к этому уровню (по 5 в квартал)
 # пороги долга (доля ВВП) -> штрафы к стабильности и скорости строительства, пункты
 DEBT_TIERS = [(0.6, {"stab": -2}), (0.9, {"stab": -3, "build": -5}), (1.2, {"stab": -5, "build": -5})]
 # Модификаторы: ключ, название, имя модификатора движка (все есть в common/dynamic_modifiers/0_dynamic_modifiers.txt)
@@ -913,6 +914,8 @@ def check_effects():
         f"check_variable = {{ t_a < {AI_PRINT_EXCESS} }}",
         f"check_variable = {{ woc_econ_goal_military < {AI_WAR_MILITARY_MAX} }}",
         f"clamp_variable = {{ var = woc_econ_goal_military min = 0 max = {AI_WAR_MILITARY_MAX} }}",
+        f"check_variable = {{ woc_econ_goal_military > {AI_PEACE_MILITARY} }}",
+        f"clamp_variable = {{ var = woc_econ_goal_military min = {AI_PEACE_MILITARY} max = {AI_WAR_MILITARY_MAX} }}",
     ]
     for n in need:
         if n not in hand:

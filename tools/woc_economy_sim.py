@@ -183,6 +183,8 @@ class C:
     def ai_quarter(s):
         if s.war and s.goal_military < gen.AI_WAR_MILITARY_MAX:
             s.goal_military = clamp(s.goal_military + 5, 0, gen.AI_WAR_MILITARY_MAX)
+        elif (not s.war) and s.goal_military > gen.AI_PEACE_MILITARY:
+            s.goal_military = clamp(s.goal_military - 5, gen.AI_PEACE_MILITARY, gen.AI_WAR_MILITARY_MAX)
         if s.dr > .6 or s.balance < 0:
             s.goal_tax = clamp(s.goal_tax + 5, 0, 75)
         elif s.balance > 0 and s.dr < .3:

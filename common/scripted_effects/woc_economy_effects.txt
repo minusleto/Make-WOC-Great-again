@@ -316,7 +316,8 @@ woc_econ_default = {
 }
 
 # AI placeholders (Hypothesis): taxes up while indebted or in deficit, investment up with a surplus and low debt,
-# military spending up by 5 points a quarter at war (to 80), prints money when deep in debt with a deficit,
+# military spending up by 5 points a quarter at war (to 80) and back down by 5 a quarter in peace (to 50), prints money when
+# deep in debt with a deficit,
 # policy rate follows neutral + 1.5 * (inflation - usual level), at most 1 point per quarter. AI has no draft: it sets the goal.
 woc_econ_ai_quarter = {
 	if = {
@@ -326,6 +327,14 @@ woc_econ_ai_quarter = {
 		}
 		add_to_variable = { woc_econ_goal_military = 5 }
 		clamp_variable = { var = woc_econ_goal_military min = 0 max = 80 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_war = yes }
+			check_variable = { woc_econ_goal_military > 50 }
+		}
+		subtract_from_variable = { woc_econ_goal_military = 5 }
+		clamp_variable = { var = woc_econ_goal_military min = 50 max = 80 }
 	}
 	if = {
 		limit = {

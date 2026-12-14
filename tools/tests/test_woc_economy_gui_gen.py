@@ -253,6 +253,16 @@ class ModelTest(unittest.TestCase):
         self.assertLess(c.dr, 0.3)
         self.assertEqual(c.defaults, 0)
 
+    def test_ai_returns_military_spending_to_normal_after_the_war(self):
+        c = self.run_months(sim.C(4.1, war=True), 60)
+        self.assertEqual(c.goal_military, gen.AI_WAR_MILITARY_MAX)
+        c.war = False
+        self.run_months(c, 3 * 6)
+        self.assertEqual(c.goal_military, gen.AI_PEACE_MILITARY)
+        self.run_months(c, 12)
+        self.assertEqual(c.goal_military, gen.AI_PEACE_MILITARY)     # does not undershoot
+        self.assertLess(c.dr, 0.3)
+
     def test_print_money_adds_one_percent_of_gdp_and_inflation_and_has_a_cooldown(self):
         c = sim.C(4.1, ai=False)
         infl = c.infl
