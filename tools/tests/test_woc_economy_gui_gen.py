@@ -275,6 +275,18 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(c.goal_tax, 50)                 # does not undershoot, the surplus goes to investment
         self.assertEqual(c.goal_invest, 55)
 
+    def test_ai_tax_goal_does_not_flip_every_quarter(self):
+        c = sim.C(4.1)
+        c.goal_tax = c.pct_tax = 50.0
+        goals = []
+        for m in range(1, 12 * 12 + 1):
+            c.month()
+            if m % 3 == 0:
+                goals.append(c.goal_tax)
+        changes = sum(1 for a, b in zip(goals, goals[1:]) if a != b)
+        self.assertLessEqual(changes, 6)                  # a plain "surplus > 0" rule changed it 45 times in 48 quarters
+        self.assertEqual(len(set(goals[-12:])), 1)        # the last three years are steady
+
     def test_ai_does_not_print_money_in_the_quarter_it_defaults(self):
         c = sim.C(4.1)
         c.debt = 200.0                                    # 200% of GDP, above the 150% ceiling

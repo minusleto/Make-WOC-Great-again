@@ -86,6 +86,7 @@ INFL_BUILD_PENALTY = 0.3    # пунктов скорости строитель
 INFL_CG = 0.2               # пунктов доли потребительских товаров за пункт инфляции выше обычной (+INFL_FREE)
 AI_PRINT_DEBT = 0.8         # ИИ печатает деньги при дефиците, если долг выше этой доли потолка...
 AI_PRINT_EXCESS = 10        # ...и инфляция выше обычной меньше чем на столько пунктов
+AI_TAX_RELAX_PERMILLE = 0.8  # ИИ снижает налог (на 5 пунктов), только если профицит в месяц больше этого числа тысячных ВВП (эффект шага около 0,5)
 AI_WAR_MILITARY_MAX = 80    # потолок цели военных расходов ИИ на войне
 AI_PEACE_MILITARY = 50      # в мирное время ИИ возвращает цель военных расходов к этому уровню (по 5 в квартал)
 # пороги долга (доля ВВП) -> штрафы к стабильности и скорости строительства, пункты
@@ -909,6 +910,11 @@ def check_effects():
         f"multiply_variable = {{ woc_econ_debt = {g(DEFAULT_HAIRCUT)} }}",
         f"multiply_variable = {{ woc_econ_debt_ratio = {g(DEFAULT_HAIRCUT)} }}",
         "check_variable = { woc_econ_goal_tax > 50 }",
+        "set_temp_variable = { t_b = woc_econ_balance }",
+        "multiply_temp_variable = { t_b = 1000 }",
+        "set_temp_variable = { t_g = woc_econ_gdp }",
+        f"multiply_temp_variable = {{ t_g = {g(AI_TAX_RELAX_PERMILLE)} }}",
+        "check_variable = { t_b > t_g }",
         "clamp_variable = { var = woc_econ_goal_tax min = 50 max = 75 }",
         f"set_variable = {{ var = woc_econ_default_q value = {DEFAULT_QUARTERS} }}",
         f"set_variable = {{ var = woc_econ_print_cd value = {PRINT_LOCK} }}",

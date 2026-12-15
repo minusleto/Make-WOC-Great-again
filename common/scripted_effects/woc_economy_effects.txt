@@ -339,6 +339,13 @@ woc_econ_ai_quarter = {
 		subtract_from_variable = { woc_econ_goal_military = 5 }
 		clamp_variable = { var = woc_econ_goal_military min = 50 max = 80 }
 	}
+	# taxes are relaxed only when the surplus is larger than the effect of one tax step (5 points is about 0.05% of GDP a month):
+	# with a smaller surplus the step would turn it into a deficit and the goal would flip every quarter.
+	# Compared in thousandths: the balance * 1000 must exceed GDP * 0.8 (0.08% of GDP a month)
+	set_temp_variable = { t_b = woc_econ_balance }
+	multiply_temp_variable = { t_b = 1000 }
+	set_temp_variable = { t_g = woc_econ_gdp }
+	multiply_temp_variable = { t_g = 0.8 }
 	if = {
 		limit = {
 			OR = {
@@ -351,7 +358,7 @@ woc_econ_ai_quarter = {
 	}
 	else_if = {
 		limit = {
-			check_variable = { woc_econ_balance > 0 }
+			check_variable = { t_b > t_g }
 			check_variable = { woc_econ_debt_ratio < 0.3 }
 			check_variable = { woc_econ_goal_tax > 50 }
 		}

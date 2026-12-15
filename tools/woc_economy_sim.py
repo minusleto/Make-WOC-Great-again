@@ -186,9 +186,11 @@ class C:
             s.goal_military = clamp(s.goal_military + 5, 0, gen.AI_WAR_MILITARY_MAX)
         elif (not s.war) and s.goal_military > gen.AI_PEACE_MILITARY:
             s.goal_military = clamp(s.goal_military - 5, gen.AI_PEACE_MILITARY, gen.AI_WAR_MILITARY_MAX)
+        t_b = T(s.balance * 1000)
+        t_g = T(s.gdp * gen.AI_TAX_RELAX_PERMILLE)
         if s.dr > .6 or s.balance < 0:
             s.goal_tax = clamp(s.goal_tax + 5, 0, 75)
-        elif s.balance > 0 and s.dr < .3 and s.goal_tax > 50:
+        elif t_b > t_g and s.dr < .3 and s.goal_tax > 50:
             s.goal_tax = clamp(s.goal_tax - 5, 50, 75)
         elif s.balance > 0 and s.dr < .3:
             s.goal_invest = clamp(s.goal_invest + 5, 0, 70)
