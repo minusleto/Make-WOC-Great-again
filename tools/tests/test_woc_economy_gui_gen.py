@@ -263,6 +263,28 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(c.goal_military, gen.AI_PEACE_MILITARY)     # does not undershoot
         self.assertLess(c.dr, 0.3)
 
+    def test_ai_relaxes_taxes_back_to_normal_in_a_surplus_then_invests(self):
+        c = sim.C(4.1)
+        c.goal_tax = c.pct_tax = 75.0
+        c.recalc()
+        self.assertGreater(c.balance, 0)
+        for expected in (70, 65, 60, 55, 50):
+            c.ai_quarter()
+            self.assertEqual(c.goal_tax, expected)
+        c.ai_quarter()
+        self.assertEqual(c.goal_tax, 50)                 # does not undershoot, the surplus goes to investment
+        self.assertEqual(c.goal_invest, 55)
+
+    def test_ai_does_not_print_money_in_the_quarter_it_defaults(self):
+        c = sim.C(4.1)
+        c.debt = 200.0                                    # 200% of GDP, above the 150% ceiling
+        c.pct_tax = c.pct_corp = 0.0
+        c.recalc()
+        self.assertLess(c.balance, 0)
+        c.quarterly()
+        self.assertEqual(c.defaults, 1)
+        self.assertEqual(c.prints, 0)                     # the halved ratio (100%) is below 80% of the ceiling (120%)
+
     def test_print_money_adds_one_percent_of_gdp_and_inflation_and_has_a_cooldown(self):
         c = sim.C(4.1, ai=False)
         infl = c.infl

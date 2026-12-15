@@ -24,7 +24,7 @@
 | `common/ai_templates` | 14 |  | 90 КБ | 26k | шаблоны дивизий ИИ |
 | `common/ideas` | 5 |  | 71 КБ | 20k | идеи и национальные духи |
 | `common/scripted_triggers` | 7 |  | 57 КБ | 16k | скриптовые триггеры |
-| `common/scripted_effects` | 3 |  | 56 КБ | 16k |  |
+| `common/scripted_effects` | 3 |  | 57 КБ | 16k |  |
 | `common/ai_strategy` | 48 | 45 | 42 КБ | 12k | стратегии ИИ |
 | `common/special_projects` | 17 | 11 | 40 КБ | 11k | особые проекты |
 | `common/countries` | 19 |  | 33 КБ | 9k | цвета, косметика и графическая культура стран |

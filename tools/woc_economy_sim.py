@@ -158,6 +158,7 @@ class C:
 
     def default(s):
         s.debt = T(s.debt * gen.DEFAULT_HAIRCUT)
+        s.dr = T(s.dr * gen.DEFAULT_HAIRCUT)
         s.default_q = gen.DEFAULT_QUARTERS
         s.defaults += 1
 
@@ -187,6 +188,8 @@ class C:
             s.goal_military = clamp(s.goal_military - 5, gen.AI_PEACE_MILITARY, gen.AI_WAR_MILITARY_MAX)
         if s.dr > .6 or s.balance < 0:
             s.goal_tax = clamp(s.goal_tax + 5, 0, 75)
+        elif s.balance > 0 and s.dr < .3 and s.goal_tax > 50:
+            s.goal_tax = clamp(s.goal_tax - 5, 50, 75)
         elif s.balance > 0 and s.dr < .3:
             s.goal_invest = clamp(s.goal_invest + 5, 0, 70)
         if not s.planned:
