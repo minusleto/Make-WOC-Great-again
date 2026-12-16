@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21075 файлов, 639.3 МБ, ≈ 191.5M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21080 файлов, 639.4 МБ, ≈ 191.6M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -21,10 +21,10 @@
 | `common/peace_conference` | 34 | 1 | 136 КБ | 39k | мирная конференция: веса ИИ и стоимости |
 | `common/operations` | 6 | 1 | 103 КБ | 30k | операции разведки |
 | `common/unit_leader` | 12 |  | 95 КБ | 27k | черты и навыки командиров |
+| `common/scripted_effects` | 3 |  | 93 КБ | 27k |  |
 | `common/ai_templates` | 14 |  | 90 КБ | 26k | шаблоны дивизий ИИ |
 | `common/ideas` | 5 |  | 71 КБ | 20k | идеи и национальные духи |
 | `common/scripted_triggers` | 7 |  | 57 КБ | 16k | скриптовые триггеры |
-| `common/scripted_effects` | 3 |  | 57 КБ | 16k |  |
 | `common/ai_strategy` | 48 | 45 | 42 КБ | 12k | стратегии ИИ |
 | `common/special_projects` | 17 | 11 | 40 КБ | 11k | особые проекты |
 | `common/countries` | 19 |  | 33 КБ | 9k | цвета, косметика и графическая культура стран |
@@ -36,10 +36,10 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 303k | локализация, язык english |
+| `localisation/english` | 16 |  | 1.0 МБ | 305k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 18268 |  | 617.6 МБ | 185.0M |  |
+| `gfx` | 18273 |  | 617.6 МБ | 185.0M |  |
 | `events` | 1 |  | 1 КБ | 142 |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
@@ -123,7 +123,7 @@
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19394.
+Языки: english. Файлов: 17, ключей: 19422.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -138,7 +138,7 @@
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
-| `english/woc_economy_l_english.yml` | 73 | 12 КБ |
+| `english/woc_economy_l_english.yml` | 101 | 17 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
 | `english/research_l_english.yml` | 146 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |

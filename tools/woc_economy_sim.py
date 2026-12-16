@@ -27,6 +27,7 @@ def clamp(x, lo, hi):
 
 
 LAWS = {law["id"]: law for law in gen.LAWS}
+CORE = {law["id"]: law for law in gen.core_laws()}     # ИИ считает только их (облегчённый расчёт)
 
 
 class C:
@@ -54,6 +55,7 @@ class C:
         s.rate_cd = 0
         s.print_cd = 0
         s.default_q = 0
+        s.auto_tax = s.auto_war = s.auto_rate = s.auto_apply = 0      # автопилот игрока (чекбоксы панели)
         s.defaults = 0          # счётчик дефолтов для тестов (в скриптах его нет)
         s.prints = 0
         s.bm = 0
@@ -63,9 +65,12 @@ class C:
     def lvl(s, p, k):
         return getattr(s, p + k)
 
+    def laws(s):
+        return CORE if s.ai else LAWS
+
     def shares(s, p):
         out = {}
-        for k, law in LAWS.items():
+        for k, law in s.laws().items():
             share = T(T(s.lvl(p, k) * (law["span"] / 100)) + law["base"])
             money = T(T(T(s.gdp / 12) * share) / 100)
             if law.get("war") and s.war:
@@ -75,7 +80,7 @@ class C:
 
     def growth(s, p):
         gy = gen.GROWTH_BASE
-        for k, law in LAWS.items():
+        for k, law in s.laws().items():
             if law["growth"]:
                 t = T(T(s.lvl(p, k) - 50) * abs(law["growth"]))
                 gy = T(gy + t) if law["growth"] > 0 else T(gy - t)
@@ -102,8 +107,16 @@ class C:
             ge = T(ge - gen.DEFAULT_GROWTH)
         s.g_ext = ge
         sh = s.shares("pct_")
-        s.income = T(sh["tax"][1] + sh["corp"][1])
-        s.expense = T(s.admin + sh["social"][1] + sh["military"][1] + sh["invest"][1] + s.interest)
+        income = None
+        for k, law in s.laws().items():
+            if law["kind"] == "income":
+                income = sh[k][1] if income is None else T(income + sh[k][1])
+        expense = s.admin
+        for k, law in s.laws().items():
+            if law["kind"] == "expense":
+                expense = T(expense + sh[k][1])
+        s.income = income
+        s.expense = T(expense + s.interest)
         s.balance = T(s.income - s.expense)
         s.growth_year = s.growth("pct_")
         s.sh = sh
@@ -114,7 +127,7 @@ class C:
         m = {}
         for key, _, _ in gen.MODS:
             v = 0.0
-            for k, law in LAWS.items():
+            for k, law in s.laws().items():
                 if key in law["mods"]:
                     v = T(v + T(T(s.lvl("pct_", k) - 50) * law["mods"][key]))
             m[key] = v
@@ -180,12 +193,49 @@ class C:
             s.default()
         if s.ai:
             s.ai_quarter()
+        else:
+            s.auto_quarter()
 
-    def ai_quarter(s):
+    # правила, общие для ИИ и автопилота игрока (woc_econ_rule_*)
+    def rule_war(s):
         if s.war and s.goal_military < gen.AI_WAR_MILITARY_MAX:
             s.goal_military = clamp(s.goal_military + 5, 0, gen.AI_WAR_MILITARY_MAX)
         elif (not s.war) and s.goal_military > gen.AI_PEACE_MILITARY:
             s.goal_military = clamp(s.goal_military - 5, gen.AI_PEACE_MILITARY, gen.AI_WAR_MILITARY_MAX)
+
+    def rule_tax(s):
+        t_b = T(s.balance * 1000)
+        t_g = T(s.gdp * gen.AI_TAX_RELAX_PERMILLE)
+        if s.dr > .6 or s.balance < 0:
+            s.goal_tax = clamp(s.goal_tax + 5, 0, 75)
+        elif t_b > t_g and s.dr < .3 and s.goal_tax > 50:
+            s.goal_tax = clamp(s.goal_tax - 5, 50, 75)
+
+    def rule_rate(s):
+        if not s.planned:
+            a = clamp(T(T(T(s.infl - s.infl_base) * 1.5) + s.rate_n), 0, 20)
+            s.rate = T(s.rate + clamp(T(a - s.rate), -1, 1))
+
+    def auto_quarter(s):
+        """Автопилот игрока: только отмеченные галочки; черновик следует за целью."""
+        if s.auto_war:
+            s.rule_war()
+            s.tgt_military = s.goal_military
+        if s.auto_tax:
+            s.rule_tax()
+            s.tgt_tax = s.goal_tax
+        if s.auto_rate:
+            s.rule_rate()
+
+    def apply(s):
+        """Кнопка «Применить»: черновик становится целью, если замок снят и что-то отличается."""
+        if s.apply_cd < 1 and any(s.lvl("tgt_", k) != s.lvl("goal_", k) for k in LAWS):
+            for k in LAWS:
+                setattr(s, "goal_" + k, s.lvl("tgt_", k))
+            s.apply_cd = gen.LOCK_MONTHS
+
+    def ai_quarter(s):
+        s.rule_war()
         t_b = T(s.balance * 1000)
         t_g = T(s.gdp * gen.AI_TAX_RELAX_PERMILLE)
         if s.dr > .6 or s.balance < 0:
@@ -194,9 +244,7 @@ class C:
             s.goal_tax = clamp(s.goal_tax - 5, 50, 75)
         elif s.balance > 0 and s.dr < .3:
             s.goal_invest = clamp(s.goal_invest + 5, 0, 70)
-        if not s.planned:
-            a = clamp(T(T(T(s.infl - s.infl_base) * 1.5) + s.rate_n), 0, 20)
-            s.rate = T(s.rate + clamp(T(a - s.rate), -1, 1))
+        s.rule_rate()
         t_p = T(s.debt_cap * gen.AI_PRINT_DEBT)
         if s.dr > t_p and s.balance < 0 and T(s.infl - s.infl_base) < gen.AI_PRINT_EXCESS:
             s.print_do()
@@ -215,6 +263,8 @@ class C:
                 s.bm = 0
                 s.apply_cd = 0
                 s.rate_cd = 0
+                if s.auto_apply:
+                    s.apply()
         s.q += 1
         if s.q > 2:
             s.q = 0
@@ -226,7 +276,7 @@ class C:
             s.recalc()
 
     def inertia(s, step):
-        for k in LAWS:
+        for k in s.laws():
             d = clamp(s.lvl("goal_", k) - s.lvl("pct_", k), -step, step)
             setattr(s, "pct_" + k, s.lvl("pct_", k) + d)
 

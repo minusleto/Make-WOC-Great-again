@@ -22,6 +22,12 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_check"
+		texturefile = "gfx/interface/woc_economy/check.tga"
+		noOfFrames = 2
+	}
+
+	spriteType = {
 		name = "GFX_woc_fill_tax"
 		texturefile = "gfx/interface/woc_economy/fill_tax.tga"
 		noOfFrames = 6
@@ -34,8 +40,32 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_fill_vat"
+		texturefile = "gfx/interface/woc_economy/fill_vat.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
 		name = "GFX_woc_fill_social"
 		texturefile = "gfx/interface/woc_economy/fill_social.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_health"
+		texturefile = "gfx/interface/woc_economy/fill_health.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_edu"
+		texturefile = "gfx/interface/woc_economy/fill_edu.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
+		name = "GFX_woc_fill_police"
+		texturefile = "gfx/interface/woc_economy/fill_police.tga"
 		noOfFrames = 6
 	}
 

@@ -166,6 +166,87 @@ woc_econ_fill_corp = {
 	}
 }
 
+woc_econ_set_vat = {
+	set_variable = { var = woc_econ_tgt_vat value = woc_econ_value }
+	clamp_variable = { var = woc_econ_tgt_vat min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_vat = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_vat = {
+	add_to_variable = { woc_econ_tgt_vat = woc_econ_step }
+	clamp_variable = { var = woc_econ_tgt_vat min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_vat = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_fill_vat = {
+	if = {
+		limit = { is_ai = no }
+		set_variable = { var = woc_econ_fr_vat_0 value = woc_econ_tgt_vat }
+		clamp_variable = { var = woc_econ_fr_vat_0 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_1 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_1 = 5 }
+		clamp_variable = { var = woc_econ_fr_vat_1 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_2 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_2 = 10 }
+		clamp_variable = { var = woc_econ_fr_vat_2 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_3 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_3 = 15 }
+		clamp_variable = { var = woc_econ_fr_vat_3 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_4 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_4 = 20 }
+		clamp_variable = { var = woc_econ_fr_vat_4 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_5 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_5 = 25 }
+		clamp_variable = { var = woc_econ_fr_vat_5 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_6 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_6 = 30 }
+		clamp_variable = { var = woc_econ_fr_vat_6 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_7 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_7 = 35 }
+		clamp_variable = { var = woc_econ_fr_vat_7 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_8 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_8 = 40 }
+		clamp_variable = { var = woc_econ_fr_vat_8 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_9 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_9 = 45 }
+		clamp_variable = { var = woc_econ_fr_vat_9 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_10 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_10 = 50 }
+		clamp_variable = { var = woc_econ_fr_vat_10 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_11 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_11 = 55 }
+		clamp_variable = { var = woc_econ_fr_vat_11 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_12 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_12 = 60 }
+		clamp_variable = { var = woc_econ_fr_vat_12 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_13 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_13 = 65 }
+		clamp_variable = { var = woc_econ_fr_vat_13 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_14 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_14 = 70 }
+		clamp_variable = { var = woc_econ_fr_vat_14 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_15 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_15 = 75 }
+		clamp_variable = { var = woc_econ_fr_vat_15 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_16 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_16 = 80 }
+		clamp_variable = { var = woc_econ_fr_vat_16 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_17 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_17 = 85 }
+		clamp_variable = { var = woc_econ_fr_vat_17 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_18 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_18 = 90 }
+		clamp_variable = { var = woc_econ_fr_vat_18 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_vat_19 value = woc_econ_tgt_vat }
+		subtract_from_variable = { woc_econ_fr_vat_19 = 95 }
+		clamp_variable = { var = woc_econ_fr_vat_19 min = 0 max = 5 }
+	}
+}
+
 woc_econ_set_social = {
 	set_variable = { var = woc_econ_tgt_social value = woc_econ_value }
 	clamp_variable = { var = woc_econ_tgt_social min = 0 max = 100 }
@@ -244,6 +325,249 @@ woc_econ_fill_social = {
 		set_variable = { var = woc_econ_fr_social_19 value = woc_econ_tgt_social }
 		subtract_from_variable = { woc_econ_fr_social_19 = 95 }
 		clamp_variable = { var = woc_econ_fr_social_19 min = 0 max = 5 }
+	}
+}
+
+woc_econ_set_health = {
+	set_variable = { var = woc_econ_tgt_health value = woc_econ_value }
+	clamp_variable = { var = woc_econ_tgt_health min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_health = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_health = {
+	add_to_variable = { woc_econ_tgt_health = woc_econ_step }
+	clamp_variable = { var = woc_econ_tgt_health min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_health = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_fill_health = {
+	if = {
+		limit = { is_ai = no }
+		set_variable = { var = woc_econ_fr_health_0 value = woc_econ_tgt_health }
+		clamp_variable = { var = woc_econ_fr_health_0 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_1 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_1 = 5 }
+		clamp_variable = { var = woc_econ_fr_health_1 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_2 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_2 = 10 }
+		clamp_variable = { var = woc_econ_fr_health_2 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_3 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_3 = 15 }
+		clamp_variable = { var = woc_econ_fr_health_3 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_4 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_4 = 20 }
+		clamp_variable = { var = woc_econ_fr_health_4 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_5 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_5 = 25 }
+		clamp_variable = { var = woc_econ_fr_health_5 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_6 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_6 = 30 }
+		clamp_variable = { var = woc_econ_fr_health_6 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_7 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_7 = 35 }
+		clamp_variable = { var = woc_econ_fr_health_7 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_8 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_8 = 40 }
+		clamp_variable = { var = woc_econ_fr_health_8 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_9 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_9 = 45 }
+		clamp_variable = { var = woc_econ_fr_health_9 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_10 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_10 = 50 }
+		clamp_variable = { var = woc_econ_fr_health_10 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_11 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_11 = 55 }
+		clamp_variable = { var = woc_econ_fr_health_11 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_12 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_12 = 60 }
+		clamp_variable = { var = woc_econ_fr_health_12 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_13 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_13 = 65 }
+		clamp_variable = { var = woc_econ_fr_health_13 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_14 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_14 = 70 }
+		clamp_variable = { var = woc_econ_fr_health_14 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_15 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_15 = 75 }
+		clamp_variable = { var = woc_econ_fr_health_15 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_16 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_16 = 80 }
+		clamp_variable = { var = woc_econ_fr_health_16 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_17 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_17 = 85 }
+		clamp_variable = { var = woc_econ_fr_health_17 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_18 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_18 = 90 }
+		clamp_variable = { var = woc_econ_fr_health_18 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_health_19 value = woc_econ_tgt_health }
+		subtract_from_variable = { woc_econ_fr_health_19 = 95 }
+		clamp_variable = { var = woc_econ_fr_health_19 min = 0 max = 5 }
+	}
+}
+
+woc_econ_set_edu = {
+	set_variable = { var = woc_econ_tgt_edu value = woc_econ_value }
+	clamp_variable = { var = woc_econ_tgt_edu min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_edu = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_edu = {
+	add_to_variable = { woc_econ_tgt_edu = woc_econ_step }
+	clamp_variable = { var = woc_econ_tgt_edu min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_edu = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_fill_edu = {
+	if = {
+		limit = { is_ai = no }
+		set_variable = { var = woc_econ_fr_edu_0 value = woc_econ_tgt_edu }
+		clamp_variable = { var = woc_econ_fr_edu_0 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_1 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_1 = 5 }
+		clamp_variable = { var = woc_econ_fr_edu_1 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_2 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_2 = 10 }
+		clamp_variable = { var = woc_econ_fr_edu_2 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_3 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_3 = 15 }
+		clamp_variable = { var = woc_econ_fr_edu_3 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_4 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_4 = 20 }
+		clamp_variable = { var = woc_econ_fr_edu_4 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_5 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_5 = 25 }
+		clamp_variable = { var = woc_econ_fr_edu_5 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_6 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_6 = 30 }
+		clamp_variable = { var = woc_econ_fr_edu_6 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_7 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_7 = 35 }
+		clamp_variable = { var = woc_econ_fr_edu_7 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_8 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_8 = 40 }
+		clamp_variable = { var = woc_econ_fr_edu_8 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_9 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_9 = 45 }
+		clamp_variable = { var = woc_econ_fr_edu_9 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_10 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_10 = 50 }
+		clamp_variable = { var = woc_econ_fr_edu_10 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_11 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_11 = 55 }
+		clamp_variable = { var = woc_econ_fr_edu_11 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_12 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_12 = 60 }
+		clamp_variable = { var = woc_econ_fr_edu_12 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_13 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_13 = 65 }
+		clamp_variable = { var = woc_econ_fr_edu_13 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_14 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_14 = 70 }
+		clamp_variable = { var = woc_econ_fr_edu_14 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_15 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_15 = 75 }
+		clamp_variable = { var = woc_econ_fr_edu_15 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_16 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_16 = 80 }
+		clamp_variable = { var = woc_econ_fr_edu_16 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_17 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_17 = 85 }
+		clamp_variable = { var = woc_econ_fr_edu_17 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_18 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_18 = 90 }
+		clamp_variable = { var = woc_econ_fr_edu_18 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_edu_19 value = woc_econ_tgt_edu }
+		subtract_from_variable = { woc_econ_fr_edu_19 = 95 }
+		clamp_variable = { var = woc_econ_fr_edu_19 min = 0 max = 5 }
+	}
+}
+
+woc_econ_set_police = {
+	set_variable = { var = woc_econ_tgt_police value = woc_econ_value }
+	clamp_variable = { var = woc_econ_tgt_police min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_police = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_step_police = {
+	add_to_variable = { woc_econ_tgt_police = woc_econ_step }
+	clamp_variable = { var = woc_econ_tgt_police min = 0 max = 100 }
+	woc_econ_calc_pv = yes
+	woc_econ_fill_police = yes
+	woc_econ_ui_dirty = yes
+}
+
+woc_econ_fill_police = {
+	if = {
+		limit = { is_ai = no }
+		set_variable = { var = woc_econ_fr_police_0 value = woc_econ_tgt_police }
+		clamp_variable = { var = woc_econ_fr_police_0 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_1 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_1 = 5 }
+		clamp_variable = { var = woc_econ_fr_police_1 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_2 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_2 = 10 }
+		clamp_variable = { var = woc_econ_fr_police_2 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_3 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_3 = 15 }
+		clamp_variable = { var = woc_econ_fr_police_3 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_4 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_4 = 20 }
+		clamp_variable = { var = woc_econ_fr_police_4 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_5 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_5 = 25 }
+		clamp_variable = { var = woc_econ_fr_police_5 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_6 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_6 = 30 }
+		clamp_variable = { var = woc_econ_fr_police_6 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_7 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_7 = 35 }
+		clamp_variable = { var = woc_econ_fr_police_7 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_8 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_8 = 40 }
+		clamp_variable = { var = woc_econ_fr_police_8 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_9 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_9 = 45 }
+		clamp_variable = { var = woc_econ_fr_police_9 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_10 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_10 = 50 }
+		clamp_variable = { var = woc_econ_fr_police_10 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_11 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_11 = 55 }
+		clamp_variable = { var = woc_econ_fr_police_11 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_12 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_12 = 60 }
+		clamp_variable = { var = woc_econ_fr_police_12 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_13 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_13 = 65 }
+		clamp_variable = { var = woc_econ_fr_police_13 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_14 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_14 = 70 }
+		clamp_variable = { var = woc_econ_fr_police_14 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_15 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_15 = 75 }
+		clamp_variable = { var = woc_econ_fr_police_15 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_16 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_16 = 80 }
+		clamp_variable = { var = woc_econ_fr_police_16 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_17 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_17 = 85 }
+		clamp_variable = { var = woc_econ_fr_police_17 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_18 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_18 = 90 }
+		clamp_variable = { var = woc_econ_fr_police_18 min = 0 max = 5 }
+		set_variable = { var = woc_econ_fr_police_19 value = woc_econ_tgt_police }
+		subtract_from_variable = { woc_econ_fr_police_19 = 95 }
+		clamp_variable = { var = woc_econ_fr_police_19 min = 0 max = 5 }
 	}
 }
 
@@ -412,7 +736,11 @@ woc_econ_fill_invest = {
 woc_econ_fill_all = {
 	woc_econ_fill_tax = yes
 	woc_econ_fill_corp = yes
+	woc_econ_fill_vat = yes
 	woc_econ_fill_social = yes
+	woc_econ_fill_health = yes
+	woc_econ_fill_edu = yes
+	woc_econ_fill_police = yes
 	woc_econ_fill_military = yes
 	woc_econ_fill_invest = yes
 }
@@ -428,8 +756,16 @@ woc_econ_apply = {
 				check_variable = { woc_econ_tgt_tax < woc_econ_goal_tax }
 				check_variable = { woc_econ_tgt_corp > woc_econ_goal_corp }
 				check_variable = { woc_econ_tgt_corp < woc_econ_goal_corp }
+				check_variable = { woc_econ_tgt_vat > woc_econ_goal_vat }
+				check_variable = { woc_econ_tgt_vat < woc_econ_goal_vat }
 				check_variable = { woc_econ_tgt_social > woc_econ_goal_social }
 				check_variable = { woc_econ_tgt_social < woc_econ_goal_social }
+				check_variable = { woc_econ_tgt_health > woc_econ_goal_health }
+				check_variable = { woc_econ_tgt_health < woc_econ_goal_health }
+				check_variable = { woc_econ_tgt_edu > woc_econ_goal_edu }
+				check_variable = { woc_econ_tgt_edu < woc_econ_goal_edu }
+				check_variable = { woc_econ_tgt_police > woc_econ_goal_police }
+				check_variable = { woc_econ_tgt_police < woc_econ_goal_police }
 				check_variable = { woc_econ_tgt_military > woc_econ_goal_military }
 				check_variable = { woc_econ_tgt_military < woc_econ_goal_military }
 				check_variable = { woc_econ_tgt_invest > woc_econ_goal_invest }
@@ -438,7 +774,11 @@ woc_econ_apply = {
 		}
 		set_variable = { var = woc_econ_goal_tax value = woc_econ_tgt_tax }
 		set_variable = { var = woc_econ_goal_corp value = woc_econ_tgt_corp }
+		set_variable = { var = woc_econ_goal_vat value = woc_econ_tgt_vat }
 		set_variable = { var = woc_econ_goal_social value = woc_econ_tgt_social }
+		set_variable = { var = woc_econ_goal_health value = woc_econ_tgt_health }
+		set_variable = { var = woc_econ_goal_edu value = woc_econ_tgt_edu }
+		set_variable = { var = woc_econ_goal_police value = woc_econ_tgt_police }
 		set_variable = { var = woc_econ_goal_military value = woc_econ_tgt_military }
 		set_variable = { var = woc_econ_goal_invest value = woc_econ_tgt_invest }
 		set_variable = { var = woc_econ_apply_cd value = 3 }
@@ -450,7 +790,11 @@ woc_econ_apply = {
 woc_econ_reset_draft = {
 	set_variable = { var = woc_econ_tgt_tax value = woc_econ_goal_tax }
 	set_variable = { var = woc_econ_tgt_corp value = woc_econ_goal_corp }
+	set_variable = { var = woc_econ_tgt_vat value = woc_econ_goal_vat }
 	set_variable = { var = woc_econ_tgt_social value = woc_econ_goal_social }
+	set_variable = { var = woc_econ_tgt_health value = woc_econ_goal_health }
+	set_variable = { var = woc_econ_tgt_edu value = woc_econ_goal_edu }
+	set_variable = { var = woc_econ_tgt_police value = woc_econ_goal_police }
 	set_variable = { var = woc_econ_tgt_military value = woc_econ_goal_military }
 	set_variable = { var = woc_econ_tgt_invest value = woc_econ_goal_invest }
 	woc_econ_fill_all = yes
@@ -460,6 +804,7 @@ woc_econ_reset_draft = {
 
 # Monthly inertia: the level in force moves toward the goal by at most 5 points.
 # Human countries move every month; everyone else once per quarter with a 3-fold step (same speed).
+# The quarterly one (non-players) moves only the core laws: the others are player-only and stay at 50%.
 woc_econ_inertia = {
 	set_temp_variable = { t_i = woc_econ_goal_tax }
 	subtract_from_temp_variable = { t_i = woc_econ_pct_tax }
@@ -469,10 +814,26 @@ woc_econ_inertia = {
 	subtract_from_temp_variable = { t_i = woc_econ_pct_corp }
 	clamp_temp_variable = { var = t_i min = -5 max = 5 }
 	add_to_variable = { woc_econ_pct_corp = t_i }
+	set_temp_variable = { t_i = woc_econ_goal_vat }
+	subtract_from_temp_variable = { t_i = woc_econ_pct_vat }
+	clamp_temp_variable = { var = t_i min = -5 max = 5 }
+	add_to_variable = { woc_econ_pct_vat = t_i }
 	set_temp_variable = { t_i = woc_econ_goal_social }
 	subtract_from_temp_variable = { t_i = woc_econ_pct_social }
 	clamp_temp_variable = { var = t_i min = -5 max = 5 }
 	add_to_variable = { woc_econ_pct_social = t_i }
+	set_temp_variable = { t_i = woc_econ_goal_health }
+	subtract_from_temp_variable = { t_i = woc_econ_pct_health }
+	clamp_temp_variable = { var = t_i min = -5 max = 5 }
+	add_to_variable = { woc_econ_pct_health = t_i }
+	set_temp_variable = { t_i = woc_econ_goal_edu }
+	subtract_from_temp_variable = { t_i = woc_econ_pct_edu }
+	clamp_temp_variable = { var = t_i min = -5 max = 5 }
+	add_to_variable = { woc_econ_pct_edu = t_i }
+	set_temp_variable = { t_i = woc_econ_goal_police }
+	subtract_from_temp_variable = { t_i = woc_econ_pct_police }
+	clamp_temp_variable = { var = t_i min = -5 max = 5 }
+	add_to_variable = { woc_econ_pct_police = t_i }
 	set_temp_variable = { t_i = woc_econ_goal_military }
 	subtract_from_temp_variable = { t_i = woc_econ_pct_military }
 	clamp_temp_variable = { var = t_i min = -5 max = 5 }

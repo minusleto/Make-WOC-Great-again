@@ -5,6 +5,8 @@
 from __future__ import annotations
 
 import importlib.util
+import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -48,11 +50,17 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_zones_cover_the_track_without_gaps(self):
         xs = [gen.zone_x(k) for k in range(gen.ZONES)]
-        self.assertEqual(xs[0], gen.TRACK_X)
+        self.assertEqual(gen.ZONES, 51)
+        self.assertEqual(gen.ZONE_PCT * (gen.ZONES - 1), 100)
+        self.assertEqual(xs[0], gen.TRACK_X - gen.STEP_PX)
         self.assertEqual(xs[1], gen.TRACK_X + gen.TRACK_PAD)
         for a, b in zip(xs[1:], xs[2:]):
-            self.assertEqual(b - a, gen.STEP_PX)
-        self.assertLessEqual(xs[-1] + gen.STEP_PX, gen.TRACK_X + gen.TRACK_W)
+            self.assertEqual(b - a, gen.ZONE_W)                  # зоны вплотную, без щелей
+        self.assertEqual(xs[-1] + gen.ZONE_W, gen.TRACK_X + gen.TRACK_W - 2)     # последняя зона кончается у правой рамки
+        sg = gen.gen_scripted_gui()
+        self.assertIn("woc_econ_value = 100 }", sg)
+        self.assertIn("woc_econ_value = 2 }", sg)
+        self.assertNotIn("woc_econ_value = 1 }", sg.split("woc_econ_tax_minus_click")[0])   # зоны дают только чётные уровни
 
     def test_draft_apply_reset_and_inertia_are_generated(self):
         eff = gen.gen_law_effects()
@@ -142,11 +150,92 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_war_multiplier_is_only_on_the_military_line(self):
         calc = gen.gen_calc_effects()
-        self.assertEqual(calc.count("has_war = yes"), 2)          # calc_cur and calc_pv
+        self.assertEqual(calc.count("has_war = yes"), 3)          # calc_cur, calc_cur_lite and calc_pv
         for law in gen.LAWS:
             self.assertEqual(bool(law.get("war")), law["id"] == "military")
         for name in ("woc_econ_exp_military", "woc_econ_pv_money_military"):
             self.assertIn(f"multiply_variable = {{ {name} = {gen.g(gen.WAR_COST)} }}", calc)
+
+    def test_player_only_lines_net_to_zero_at_50_and_ai_skips_them(self):
+        extra = [law for law in gen.LAWS if not law.get("core", True)]
+        self.assertEqual({law["id"] for law in extra}, {"vat", "health", "edu", "police"})
+        mid = lambda kind: sum(l["base"] + l["span"] / 2 for l in extra if l["kind"] == kind)
+        self.assertAlmostEqual(mid("income"), mid("expense"), places=6)     # на 50% ИИ ничего не теряет, пропуская их
+        calc = gen.gen_calc_effects()
+        lite_cur = calc.split("woc_econ_calc_cur_lite = {")[1].split("\n}\n")[0]
+        lite_mods = calc.split("woc_econ_calc_mods_lite = {")[1].split("\n}\n")[0]
+        inertia_q = gen.gen_law_effects().split("woc_econ_inertia_q = {")[1].split("\n}\n")[0]
+        for law in extra:
+            for text in (lite_cur, lite_mods, inertia_q):
+                self.assertNotIn(law["id"], text)
+        for law in gen.core_laws():
+            self.assertIn(f"woc_econ_pct_{law['id']}", inertia_q)
+        full_inertia = gen.gen_law_effects().split("woc_econ_inertia = {")[1].split("\n}\n")[0]
+        for law in gen.LAWS:
+            self.assertIn(f"woc_econ_pct_{law['id']}", full_inertia)           # игрок двигает все девять
+
+    def test_autopilot_row_has_buttons_boxes_handlers_and_texts(self):
+        gui, sg = gen.gen_gui(), gen.gen_scripted_gui()
+        yml = gen.OUTPUTS["localisation/english/woc_economy_l_english.yml"][0]()
+        self.assertEqual([a for a, _ in gen.AUTOS], ["tax", "war", "rate", "apply"])
+        for aid, _ in gen.AUTOS:
+            with self.subTest(auto=aid):
+                self.assertIn(f'name = "woc_econ_auto_{aid}"', gui)
+                self.assertIn(f'name = "woc_econ_auto_{aid}_box"', gui)
+                self.assertIn("GFX_woc_check", gui)
+                self.assertIn(f"woc_econ_auto_{aid}_click = {{", sg)
+                self.assertRegex(sg, rf"woc_econ_auto_{aid}_box = \{{\s*frame = woc_econ_auto_{aid}\s*\}}")
+                for suffix in ("TEXT", "TOOLTIP"):
+                    self.assertIn(f" WOC_ECON_AUTO_{aid.upper()}_{suffix}:0 ", yml)
+        # the click flips the variable between 0 and 1 and refreshes the UI; nothing else (no immediate rule run)
+        flip = sg.split("woc_econ_auto_tax_click = {")[1].split("woc_econ_auto_war_click")[0]
+        self.assertIn("check_variable = { woc_econ_auto_tax = 0 }", flip)
+        self.assertIn("set_variable = { var = woc_econ_auto_tax value = 1 }", flip)
+        self.assertIn("set_variable = { var = woc_econ_auto_tax value = 0 }", flip)
+        self.assertIn("woc_econ_ui_dirty = yes", flip)
+        self.assertNotIn("woc_econ_rule_", flip)
+        self.assertNotIn("woc_econ_auto_quarter", flip)
+
+    def test_autopilot_runs_once_per_quarter_for_humans_only(self):
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        quarterly = hand.split("woc_econ_quarterly = {")[1].split("\n}\n")[0]
+        tail = quarterly.split("limit = { is_ai = yes }")[1]
+        self.assertIn("woc_econ_ai_quarter = yes", tail)
+        self.assertIn("else = {", tail)
+        self.assertIn("woc_econ_auto_quarter = yes", tail.split("else = {")[1])
+        auto = hand.split("woc_econ_auto_quarter = {")[1].split("\n}\n")[0]
+        for aid, rule in (("war", "woc_econ_rule_war"), ("tax", "woc_econ_rule_tax"), ("rate", "woc_econ_rule_rate")):
+            self.assertIn(f"limit = {{ check_variable = {{ woc_econ_auto_{aid} = 1 }} }}", auto)
+            self.assertIn(f"{rule} = yes", auto)
+        # the draft follows the goal for the two lines whose goal a rule moves; the rate has no draft
+        self.assertIn("set_variable = { var = woc_econ_tgt_military value = woc_econ_goal_military }", auto)
+        self.assertIn("set_variable = { var = woc_econ_tgt_tax value = woc_econ_goal_tax }", auto)
+        self.assertNotIn("woc_econ_apply = yes", auto)
+
+    def test_check_sprite_texture_and_every_texture_file_exist_with_the_expected_size(self):
+        def tga_size(rel):
+            head = (Path(gen.ROOT) / rel).read_bytes()[:18]
+            return struct.unpack("<HH", head[12:16])
+        gfx = gen.gen_gfx()
+        self.assertRegex(gfx, r'name = "GFX_woc_check"\s*texturefile = "gfx/interface/woc_economy/check.tga"\s*noOfFrames = 2')
+        self.assertEqual(tga_size("gfx/interface/woc_economy/check.tga"), (gen.CHECK_SIZE * 2, gen.CHECK_SIZE))
+        self.assertEqual(tga_size("gfx/interface/woc_economy/hit.tga")[0], gen.ZONE_W)
+        for rel in re.findall(r'texturefile = "([^"]+)"', gfx):
+            with self.subTest(texture=rel):
+                self.assertTrue((Path(gen.ROOT) / rel).exists(), rel)
+        for law in gen.LAWS:
+            self.assertRegex(gfx, rf'name = "GFX_woc_fill_{law["id"]}"')
+            self.assertEqual(tga_size(f"gfx/interface/woc_economy/fill_{law['id']}.tga")[0] % 6, 0)
+
+    def test_panel_rows_do_not_overlap_and_the_panel_height_matches_the_layout(self):
+        L = gen.panel_layout()
+        order = ["adm", "int", "inf", "rate", "bal", "grw", "eff", "auto", "btn1", "sum"]
+        ys = [L[k] for k in order]
+        self.assertEqual(ys, sorted(ys))
+        self.assertGreater(L["adm"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))     # below the last law row
+        self.assertLess(L["height"], 760)                                                   # the panel is movable; 768 px screens still fit it by dragging
+        gui = gen.gen_gui()
+        self.assertIn(f"height = {L['height']}", gui)
 
     def test_events_file_is_ascii_with_tabs(self):
         raw = (Path(gen.ROOT) / gen.HAND_EVENTS).read_bytes()
@@ -368,12 +457,143 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(c.pct_tax, 50 + gen.INERTIA)
 
     def test_modifier_values_are_within_a_sane_range(self):
+        for level in (0.0, 100.0):
+            c = sim.C(4.1, ai=False)
+            for k in sim.LAWS:
+                setattr(c, "pct_" + k, level)
+            c.recalc()
+            for key in c.m:
+                self.assertLessEqual(abs(c.m[key]), 25, (key, level))
+
+    # ---- четыре статьи только для игрока и облегчённый расчёт ИИ
+    def test_extra_lines_money_growth_and_modifiers_match_the_table(self):
+        base = sim.C(4.1, ai=False)
+        extra = [law for law in gen.LAWS if not law.get("core", True)]
+        self.assertEqual(len(extra), 4)
+        for law in extra:
+            for level in (0.0, 100.0):
+                with self.subTest(law=law["id"], level=level):
+                    c = sim.C(4.1, ai=False)
+                    setattr(c, "pct_" + law["id"], level)
+                    c.recalc()
+                    sign = 1 if law["kind"] == "income" else -1
+                    money = sign * (level - 50) * law["span"] / 100 * (c.gdp / 12) / 100
+                    self.assertAlmostEqual(c.balance - base.balance, money, delta=0.01)
+                    g = c.growth_year - base.growth_year
+                    self.assertAlmostEqual(g, (level - 50) * law["growth"], delta=0.01)
+                    for key, k in law["mods"].items():
+                        self.assertAlmostEqual(c.m[key] - base.m[key], (level - 50) * k, delta=0.01)
+
+    def test_ai_ignores_the_player_only_lines_and_counts_the_rest_like_a_human(self):
+        core = {law["id"] for law in gen.core_laws()}
+        ai, human = sim.C(4.1), sim.C(4.1, ai=False)
+        self.assertEqual(set(ai.sh), core)
+        self.assertEqual(set(human.sh), set(sim.LAWS))
+        self.assertEqual(len(core), 5)
+        self.assertLess(abs(ai.balance - human.balance), 0.01)           # на 50% статьи сходятся в ноль
+        self.assertLess(abs(ai.growth_year - human.growth_year), 0.01)
+        for k in set(sim.LAWS) - core:                                    # что бы ни лежало в этих переменных у ИИ, на счёт оно не влияет
+            setattr(ai, "pct_" + k, 100.0)
+        before = (ai.balance, ai.growth_year)
+        ai.recalc()
+        self.assertEqual((ai.balance, ai.growth_year), before)
+
+    def test_ai_light_calculation_gives_the_same_economy_as_the_full_one(self):
+        class FullAI(sim.C):                       # тот же ИИ, но считает все девять статей
+            def laws(self):
+                return sim.LAWS
+        for infl, planned, cap in ((4.1, False, gen.DEBT_CAP_RESERVE), (554.2, False, gen.DEBT_CAP), (3, True, gen.DEBT_CAP)):
+            with self.subTest(infl=infl, planned=planned):
+                light = self.run_months(sim.C(infl, planned=planned, debt_cap=cap), 240)
+                full = self.run_months(FullAI(infl, planned=planned, debt_cap=cap), 240)
+                self.assertLess(abs(light.growth_year - full.growth_year), 0.05)
+                self.assertLess(abs(light.dr - full.dr), 0.02)
+                self.assertLess(abs(light.gdp - full.gdp) / full.gdp, 0.01)
+                self.assertEqual(light.defaults, full.defaults)
+
+    # ---- автопилот игрока (галочки)
+    def test_autopilot_taxes_stop_a_deficit_the_player_left_open(self):
+        def spend(c, m):
+            if m == 0:
+                c.goal_social = c.tgt_social = 80
+                c.goal_military = c.tgt_military = 70
+        manual = self.run_months(sim.C(4.1, ai=False), 120, spend)
+        auto = sim.C(4.1, ai=False)
+        auto.auto_tax = 1
+        self.run_months(auto, 120, spend)
+        self.assertGreater(manual.debt, 10)                       # без галочки долг копится
+        self.assertLess(auto.debt, 1)
+        self.assertEqual(auto.defaults, 0)
+        self.assertGreater(auto.goal_tax, 50)
+        self.assertEqual(auto.tgt_tax, auto.goal_tax)             # черновик идёт за целью, «Сбросить» ничего не откатит
+        self.assertEqual((auto.goal_social, auto.goal_military), (80, 70))   # чужие статьи автопилот не трогает
+        self.assertEqual(manual.goal_tax, 50)
+
+    def test_autopilot_taxes_come_back_down_when_the_surplus_is_large(self):
         c = sim.C(4.1, ai=False)
-        for k in sim.LAWS:
-            setattr(c, "pct_" + k, 100.0)
-        c.recalc()
-        for key in c.m:
-            self.assertLessEqual(abs(c.m[key]), 25)
+        c.auto_tax = 1
+        c.goal_tax = c.tgt_tax = 70
+        self.run_months(c, 120)
+        self.assertEqual(c.goal_tax, 50)
+        self.assertEqual(c.defaults, 0)
+
+    def test_autopilot_war_footing_follows_war_and_peace_and_overwrites_the_line_while_ticked(self):
+        c = sim.C(4.1, ai=False, war=True)
+        c.auto_war = 1
+        self.run_months(c, 24)
+        self.assertEqual((c.goal_military, c.tgt_military), (gen.AI_WAR_MILITARY_MAX,) * 2)
+        self.assertEqual(c.pct_military, gen.AI_WAR_MILITARY_MAX)
+        c.war = False
+        c.goal_social = c.tgt_social = 70
+        self.run_months(c, 30)
+        self.assertEqual((c.goal_military, c.tgt_military), (gen.AI_PEACE_MILITARY,) * 2)
+        self.assertEqual(c.goal_social, 70)                       # другие статьи на месте
+        d = sim.C(4.1, ai=False, war=True)                        # без галочки на войне ничего не двигается
+        self.run_months(d, 24)
+        self.assertEqual(d.goal_military, 50)
+
+    def test_autopilot_rate_follows_inflation_and_planned_economies_have_no_rate(self):
+        manual, auto = sim.C(4.1, ai=False), sim.C(4.1, ai=False)
+        auto.auto_rate = 1
+        for c in (manual, auto):
+            c.infl = c.infl_base + 10
+            c.recalc()
+        peak = 0.0
+        for _ in range(24):
+            manual.month()
+            auto.month()
+            peak = max(peak, auto.rate)
+        self.assertGreater(peak, auto.rate_n + 1)                 # ставка поднялась на шоке
+        self.assertLess(auto.infl, manual.infl)                   # и инфляция вернулась быстрее
+        self.assertEqual(manual.rate, manual.rate_n)              # без галочки ставка сама не двигается
+        self.assertLessEqual(max(auto.rate, peak), gen.RATE_MAX)
+        plan = sim.C(3, ai=False, planned=True)
+        plan.auto_rate = 1
+        self.run_months(plan, 60)
+        self.assertEqual(plan.rate, 4.0)
+
+    def test_autopilot_apply_puts_the_draft_in_force_on_budget_day_only(self):
+        manual, auto, idle = sim.C(4.1, ai=False), sim.C(4.1, ai=False), sim.C(4.1, ai=False)
+        auto.auto_apply = idle.auto_apply = 1
+        for c in (manual, auto):
+            c.tgt_social = 70                                      # черновик есть, «Применить» не нажимали
+        self.run_months(manual, 11)
+        self.run_months(auto, 11)
+        self.assertEqual((manual.goal_social, auto.goal_social), (50, 50))     # до дня бюджета ничего не меняется
+        self.run_months(manual, 2)
+        self.run_months(auto, 2)
+        self.assertEqual((manual.goal_social, auto.goal_social), (50, 70))
+        self.assertEqual(auto.apply_cd, gen.LOCK_MONTHS - 1)       # как после ручного «Применить»: замок на три месяца
+        self.run_months(idle, 14)                                  # черновик равен цели: замок не тратится зря
+        self.assertEqual(idle.apply_cd, 0)
+
+    def test_nothing_happens_without_ticks(self):
+        c = sim.C(4.1, ai=False, war=True)
+        self.assertEqual((c.auto_tax, c.auto_war, c.auto_rate, c.auto_apply), (0, 0, 0, 0))
+        goals = {k: c.lvl("goal_", k) for k in sim.LAWS}
+        self.run_months(c, 60)
+        self.assertEqual({k: c.lvl("goal_", k) for k in sim.LAWS}, goals)
+        self.assertEqual(c.rate, c.rate_n)
 
 
 if __name__ == "__main__":

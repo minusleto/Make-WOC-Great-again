@@ -100,19 +100,35 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_pct_social value = 50 }
 		set_variable = { var = woc_econ_pct_military value = 50 }
 		set_variable = { var = woc_econ_pct_invest value = 50 }
+		set_variable = { var = woc_econ_pct_vat value = 50 }
+		set_variable = { var = woc_econ_pct_health value = 50 }
+		set_variable = { var = woc_econ_pct_edu value = 50 }
+		set_variable = { var = woc_econ_pct_police value = 50 }
 		set_variable = { var = woc_econ_goal_tax value = 50 }
 		set_variable = { var = woc_econ_goal_corp value = 50 }
 		set_variable = { var = woc_econ_goal_social value = 50 }
 		set_variable = { var = woc_econ_goal_military value = 50 }
 		set_variable = { var = woc_econ_goal_invest value = 50 }
+		set_variable = { var = woc_econ_goal_vat value = 50 }
+		set_variable = { var = woc_econ_goal_health value = 50 }
+		set_variable = { var = woc_econ_goal_edu value = 50 }
+		set_variable = { var = woc_econ_goal_police value = 50 }
 		set_variable = { var = woc_econ_tgt_tax value = 50 }
 		set_variable = { var = woc_econ_tgt_corp value = 50 }
 		set_variable = { var = woc_econ_tgt_social value = 50 }
 		set_variable = { var = woc_econ_tgt_military value = 50 }
 		set_variable = { var = woc_econ_tgt_invest value = 50 }
+		set_variable = { var = woc_econ_tgt_vat value = 50 }
+		set_variable = { var = woc_econ_tgt_health value = 50 }
+		set_variable = { var = woc_econ_tgt_edu value = 50 }
+		set_variable = { var = woc_econ_tgt_police value = 50 }
 		set_variable = { var = woc_econ_apply_cd value = 0 }
 		set_variable = { var = woc_econ_rate_cd value = 0 }
 		set_variable = { var = woc_econ_print_cd value = 0 }
+		set_variable = { var = woc_econ_auto_tax value = 0 }
+		set_variable = { var = woc_econ_auto_war value = 0 }
+		set_variable = { var = woc_econ_auto_rate value = 0 }
+		set_variable = { var = woc_econ_auto_apply value = 0 }
 		set_variable = { var = woc_econ_default_q value = 0 }
 		set_variable = { var = woc_econ_budget_month value = 0 }
 		set_variable = { var = woc_econ_bd_left value = 12 }
@@ -181,10 +197,23 @@ woc_econ_settle = {
 # Recalculates every budget line from GDP, debt, levels in force, inflation and the policy rate.
 woc_econ_recalc = {
 	woc_econ_calc_base = yes
-	woc_econ_calc_cur = yes
+	# non-players use the lite budget: only the core laws (the player-only lines stay at 50% and net to zero)
+	if = {
+		limit = { is_ai = no }
+		woc_econ_calc_cur = yes
+	}
+	else = {
+		woc_econ_calc_cur_lite = yes
+	}
 	if = {
 		limit = { has_country_flag = woc_econ_has_mod }
-		woc_econ_calc_mods = yes
+		if = {
+			limit = { is_ai = no }
+			woc_econ_calc_mods = yes
+		}
+		else = {
+			woc_econ_calc_mods_lite = yes
+		}
 	}
 }
 
@@ -229,6 +258,11 @@ woc_econ_monthly = {
 			set_variable = { var = woc_econ_budget_month value = 0 }
 			set_variable = { var = woc_econ_apply_cd value = 0 }
 			set_variable = { var = woc_econ_rate_cd value = 0 }
+			# autopilot: the draft is applied on Budget Day (nothing happens when the draft equals the goal)
+			if = {
+				limit = { check_variable = { woc_econ_auto_apply = 1 } }
+				woc_econ_apply = yes
+			}
 		}
 		set_variable = { var = woc_econ_bd_left value = 12 }
 		subtract_from_variable = { woc_econ_bd_left = woc_econ_budget_month }
@@ -302,6 +336,9 @@ woc_econ_quarterly = {
 		limit = { is_ai = yes }
 		woc_econ_ai_quarter = yes
 	}
+	else = {
+		woc_econ_auto_quarter = yes
+	}
 }
 
 # Default: half of the debt is written off, then 8 quarters of penalties (interest, stability, construction, growth
@@ -317,12 +354,9 @@ woc_econ_default = {
 	}
 }
 
-# AI placeholders (Hypothesis): taxes up while indebted or in deficit (back down to 50 in a surplus with low debt), investment up
-# with a surplus and low debt once taxes are normal,
-# military spending up by 5 points a quarter at war (to 80) and back down by 5 a quarter in peace (to 50), prints money when
-# deep in debt with a deficit,
-# policy rate follows neutral + 1.5 * (inflation - usual level), at most 1 point per quarter. AI has no draft: it sets the goal.
-woc_econ_ai_quarter = {
+# Rules shared by the AI and by the human autopilot (checkboxes in the panel). Each moves a GOAL by one step per quarter.
+# War footing: military goal up to 80 while at war, back down to 50 in peace.
+woc_econ_rule_war = {
 	if = {
 		limit = {
 			has_war = yes
@@ -339,6 +373,82 @@ woc_econ_ai_quarter = {
 		subtract_from_variable = { woc_econ_goal_military = 5 }
 		clamp_variable = { var = woc_econ_goal_military min = 50 max = 80 }
 	}
+}
+
+# Balanced budget: income tax goal up by 5 while in deficit or when debt is above 60% of GDP, back down to 50 only when the
+# surplus is larger than the effect of one tax step (5 points is about 0.05% of GDP a month), so the goal does not flip every
+# quarter. Compared in thousandths: the balance * 1000 must exceed GDP * 0.8 (0.08% of GDP a month).
+woc_econ_rule_tax = {
+	set_temp_variable = { t_b = woc_econ_balance }
+	multiply_temp_variable = { t_b = 1000 }
+	set_temp_variable = { t_g = woc_econ_gdp }
+	multiply_temp_variable = { t_g = 0.8 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { woc_econ_debt_ratio > 0.6 }
+				check_variable = { woc_econ_balance < 0 }
+			}
+		}
+		add_to_variable = { woc_econ_goal_tax = 5 }
+		clamp_variable = { var = woc_econ_goal_tax min = 0 max = 75 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { t_b > t_g }
+			check_variable = { woc_econ_debt_ratio < 0.3 }
+			check_variable = { woc_econ_goal_tax > 50 }
+		}
+		subtract_from_variable = { woc_econ_goal_tax = 5 }
+		clamp_variable = { var = woc_econ_goal_tax min = 50 max = 75 }
+	}
+}
+
+# Policy rate follows inflation: target = neutral + 1.5 * (inflation - usual level), 0 .. 20, one point per quarter.
+# Planned economies have no policy rate.
+woc_econ_rule_rate = {
+	if = {
+		limit = { NOT = { has_country_flag = woc_econ_planned } }
+		set_temp_variable = { t_a = woc_econ_infl }
+		subtract_from_temp_variable = { t_a = woc_econ_infl_base }
+		multiply_temp_variable = { t_a = 1.5 }
+		add_to_temp_variable = { t_a = woc_econ_rate_n }
+		clamp_temp_variable = { var = t_a min = 0 max = 20 }
+		subtract_from_temp_variable = { t_a = woc_econ_rate }
+		clamp_temp_variable = { var = t_a min = -1 max = 1 }
+		add_to_variable = { woc_econ_rate = t_a }
+	}
+}
+
+# Human autopilot, once per quarter, only for the boxes that are ticked. The draft bar follows the goal the rule changed.
+woc_econ_auto_quarter = {
+	if = {
+		limit = { check_variable = { woc_econ_auto_war = 1 } }
+		woc_econ_rule_war = yes
+		set_variable = { var = woc_econ_tgt_military value = woc_econ_goal_military }
+		woc_econ_fill_military = yes
+	}
+	if = {
+		limit = { check_variable = { woc_econ_auto_tax = 1 } }
+		woc_econ_rule_tax = yes
+		set_variable = { var = woc_econ_tgt_tax value = woc_econ_goal_tax }
+		woc_econ_fill_tax = yes
+	}
+	if = {
+		limit = { check_variable = { woc_econ_auto_rate = 1 } }
+		woc_econ_rule_rate = yes
+	}
+}
+
+# AI placeholders (Hypothesis): taxes up while indebted or in deficit (back down to 50 in a surplus with low debt), investment up
+# with a surplus and low debt once taxes are normal, military spending up by 5 points a quarter at war (to 80) and back down
+# by 5 a quarter in peace (to 50), prints money when deep in debt with a deficit, policy rate follows neutral + 1.5 * (inflation
+# - usual level), at most 1 point per quarter. AI has no draft: it sets the goal. The war and rate rules are woc_econ_rule_*,
+# the tax and investment chain stays inline here (one else_if chain, no temp variables passed between effects).
+woc_econ_ai_quarter = {
+	woc_econ_rule_war = yes
+	# AI budget: the two tax branches of woc_econ_rule_tax plus an investment branch in one else_if chain
+	# (investment grows only when taxes did not change).
 	# taxes are relaxed only when the surplus is larger than the effect of one tax step (5 points is about 0.05% of GDP a month):
 	# with a smaller surplus the step would turn it into a deficit and the goal would flip every quarter.
 	# Compared in thousandths: the balance * 1000 must exceed GDP * 0.8 (0.08% of GDP a month)
@@ -373,17 +483,7 @@ woc_econ_ai_quarter = {
 		add_to_variable = { woc_econ_goal_invest = 5 }
 		clamp_variable = { var = woc_econ_goal_invest min = 0 max = 70 }
 	}
-	if = {
-		limit = { NOT = { has_country_flag = woc_econ_planned } }
-		set_temp_variable = { t_a = woc_econ_infl }
-		subtract_from_temp_variable = { t_a = woc_econ_infl_base }
-		multiply_temp_variable = { t_a = 1.5 }
-		add_to_temp_variable = { t_a = woc_econ_rate_n }
-		clamp_temp_variable = { var = t_a min = 0 max = 20 }
-		subtract_from_temp_variable = { t_a = woc_econ_rate }
-		clamp_temp_variable = { var = t_a min = -1 max = 1 }
-		add_to_variable = { woc_econ_rate = t_a }
-	}
+	woc_econ_rule_rate = yes
 	# printing money: debt above 80% of the ceiling, a deficit, and inflation less than 10 points above the usual level
 	set_temp_variable = { t_p = woc_econ_debt_cap }
 	multiply_temp_variable = { t_p = 0.8 }
