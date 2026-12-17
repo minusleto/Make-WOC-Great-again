@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
+"""
+WOC GFX entry generator.
+
+Run from anywhere:
+    python3 tools/gfx_entry_generator_new.py
+    python3 tools/gfx_entry_generator_new.py technologies --dry-run
+    python3 tools/gfx_entry_generator_new.py --all
+
+Only generator-owned marker regions are rewritten. Existing hand-authored and
+vanilla sprite definitions are never reconciled against the local gfx/ folder:
+WOC intentionally relies on vanilla assets that are not copied into the repo.
+"""
+
+import argparse
 import re
+import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 ###########################
@@ -11,948 +27,433 @@ from pathlib import Path
 ### The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 ### THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ###
-### Works on Linux, macOS, and Windows. Run from anywhere inside the repo:
-### usage: python3 tools/gfx_entry_generator.py
-### Follow the prompts. Options 1-6 scan a gfx/ subfolder and merge the results into
-### the matching interface/*.gfx file: unchanged entries are left byte-identical in
-### place, and names no longer found on disk are removed (reported as orphaned)
-### unless they are marked as protected (e.g. vanilla fallback icons).
-###
 ###########################
 
 IMAGE_EXTENSIONS = {".dds", ".png", ".tga"}
+WOC_MOD_NAME = "Wind of Change"
+
+# These are source folders and destination files that exist in the WOC tree.
+# Special assets with non-sprite definitions are deliberately excluded below.
+@dataclass(frozen=True)
+class Generator:
+    key: str
+    title: str
+    source: str
+    target: str
+    skipped_stems: frozenset[str] = frozenset()
+
+
+GENERATORS = (
+    Generator(
+        "technologies",
+        "Technology icons",
+        "gfx/interface/technologies",
+        "interface/Technologies.gfx",
+    ),
+    Generator(
+        "decisionview",
+        "Decision-view UI",
+        "gfx/interface/decisionview",
+        "interface/countrydecisionview.gfx",
+    ),
+    Generator(
+        "autonomy",
+        "Autonomy icons",
+        "gfx/interface/autonomy",
+        "interface/countrypoliticsview.gfx",
+    ),
+    Generator(
+        "ideologies",
+        "Ideology icons",
+        "gfx/interface/ideologies",
+        "interface/countrypoliticsview.gfx",
+    ),
+    Generator(
+        "stateview",
+        "State-view UI",
+        "gfx/interface/stateview",
+        "interface/countrystateview.gfx",
+    ),
+    Generator(
+        "toolbar",
+        "Top-bar toolbar",
+        "gfx/interface/topbar/toolbar",
+        "interface/topbar.gfx",
+        frozenset({"button_depressed", "button_pressed"}),
+    ),
+    Generator(
+        "texticons",
+        "Text icons",
+        "gfx/texticons",
+        "interface/texticons.gfx",
+    ),
+)
 
 TITLEBAR_REL = "gfx/interface/focusview/titlebar"
-
-GFX_BEGIN = (
-    "# === BEGIN GENERATED JOINT TITLE BARS (managed by gfx_entry_generator.py) ==="
-)
-GFX_END = "# === END GENERATED JOINT TITLE BARS ==="
-STYLE_BEGIN = "# === BEGIN GENERATED JOINT TITLE BAR STYLES (managed by gfx_entry_generator.py) ==="
-STYLE_END = "# === END GENERATED JOINT TITLE BAR STYLES ==="
-
 TITLEBAR_FILE_RE = re.compile(
-    r"^focus_(unavailable|can_start|completed)_joint_(?P<suffix>.+)_bg\.dds$"
+    r"^focus_(unavailable|can_start|completed)_joint_(?P<suffix>.+)_bg\.dds$",
+    re.IGNORECASE,
 )
-_JOINT_NAME_RE = re.compile(
-    r"^GFX_focus_(unavailable|can_start|current|completed)_joint_(.+)$"
+SPRITETYPE_RE = re.compile(r"\b[sS]priteType\s*=\s*\{")
+NAME_RE = re.compile(r'\bname\s*=\s*"([^"]+)"', re.IGNORECASE)
+TEXTUREFILE_RE = re.compile(
+    r'\btexture[fF]ile\d?\s*=\s*"([^"]+)"', re.IGNORECASE
 )
-_COMMENT_LINE_RE = re.compile(r"^[ \t]*#.*$", re.MULTILINE)
-_SPRITETYPE_RE = re.compile(r"[sS]priteType\s*=\s*\{")
-_NAME_RE = re.compile(r'name\s*=\s*"([^"]+)"')
-_TEXTUREFILE_RE = re.compile(r'texture[fF]ile\s*=\s*"([^"]+)"')
-_TAG_HEADER_RE = re.compile(r"^#+\s*([A-Za-z0-9_]+)\s*#+$")
+GFX_NAME_RE = re.compile(r'\bname\s*=\s*"(GFX_[^"]+)"', re.IGNORECASE)
+
+GFX_BEGIN = "# === BEGIN GENERATED WOC JOINT TITLE BARS ==="
+GFX_END = "# === END GENERATED WOC JOINT TITLE BARS ==="
+STYLE_BEGIN = "# === BEGIN GENERATED WOC JOINT TITLE BAR STYLES ==="
+STYLE_END = "# === END GENERATED WOC JOINT TITLE BAR STYLES ==="
 
 
 class bcolors:
-    OK = "\033[92m"  # GREEN
-    WARNING = "\033[93m"  # YELLOW
-    FAIL = "\x1b[31;1m"  # RED
-    RESET = "\033[0m"  # RESET COLOR
-    INFO = "\x1b[33;25m"  # INFO COLOR
+    OK = "\033[92m"
+    WARNING = "\033[93m"
+    FAIL = "\033[31;1m"
+    RESET = "\033[0m"
+    INFO = "\033[33;25m"
 
 
-def main():
-    mod_root = Path(__file__).resolve().parent.parent
-
-    while True:
-        try:
-            selection_input = input(
-                "Main Menu:\n1. Retrieve and generate goals.gfx\n2. Retrieve and generate event pictures\n3. Retrieve and generate MD_ideas_alt.gfx. This also generates defence company entries.\n4. Retrieve and generate MD_parties_icons_alt.gfx.\n5. Retrieve and generate intelligence agency icons\n6. Retrieve and generate MD_decisions_alt.gfx\n7. Retrieve and generate Focus Title Bars (This also updates the titlebar_styles.txt file)\n8. Retrieve and generate MD_scripted_gui.gfx (scans scripted_gui/countries/<TAG>/)\n9. Retrieve and generate MD_decisions_desc.gfx (text icons from decisions/**/decision_text/)\n10. Retrieve and generate modifiericons_texticons.gfx (text icons from gfx/texticons/modifier_icons/)\nPlease enter the number of the option you'd like: "
-            ).strip()
-
-            if not selection_input:
-                print(
-                    f"{bcolors.WARNING}Input cannot be empty. Please enter a number between 1 and 10.{bcolors.RESET}\n"
-                )
-                continue
-
-            selection = int(selection_input)
-            if selection < 1 or selection > 10:
-                print(
-                    f"{bcolors.FAIL}Invalid selection: {bcolors.RESET}{bcolors.INFO}{selection}{bcolors.RESET}{bcolors.FAIL} is not an option. Please enter a number between 1 and 10.\n{bcolors.RESET}"
-                )
-                continue
-            break
-        except ValueError:
-            print(
-                f"{bcolors.WARNING}Invalid input. Please enter a number between 1 and 10.{bcolors.RESET}\n"
-            )
+def find_mod_root(script_path: Path | None = None) -> Path:
+    """Find the WOC root by its descriptor, not by the current working directory."""
+    script_path = (script_path or Path(__file__)).resolve()
+    for candidate in (script_path.parent, *script_path.parents):
+        descriptor = candidate / "descriptor.mod"
+        if not descriptor.is_file():
             continue
-
-    if selection == 1:
-        generate_goals(mod_root)
-    elif selection == 2:
-        generate_event_pictures(mod_root)
-    elif selection == 3:
-        generate_ideas(mod_root)
-    elif selection == 4:
-        generate_party_icons(mod_root)
-    elif selection == 5:
-        generate_intelligence_icons(mod_root)
-    elif selection == 6:
-        generate_decisions(mod_root)
-    elif selection == 7:
-        generate_focus_titlebars(mod_root)
-    elif selection == 8:
-        generate_scripted_gui(mod_root)
-    elif selection == 9:
-        generate_decisions_desc(mod_root)
-    elif selection == 10:
-        generate_modifier_icons(mod_root)
-
-
-# --- Filesystem scanning ----------------------------------------------------
-
-
-def scan_images(scan_dir):
-    """Recursively find image files under scan_dir, sorted case-insensitively by POSIX path."""
-    files = [
-        p
-        for p in scan_dir.rglob("*")
-        if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
-    ]
-    files.sort(key=lambda p: p.as_posix().lower())
-    return files
-
-
-def rel_texture_path(file_path, mod_root):
-    return file_path.relative_to(mod_root).as_posix()
-
-
-def interface_path(mod_root, filename):
-    return mod_root / "interface" / filename
-
-
-def check_duplicate(name, seen_names, texture_path):
-    """Check if a sprite name has already been seen this run. Returns True if duplicate."""
-    if name in seen_names:
-        print(
-            f"{bcolors.WARNING}WARNING: Duplicate icon name '{name}' "
-            f"from file '{texture_path}'. Skipping.{bcolors.RESET}"
-        )
-        return True
-    seen_names.add(name)
-    return False
-
-
-def _describe_scan(files):
-    png = sum(1 for f in files if f.suffix.lower() == ".png")
-    tga = sum(1 for f in files if f.suffix.lower() == ".tga")
-    print(
-        f"{bcolors.OK}There are {bcolors.RESET}{len(files)}"
-        f"{bcolors.OK} .dds, .png or .tga files available in this directory{bcolors.RESET}\n"
+        try:
+            descriptor_text = descriptor.read_text(encoding="utf-8-sig")
+        except OSError:
+            continue
+        if re.search(
+            rf'(?mi)^\s*name\s*=\s*"{re.escape(WOC_MOD_NAME)}"\s*$',
+            descriptor_text,
+        ):
+            required = (candidate / "gfx", candidate / "interface")
+            if all(path.is_dir() for path in required):
+                return candidate
+            raise FileNotFoundError(
+                f"{descriptor} identifies WOC, but gfx/ or interface/ is missing."
+            )
+    raise FileNotFoundError(
+        "Could not locate the WOC mod root. Expected descriptor.mod with "
+        f'name="{WOC_MOD_NAME}" and gfx/ plus interface/ directories.'
     )
-    print(f"There are {png} that are PNG.\nThere are {tga} that are TGA.\n")
 
 
-# --- Generic spriteType block parsing and merging ---------------------------
+def scan_images(scan_dir: Path) -> list[Path]:
+    """Recursively find supported images in deterministic path order."""
+    files = [
+        path
+        for path in scan_dir.rglob("*")
+        if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS
+    ]
+    return sorted(files, key=lambda path: path.as_posix().casefold())
 
 
-def _match_brace(text, open_idx):
+def normalize_texture_path(path: str) -> str:
+    """Normalize HOI4 texture paths for case-insensitive comparison."""
+    return re.sub(r"/+", "/", path.replace("\\", "/")).casefold()
+
+
+def read_text_preserving_newlines(path: Path) -> str:
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return handle.read()
+
+
+def newline_of(text: str) -> str:
+    return "\r\n" if "\r\n" in text else "\n"
+
+
+def write_text_preserving_newlines(path: Path, text: str, newline: str) -> None:
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if newline == "\r\n":
+        normalized = normalized.replace("\n", "\r\n")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        handle.write(normalized)
+
+
+def match_brace(text: str, open_idx: int) -> int:
+    """Find a closing brace while ignoring quoted strings and # comments."""
     depth = 0
-    i = open_idx
-    while i < len(text):
-        if text[i] == "{":
+    in_string = False
+    in_comment = False
+    escaped = False
+
+    for index in range(open_idx, len(text)):
+        char = text[index]
+        if in_comment:
+            if char == "\n":
+                in_comment = False
+            continue
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == "#":
+            in_comment = True
+        elif char == '"':
+            in_string = True
+        elif char == "{":
             depth += 1
-        elif text[i] == "}":
+        elif char == "}":
             depth -= 1
             if depth == 0:
-                return i
-        i += 1
+                return index
     raise ValueError(f"Unmatched opening brace at offset {open_idx}")
 
 
-def _parse_named_blocks(text):
-    """Yield (name, texturefile, start, end) for every spriteType block in text."""
-    for m in _SPRITETYPE_RE.finditer(text):
-        open_idx = m.end() - 1
+def mask_comments(text: str) -> str:
+    """Replace # comments with spaces while preserving offsets and newlines."""
+    chars = list(text)
+    in_string = False
+    escaped = False
+    in_comment = False
+
+    for index, char in enumerate(text):
+        if in_comment:
+            if char == "\n":
+                in_comment = False
+            else:
+                chars[index] = " "
+            continue
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "#":
+            chars[index] = " "
+            in_comment = True
+    return "".join(chars)
+
+
+def parse_sprite_blocks(text: str):
+    """Yield (sprite_name, texture_path) for ordinary spriteType blocks."""
+    searchable = mask_comments(text)
+    for match in SPRITETYPE_RE.finditer(searchable):
+        start = match.start()
+        open_idx = match.end() - 1
         try:
-            end = _match_brace(text, open_idx) + 1
+            end = match_brace(text, open_idx) + 1
         except ValueError:
             continue
-        nm = _NAME_RE.search(text, m.start(), end)
-        tx = _TEXTUREFILE_RE.search(text, m.start(), end)
-        yield nm.group(1) if nm else None, tx.group(1) if tx else None, m.start(), end
+        block = mask_comments(text[start:end])
+        name_match = NAME_RE.search(block)
+        texture_match = TEXTUREFILE_RE.search(block)
+        if name_match:
+            yield (
+                name_match.group(1),
+                texture_match.group(1) if texture_match else None,
+            )
 
 
-def _format_names(names, cap=30):
-    names = sorted(names)
-    if len(names) <= cap:
-        return ", ".join(names)
-    return f"{', '.join(names[:cap])}, +{len(names) - cap} more"
+def strip_generated_region(text: str, begin: str, end: str) -> str:
+    """Remove only a block bracketed by this generator's exact markers."""
+    start = text.find(begin)
+    if start == -1:
+        return text
+    start = text.rfind("\n", 0, start) + 1
+    end_at = text.find(end, start)
+    if end_at == -1:
+        raise ValueError(f"Found '{begin}' without matching '{end}'.")
+    end_at += len(end)
+    if end_at < len(text) and text[end_at] == "\n":
+        end_at += 1
+    return text[:start] + text[end_at:]
 
 
-def _print_merge_report(
-    filename, new, changed, orphaned, deduped, written, conflicts=()
-):
-    print(
-        f"{bcolors.OK}{filename}: {len(new)} new, {len(changed)} updated, "
-        f"{len(deduped)} de-duplicated, {len(orphaned)} orphaned.{bcolors.RESET}"
-    )
-    if new:
-        print(f"{bcolors.OK}  New: {_format_names(new)}{bcolors.RESET}")
-    if changed:
-        print(f"{bcolors.WARNING}  Updated: {_format_names(changed)}{bcolors.RESET}")
-    if deduped:
-        print(
-            f"{bcolors.WARNING}  De-duplicated (removed extra name blocks): "
-            f"{_format_names(deduped)}{bcolors.RESET}"
-        )
-    if conflicts:
-        print(
-            f"{bcolors.FAIL}  De-duplicated with TEXTURE MISMATCH (kept first block, "
-            f"verify the survivor is the intended icon):{bcolors.RESET}"
-        )
-        for name, kept, dropped in conflicts:
+def replace_generated_region(
+    text: str, begin: str, end: str, body: str
+) -> str:
+    """Replace/append one owned block without changing content outside it."""
+    block = f"{begin}\n{body.rstrip()}\n{end}\n" if body.strip() else ""
+    if begin in text:
+        start = text.rfind("\n", 0, text.find(begin)) + 1
+        end_at = text.find(end, start)
+        if end_at == -1:
+            raise ValueError(f"Found '{begin}' without matching '{end}'.")
+        end_at += len(end)
+        if end_at < len(text) and text[end_at] == "\n":
+            end_at += 1
+        return text[:start] + block + text[end_at:]
+
+    if not block:
+        return text
+    closing = text.rfind("}")
+    if closing == -1:
+        raise ValueError("Cannot append sprites: target has no closing brace.")
+    prefix = text[:closing].rstrip("\n")
+    suffix = text[closing:]
+    return f"{prefix}\n\n{block}{suffix}"
+
+
+def collect_existing_definitions(
+    interface_dir: Path,
+    target_file: Path,
+    target_without_generated: str,
+) -> tuple[set[str], set[str]]:
+    """Index all interface .gfx definitions, excluding the target's owned block."""
+    names: set[str] = set()
+    texture_paths: set[str] = set()
+
+    for gfx_path in sorted(interface_dir.rglob("*.gfx")):
+        try:
+            content = (
+                target_without_generated
+                if gfx_path.resolve() == target_file.resolve()
+                else read_text_preserving_newlines(gfx_path)
+            )
+        except (OSError, UnicodeError) as error:
             print(
-                f"{bcolors.FAIL}    {name}: kept {kept} — dropped {dropped}{bcolors.RESET}"
+                f"{bcolors.WARNING}Warning: cannot read {gfx_path}: "
+                f"{error}{bcolors.RESET}"
             )
-    if orphaned:
-        print(
-            f"{bcolors.INFO}  Orphaned (was referenced in {filename}, missing on disk, block removed): "
-            f"{_format_names(orphaned)}{bcolors.RESET}"
-        )
-    if not written:
-        print(
-            f"{bcolors.OK}  {filename} already up to date; no write performed.{bcolors.RESET}"
-        )
-
-
-def merge_gfx_entries(path, entries, render, header="", protected=frozenset()):
-    """Merge freshly scanned name -> texture_path entries into an existing spriteTypes .gfx file.
-
-    Entries already present with an unchanged texturefile are left byte-identical in
-    place. Entries whose texturefile changed are replaced in place. Names not yet
-    present are appended, sorted, before the final closing brace. Names present on
-    disk but no longer produced by the scan are deleted from the file (unless they
-    are in `protected`), and reported as orphaned so the removal is visible.
-    A name defined by more than one spriteType block is consolidated to its first
-    block (the extra blocks are removed); the survivor is still reconciled to the
-    scanned texturefile, so the kept block ends up pointing at the current source.
-    Duplicates whose dropped block pointed at a *different* texturefile than the
-    survivor are collected separately so the report can flag the silent swap.
-    Returns (new_names, changed_names, orphaned_names, deduped_names, written,
-    deduped_conflicts) where deduped_conflicts is a list of
-    (name, kept_texfile, dropped_texfile).
-    """
-    if path.exists():
-        original = _read_lf(path)
-        newline = _newline_of(original)
-        original = original.replace("\r\n", "\n").replace("\r", "\n")
-    else:
-        original = f"{header}}}\n"
-        newline = "\n"
-
-    existing = {}
-    dup_spans = []
-    deduped_names = []
-    deduped_conflicts = []
-    for name, texfile, start, end in _parse_named_blocks(original):
-        if not name:
             continue
-        if name not in existing:
-            existing[name] = (texfile, start, end)
-        else:
-            kept_texfile = existing[name][0]
-            if texfile and kept_texfile and texfile != kept_texfile:
-                deduped_conflicts.append((name, kept_texfile, texfile))
-            line_start = original.rfind("\n", 0, start) + 1
-            # Consume the whole physical line so a trailing inline comment after
-            # the block's closing brace is removed with the block, not orphaned.
-            line_end = original.find("\n", end)
-            span_end = line_end + 1 if line_end != -1 else len(original)
-            dup_spans.append((line_start, span_end))
-            deduped_names.append(name)
-
-    new_names = []
-    changed_names = []
-    splices = [(ls, se, "") for ls, se in dup_spans]
-    for name in sorted(entries, key=lambda n: entries[n].lower()):
-        texture_path = entries[name]
-        if name in existing and name not in protected:
-            old_texfile, start, end = existing[name]
-            if old_texfile != texture_path:
-                block = render(name, texture_path)
-                core = block[1:] if block.startswith("\t") else block
-                splices.append((start, end, core.rstrip("\n")))
-                changed_names.append(name)
-        elif name in existing:
-            # Protected: the existing block points at a non-modifier_icons path
-            # (e.g. a vanilla role icon) and must keep its current texturefile.
-            # The new entry is still added below so the file lives in the .gfx.
-            pass
-        else:
-            new_names.append(name)
-
-    orphaned = sorted(set(existing) - set(entries) - set(protected))
-
-    for name in orphaned:
-        _tex, start, end = existing[name]
-        line_start = original.rfind("\n", 0, start) + 1
-        # Consume the whole physical line, same as dup_spans, so a trailing
-        # inline comment after the block's closing brace goes with it.
-        line_end = original.find("\n", end)
-        span_end = line_end + 1 if line_end != -1 else len(original)
-        splices.append((line_start, span_end, ""))
-
-    if splices:
-        splices.sort(key=lambda s: s[0])
-        pieces = []
-        cursor = 0
-        for start, end, replacement in splices:
-            pieces.append(original[cursor:start])
-            pieces.append(replacement)
-            cursor = end
-        pieces.append(original[cursor:])
-        text = "".join(pieces)
-    else:
-        text = original
-
-    if new_names:
-        insert_at = text.rfind("}")
-        appended = "".join(render(name, entries[name]) for name in new_names)
-        text = text[:insert_at] + appended + text[insert_at:]
-
-    written = text != original
-    if written:
-        _write_with_newline(path, text, newline)
-
-    return (
-        new_names,
-        changed_names,
-        orphaned,
-        sorted(set(deduped_names)),
-        written,
-        deduped_conflicts,
-    )
-
-
-# --- Content generators -------------------------------------------------
-
-
-def generate_goals(mod_root, gfxbool=None):
-    scan_dir = mod_root / "gfx" / "interface" / "goals"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    if gfxbool is None:
-        while True:
-            try:
-                gfxbool_input = input(
-                    'Would you like me to append "GFX_" to the front of the icon?\n1 for yes, 0 for no.\n'
-                ).strip()
-
-                if not gfxbool_input:
-                    print(
-                        f"{bcolors.WARNING}Input cannot be empty. Please enter 1 or 0.{bcolors.RESET}\n"
-                    )
-                    continue
-
-                gfxbool = int(gfxbool_input)
-                if gfxbool not in (0, 1):
-                    print(
-                        f"{bcolors.WARNING}Please enter either 1 or 0.{bcolors.RESET}\n"
-                    )
-                    continue
-                break
-            except ValueError:
-                print(
-                    f"{bcolors.WARNING}Invalid input. Please enter 1 or 0.{bcolors.RESET}\n"
-                )
-                continue
-
-    prefix = "GFX_" if gfxbool == 1 else ""
-
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        name = f"{prefix}{f.stem}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t}\n"
-        )
-
-    header = (
-        "spriteTypes = {\n"
-        "\t#Vanilla DO NOT DELETE\n"
-        '\tspriteType = {\n\t\tname = "GFX_goal_unknown"\n\t\ttexturefile = "gfx/interface/goals/goal_unknown.dds"\n\t\tlegacy_lazy_load = no\n\t}\n'
-    )
-
-    print(f"{bcolors.OK}Generating goals.gfx...{bcolors.RESET}\n")
-    result = merge_gfx_entries(
-        interface_path(mod_root, "goals.gfx"),
-        entries,
-        render,
-        header=header,
-        protected={"GFX_goal_unknown"},
-    )
-    _print_merge_report("goals.gfx", *result)
-
-    seen_shine = set()
-    shine_entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        name = f"{prefix}{f.stem}_shine"
-        if check_duplicate(name, seen_shine, texture_path):
-            continue
-        shine_entries[name] = texture_path
-
-    def render_shine(name, texture_path):
-        return (
-            f'\tspriteType = {{ \n\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            '\t\teffectfile = "gfx/FX/buttonstate.lua"\n'
-            "\t\tanimation = {\n"
-            f'\t\t\tanimationmaskfile = "{texture_path}"\n'
-            '\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.dds"\n'
-            "\t\t\tanimationrotation = -90.0\n"
-            "\t\t\tanimationlooping = no\n"
-            "\t\t\tanimationtime = 0.75\n"
-            "\t\t\tanimationdelay = 0\n"
-            '\t\t\tanimationblendmode = "add"\n'
-            '\t\t\tanimationtype = "scrolling"\n'
-            "\t\t\tanimationrotationoffset = { x = 0.0 y = 0.0 }\n"
-            "\t\t\tanimationtexturescale = { x = 1.0 y = 1.0 }\n"
-            "\t\t}\n"
-            "\t\tanimation = {\n"
-            f'\t\t\tanimationmaskfile = "{texture_path}"\n'
-            '\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.tga"\n'
-            "\t\t\tanimationrotation = 90.0\n"
-            "\t\t\tanimationlooping = no\n"
-            "\t\t\tanimationtime = 0.75\n"
-            "\t\t\tanimationdelay = 0\n"
-            '\t\t\tanimationblendmode = "add"\n'
-            '\t\t\tanimationtype = "scrolling"\n'
-            "\t\t\tanimationrotationoffset = { x = 0.0 y = 0.0 }\n"
-            "\t\t\tanimationtexturescale = { x = 1.0 y = 1.0 }\n"
-            "\t\t}\n"
-            "\t\tlegacy_lazy_load = no\n"
-            "\t}\n"
-        )
-
-    shine_header = (
-        "spriteTypes = {\n"
-        "\t#Vanilla DO NOT DELETE \n"
-        '\tspriteType = {\n\t\tname = "GFX__shine"\n\t\ttexturefile = "gfx/interface/goals/goal_unknown.dds"\n'
-        '\t\teffectFile = "gfx/FX/buttonstate.lua"\n\t\tanimation = {\n'
-        '\t\t\tanimationmaskfile = "gfx/interface/goals/goal_unknown.dds"\n'
-        '\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.dds"\n'
-        "\t\t\tanimationrotation = -90.0\n\t\t\tanimationlooping = no\n"
-        "\t\t\tanimationtime = 0.75\n\t\t\tanimationdelay = 0\n"
-        '\t\t\tanimationblendmode = "add"\n\t\t\tanimationtype = "scrolling"\n'
-        "\t\t\tanimationrotationoffset = { x = 0.0 y = 0.0 }\n"
-        "\t\t\tanimationtexturescale = { x = 1.0 y = 1.0 }\n\t\t}\n\n\t\tanimation = {\n"
-        '\t\t\tanimationmaskfile = "gfx/interface/goals/goal_unknown.dds"\n'
-        '\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.dds"\n'
-        "\t\t\tanimationrotation = 90.0\n\t\t\tanimationlooping = no\n"
-        "\t\t\tanimationtime = 0.75\n\t\t\tanimationdelay = 0\n"
-        '\t\t\tanimationblendmode = "add"\n\t\t\tanimationtype = "scrolling"\n'
-        "\t\t\tanimationrotationoffset = { x = 0.0 y = 0.0 }\n"
-        "\t\t\tanimationtexturescale = { x = 1.0 y = 1.0 }\n\t\t}\n\t\tlegacy_lazy_load = no\n\t}\n"
-    )
-
-    print(f"{bcolors.OK}Generating goals_shine.gfx...{bcolors.RESET}\n")
-    result_shine = merge_gfx_entries(
-        interface_path(mod_root, "goals_shine.gfx"),
-        shine_entries,
-        render_shine,
-        header=shine_header,
-        protected={"GFX__shine"},
-    )
-    _print_merge_report("goals_shine.gfx", *result_shine)
-
-    print(
-        f"\ngoals.gfx and goals_shine.gfx have been processed for {len(files)} icons."
-    )
-
-
-def generate_event_pictures(mod_root):
-    scan_dir = mod_root / "gfx" / "event_pictures"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_eventpictures_alt.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        stem = f.stem
-        name = stem if "GFX_" in stem else f"GFX_{stem}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t}\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_eventpictures_alt.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n",
-    )
-    _print_merge_report("MD_eventpictures_alt.gfx", *result)
-    print(f"\nMD_eventpictures_alt.gfx has been processed for {len(files)} event pictures.")
-
-
-def generate_ideas(mod_root):
-    scan_dir = mod_root / "gfx" / "interface" / "ideas"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_ideas_alt.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        if "traits_strip" in f.stem:
-            print("Utility Idea GFX... skipping")
-            continue
-        texture_path = rel_texture_path(f, mod_root)
-        util = f.stem
-        if "idea_" in util:
-            util = util.replace("idea_", "")
-        name = f"GFX_idea_{util}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType ={\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t}\n"
-        )
-
-    header = (
-        "spriteTypes = {\n"
-        '\n\t## DO NOT REMOVE\n\tspriteType={\n\t\tname = "GFX_idea_traits_strip"\n'
-        '\t\ttexturefile = "gfx/interface/ideas/idea_traits_strip.dds"\n\t\tnoOfFrames = 18\n\t}\n'
-    )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_ideas_alt.gfx"),
-        entries,
-        render,
-        header=header,
-        protected={"GFX_idea_traits_strip"},
-    )
-    _print_merge_report("MD_ideas_alt.gfx", *result)
-    print(f"\nMD_ideas_alt.gfx has been processed for {len(files)} idea pictures.")
-
-
-def generate_party_icons(mod_root):
-    scan_dir = mod_root / "gfx" / "texticons" / "parties_icons"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_parties_icons_alt.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        name = f"GFX_{f.stem}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t\tlegacy_lazy_load = no\n"
-            "\t}\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_parties_icons_alt.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n",
-    )
-    _print_merge_report("MD_parties_icons_alt.gfx", *result)
-    print(f"\nMD_parties_icons_alt.gfx has been processed for {len(files)} party icons.")
-
-
-def generate_intelligence_icons(mod_root):
-    scan_dir = mod_root / "gfx" / "interface" / "operatives" / "agencies"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_intelligence_icons_alt.gfx...{bcolors.RESET}")
-    agency_prefix = "agency_logo_"
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        stem = f.stem
-        tag = stem[len(agency_prefix) :] if stem.startswith(agency_prefix) else stem
-        name = f"GFX_intelligence_agency_logo_{tag}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t\tnoOfFrames = 2\n"
-            "\t}\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_intelligence_icons_alt.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n",
-    )
-    _print_merge_report("MD_intelligence_icons_alt.gfx", *result)
-    print(
-        f"\nMD_intelligence_icons_alt.gfx has been processed for {len(files)} intelligence agencies."
-    )
-
-
-DECISION_SELF_PREFIXED = (
-    "decision_category_",
-    "decision_",
-    "decisions_category_",
-    "decisions_",
-)
-
-
-def generate_decisions(mod_root):
-    scan_dir = mod_root / "gfx" / "interface" / "decisions"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_decisions_alt.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        # decision_text/ art is text-icon material handled by MD_decisions_desc.gfx
-        # (option 9); scanning it here would emit dead GFX_decision_* duplicates.
-        if "decision_text" in f.relative_to(scan_dir).parts:
-            continue
-        texture_path = rel_texture_path(f, mod_root)
-        stem = f.stem
-        if any(prefix in stem for prefix in DECISION_SELF_PREFIXED):
-            name = f"GFX_{stem}"
-        else:
-            name = f"GFX_decision_{stem}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t}\n\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_decisions_alt.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n\n\t### categories\n\n\n",
-    )
-    _print_merge_report("MD_decisions_alt.gfx", *result)
-    print(f"\nMD_decisions_alt.gfx has been processed for {len(files)} decision pictures.")
-
-
-# Text icons hand-placed directly in a country folder (not under decision_text/);
-# left untouched by the scan so the merge does not report them as orphans.
-DECISIONS_DESC_LOOSE = frozenset(
-    {"GFX_AFG_menu1", "GFX_MAIN_arab_kabyle", "GFX_ISR_desctext_blockade"}
-)
-
-
-def generate_decisions_desc(mod_root):
-    scan_dir = mod_root / "gfx" / "interface" / "decisions"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = [
-        f
-        for f in scan_images(scan_dir)
-        if "decision_text" in f.relative_to(scan_dir).parts
-    ]
-    _describe_scan(files)
-
-    print(f"{bcolors.OK}Generating MD_decisions_desc.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        # Bare GFX_<stem>: these are text icons drawn via £<stem> in loc, which
-        # strips only the GFX_ prefix. Never add a decision_ prefix here.
-        name = f"GFX_{f.stem}"
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t\tlegacy_lazy_load = no\n"
-            "\t}\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "MD_decisions_desc.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n",
-        protected=DECISIONS_DESC_LOOSE,
-    )
-    _print_merge_report("MD_decisions_desc.gfx", *result)
-    print(f"\nMD_decisions_desc.gfx has been processed for {len(files)} text icons.")
-
-
-# Modifier-texticon files that exist in the .gfx but point at non-modifier_icons
-# paths. These must be protected from the orphan sweep: the role-icon entries
-# (anti_tank, artillery, etc.) are vanilla faction/role references, and a
-# future modifier_icons file with a matching stem (e.g. rocket_texticon.dds)
-# must not be allowed to silently overwrite them.
-MODIFIER_ICONS_EXTERNAL = frozenset(
-    {
-        "GFX_no_order_texticon",
-        "GFX_pops",
-        "GFX_anti_tank_texticon",
-        "GFX_artillery_texticon",
-        "GFX_anti_air_texticon",
-        "GFX_rocket_texticon",
-        "GFX_motorized_texticon",
-        "GFX_amphibious_texticon",
-        "GFX_light_tank_chassis_texticon",
-        "GFX_medium_tank_chassis_texticon",
-        "GFX_heavy_tank_chassis_texticon",
-        "GFX_super_heavy_tank_chassis_texticon",
-        "GFX_modern_tank_chassis_texticon",
-        "GFX_amphibious_tank_chassis_texticon",
-        "GFX_flame_texticon",
-        "GFX_select_headquarters_texticon",
-    }
-)
-
-
-def generate_modifier_icons(mod_root):
-    scan_dir = mod_root / "gfx" / "texticons" / "modifier_icons"
-    print(scan_dir)
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-    files = scan_images(scan_dir)
-    _describe_scan(files)
-
-    out_path = interface_path(mod_root, "modifiericons_texticons.gfx")
-    # Map texturefile -> existing GFX name in the .gfx, so files that are
-    # already wired keep their existing GFX name (preserving any non-standard
-    # suffixes used by older hand-rolled entries).
-    existing_names_by_path = {}
-    if out_path.exists():
-        original = _read_lf(out_path)
-        original = original.replace("\r\n", "\n").replace("\r", "\n")
-        for nm, tx, _s, _e in _parse_named_blocks(original):
-            if nm and tx:
-                existing_names_by_path.setdefault(tx, nm)
-
-    print(f"{bcolors.OK}Generating modifiericons_texticons.gfx...{bcolors.RESET}")
-    seen = set()
-    entries = {}
-    for f in files:
-        texture_path = rel_texture_path(f, mod_root)
-        # Default: GFX_<full_stem>, matching the workshop "Modifier Icons"
-        # submod convention. If a GFX block already exists for this texture
-        # (including hand-rolled entries with a redundant `_texticon` suffix
-        # in the GFX name), reuse its name so existing .gui / localisation
-        # references keep resolving.
-        name = existing_names_by_path.get(texture_path, f"GFX_{f.stem}")
-        if check_duplicate(name, seen, texture_path):
-            continue
-        entries[name] = texture_path
-
-    def render(name, texture_path):
-        return (
-            "\tspriteType = {\n"
-            f'\t\tname = "{name}"\n'
-            f'\t\ttexturefile = "{texture_path}"\n'
-            "\t\tlegacy_lazy_load = no\n"
-            "\t}\n"
-        )
-
-    result = merge_gfx_entries(
-        interface_path(mod_root, "modifiericons_texticons.gfx"),
-        entries,
-        render,
-        header="spriteTypes = {\n",
-        protected=MODIFIER_ICONS_EXTERNAL,
-    )
-    _print_merge_report("modifiericons_texticons.gfx", *result)
-    print(
-        f"\nmodifiericons_texticons.gfx has been processed for {len(files)} text icons."
-    )
-
-
-# --- Scripted-GUI sprite generation ---------------------------------------
-
-SG_MANUAL_BEGIN = (
-    "# === BEGIN MANUAL (hand-maintained: progressbars, effects, non-stem sprites) ==="
-)
-SG_MANUAL_END = "# === END MANUAL ==="
-SG_GEN_BEGIN = (
-    "# === BEGIN GENERATED (managed by gfx_entry_generator.py, do not edit) ==="
-)
-SG_GEN_END = "# === END GENERATED ==="
-
-
-def _extract_manual_body(text):
-    """Return the verbatim body between the MANUAL markers, or '' if absent."""
-    s = text.find(SG_MANUAL_BEGIN)
-    if s == -1:
-        return ""
-    s = text.find("\n", s)
-    e = text.find(SG_MANUAL_END, s if s != -1 else 0)
-    if s == -1 or e == -1:
-        return ""
-    line_start = text.rfind("\n", 0, e) + 1
-    return text[s + 1 : line_start].strip("\n")
-
-
-def _build_scripted_gui_text(per_tag, manual_body):
-    parts = ["spriteTypes = {\n\n", f"\t{SG_MANUAL_BEGIN}\n"]
-    if manual_body.strip():
-        parts.append(f"{manual_body}\n")
-    parts.append(f"\t{SG_MANUAL_END}\n\n\t{SG_GEN_BEGIN}\n")
-    for tag in sorted(per_tag):
-        parts.append(f"\n\t# {tag}\n")
-        for name, tex in per_tag[tag]:
-            parts.append(
-                f'\tspriteType = {{\n\t\tname = "{name}"\n\t\ttexturefile = "{tex}"\n\t}}\n'
-            )
-    parts.append(f"\n\t{SG_GEN_END}\n}}\n")
-    return "".join(parts)
-
-
-def generate_scripted_gui(mod_root):
-    """Generate interface/MD_scripted_gui.gfx from gfx/interface/scripted_gui/countries/<TAG>/.
-
-    Each TAG folder's images become GFX_<stem> sprites under a `# TAG` section in the
-    GENERATED region. A hand-maintained MANUAL region (progressbars, effect sprites,
-    anything a bare texturefile scan can't express) is preserved verbatim across runs.
-    """
-    scan_dir = mod_root / "gfx" / "interface" / "scripted_gui" / "countries"
-    if not scan_dir.is_dir():
-        print(f"{bcolors.FAIL}Directory does not exist: {scan_dir}{bcolors.RESET}")
-        return
-
-    seen = set()
-    per_tag = {}
-    total = 0
-    for tag_dir in sorted(
-        (p for p in scan_dir.iterdir() if p.is_dir()), key=lambda p: p.name
-    ):
-        rows = []
-        for f in scan_images(tag_dir):
-            # `_`-prefixed folders (e.g. _manual/) hold textures wired by hand in the
-            # MANUAL region (progressbars, effect sprites); the scan skips them.
-            if any(part.startswith("_") for part in f.relative_to(tag_dir).parts):
-                continue
-            name = f"GFX_{f.stem}"
-            texture_path = rel_texture_path(f, mod_root)
-            if check_duplicate(name, seen, texture_path):
-                continue
-            rows.append((name, texture_path))
-            total += 1
-        if rows:
-            rows.sort(key=lambda r: r[0].lower())
-            per_tag[tag_dir.name] = rows
-
-    out = interface_path(mod_root, "MD_scripted_gui.gfx")
-    original = _read_lf(out) if out.exists() else ""
-    newline = _newline_of(original) if original else "\n"
-    original = original.replace("\r\n", "\n").replace("\r", "\n")
-    text = _build_scripted_gui_text(per_tag, _extract_manual_body(original))
-
-    if text != original:
-        _write_with_newline(out, text, newline)
-        print(
-            f"{bcolors.OK}MD_scripted_gui.gfx: {total} sprites across "
-            f"{len(per_tag)} tags ({', '.join(sorted(per_tag))}).{bcolors.RESET}"
-        )
-    else:
-        print(
-            f"{bcolors.OK}MD_scripted_gui.gfx already up to date; no write performed.{bcolors.RESET}"
-        )
-
-
-# --- Focus title-bar generation -------------------------------------------
-
-
-def _titlebar_tex(state, suffix):
-    return f"{TITLEBAR_REL}/focus_{state}_joint_{suffix}_bg.dds"
-
-
-def _basic_sprite(state, suffix):
-    name = f"GFX_focus_{state}_joint_{suffix}"
+        searchable = mask_comments(content)
+        for name_match in GFX_NAME_RE.finditer(searchable):
+            names.add(name_match.group(1).casefold())
+        # Include sprite, progressbar, frame-animation and cornered-tile textures.
+        # A local asset already wired by a specialised block must not be emitted
+        # again as a plain spriteType.
+        for texture_match in TEXTUREFILE_RE.finditer(searchable):
+            texture_paths.add(normalize_texture_path(texture_match.group(1)))
+    return names, texture_paths
+
+
+def render_sprite(name: str, texture_path: str) -> str:
     return (
         "\tspriteType = {\n"
         f'\t\tname = "{name}"\n'
-        f'\t\ttextureFile = "{_titlebar_tex(state, suffix)}"\n'
+        f'\t\ttexturefile = "{texture_path}"\n'
         "\t}\n"
     )
 
 
-def _current_sprite(suffix):
-    # current reuses the can_start background and overlays the ongoing animation.
+def category_markers(key: str) -> tuple[str, str]:
+    return (
+        f"# === BEGIN GENERATED WOC GFX ENTRIES: {key} ===",
+        f"# === END GENERATED WOC GFX ENTRIES: {key} ===",
+    )
+
+
+def generate_category(
+    mod_root: Path, generator: Generator, dry_run: bool = False
+) -> None:
+    scan_dir = mod_root / generator.source
+    target_file = mod_root / generator.target
+    if not scan_dir.is_dir():
+        print(
+            f"{bcolors.WARNING}Skip {generator.title}: "
+            f"directory not found ({scan_dir}).{bcolors.RESET}"
+        )
+        return
+    if not target_file.is_file():
+        print(
+            f"{bcolors.FAIL}Cannot generate {generator.title}: "
+            f"target file not found ({target_file}).{bcolors.RESET}"
+        )
+        return
+
+    original = read_text_preserving_newlines(target_file)
+    newline = newline_of(original)
+    normalized = original.replace("\r\n", "\n").replace("\r", "\n")
+    begin, end = category_markers(generator.key)
+    outside_generated = strip_generated_region(normalized, begin, end)
+    existing_names, existing_paths = collect_existing_definitions(
+        mod_root / "interface", target_file, outside_generated
+    )
+
+    entries: dict[str, str] = {}
+    duplicate_names: list[str] = []
+    skipped_special: list[str] = []
+    already_defined = 0
+
+    for image_path in scan_images(scan_dir):
+        if image_path.stem.casefold() in generator.skipped_stems:
+            skipped_special.append(image_path.name)
+            continue
+
+        texture_path = image_path.relative_to(mod_root).as_posix()
+        sprite_name = (
+            image_path.stem
+            if image_path.stem.startswith("GFX_")
+            else f"GFX_{image_path.stem}"
+        )
+        folded_name = sprite_name.casefold()
+        folded_path = normalize_texture_path(texture_path)
+
+        if folded_path in existing_paths or folded_name in existing_names:
+            already_defined += 1
+            continue
+        if folded_name in entries:
+            duplicate_names.append(image_path.as_posix())
+            continue
+
+        entries[folded_name] = (sprite_name, texture_path)
+
+    body = "".join(
+        render_sprite(name, texture)
+        for name, texture in sorted(
+            entries.values(), key=lambda item: item[0].casefold()
+        )
+    )
+    updated = replace_generated_region(normalized, begin, end, body)
+    changed = updated != normalized
+
+    print(
+        f"{generator.title}: {len(entries)} new, "
+        f"{already_defined} already defined, "
+        f"{len(skipped_special)} special asset(s) left for manual handling."
+    )
+    if duplicate_names:
+        print(
+            f"{bcolors.WARNING}Duplicate sprite names skipped: "
+            f"{len(duplicate_names)}.{bcolors.RESET}"
+        )
+    if skipped_special:
+        print(
+            f"{bcolors.INFO}Special assets skipped: "
+            f"{', '.join(skipped_special)}{bcolors.RESET}"
+        )
+    if dry_run:
+        print(f"{bcolors.INFO}Dry run: {target_file} was not changed.{bcolors.RESET}")
+    elif changed:
+        write_text_preserving_newlines(target_file, updated, newline)
+        print(f"{bcolors.OK}Updated {generator.target}.{bcolors.RESET}")
+    else:
+        print(f"{bcolors.OK}{generator.target} is already up to date.{bcolors.RESET}")
+
+
+def titlebar_texture(state: str, suffix: str) -> str:
+    return f"{TITLEBAR_REL}/focus_{state}_joint_{suffix}_bg.dds"
+
+
+def basic_titlebar_sprite(state: str, suffix: str) -> str:
+    return (
+        "\tspriteType = {\n"
+        f'\t\tname = "GFX_focus_{state}_joint_{suffix}"\n'
+        f'\t\ttexturefile = "{titlebar_texture(state, suffix)}"\n'
+        "\t}\n"
+    )
+
+
+def current_titlebar_sprite(suffix: str) -> str:
     return (
         "\tSpriteType = {\n"
         f'\t\tname = "GFX_focus_current_joint_{suffix}"\n'
-        f'\t\ttexturefile = "{_titlebar_tex("can_start", suffix)}"\n'
+        f'\t\ttexturefile = "{titlebar_texture("can_start", suffix)}"\n'
         '\t\teffectFile = "gfx/FX/buttonstate_onlydisable.lua"\n'
         "\t\tanimation = {\n"
         f'\t\t\tanimationmaskfile = "{TITLEBAR_REL}/focus_ongoing_mask2.dds"\n'
@@ -983,11 +484,11 @@ def _current_sprite(suffix):
     )
 
 
-def _completed_sprite(suffix):
+def completed_titlebar_sprite(suffix: str) -> str:
     return (
         "\tSpriteType = {\n"
         f'\t\tname = "GFX_focus_completed_joint_{suffix}"\n'
-        f'\t\ttexturefile = "{_titlebar_tex("completed", suffix)}"\n'
+        f'\t\ttexturefile = "{titlebar_texture("completed", suffix)}"\n'
         '\t\teffectFile = "gfx/FX/buttonstate_onlydisable.lua"\n'
         "\t\tanimation = {\n"
         f'\t\t\tanimationmaskfile = "{TITLEBAR_REL}/focus_completed_mask.dds"\n'
@@ -1006,25 +507,24 @@ def _completed_sprite(suffix):
     )
 
 
-def _set_block(suffix, present):
+def render_titlebar_set(suffix: str, states: set[str]) -> str:
     parts = [f"\t### {suffix} ###\n"]
-    if "unavailable" in present:
-        parts.append(_basic_sprite("unavailable", suffix))
-    if "can_start" in present:
-        parts.append(_basic_sprite("can_start", suffix))
+    if "unavailable" in states:
+        parts.append(basic_titlebar_sprite("unavailable", suffix))
+    if "can_start" in states:
+        parts.append(basic_titlebar_sprite("can_start", suffix))
         parts.append("\n")
-        parts.append(_current_sprite(suffix))
-    if "completed" in present:
+        parts.append(current_titlebar_sprite(suffix))
+    if "completed" in states:
         parts.append("\n")
-        parts.append(_completed_sprite(suffix))
+        parts.append(completed_titlebar_sprite(suffix))
     return "".join(parts)
 
 
-def _style_block(suffix):
+def render_titlebar_style(suffix: str) -> str:
     return (
         "style = {\n"
-        f"\tname = JOINT_{suffix}_focus_style\n"
-        "\n"
+        f"\tname = JOINT_{suffix}_focus_style\n\n"
         f"\tunavailable = GFX_focus_unavailable_joint_{suffix}\n"
         f"\tcompleted = GFX_focus_completed_joint_{suffix}\n"
         f"\tavailable = GFX_focus_can_start_joint_{suffix}\n"
@@ -1033,212 +533,196 @@ def _style_block(suffix):
     )
 
 
-def _read_lf(path):
-    with open(path, "r", encoding="utf-8", newline="") as fh:
-        return fh.read()
-
-
-def _newline_of(text):
-    return "\r\n" if "\r\n" in text else "\n"
-
-
-def _write_with_newline(path, text, newline):
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    if newline == "\r\n":
-        text = text.replace("\n", "\r\n")
-    with open(path, "w", encoding="utf-8", newline="") as fh:
-        fh.write(text)
-
-
-def _remove_block_by_name(text, name):
-    needle = f'name = "{name}"'
-    idx = text.find(needle)
-    if idx == -1:
-        return text, False
-    kw = max(text.rfind("spriteType", 0, idx), text.rfind("SpriteType", 0, idx))
-    if kw == -1:
-        return text, False
-    line_start = text.rfind("\n", 0, kw) + 1
-    open_idx = text.index("{", kw)
-    try:
-        end = _match_brace(text, open_idx) + 1
-    except ValueError:
-        return text, False
-    if end < len(text) and text[end] == "\n":
-        end += 1
-    return text[:line_start] + text[end:], True
-
-
-def _remove_tag_headers(text, suffixes):
-    suffix_set = set(suffixes)
-    kept = []
-    for line in text.split("\n"):
-        m = _TAG_HEADER_RE.match(line.strip())
-        if m and m.group(1) in suffix_set:
-            continue
-        kept.append(line)
-    return "\n".join(kept)
-
-
-def _strip_region(text, begin, end):
-    s = text.find(begin)
-    if s == -1:
-        return text
-    line_start = text.rfind("\n", 0, s) + 1
-    e = text.find(end, s)
-    if e == -1:
-        # END marker absent: strip from BEGIN to EOF to prevent double-BEGIN on next run.
-        return text[:line_start]
-    e += len(end)
-    if e < len(text) and text[e] == "\n":
-        e += 1
-    return text[:line_start] + text[e:]
-
-
-def _collapse_blanks(text):
-    return re.sub(r"\n{3,}", "\n\n", text)
-
-
-def generate_focus_titlebars(mod_root):
-    titlebar_dir = mod_root / "gfx" / "interface" / "focusview" / "titlebar"
+def generate_focus_titlebars(mod_root: Path, dry_run: bool = False) -> None:
+    """Add joint titlebars without touching WOC's hand-authored sprite blocks."""
+    source_dir = mod_root / TITLEBAR_REL
     gfx_file = mod_root / "interface" / "nationalfocusview.gfx"
     styles_file = mod_root / "common" / "national_focus" / "00_titlebar_styles.txt"
 
-    if not titlebar_dir.is_dir():
-        print(
-            f"{bcolors.FAIL}Titlebar directory not found: {titlebar_dir}{bcolors.RESET}"
-        )
-        return
-    for required in (gfx_file, styles_file):
-        if not required.is_file():
-            print(f"{bcolors.FAIL}Missing file: {required}{bcolors.RESET}")
+    for required in (source_dir, gfx_file, styles_file):
+        if not required.exists():
+            print(
+                f"{bcolors.WARNING}Skip joint titlebars: "
+                f"required path is missing ({required}).{bcolors.RESET}"
+            )
             return
 
-    # 1. Discover sets from the source .dds files.
-    folder = {}
-    for fn in (p.name for p in titlebar_dir.iterdir()):
-        m = TITLEBAR_FILE_RE.match(fn)
-        if m:
-            folder.setdefault(m.group("suffix"), set()).add(m.group(1))
+    source_sets: dict[str, set[str]] = {}
+    for image_path in scan_images(source_dir):
+        match = TITLEBAR_FILE_RE.match(image_path.name)
+        if match:
+            source_sets.setdefault(match.group("suffix"), set()).add(
+                match.group(1).casefold()
+            )
 
-    # 2. Parse existing joint entries in the .gfx.
-    gfx_text = _read_lf(gfx_file)
-    gfx_nl = _newline_of(gfx_text)
-    gfx_text = gfx_text.replace("\r\n", "\n").replace("\r", "\n")
+    gfx_original = read_text_preserving_newlines(gfx_file)
+    gfx_newline = newline_of(gfx_original)
+    gfx_text = gfx_original.replace("\r\n", "\n").replace("\r", "\n")
+    gfx_outside = strip_generated_region(gfx_text, GFX_BEGIN, GFX_END)
+    existing_sprite_names = {
+        name.casefold() for name, _texture in parse_sprite_blocks(gfx_outside)
+    }
 
-    existing = {}
-    for nm, tx, _start, _end in _parse_named_blocks(_COMMENT_LINE_RE.sub("", gfx_text)):
-        if not nm:
+    eligible = {}
+    manually_owned = []
+    for suffix, states in source_sets.items():
+        if "can_start" not in states:
             continue
-        mm = _JOINT_NAME_RE.match(nm)
-        if mm:
-            existing.setdefault(mm.group(2), {})[mm.group(1)] = tx
-
-    def is_regular(suffix, states):
-        for st in ("unavailable", "can_start", "completed"):
-            if st in states and states[st] != _titlebar_tex(st, suffix):
-                return False
-        if "current" in states and states["current"] != _titlebar_tex(
-            "can_start", suffix
-        ):
-            return False
-        return bool(states)
-
-    regular_existing = {s for s, st in existing.items() if is_regular(s, st)}
-    irregular_existing = sorted(set(existing) - regular_existing)
-    managed = sorted(set(folder) | regular_existing)
-
-    def present_states(suffix):
-        p = set(folder.get(suffix, set()))
-        ex = existing.get(suffix, {})
-        for st in ("unavailable", "can_start", "completed"):
-            if st in ex:
-                p.add(st)
-        if "current" in ex:
-            p.add("can_start")
-        return p
-
-    # 3. Build the managed .gfx block; skip sets without a can_start source.
-    blocks = []
-    skipped = set()
-    incomplete = []
-    for suffix in managed:
-        present = present_states(suffix)
-        if "can_start" not in present:
-            skipped.add(suffix)
+        expected_names = {
+            f"GFX_focus_{state}_joint_{suffix}".casefold()
+            for state in ("unavailable", "can_start", "current", "completed")
+        }
+        if expected_names & existing_sprite_names:
+            manually_owned.append(suffix)
             continue
-        if present != {"unavailable", "can_start", "completed"}:
-            incomplete.append(suffix)
-        blocks.append(_set_block(suffix, present))
-    emitted = [s for s in managed if s not in skipped]
-    body = "\n\n".join(b.rstrip("\n") for b in blocks)
-    managed_gfx = f"{GFX_BEGIN}\n\n{body}\n\n{GFX_END}\n"
+        eligible[suffix] = states
 
-    # 4. Read and parse styles_file before writing anything, so a read failure
-    # does not leave gfx_file already overwritten with no rollback.
-    styles_text = _read_lf(styles_file)
-    styles_nl = _newline_of(styles_text)
-    styles_text = styles_text.replace("\r\n", "\n").replace("\r", "\n")
-    styles_text_stripped = _strip_region(styles_text, STYLE_BEGIN, STYLE_END)
-    styled = set(
+    gfx_body = "\n\n".join(
+        render_titlebar_set(suffix, eligible[suffix]).rstrip("\n")
+        for suffix in sorted(eligible, key=str.casefold)
+    )
+    gfx_updated = replace_generated_region(
+        gfx_text, GFX_BEGIN, GFX_END, gfx_body
+    )
+
+    styles_original = read_text_preserving_newlines(styles_file)
+    styles_newline = newline_of(styles_original)
+    styles_text = styles_original.replace("\r\n", "\n").replace("\r", "\n")
+    styles_outside = strip_generated_region(styles_text, STYLE_BEGIN, STYLE_END)
+    manually_defined = set(
         re.findall(
-            r"available\s*=\s*GFX_focus_can_start_joint_(\S+)", styles_text_stripped
+            r"(?m)^\s*available\s*=\s*GFX_focus_can_start_joint_(\S+)\s*$",
+            styles_outside,
         )
     )
-    need_style = [s for s in emitted if s not in styled]
-    if need_style:
-        style_body = "\n\n".join(_style_block(s).rstrip("\n") for s in need_style)
-        managed_styles = f"{STYLE_BEGIN}\n\n{style_body}\n\n{STYLE_END}\n"
-        styles_text_out = styles_text_stripped.rstrip("\n") + "\n\n" + managed_styles
-    else:
-        styles_text_out = styles_text_stripped
-    styles_text_out = _collapse_blanks(styles_text_out)
+    new_styles = [
+        suffix
+        for suffix in sorted(eligible, key=str.casefold)
+        if suffix not in manually_defined
+    ]
+    style_body = "\n\n".join(
+        render_titlebar_style(suffix).rstrip("\n") for suffix in new_styles
+    )
+    styles_updated = replace_generated_region(
+        styles_text, STYLE_BEGIN, STYLE_END, style_body
+    )
 
-    # 5. All source data is ready — now write both files.
-    gfx_text = _strip_region(gfx_text, GFX_BEGIN, GFX_END)
-    removed = 0
-    for suffix in emitted:
-        for state in ("unavailable", "can_start", "current", "completed"):
-            nm = f"GFX_focus_{state}_joint_{suffix}"
-            while True:
-                gfx_text, ok = _remove_block_by_name(gfx_text, nm)
-                if not ok:
-                    break
-                removed += 1
-    gfx_text = _remove_tag_headers(gfx_text, emitted)
-    gfx_text = _collapse_blanks(gfx_text)
-
-    insert_at = gfx_text.rfind("}")
-    head = gfx_text[:insert_at].rstrip("\n")
-    tail = gfx_text[insert_at:]
-    gfx_text = f"{head}\n\n{managed_gfx}{tail}"
-    _write_with_newline(gfx_file, gfx_text, gfx_nl)
-    _write_with_newline(styles_file, styles_text_out, styles_nl)
-
-    # 6. Report.
+    changed = gfx_updated != gfx_text or styles_updated != styles_text
     print(
-        f"{bcolors.OK}Title bars: {len(emitted)} managed set(s); "
-        f"{removed} spriteType block(s) consolidated; "
-        f"{len(need_style)} new style(s) added.{bcolors.RESET}"
+        f"Joint titlebars: {len(eligible)} generated set(s), "
+        f"{len(new_styles)} generated style(s)."
     )
-    if need_style:
-        print(f"{bcolors.OK}New styles: {', '.join(need_style)}{bcolors.RESET}")
-    if incomplete:
+    missing_can_start = sorted(
+        (
+            suffix
+            for suffix, states in source_sets.items()
+            if "can_start" not in states
+        ),
+        key=str.casefold,
+    )
+    if missing_can_start:
         print(
-            f"{bcolors.WARNING}Incomplete sets (missing a state): "
-            f"{', '.join(incomplete)}{bcolors.RESET}"
+            f"{bcolors.WARNING}Skipped (missing can_start image): "
+            f"{', '.join(missing_can_start)}{bcolors.RESET}"
         )
-    if skipped:
+    if manually_owned:
         print(
-            f"{bcolors.FAIL}Skipped (no can_start source): "
-            f"{', '.join(sorted(skipped))}{bcolors.RESET}"
+            f"{bcolors.INFO}Left untouched (manual sprite definitions already exist): "
+            f"{', '.join(sorted(manually_owned, key=str.casefold))}{bcolors.RESET}"
         )
-    if irregular_existing:
+    if not source_sets:
         print(
-            f"{bcolors.INFO}Left untouched (irregular, hand-authored): "
-            f"{', '.join(irregular_existing)}{bcolors.RESET}"
+            f"{bcolors.INFO}No custom joint titlebar images found; "
+            "the three WOC default titlebars are already defined manually."
+            f"{bcolors.RESET}"
         )
+    if dry_run:
+        print(
+            f"{bcolors.INFO}Dry run: {gfx_file} and {styles_file} were not changed."
+            f"{bcolors.RESET}"
+        )
+    elif changed:
+        write_text_preserving_newlines(gfx_file, gfx_updated, gfx_newline)
+        write_text_preserving_newlines(styles_file, styles_updated, styles_newline)
+        print(
+            f"{bcolors.OK}Updated nationalfocusview.gfx and "
+            f"00_titlebar_styles.txt.{bcolors.RESET}"
+        )
+    else:
+        print(f"{bcolors.OK}Joint titlebar files are already up to date.{bcolors.RESET}")
+
+
+def run_category(mod_root: Path, key: str, dry_run: bool) -> None:
+    if key == "joint_titlebars":
+        generate_focus_titlebars(mod_root, dry_run=dry_run)
+        return
+    for generator in GENERATORS:
+        if generator.key == key:
+            generate_category(mod_root, generator, dry_run=dry_run)
+            return
+    raise ValueError(f"Unknown generator category: {key}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate missing GFX sprite entries for the WOC mod."
+    )
+    parser.add_argument(
+        "category",
+        nargs="?",
+        choices=[generator.key for generator in GENERATORS] + ["joint_titlebars"],
+        help="Generate one category instead of showing the interactive menu.",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Process all supported WOC categories and joint titlebars.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show what would change without writing any files.",
+    )
+    args = parser.parse_args()
+
+    try:
+        mod_root = find_mod_root()
+    except FileNotFoundError as error:
+        print(f"{bcolors.FAIL}{error}{bcolors.RESET}", file=sys.stderr)
+        return 2
+
+    categories = [generator.key for generator in GENERATORS] + ["joint_titlebars"]
+    if args.all:
+        selected = categories
+    elif args.category:
+        selected = [args.category]
+    else:
+        print("WOC GFX Entry Generator")
+        for index, key in enumerate(categories, start=1):
+            title = (
+                next(g.title for g in GENERATORS if g.key == key)
+                if key != "joint_titlebars"
+                else "Joint focus titlebars"
+            )
+            print(f"{index}. {title} ({key})")
+        try:
+            choice = input("Select category (0 to exit): ").strip()
+            if choice in ("", "0"):
+                return 0
+            index = int(choice) - 1
+            if index < 0 or index >= len(categories):
+                print("Invalid category number.")
+                return 2
+            selected = [categories[index]]
+        except (ValueError, EOFError):
+            print("Invalid input.")
+            return 2
+
+    print(f"WOC mod root: {mod_root}")
+    for key in selected:
+        run_category(mod_root, key, dry_run=args.dry_run)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
