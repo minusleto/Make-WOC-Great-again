@@ -12,7 +12,7 @@ from pathlib import Path
 ### THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ###
 ### Works on Linux, macOS, and Windows. Run from anywhere inside the repo:
-### usage: python3 tools/gfx_entry_generator.py
+### usage: python3 tools/gfx_entry_generator_new.py
 ### Follow the prompts. Options 1-6 scan a gfx/ subfolder and merge the results into
 ### the matching interface/*.gfx file: unchanged entries are left byte-identical in
 ### place, and names no longer found on disk are removed (reported as orphaned)
@@ -58,7 +58,7 @@ def main():
     while True:
         try:
             selection_input = input(
-                "Main Menu:\n1. Retrieve and generate goals.gfx\n2. Retrieve and generate event pictures\n3. Retrieve and generate MD_ideas_alt.gfx. This also generates defence company entries.\n4. Retrieve and generate MD_parties_icons_alt.gfx.\n5. Retrieve and generate intelligence agency icons\n6. Retrieve and generate MD_decisions_alt.gfx\n7. Retrieve and generate Focus Title Bars (This also updates the titlebar_styles.txt file)\n8. Retrieve and generate MD_scripted_gui.gfx (scans scripted_gui/countries/<TAG>/)\n9. Retrieve and generate MD_decisions_desc.gfx (text icons from decisions/**/decision_text/)\n10. Retrieve and generate modifiericons_texticons.gfx (text icons from gfx/texticons/modifier_icons/)\nPlease enter the number of the option you'd like: "
+                "Main Menu:\n1. Retrieve and generate WOC_goals.gfx\n2. Retrieve and generate event pictures\n3. Retrieve and generate WOC_ideas.gfx. This also generates defence company entries.\n4. Retrieve and generate WOC_parties_icons.gfx.\n5. Retrieve and generate intelligence agency icons\n6. Retrieve and generate WOC_decisions.gfx\n7. Retrieve and generate Focus Title Bars (This also updates the titlebar_styles.txt file)\n8. Retrieve and generate WOC_scripted_gui.gfx (scans scripted_gui/countries/<TAG>/)\n9. Retrieve and generate WOC_decisions_desc.gfx (text icons from decisions/**/decision_text/)\n10. Retrieve and generate WOC_modifiericons_texticons.gfx (text icons from gfx/texticons/modifier_icons/)\nPlease enter the number of the option you'd like: "
             ).strip()
 
             if not selection_input:
@@ -391,15 +391,15 @@ def generate_goals(mod_root, gfxbool=None):
         '\tspriteType = {\n\t\tname = "GFX_goal_unknown"\n\t\ttexturefile = "gfx/interface/goals/goal_unknown.dds"\n\t\tlegacy_lazy_load = no\n\t}\n'
     )
 
-    print(f"{bcolors.OK}Generating goals.gfx...{bcolors.RESET}\n")
+    print(f"{bcolors.OK}Generating WOC_goals.gfx...{bcolors.RESET}\n")
     result = merge_gfx_entries(
-        interface_path(mod_root, "goals.gfx"),
+        interface_path(mod_root, "WOC_goals.gfx"),
         entries,
         render,
         header=header,
         protected={"GFX_goal_unknown"},
     )
-    _print_merge_report("goals.gfx", *result)
+    _print_merge_report("WOC_goals.gfx", *result)
 
     seen_shine = set()
     shine_entries = {}
@@ -464,18 +464,18 @@ def generate_goals(mod_root, gfxbool=None):
         "\t\t\tanimationtexturescale = { x = 1.0 y = 1.0 }\n\t\t}\n\t\tlegacy_lazy_load = no\n\t}\n"
     )
 
-    print(f"{bcolors.OK}Generating goals_shine.gfx...{bcolors.RESET}\n")
+    print(f"{bcolors.OK}Generating WOC_goals_shine.gfx...{bcolors.RESET}\n")
     result_shine = merge_gfx_entries(
-        interface_path(mod_root, "goals_shine.gfx"),
+        interface_path(mod_root, "WOC_goals_shine.gfx"),
         shine_entries,
         render_shine,
         header=shine_header,
         protected={"GFX__shine"},
     )
-    _print_merge_report("goals_shine.gfx", *result_shine)
+    _print_merge_report("WOC_goals_shine.gfx", *result_shine)
 
     print(
-        f"\ngoals.gfx and goals_shine.gfx have been processed for {len(files)} icons."
+        f"\nWOC_goals.gfx and WOC_goals_shine.gfx have been processed for {len(files)} icons."
     )
 
 
@@ -488,7 +488,7 @@ def generate_event_pictures(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_eventpictures_alt.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_eventpictures.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
@@ -508,13 +508,13 @@ def generate_event_pictures(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_eventpictures_alt.gfx"),
+        interface_path(mod_root, "WOC_eventpictures.gfx"),
         entries,
         render,
         header="spriteTypes = {\n",
     )
-    _print_merge_report("MD_eventpictures_alt.gfx", *result)
-    print(f"\nMD_eventpictures_alt.gfx has been processed for {len(files)} event pictures.")
+    _print_merge_report("WOC_eventpictures.gfx", *result)
+    print(f"\nWOC_eventpictures.gfx has been processed for {len(files)} event pictures.")
 
 
 def generate_ideas(mod_root):
@@ -526,7 +526,7 @@ def generate_ideas(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_ideas_alt.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_ideas.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
@@ -557,14 +557,14 @@ def generate_ideas(mod_root):
     )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_ideas_alt.gfx"),
+        interface_path(mod_root, "WOC_ideas.gfx"),
         entries,
         render,
         header=header,
         protected={"GFX_idea_traits_strip"},
     )
-    _print_merge_report("MD_ideas_alt.gfx", *result)
-    print(f"\nMD_ideas_alt.gfx has been processed for {len(files)} idea pictures.")
+    _print_merge_report("WOC_ideas.gfx", *result)
+    print(f"\nWOC_ideas.gfx has been processed for {len(files)} idea pictures.")
 
 
 def generate_party_icons(mod_root):
@@ -576,7 +576,7 @@ def generate_party_icons(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_parties_icons_alt.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_parties_icons.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
@@ -596,13 +596,13 @@ def generate_party_icons(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_parties_icons_alt.gfx"),
+        interface_path(mod_root, "WOC_parties_icons.gfx"),
         entries,
         render,
         header="spriteTypes = {\n",
     )
-    _print_merge_report("MD_parties_icons_alt.gfx", *result)
-    print(f"\nMD_parties_icons_alt.gfx has been processed for {len(files)} party icons.")
+    _print_merge_report("WOC_parties_icons.gfx", *result)
+    print(f"\nWOC_parties_icons.gfx has been processed for {len(files)} party icons.")
 
 
 def generate_intelligence_icons(mod_root):
@@ -614,7 +614,7 @@ def generate_intelligence_icons(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_intelligence_icons_alt.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_intelligence_icons.gfx...{bcolors.RESET}")
     agency_prefix = "agency_logo_"
     seen = set()
     entries = {}
@@ -637,14 +637,14 @@ def generate_intelligence_icons(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_intelligence_icons_alt.gfx"),
+        interface_path(mod_root, "WOC_intelligence_icons.gfx"),
         entries,
         render,
         header="spriteTypes = {\n",
     )
-    _print_merge_report("MD_intelligence_icons_alt.gfx", *result)
+    _print_merge_report("WOC_intelligence_icons.gfx", *result)
     print(
-        f"\nMD_intelligence_icons_alt.gfx has been processed for {len(files)} intelligence agencies."
+        f"\nWOC_intelligence_icons.gfx has been processed for {len(files)} intelligence agencies."
     )
 
 
@@ -665,11 +665,11 @@ def generate_decisions(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_decisions_alt.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_decisions.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
-        # decision_text/ art is text-icon material handled by MD_decisions_desc.gfx
+        # decision_text/ art is text-icon material handled by WOC_decisions_desc.gfx
         # (option 9); scanning it here would emit dead GFX_decision_* duplicates.
         if "decision_text" in f.relative_to(scan_dir).parts:
             continue
@@ -692,13 +692,13 @@ def generate_decisions(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_decisions_alt.gfx"),
+        interface_path(mod_root, "WOC_decisions.gfx"),
         entries,
         render,
         header="spriteTypes = {\n\n\t### categories\n\n\n",
     )
-    _print_merge_report("MD_decisions_alt.gfx", *result)
-    print(f"\nMD_decisions_alt.gfx has been processed for {len(files)} decision pictures.")
+    _print_merge_report("WOC_decisions.gfx", *result)
+    print(f"\nWOC_decisions.gfx has been processed for {len(files)} decision pictures.")
 
 
 # Text icons hand-placed directly in a country folder (not under decision_text/);
@@ -721,7 +721,7 @@ def generate_decisions_desc(mod_root):
     ]
     _describe_scan(files)
 
-    print(f"{bcolors.OK}Generating MD_decisions_desc.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_decisions_desc.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
@@ -743,14 +743,14 @@ def generate_decisions_desc(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "MD_decisions_desc.gfx"),
+        interface_path(mod_root, "WOC_decisions_desc.gfx"),
         entries,
         render,
         header="spriteTypes = {\n",
         protected=DECISIONS_DESC_LOOSE,
     )
-    _print_merge_report("MD_decisions_desc.gfx", *result)
-    print(f"\nMD_decisions_desc.gfx has been processed for {len(files)} text icons.")
+    _print_merge_report("WOC_decisions_desc.gfx", *result)
+    print(f"\nWOC_decisions_desc.gfx has been processed for {len(files)} text icons.")
 
 
 # Modifier-texticon files that exist in the .gfx but point at non-modifier_icons
@@ -789,7 +789,7 @@ def generate_modifier_icons(mod_root):
     files = scan_images(scan_dir)
     _describe_scan(files)
 
-    out_path = interface_path(mod_root, "modifiericons_texticons.gfx")
+    out_path = interface_path(mod_root, "WOC_modifiericons_texticons.gfx")
     # Map texturefile -> existing GFX name in the .gfx, so files that are
     # already wired keep their existing GFX name (preserving any non-standard
     # suffixes used by older hand-rolled entries).
@@ -801,7 +801,7 @@ def generate_modifier_icons(mod_root):
             if nm and tx:
                 existing_names_by_path.setdefault(tx, nm)
 
-    print(f"{bcolors.OK}Generating modifiericons_texticons.gfx...{bcolors.RESET}")
+    print(f"{bcolors.OK}Generating WOC_modifiericons_texticons.gfx...{bcolors.RESET}")
     seen = set()
     entries = {}
     for f in files:
@@ -826,15 +826,15 @@ def generate_modifier_icons(mod_root):
         )
 
     result = merge_gfx_entries(
-        interface_path(mod_root, "modifiericons_texticons.gfx"),
+        interface_path(mod_root, "WOC_modifiericons_texticons.gfx"),
         entries,
         render,
         header="spriteTypes = {\n",
         protected=MODIFIER_ICONS_EXTERNAL,
     )
-    _print_merge_report("modifiericons_texticons.gfx", *result)
+    _print_merge_report("WOC_modifiericons_texticons.gfx", *result)
     print(
-        f"\nmodifiericons_texticons.gfx has been processed for {len(files)} text icons."
+        f"\nWOC_modifiericons_texticons.gfx has been processed for {len(files)} text icons."
     )
 
 
@@ -879,7 +879,7 @@ def _build_scripted_gui_text(per_tag, manual_body):
 
 
 def generate_scripted_gui(mod_root):
-    """Generate interface/MD_scripted_gui.gfx from gfx/interface/scripted_gui/countries/<TAG>/.
+    """Generate interface/WOC_scripted_gui.gfx from gfx/interface/scripted_gui/countries/<TAG>/.
 
     Each TAG folder's images become GFX_<stem> sprites under a `# TAG` section in the
     GENERATED region. A hand-maintained MANUAL region (progressbars, effect sprites,
@@ -912,7 +912,7 @@ def generate_scripted_gui(mod_root):
             rows.sort(key=lambda r: r[0].lower())
             per_tag[tag_dir.name] = rows
 
-    out = interface_path(mod_root, "MD_scripted_gui.gfx")
+    out = interface_path(mod_root, "WOC_scripted_gui.gfx")
     original = _read_lf(out) if out.exists() else ""
     newline = _newline_of(original) if original else "\n"
     original = original.replace("\r\n", "\n").replace("\r", "\n")
@@ -921,12 +921,12 @@ def generate_scripted_gui(mod_root):
     if text != original:
         _write_with_newline(out, text, newline)
         print(
-            f"{bcolors.OK}MD_scripted_gui.gfx: {total} sprites across "
+            f"{bcolors.OK}WOC_scripted_gui.gfx: {total} sprites across "
             f"{len(per_tag)} tags ({', '.join(sorted(per_tag))}).{bcolors.RESET}"
         )
     else:
         print(
-            f"{bcolors.OK}MD_scripted_gui.gfx already up to date; no write performed.{bcolors.RESET}"
+            f"{bcolors.OK}WOC_scripted_gui.gfx already up to date; no write performed.{bcolors.RESET}"
         )
 
 
