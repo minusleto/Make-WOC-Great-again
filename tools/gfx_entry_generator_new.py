@@ -565,15 +565,20 @@ def generate_focus_titlebars(mod_root: Path, dry_run: bool = False) -> None:
 
     eligible = {}
     manually_owned = []
+    incomplete = {}
+    required_states = {"unavailable", "can_start", "completed"}
     for suffix, states in source_sets.items():
-        if "can_start" not in states:
-            continue
         expected_names = {
             f"GFX_focus_{state}_joint_{suffix}".casefold()
             for state in ("unavailable", "can_start", "current", "completed")
         }
         if expected_names & existing_sprite_names:
             manually_owned.append(suffix)
+            continue
+
+        missing_states = required_states - states
+        if missing_states:
+            incomplete[suffix] = missing_states
             continue
         eligible[suffix] = states
 
@@ -612,18 +617,16 @@ def generate_focus_titlebars(mod_root: Path, dry_run: bool = False) -> None:
         f"Joint titlebars: {len(eligible)} generated set(s), "
         f"{len(new_styles)} generated style(s)."
     )
-    missing_can_start = sorted(
-        (
-            suffix
-            for suffix, states in source_sets.items()
-            if "can_start" not in states
-        ),
-        key=str.casefold,
-    )
-    if missing_can_start:
+    if incomplete:
+        incomplete_sets = [
+            f"{suffix} (missing: {', '.join(sorted(states))})"
+            for suffix, states in sorted(
+                incomplete.items(), key=lambda item: item[0].casefold()
+            )
+        ]
         print(
-            f"{bcolors.WARNING}Skipped (missing can_start image): "
-            f"{', '.join(missing_can_start)}{bcolors.RESET}"
+            f"{bcolors.WARNING}Skipped incomplete titlebar sets: "
+            f"{'; '.join(incomplete_sets)}{bcolors.RESET}"
         )
     if manually_owned:
         print(
