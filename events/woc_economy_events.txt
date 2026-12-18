@@ -1,0 +1,16 @@
+# WOC economy events. Namespace woc_econ. Fired from common/scripted_effects/woc_economy_effects.txt.
+add_namespace = woc_econ
+
+# Default on the national debt (human player only, sent by woc_econ_default).
+# The picture sprite is defined in interface/eventpictures.gfx; its texture is not checked in game.
+country_event = {
+	id = woc_econ.1
+	title = woc_econ.1.t
+	desc = woc_econ.1.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+
+	option = {
+		name = woc_econ.1.a
+	}
+}
