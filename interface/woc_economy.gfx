@@ -28,6 +28,12 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_light"
+		texturefile = "gfx/interface/woc_economy/light.tga"
+		noOfFrames = 5
+	}
+
+	spriteType = {
 		name = "GFX_woc_fill_tax"
 		texturefile = "gfx/interface/woc_economy/fill_tax.tga"
 		noOfFrames = 6

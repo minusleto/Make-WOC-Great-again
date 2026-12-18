@@ -83,13 +83,17 @@ DEFAULT_HAIRCUT = 0.5       # после дефолта остаётся так�
 DEFAULT_QUARTERS = 8        # сколько кварталов длятся последствия дефолта
 DEFAULT_INTEREST = 3        # пунктов к ставке по долгу в эти кварталы
 DEFAULT_GROWTH = 1          # пунктов роста, которые отнимает дефолт в эти кварталы
-DEFAULT_PENALTY = {"stab": -5, "build": -5}
+DEFAULT_PENALTY = {"stab": -5, "build": -5, "pp": -10}
 WAR_COST = 1.5              # во сколько раз дороже военные расходы, пока страна воюет (has_war = yes)
 PRINT_PCT_GDP = 1          # «Печать денег»: сколько процентов ВВП добавляет в казну за раз
 PRINT_INFL = 4              # и на сколько пунктов сразу поднимает инфляцию
 PRINT_LOCK = 3              # месяцев до следующей печати у игрока
 INFL_BUILD_PENALTY = 0.3    # пунктов скорости строительства за пункт инфляции выше обычной (+INFL_FREE)
 INFL_CG = 0.2               # пунктов доли потребительских товаров за пункт инфляции выше обычной (+INFL_FREE)
+# Версия 8: связи бюджета с настоящей игрой (Гипотеза: числа-заглушки; в игре не проверено).
+OUT_PER_GROWTH = 2.5        # пунктов выпуска заводов за пункт годового роста ВВП выше (ниже) GROWTH_BASE
+OUT_CAP = 15                # итоговый выпуск заводов (рост ВВП и программы вместе) ограничен этим числом пунктов в обе стороны
+PP_INFL = 1.0               # пунктов политической силы за пункт инфляции выше обычной (+INFL_FREE), со знаком минус
 AI_PRINT_DEBT = 0.8         # ИИ печатает деньги при дефиците, если долг выше этой доли потолка...
 AI_PRINT_EXCESS = 10        # ...и инфляция выше обычной меньше чем на столько пунктов
 AI_TAX_RELAX_PERMILLE = 0.8  # ИИ снижает налог (на 5 пунктов), только если профицит в месяц больше этого числа тысячных ВВП (эффект шага около 0,5)
@@ -106,7 +110,14 @@ MODS = [
     ("train", "Training time", "training_time_factor"),
     ("ws", "War support", "war_support_factor"),
     ("cg", "Consumer goods", "consumer_goods_factor"),
+    # версия 8: out и pp у всех держателей модификатора (из роста ВВП и инфляции), остальные три только от программ игрока
+    ("out", "Factory output", "industrial_capacity_factory"),
+    ("pp", "Political power gain", "political_power_factor"),
+    ("eff", "Factory efficiency gain", "production_factory_efficiency_gain_factor"),
+    ("loc", "Local resources", "local_resources_factor"),
+    ("conv", "Conversion cost to military", "conversion_cost_civ_to_mil_factor"),
 ]
+PROGRAM_KEYS = ("eff", "loc", "conv")     # их меняют только программы игрока: у ИИ всегда 0
 DM_NAME = "woc_econ_dm"
 DM_ICON = "GFX_idea_man_five_year_plan_industry"
 
@@ -169,6 +180,96 @@ def mods_text(law):
     return ", ".join(parts)
 
 
+# ---------------------------------------------------------------- версия 8: программы, пресеты, светофоры
+
+# Программы за счёт казны (Гипотеза: числа-заглушки; в игре не проверено). Покупает только игрок, ИИ их не знает.
+# cost: доля годового ВВП, списывается из казны сразу. Казна должна её содержать, а пока есть долг, казна пуста
+# (долг гасится первым), поэтому в долгу программу не купить. mods: пункты модификатора на PROGRAM_MONTHS месяцев,
+# потом пауза PROGRAM_COOLDOWN месяцев. Ключи программ (eff, loc, conv) не заняты законами, поэтому программа не
+# дешевле закона, а даёт то, чего законы не дают.
+PROGRAM_MONTHS = 12
+PROGRAM_COOLDOWN = 12
+PROGRAMS = [
+    dict(id="ind", title="Industry plan", cost=1.5, mods={"eff": 10, "out": 2}),
+    dict(id="rsc", title="Resource plan", cost=1.0, mods={"loc": 10}),
+    dict(id="arm", title="Arms plan", cost=1.5, mods={"conv": -20}),
+    dict(id="adm", title="Reform plan", cost=1.0, mods={"pp": 10}),
+]
+
+
+def _lv(**kw):
+    return {law["id"]: kw.get(law["id"], 50) for law in LAWS}
+
+
+# Пресеты бюджета: заполняют ЧЕРНОВИК (кнопка «Применить» остаётся за игроком). Уровни подобраны так, чтобы баланс
+# в мирное время (до процентов по долгу) был около нуля или в плюсе, кроме явной ставки на рост.
+PRESETS = [
+    dict(id="bal", title="Balanced", note="All levels 50%", levels=_lv()),
+    dict(id="aus", title="Austerity", note="Cut spending, build a surplus",
+         levels=_lv(tax=55, vat=55, social=40, health=45, edu=45, military=45, invest=45)),
+    dict(id="gro", title="Growth", note="Invest and educate, low profit tax",
+         levels=_lv(corp=45, vat=55, social=45, edu=60, military=45, invest=65)),
+    dict(id="wel", title="Welfare", note="Social care paid by taxes",
+         levels=_lv(tax=65, corp=60, vat=55, social=85, health=85, edu=55, police=45, military=40, invest=45)),
+    dict(id="war", title="War economy", note="Heavy military, high taxes",
+         levels=_lv(tax=60, corp=55, vat=55, social=35, health=40, edu=45, police=60, military=80, invest=55)),
+]
+
+
+def preset_stats(levels, war=False):
+    """Баланс (процентов ВВП в год, до процентов по долгу), рост ВВП и модификаторы (пункты) при уровнях levels:
+    то же, что считают скрипты при уровнях в силе, без инфляции, ставки, долга и цикла."""
+    inc, exp = 0.0, 5.0         # администрация 5% ВВП
+    growth = GROWTH_BASE
+    mods = {k: 0.0 for k, _, _ in MODS}
+    for law in LAWS:
+        lvl = levels[law["id"]]
+        share = law["base"] + law["span"] * lvl / 100
+        if law["kind"] == "income":
+            inc += share
+        else:
+            exp += share * (law["war"] if war and law.get("war") else 1)
+        growth += (lvl - 50) * law["growth"]
+        for k, c in law["mods"].items():
+            mods[k] += (lvl - 50) * c
+    mods["out"] = max(-OUT_CAP, min(OUT_CAP, (growth - GROWTH_BASE) * OUT_PER_GROWTH))
+    return round(inc - exp, 1), round(growth, 1), {k: round(v, 1) for k, v in mods.items() if round(v, 1)}
+
+
+def preset_text(p):
+    """Две строки под кнопкой пресета: описание и числа (в мирное время, до процентов по долгу)."""
+    bal, growth, _ = preset_stats(p["levels"])
+    return f"§H{p['note']}§!\\nBalance §Y{bal:+.1f}%§! of GDP, growth §Y{growth:.1f}%§!"
+
+
+def preset_tip(p):
+    bal, growth, mods = preset_stats(p["levels"])
+    names = {k: n for k, n, _ in MODS}
+    lines = [f"§Y{p['title']}§!", p["note"] + ".", "",
+             ", ".join(f"{law['title']} {p['levels'][law['id']]}%" for law in LAWS) + ".", "",
+             f"In peacetime, before interest on debt: balance §Y{bal:+.1f}%§! of GDP a year, GDP growth §Y{growth:.1f}%§!."]
+    if mods:
+        lines.append("Effects of the levels: " + ", ".join(f"{names[k]} {v:+g}%" for k, v in mods.items()) + ".")
+    if p["id"] == "war":
+        wbal = preset_stats(p["levels"], war=True)[0]
+        lines.append(f"At war the military line costs x{g(WAR_COST)}: balance §Y{wbal:+.1f}%§!.")
+    lines += ["", "Fills the draft bars only. Nothing changes until you press Apply budget."]
+    return "\\n".join(lines)
+
+
+# Светофоры (человеческие страны): переменная woc_econ_lt_<id> = кадр иконки (0 зелёный, 1 жёлтый, 2 красный).
+# Статус программы woc_econ_pl_<id> тоже кадр: 0 зелёный (можно купить), 1 жёлтый (не хватает казны), 3 синий (работает),
+# 4 серый (пауза). Пороги: Гипотеза.
+LIGHTS = [("debt", "int"), ("infl", "inf"), ("bal", "bal"), ("grw", "grw")]   # id, строка панели, у которой стоит свет
+LIGHT_SIZE = 14
+LIGHT_FRAMES = 5
+LIGHT_X = 192
+LIGHT_INFL_RED = 10         # инфляция выше обычной больше чем на столько пунктов: красный (жёлтый выше INFL_FREE)
+LIGHT_GROWTH_GREEN = 1.5    # рост ВВП в год не ниже этого: зелёный
+LIGHT_GROWTH_RED = 0.5      # ниже этого: красный
+LIGHT_BAL_RED_PERMILLE = 0.8   # дефицит в месяц больше этого числа тысячных ВВП (около 1% ВВП в год): красный
+
+
 # ---------------------------------------------------------------- gui
 
 def _tb(w, name, x, y, width, height, text, fmt="left", tip=None, delayed=None, font="hoi_18mbs"):
@@ -221,11 +322,30 @@ def panel_layout():
     """Вертикальная раскладка панели: возвращает словарь y-координат и высоту."""
     y = ROW_Y0 + ROW_STEP * len(LAWS) + 4
     L = {}
-    for key, step in (("adm", 24), ("int", 24), ("inf", 24), ("rate", 26), ("bal", 26), ("grw", 26), ("eff", 46),
+    for key, step in (("adm", 24), ("int", 24), ("inf", 24), ("rate", 26), ("bal", 26), ("grw", 26), ("eff", 64),
                       ("auto", 40), ("btn1", 40), ("sum", 30)):
         L[key] = y
         y += step
     L["height"] = y + 4
+    return L
+
+
+# Боковое окно «Quick budget» справа от таблицы: пресеты (заполняют черновик) и программы (платит казна).
+SIDE_X, SIDE_Y, SIDE_W = 628, 90, 400
+SIDE_BTN_X = 12             # кнопки GFX_button_148x34 (148x34)
+SIDE_TEXT_X = 172
+SIDE_ROW = 38               # шаг строк пресетов
+SIDE_PROG_ROW = 44          # шаг строк программ
+SIDE_PROG_LIGHT_X = 166
+
+
+def side_layout():
+    """y-координаты бокового окна: заголовок пресетов, строки пресетов, заголовок программ, строки программ, высота."""
+    L = {"ph": 34}
+    L["p0"] = L["ph"] + 24
+    L["gh"] = L["p0"] + SIDE_ROW * len(PRESETS) + 8
+    L["g0"] = L["gh"] + 24
+    L["height"] = L["g0"] + SIDE_PROG_ROW * len(PROGRAMS) + 10
     return L
 
 
@@ -324,8 +444,12 @@ def gen_gui():
     _tb(w, "woc_econ_growth_label", COL_NAME_X, L["grw"], COL_NAME_W, 24, "WOC_ECON_GROWTH_LABEL",
         tip="WOC_ECON_GROWTH_TOOLTIP")
     _tb(w, "woc_econ_growth_note", TRACK_X, L["grw"], 370, 24, "WOC_ECON_GROWTH_NOTE", tip="WOC_ECON_GROWTH_TOOLTIP")
-    _tb(w, "woc_econ_effects", COL_NAME_X, L["eff"], PANEL_W - 24, 44, "WOC_ECON_EFFECTS_TEXT",
+    _tb(w, "woc_econ_effects", COL_NAME_X, L["eff"], PANEL_W - 24, 62, "WOC_ECON_EFFECTS_TEXT",
         tip="WOC_ECON_EFFECTS_TOOLTIP", font="hoi_16mbs")
+    w("")
+    w("\t\t# --- Traffic lights (debt, inflation, balance, growth): frame from woc_econ_lt_<id>, set in the scripted GUI ---")
+    for lid, row in LIGHTS:
+        _icon(w, f"woc_econ_light_{lid}", "GFX_woc_light", LIGHT_X, L[row] + 4, transparent=True)
     w("")
     w("\t\t# --- Autopilot: the box shows the state (frame 0 empty, 1 ticked), the button under it takes the click ---")
     for i, (aid, _) in enumerate(AUTOS):
@@ -344,6 +468,43 @@ def gen_gui():
          text="WOC_ECON_PRINT_TEXT", font="hoi_16mbs")
     _tb(w, "woc_econ_summary", COL_NAME_X, L["sum"], PANEL_W - 24, 24, "WOC_ECON_SUMMARY_TEXT",
         tip="WOC_ECON_SUMMARY_TOOLTIP", font="hoi_16mbs")
+    w("\t}")
+    # боковое окно: пресеты и программы
+    S = side_layout()
+    w("")
+    w("\tcontainerWindowType = {")
+    w('\t\tname = "woc_economy_side"')
+    w(f"\t\tposition = {{ x = {SIDE_X} y = {SIDE_Y} }}")
+    w(f"\t\tsize = {{ width = {SIDE_W} height = {S['height']} }}")
+    w("\t\tmoveable = yes")
+    w("")
+    w("\t\tbackground = {")
+    w('\t\t\tname = "Background"')
+    w('\t\t\tquadTextureSprite = "GFX_tiled_plain_bg"')
+    w("\t\t}")
+    w("")
+    _tb(w, "woc_econ_side_title", 12, 8, 220, 24, "WOC_ECON_SIDE_TITLE", tip="WOC_ECON_SIDE_TOOLTIP")
+    w("")
+    w("\t\t# --- Presets: fill the draft bars of the budget table ---")
+    _tb(w, "woc_econ_presets_head", 12, S["ph"], SIDE_W - 24, 22, "WOC_ECON_PRESETS_HEAD", tip="WOC_ECON_PRESETS_HEAD_TOOLTIP")
+    for i, p in enumerate(PRESETS):
+        y = S["p0"] + SIDE_ROW * i
+        up = p["id"].upper()
+        _btn(w, f"woc_econ_preset_{p['id']}", "GFX_button_148x34", SIDE_BTN_X, y, tip=f"WOC_ECON_PRESET_{up}_TOOLTIP",
+             text=f"WOC_ECON_PRESET_{up}_TEXT", font="hoi_16mbs")
+        _tb(w, f"woc_econ_preset_{p['id']}_note", SIDE_TEXT_X, y, SIDE_W - SIDE_TEXT_X - 10, 34, f"WOC_ECON_PRESET_{up}_NOTE",
+            tip=f"WOC_ECON_PRESET_{up}_TOOLTIP", font="hoi_16mbs")
+    w("")
+    w("\t\t# --- Programs: bought from the treasury, the light shows the status (frame from woc_econ_pl_<id>) ---")
+    _tb(w, "woc_econ_progs_head", 12, S["gh"], SIDE_W - 24, 22, "WOC_ECON_PROGS_HEAD", tip="WOC_ECON_PROGS_HEAD_TOOLTIP")
+    for i, pr in enumerate(PROGRAMS):
+        y = S["g0"] + SIDE_PROG_ROW * i
+        up = pr["id"].upper()
+        _btn(w, f"woc_econ_prog_{pr['id']}", "GFX_button_148x34", SIDE_BTN_X, y, tip=f"WOC_ECON_PROG_{up}_TOOLTIP",
+             text=f"WOC_ECON_PROG_{up}_TEXT", font="hoi_16mbs")
+        _icon(w, f"woc_econ_pl_{pr['id']}_light", "GFX_woc_light", SIDE_PROG_LIGHT_X, y + 10, transparent=True)
+        _tb(w, f"woc_econ_prog_{pr['id']}_info", SIDE_PROG_LIGHT_X + 22, y, SIDE_W - SIDE_PROG_LIGHT_X - 32, 40,
+            f"WOC_ECON_PROG_{up}_INFO", tip=f"WOC_ECON_PROG_{up}_TOOLTIP", font="hoi_16mbs")
     w("\t}")
     w("}")
     return "\n".join(o) + "\n"
@@ -414,6 +575,10 @@ def gen_scripted_gui():
         w(f"\t\t\twoc_econ_auto_{aid}_box = {{")
         w(f"\t\t\t\tframe = woc_econ_auto_{aid}")
         w("\t\t\t}")
+    for lid, _ in LIGHTS:
+        w(f"\t\t\twoc_econ_light_{lid} = {{")
+        w(f"\t\t\t\tframe = woc_econ_lt_{lid}")
+        w("\t\t\t}")
     w("\t\t}")
     w("")
     w("\t\teffects = {")
@@ -457,6 +622,38 @@ def gen_scripted_gui():
     for name, eff in (("apply", "woc_econ_apply"), ("reset", "woc_econ_reset_draft"), ("print", "woc_econ_print")):
         w(f"\t\t\twoc_econ_{name}_click = {{")
         w(f"\t\t\t\tROOT = {{ {eff} = yes }}")
+        w("\t\t\t}")
+    w("\t\t}")
+    w("\t}")
+    w("")
+    w("\t# Side window: presets fill the draft, programs are bought from the treasury (light frame = status).")
+    w("\twoc_economy_side = {")
+    w("\t\tcontext_type = player_context")
+    w('\t\twindow_name = "woc_economy_side"')
+    w("\t\tdirty = global.woc_econ_ui")
+    w("")
+    w("\t\tvisible = {")
+    w("\t\t\tROOT = {")
+    w(f"\t\t\t\thas_variable = woc_econ_tgt_{LAWS[-1]['id']}")
+    w("\t\t\t\thas_country_flag = woc_econ_panel_open")
+    w("\t\t\t}")
+    w("\t\t}")
+    w("")
+    w("\t\tproperties = {")
+    for pr in PROGRAMS:
+        w(f"\t\t\twoc_econ_pl_{pr['id']}_light = {{")
+        w(f"\t\t\t\tframe = woc_econ_pl_{pr['id']}")
+        w("\t\t\t}")
+    w("\t\t}")
+    w("")
+    w("\t\teffects = {")
+    for p in PRESETS:
+        w(f"\t\t\twoc_econ_preset_{p['id']}_click = {{")
+        w(f"\t\t\t\tROOT = {{ woc_econ_preset_{p['id']} = yes }}")
+        w("\t\t\t}")
+    for pr in PROGRAMS:
+        w(f"\t\t\twoc_econ_prog_{pr['id']}_click = {{")
+        w(f"\t\t\t\tROOT = {{ woc_econ_prog_buy_{pr['id']} = yes }}")
         w("\t\t\t}")
     w("\t\t}")
     w("\t}")
@@ -691,8 +888,11 @@ def gen_calc_effects():
         if mods_name.endswith("_lite"):
             w("")
             w("# The same for non-players: only the core laws.")
+        lite = mods_name.endswith("_lite")
         w(f"{mods_name} = {{")
         for key, _, _ in MODS:
+            if lite and key in PROGRAM_KEYS:
+                continue        # у ИИ эти ключи всегда 0, ниже они обнуляются одной операцией
             v = f"woc_econ_m_{key}_pp"
             contrib = [(law["id"], law["mods"][key]) for law in laws if key in law["mods"]]
             first = True
@@ -726,14 +926,163 @@ def gen_calc_effects():
         w(f"\tsubtract_from_temp_variable = {{ t_x = {INFL_FREE} }}")
         w(f"\tclamp_temp_variable = {{ var = t_x min = 0 max = {INFL_CAP} }}")
         for key, coef, sign in (("stab", INFL_STAB_PENALTY, "subtract_from"), ("build", INFL_BUILD_PENALTY, "subtract_from"),
-                                ("cg", INFL_CG, "add_to")):
+                                ("cg", INFL_CG, "add_to"), ("pp", PP_INFL, "subtract_from")):
             w("\tset_temp_variable = { t_c = t_x }")
-            w(f"\tmultiply_temp_variable = {{ t_c = {g(coef)} }}")
+            if coef != 1:
+                w(f"\tmultiply_temp_variable = {{ t_c = {g(coef)} }}")
             w(f"\t{sign}_variable = {{ woc_econ_m_{key}_pp = t_c }}")
+        w("\t# factory output follows GDP growth: %s points per point of yearly growth above (below) the base %s"
+          % (g(OUT_PER_GROWTH), g(GROWTH_BASE)))
+        w("\tset_temp_variable = { t_c = woc_econ_growth_year }")
+        w(f"\tsubtract_from_temp_variable = {{ t_c = {g(GROWTH_BASE)} }}")
+        w(f"\tmultiply_temp_variable = {{ t_c = {g(OUT_PER_GROWTH)} }}")
+        w("\tadd_to_variable = { woc_econ_m_out_pp = t_c }")
+        if not lite:
+            w("\t# programs bought by the player (%d months of effect each)" % PROGRAM_MONTHS)
+            for pr in PROGRAMS:
+                w("\tif = {")
+                w(f"\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pr['id']}_left > 0 }} }}")
+                for key, val in pr["mods"].items():
+                    w(f"\t\tadd_to_variable = {{ woc_econ_m_{key}_pp = {g(val)} }}")
+                w("\t}")
+        w(f"\tclamp_variable = {{ var = woc_econ_m_out_pp min = -{OUT_CAP} max = {OUT_CAP} }}")
         for key, _, _ in MODS:
+            if lite and key in PROGRAM_KEYS:
+                w(f"\tset_variable = {{ var = woc_econ_m_{key} value = 0 }}")
+                continue
             w(f"\tset_variable = {{ var = woc_econ_m_{key} value = woc_econ_m_{key}_pp }}")
             w(f"\tmultiply_variable = {{ woc_econ_m_{key} = 0.01 }}")
         w("}")
+    return "\n".join(o) + "\n"
+
+
+def gen_quick_effects():
+    o = []
+    w = o.append
+    w("# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.")
+    w("# Quick budget, human players only. Presets fill the DRAFT (Apply stays with the player). Programs are bought from the")
+    w("# treasury, work for %d months, then a %d-month pause. Traffic lights woc_econ_lt_<id> and program statuses woc_econ_pl_<id>" %
+      (PROGRAM_MONTHS, PROGRAM_COOLDOWN))
+    w("# are icon frames; woc_econ_calc_quick refreshes costs, statuses and lights after every recalc of a human country.")
+    w("")
+    for p in PRESETS:
+        w(f"woc_econ_preset_{p['id']} = {{")
+        for law in LAWS:
+            w(f"\tset_variable = {{ var = woc_econ_tgt_{law['id']} value = {p['levels'][law['id']]} }}")
+        w("\twoc_econ_fill_all = yes")
+        w("\twoc_econ_calc_pv = yes")
+        w("\twoc_econ_ui_dirty = yes")
+        w("}")
+        w("")
+    w("# Cost (share of annual GDP) and status of every program: 0 ready, 1 not enough in the treasury, 3 working, 4 pause.")
+    w("woc_econ_calc_progs = {")
+    for pr in PROGRAMS:
+        pid = pr["id"]
+        cost, pl = f"woc_econ_prog_{pid}_cost", f"woc_econ_pl_{pid}"
+        w(f"\tset_variable = {{ var = {cost} value = woc_econ_gdp }}")
+        w(f"\tmultiply_variable = {{ {cost} = {g(pr['cost'] / 100)} }}")
+        w(f"\tset_variable = {{ var = {pl} value = 1 }}")
+        w("\tif = {")
+        w(f"\t\tlimit = {{ NOT = {{ check_variable = {{ woc_econ_treasury < {cost} }} }} }}")
+        w(f"\t\tset_variable = {{ var = {pl} value = 0 }}")
+        w("\t}")
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pid}_cd > 0 }} }}")
+        w(f"\t\tset_variable = {{ var = {pl} value = 4 }}")
+        w("\t}")
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pid}_left > 0 }} }}")
+        w(f"\t\tset_variable = {{ var = {pl} value = 3 }}")
+        w("\t}")
+    w("}")
+    w("")
+    w("# Monthly: a working program counts down; when it ends the pause starts, then it counts down too.")
+    w("woc_econ_progs_month = {")
+    for pr in PROGRAMS:
+        pid = pr["id"]
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pid}_left > 0 }} }}")
+        w(f"\t\tsubtract_from_variable = {{ woc_econ_prog_{pid}_left = 1 }}")
+        w("\t\tif = {")
+        w(f"\t\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pid}_left < 1 }} }}")
+        w(f"\t\t\tset_variable = {{ var = woc_econ_prog_{pid}_cd value = {PROGRAM_COOLDOWN} }}")
+        w("\t\t}")
+        w("\t}")
+        w("\telse_if = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_prog_{pid}_cd > 0 }} }}")
+        w(f"\t\tsubtract_from_variable = {{ woc_econ_prog_{pid}_cd = 1 }}")
+        w("\t}")
+    w("}")
+    w("")
+    for pr in PROGRAMS:
+        pid = pr["id"]
+        w(f"# Buy: needs no program running, no pause and the cost in the treasury ({g(pr['cost'])}% of GDP). Debt is repaid from the")
+        w("# treasury first, so a country in debt has an empty treasury and cannot buy.")
+        w(f"woc_econ_prog_buy_{pid} = {{")
+        w("\tif = {")
+        w("\t\tlimit = {")
+        w(f"\t\t\tcheck_variable = {{ woc_econ_prog_{pid}_left < 1 }}")
+        w(f"\t\t\tcheck_variable = {{ woc_econ_prog_{pid}_cd < 1 }}")
+        w(f"\t\t\tNOT = {{ check_variable = {{ woc_econ_treasury < woc_econ_prog_{pid}_cost }} }}")
+        w("\t\t}")
+        w(f"\t\tset_temp_variable = {{ woc_econ_treasury_delta = woc_econ_prog_{pid}_cost }}")
+        w("\t\tmultiply_temp_variable = { woc_econ_treasury_delta = -1 }")
+        w("\t\twoc_econ_modify_treasury = yes")
+        w(f"\t\tset_variable = {{ var = woc_econ_prog_{pid}_left value = {PROGRAM_MONTHS} }}")
+        w("\t\twoc_econ_recalc = yes")
+        w("\t\twoc_econ_calc_pv = yes")
+        w("\t\twoc_econ_ui_dirty = yes")
+        w("\t}")
+        w("}")
+        w("")
+    t_yel, t_red = DEBT_TIERS[0][0], DEBT_TIERS[1][0]
+    w("# Traffic lights from the values in force: 0 green, 1 yellow, 2 red.")
+    w("woc_econ_calc_lights = {")
+    w("\t# debt to GDP: yellow above %s, red above %s (the first two debt tiers)" % (g(t_yel), g(t_red)))
+    w("\tset_variable = { var = woc_econ_lt_debt value = 0 }")
+    for thr, val in ((t_yel, 1), (t_red, 2)):
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_debt_ratio > {g(thr)} }} }}")
+        w(f"\t\tset_variable = {{ var = woc_econ_lt_debt value = {val} }}")
+        w("\t}")
+    w("\t# inflation above the usual level: yellow above %d points, red above %d" % (INFL_FREE, LIGHT_INFL_RED))
+    w("\tset_temp_variable = { t_x = woc_econ_infl }")
+    w("\tsubtract_from_temp_variable = { t_x = woc_econ_infl_base }")
+    w("\tset_variable = { var = woc_econ_lt_infl value = 0 }")
+    for thr, val in ((INFL_FREE, 1), (LIGHT_INFL_RED, 2)):
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ t_x > {thr} }} }}")
+        w(f"\t\tset_variable = {{ var = woc_econ_lt_infl value = {val} }}")
+        w("\t}")
+    w("\t# balance: yellow in a deficit, red when the deficit is above %s thousandths of GDP a month (about 1%% of GDP a year)"
+      % g(LIGHT_BAL_RED_PERMILLE))
+    w("\tset_variable = { var = woc_econ_lt_bal value = 0 }")
+    w("\tif = {")
+    w("\t\tlimit = { check_variable = { woc_econ_balance < 0 } }")
+    w("\t\tset_variable = { var = woc_econ_lt_bal value = 1 }")
+    w("\t}")
+    w("\tset_temp_variable = { t_b = woc_econ_balance }")
+    w("\tmultiply_temp_variable = { t_b = 1000 }")
+    w("\tset_temp_variable = { t_g = woc_econ_gdp }")
+    w(f"\tmultiply_temp_variable = {{ t_g = {g(LIGHT_BAL_RED_PERMILLE)} }}")
+    w("\tadd_to_temp_variable = { t_b = t_g }")
+    w("\tif = {")
+    w("\t\tlimit = { check_variable = { t_b < 0 } }")
+    w("\t\tset_variable = { var = woc_econ_lt_bal value = 2 }")
+    w("\t}")
+    w("\t# growth: green from %s, red below %s points a year" % (g(LIGHT_GROWTH_GREEN), g(LIGHT_GROWTH_RED)))
+    w("\tset_variable = { var = woc_econ_lt_grw value = 0 }")
+    for thr, val in ((LIGHT_GROWTH_GREEN, 1), (LIGHT_GROWTH_RED, 2)):
+        w("\tif = {")
+        w(f"\t\tlimit = {{ check_variable = {{ woc_econ_growth_year < {g(thr)} }} }}")
+        w(f"\t\tset_variable = {{ var = woc_econ_lt_grw value = {val} }}")
+        w("\t}")
+    w("}")
+    w("")
+    w("woc_econ_calc_quick = {")
+    w("\twoc_econ_calc_progs = yes")
+    w("\twoc_econ_calc_lights = yes")
+    w("}")
     return "\n".join(o) + "\n"
 
 
@@ -764,7 +1113,8 @@ def gen_yml():
         if law["kind"] == "expense":
             tip.append(f"{law['title']}: §R-[?{money_var(law)}|2]§!")
     tip += ["Interest on debt: §R-[?woc_econ_interest|2]§!", "", "§YBalance§!: [?woc_econ_balance|+2]",
-            "§YInflation§!: [?woc_econ_infl|1]% per year", "§YPolicy rate§!: [?woc_econ_rate|1]%"]
+            "§YInflation§!: [?woc_econ_infl|1]% per year", "§YPolicy rate§!: [?woc_econ_rate|1]%", "",
+            "Balance light: green in a surplus, yellow in a deficit, red when the deficit is above about 1% of GDP a year."]
     a(' WOC_ECON_BAR_TOOLTIP:0 "' + "\\n".join(tip) + '"')
     a(' WOC_ECON_BAR_TOOLTIP_DELAYED:0 "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt; a positive treasury repays the debt first.\\n\\nClick the arrow to open the budget table. The table can be moved with the mouse."')
     a(' WOC_ECON_TOGGLE_TOOLTIP:0 "Open or close the budget table."')
@@ -801,10 +1151,10 @@ def gen_yml():
     a(' WOC_ECON_INTEREST_LABEL:0 "§RInterest on debt§!"')
     a(' WOC_ECON_INTEREST_NOTE:0 "rate §Y[?woc_econ_interest_rate|1]%§! per year"')
     a(' WOC_ECON_INTEREST_MONEY:0 "§R-[?woc_econ_interest|2]§!"')
-    a(f' WOC_ECON_INTEREST_TOOLTIP:0 "Interest is §Y[?woc_econ_interest_rate|1]%§! of the debt per year: 4% plus 4 points per 100% of debt to GDP ([?woc_econ_debt_ratio|%0] now), plus {g(RATE_INTEREST)} points per point of the policy rate above neutral ([?woc_econ_rate_n|1]%).\\nA positive treasury repays the debt every month.\\n§RDebt ceiling§!: [?woc_econ_debt_cap|%0] of GDP. If the debt is above it at the end of a quarter, the country defaults: the debt is cut by {int((1 - DEFAULT_HAIRCUT) * 100)}%, but for {DEFAULT_QUARTERS} quarters interest is +{DEFAULT_INTEREST} points, stability {DEFAULT_PENALTY["stab"]}%, construction speed {DEFAULT_PENALTY["build"]}% and yearly growth -{DEFAULT_GROWTH} point. Reserve-currency issuers have a higher ceiling."')
+    a(f' WOC_ECON_INTEREST_TOOLTIP:0 "Interest is §Y[?woc_econ_interest_rate|1]%§! of the debt per year: 4% plus 4 points per 100% of debt to GDP ([?woc_econ_debt_ratio|%0] now), plus {g(RATE_INTEREST)} points per point of the policy rate above neutral ([?woc_econ_rate_n|1]%).\\nA positive treasury repays the debt every month.\\n§RDebt ceiling§!: [?woc_econ_debt_cap|%0] of GDP. If the debt is above it at the end of a quarter, the country defaults: the debt is cut by {int((1 - DEFAULT_HAIRCUT) * 100)}%, but for {DEFAULT_QUARTERS} quarters interest is +{DEFAULT_INTEREST} points, stability {DEFAULT_PENALTY["stab"]}%, construction speed {DEFAULT_PENALTY["build"]}%, political power {DEFAULT_PENALTY["pp"]}% and yearly growth -{DEFAULT_GROWTH} point. Reserve-currency issuers have a higher ceiling.\\n\\nDebt light: green up to {int(DEBT_TIERS[0][0] * 100)}% of GDP, yellow up to {int(DEBT_TIERS[1][0] * 100)}%, red above."')
     a(' WOC_ECON_INFL_LABEL:0 "§YInflation§!"')
     a(' WOC_ECON_INFL_NOTE:0 "§Y[?woc_econ_infl|1]%§! per year, usual level §Y[?woc_econ_infl_base|1]%§!"')
-    a(f' WOC_ECON_INFL_TOOLTIP:0 "Price growth (in planned economies: shortages and the money overhang), recalculated every {QUARTER_MONTHS} months.\\nIt moves toward the usual level of the country, plus {g(DEFICIT_INFL)} points per point of deficit (percent of GDP), minus {g(RATE_INFL)} points per point of the policy rate above neutral.\\nMore than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): yearly growth -{g(INFL_GROWTH_PENALTY)}, stability -{g(INFL_STAB_PENALTY)}%, construction speed -{g(INFL_BUILD_PENALTY)}%, consumer goods +{g(INFL_CG)}%."')
+    a(f' WOC_ECON_INFL_TOOLTIP:0 "Price growth (in planned economies: shortages and the money overhang), recalculated every {QUARTER_MONTHS} months.\\nIt moves toward the usual level of the country, plus {g(DEFICIT_INFL)} points per point of deficit (percent of GDP), minus {g(RATE_INFL)} points per point of the policy rate above neutral.\\nMore than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): yearly growth -{g(INFL_GROWTH_PENALTY)}, stability -{g(INFL_STAB_PENALTY)}%, construction speed -{g(INFL_BUILD_PENALTY)}%, political power -{g(PP_INFL)}%, consumer goods +{g(INFL_CG)}%.\\n\\nInflation light: green up to {INFL_FREE} points above the usual level, yellow up to {LIGHT_INFL_RED}, red above."')
     a(' WOC_ECON_RATE_LABEL:0 "§YPolicy rate§!"')
     a(' WOC_ECON_RATE_VALUE:0 "§Y[?woc_econ_rate|1]%§!"')
     a(' WOC_ECON_RATE_NOTE:0 "next change in §Y[?woc_econ_rate_cd|0]§! mo"')
@@ -815,11 +1165,11 @@ def gen_yml():
     a(' WOC_ECON_BALANCE_MONEY:0 "[?woc_econ_pv_balance|+2]"')
     a(' WOC_ECON_GROWTH_LABEL:0 "§YGDP growth§!"')
     a(' WOC_ECON_GROWTH_NOTE:0 "now §Y[?woc_econ_growth_year|1]%§!   draft §Y[?woc_econ_pv_growth|1]%§!   (GDP §Y[?woc_econ_gdp|1]§! bn)"')
-    a(f' WOC_ECON_GROWTH_TOOLTIP:0 "Yearly GDP growth: {g(GROWTH_BASE)}% at all levels of 50%, changed by investment and taxes, the business cycle ([?woc_econ_cycle|+1]), inflation, the policy rate and debt above {int(DEBT_GROWTH_FROM * 100)}% of GDP. The draft column assumes the draft is already in force."')
-    a(' WOC_ECON_EFFECTS_TEXT:0 "§HIn force:§! Stability §Y[?woc_econ_m_stab_pp|+1]%§!  Construction §Y[?woc_econ_m_build_pp|+1]%§!  Research §Y[?woc_econ_m_res_pp|+1]%§!  Morale §Y[?woc_econ_m_morale_pp|+1]%§!  Training time §Y[?woc_econ_m_train_pp|+1]%§!  War support §Y[?woc_econ_m_ws_pp|+1]%§!  Consumer goods §Y[?woc_econ_m_cg_pp|+1]%§!"')
+    a(f' WOC_ECON_GROWTH_TOOLTIP:0 "Yearly GDP growth: {g(GROWTH_BASE)}% at all levels of 50%, changed by investment and taxes, the business cycle ([?woc_econ_cycle|+1]), inflation, the policy rate and debt above {int(DEBT_GROWTH_FROM * 100)}% of GDP. Each point of growth above (below) {g(GROWTH_BASE)}% gives factory output {g(OUT_PER_GROWTH)}% more (less). The draft column assumes the draft is already in force.\\n\\nGrowth light: green from {g(LIGHT_GROWTH_GREEN)}%, yellow from {g(LIGHT_GROWTH_RED)}%, red below."')
+    a(' WOC_ECON_EFFECTS_TEXT:0 "§HIn force:§! Stability §Y[?woc_econ_m_stab_pp|+1]%§!  Construction §Y[?woc_econ_m_build_pp|+1]%§!  Research §Y[?woc_econ_m_res_pp|+1]%§!  Morale §Y[?woc_econ_m_morale_pp|+1]%§!  Training time §Y[?woc_econ_m_train_pp|+1]%§!  War support §Y[?woc_econ_m_ws_pp|+1]%§!  Consumer goods §Y[?woc_econ_m_cg_pp|+1]%§!  Factory output §Y[?woc_econ_m_out_pp|+1]%§!  Political power §Y[?woc_econ_m_pp_pp|+1]%§!"')
     tiers = "; ".join(f"debt above {int(thr * 100)}% of GDP: " + ", ".join(
         f"{n} {v:+g}%" for k, n, _ in MODS for kk, v in eff.items() if kk == k) for thr, eff in DEBT_TIERS)
-    a(f' WOC_ECON_EFFECTS_TOOLTIP:0 "Modifiers from the levels in force (not the draft): see each bar. Also: {tiers}; default aftermath: Stability {DEFAULT_PENALTY["stab"]:+g}%, Construction speed {DEFAULT_PENALTY["build"]:+g}%; inflation more than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): Stability -{g(INFL_STAB_PENALTY)}%, Construction speed -{g(INFL_BUILD_PENALTY)}%, Consumer goods +{g(INFL_CG)}%. Positive Consumer goods means more of industry goes to civilian needs. Countries that are not human or major powers have only the numeric budget."')
+    a(f' WOC_ECON_EFFECTS_TOOLTIP:0 "Modifiers from the levels in force (not the draft): see each bar. Also: {tiers}; default aftermath: Stability {DEFAULT_PENALTY["stab"]:+g}%, Construction speed {DEFAULT_PENALTY["build"]:+g}%, Political power {DEFAULT_PENALTY["pp"]:+g}%; inflation more than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP} points): Stability -{g(INFL_STAB_PENALTY)}%, Construction speed -{g(INFL_BUILD_PENALTY)}%, Political power -{g(PP_INFL)}%, Consumer goods +{g(INFL_CG)}%. Positive Consumer goods means more of industry goes to civilian needs. Factory output follows GDP growth: {g(OUT_PER_GROWTH)}% for every point of yearly growth above ({g(GROWTH_BASE)}%) or below it, at most {OUT_CAP}% either way. Programs from the side window add Factory efficiency gain, Local resources, Conversion cost, Political power and a little output for {PROGRAM_MONTHS} months. Countries that are not human or major powers have only the numeric budget."')
     a(' WOC_ECON_APPLY_TEXT:0 "Apply budget"')
     a(f' WOC_ECON_APPLY_TOOLTIP:0 "Makes the draft the new goal. Levels in force move toward the goal by {INERTIA} points a month.\\nAfter applying, the next change is locked for {LOCK_MONTHS} months (Budget Day unlocks it). Does nothing while locked or when the draft equals the goal.\\nNext change in: §Y[?woc_econ_apply_cd|0]§! mo."')
     a(' WOC_ECON_RESET_TEXT:0 "Reset draft"')
@@ -835,9 +1185,28 @@ def gen_yml():
     a(f' WOC_ECON_AUTO_APPLY_TOOLTIP:0 "§YAuto apply§!\\nOn Budget Day (every {BUDGET_MONTHS} months) the draft is applied at once, so you do not have to press Apply. Nothing happens when the draft equals the goal.{common}"')
     a(' WOC_ECON_SUMMARY_TEXT:0 "Treasury §Y[?woc_econ_treasury|1]§!   Debt §R[?woc_econ_debt|1]§! (ceiling [?woc_econ_debt_cap|%0] of GDP)   Default aftermath §R[?woc_econ_default_q|0]§! q"')
     a(' woc_econ.1.t:0 "Default on the national debt"')
-    a(f' woc_econ.1.d:0 "The debt has grown beyond what the creditors will carry. The government has announced that it cannot meet its obligations.\\n\\nHalf of the debt is written off. For the next {DEFAULT_QUARTERS} quarters lenders charge §R{DEFAULT_INTEREST}§! points more, stability is §R{DEFAULT_PENALTY["stab"]}%§!, construction speed §R{DEFAULT_PENALTY["build"]}%§! and yearly growth §R-{DEFAULT_GROWTH}§! point. The budget table shows how long it lasts."')
+    a(f' woc_econ.1.d:0 "The debt has grown beyond what the creditors will carry. The government has announced that it cannot meet its obligations.\\n\\nHalf of the debt is written off. For the next {DEFAULT_QUARTERS} quarters lenders charge §R{DEFAULT_INTEREST}§! points more, stability is §R{DEFAULT_PENALTY["stab"]}%§!, construction speed §R{DEFAULT_PENALTY["build"]}%§!, political power §R{DEFAULT_PENALTY["pp"]}%§! and yearly growth §R-{DEFAULT_GROWTH}§! point. The budget table shows how long it lasts."')
     a(' woc_econ.1.a:0 "The books are cleaner, the bill comes later."')
     a(' WOC_ECON_SUMMARY_TOOLTIP:0 "Treasury: money we can spend. Debt: borrowed money, interest is in the budget. Ceiling: above it, at the end of a quarter, the country defaults. Default aftermath: quarters of penalties left (0 means none)."')
+    # версия 8: боковое окно (пресеты и программы)
+    a(' WOC_ECON_SIDE_TITLE:0 "§YQuick budget§!"')
+    a(' WOC_ECON_SIDE_TOOLTIP:0 "Presets fill the draft bars of the budget table in one click. Programs are paid from the treasury and give modifiers that the budget laws do not give. The window can be moved with the mouse."')
+    a(' WOC_ECON_PRESETS_HEAD:0 "§HPRESETS§!  fill the draft, then Apply budget"')
+    a(' WOC_ECON_PRESETS_HEAD_TOOLTIP:0 "A preset sets all nine draft bars at once. You still decide when to press Apply budget, and any bar can be changed afterwards."')
+    for p in PRESETS:
+        up = p["id"].upper()
+        a(f' WOC_ECON_PRESET_{up}_TEXT:0 "{p["title"]}"')
+        a(f' WOC_ECON_PRESET_{up}_NOTE:0 "{preset_text(p)}"')
+        a(f' WOC_ECON_PRESET_{up}_TOOLTIP:0 "{preset_tip(p)}"')
+    a(' WOC_ECON_PROGS_HEAD:0 "§HPROGRAMS§!  paid from the treasury"')
+    a(f' WOC_ECON_PROGS_HEAD_TOOLTIP:0 "A program costs a share of the annual GDP, taken from the treasury at once, works for {PROGRAM_MONTHS} months and then pauses for {PROGRAM_COOLDOWN} months. Light: green ready, yellow not enough in the treasury, blue working, grey pause.\\nWhile the country has debt, the treasury is empty (debt is repaid first), so repay the debt before buying. Print money also fills the treasury.\\nPrograms give modifiers that the budget laws do not give."')
+    names = {k: n for k, n, _ in MODS}
+    for pr in PROGRAMS:
+        pid, up = pr["id"], pr["id"].upper()
+        eff = ", ".join(f"{names[k]} {v:+g}%" for k, v in pr["mods"].items())
+        a(f' WOC_ECON_PROG_{up}_TEXT:0 "{pr["title"]}"')
+        a(f' WOC_ECON_PROG_{up}_INFO:0 "cost §Y[?woc_econ_prog_{pid}_cost|1]§! bn ({g(pr["cost"])}% of GDP)\\nworking §B[?woc_econ_prog_{pid}_left|0]§! mo, pause §Y[?woc_econ_prog_{pid}_cd|0]§! mo"')
+        a(f' WOC_ECON_PROG_{up}_TOOLTIP:0 "§Y{pr["title"]}§!\\nCost: §Y[?woc_econ_prog_{pid}_cost|1]§! bn ({g(pr["cost"])}% of the annual GDP), taken from the treasury now. Treasury: §Y[?woc_econ_treasury|1]§! bn.\\nFor {PROGRAM_MONTHS} months: {eff}.\\nThen a pause of {PROGRAM_COOLDOWN} months.\\n\\nWorking: §B[?woc_econ_prog_{pid}_left|0]§! mo left. Pause: §Y[?woc_econ_prog_{pid}_cd|0]§! mo left.\\nLight: green ready, yellow not enough in the treasury, blue working, grey pause. A country with debt has an empty treasury: repay the debt first."')
     return "\n".join(L) + "\n"
 
 
@@ -902,6 +1271,19 @@ def write_textures():
             px[CHECK_SIZE + x, y + dy] = (110, 220, 110, 255)
     im.save(os.path.join(d, "check.tga"), format="TGA")
 
+    # светофор: LIGHT_FRAMES кадров 14x14 подряд (круг с тёмной каймой): 0 зелёный, 1 жёлтый, 2 красный, 3 синий, 4 серый
+    colors = [(70, 200, 70), (235, 200, 50), (220, 60, 50), (70, 140, 235), (120, 120, 120)]
+    im = Image.new("RGBA", (LIGHT_SIZE * LIGHT_FRAMES, LIGHT_SIZE), (0, 0, 0, 0))
+    px = im.load()
+    c = (LIGHT_SIZE - 1) / 2
+    for f, (r, g_, b) in enumerate(colors):
+        for x in range(LIGHT_SIZE):
+            for y in range(LIGHT_SIZE):
+                dist = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
+                if dist <= LIGHT_SIZE / 2 - 0.5:
+                    px[f * LIGHT_SIZE + x, y] = (r // 3, g_ // 3, b // 3, 255) if dist > LIGHT_SIZE / 2 - 2 else (r, g_, b, 255)
+    im.save(os.path.join(d, "light.tga"), format="TGA")
+
     # заливка: полоса из 6 кадров 10x20; кадр i закрашивает i процентов (2 px на процент)
     for law in LAWS:
         r, g, b = law["rgb"]
@@ -923,7 +1305,8 @@ def write_textures():
 def gen_gfx():
     o = ["# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.", "spriteTypes = {", ""]
     names = [("GFX_woc_arrow_left", "arrow_left.tga", 1), ("GFX_woc_arrow_right", "arrow_right.tga", 1),
-             ("GFX_woc_track", "track.tga", 1), ("GFX_woc_hit", "hit.tga", 1), ("GFX_woc_check", "check.tga", 2)] + [
+             ("GFX_woc_track", "track.tga", 1), ("GFX_woc_hit", "hit.tga", 1), ("GFX_woc_check", "check.tga", 2),
+             ("GFX_woc_light", "light.tga", LIGHT_FRAMES)] + [
         (f"GFX_woc_fill_{l['id']}", f"fill_{l['id']}.tga", FRAMES) for l in LAWS]
     for n, f, frames in names:
         o += ["\tspriteType = {", f'\t\tname = "{n}"', f'\t\ttexturefile = "gfx/interface/woc_economy/{f}"']
@@ -940,6 +1323,7 @@ OUTPUTS = {
     "common/scripted_guis/woc_economy_scripted_gui.txt": (gen_scripted_gui, "ascii"),
     "common/scripted_effects/woc_economy_law_effects.txt": (gen_law_effects, "ascii"),
     "common/scripted_effects/woc_economy_calc_effects.txt": (gen_calc_effects, "ascii"),
+    "common/scripted_effects/woc_economy_quick_effects.txt": (gen_quick_effects, "ascii"),
     "common/dynamic_modifiers/woc_economy_dynamic_modifiers.txt": (gen_dynamic_modifiers, "ascii"),
     "localisation/english/woc_economy_l_english.yml": (gen_yml, "utf-8-sig"),
 }
@@ -1014,7 +1398,12 @@ def check_effects():
         "set_variable = { var = woc_econ_tgt_tax value = woc_econ_goal_tax }",
         "woc_econ_fill_military = yes",
         "woc_econ_fill_tax = yes",
+        "woc_econ_calc_quick = yes",
+        "woc_econ_progs_month = yes",
     ]
+    for pr in PROGRAMS:
+        for k in ("left", "cd"):
+            need.append(f"set_variable = {{ var = woc_econ_prog_{pr['id']}_{k} value = 0 }}")
     for auto_id, _ in AUTOS:
         need.append(f"set_variable = {{ var = woc_econ_auto_{auto_id} value = 0 }}")
     for auto_id in ("tax", "war", "rate"):

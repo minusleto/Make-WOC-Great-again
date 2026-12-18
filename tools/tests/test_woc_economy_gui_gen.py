@@ -237,6 +237,125 @@ class GeneratedFilesTest(unittest.TestCase):
         gui = gen.gen_gui()
         self.assertIn(f"height = {L['height']}", gui)
 
+    # ---- версия 8: связи с игрой, пресеты, программы, светофоры
+    def test_v8_modifier_keys_are_wired_and_ai_lite_zeroes_the_program_keys(self):
+        dm = gen.gen_dynamic_modifiers()
+        for line in ("industrial_capacity_factory = woc_econ_m_out", "political_power_factor = woc_econ_m_pp",
+                     "production_factory_efficiency_gain_factor = woc_econ_m_eff",
+                     "local_resources_factor = woc_econ_m_loc", "conversion_cost_civ_to_mil_factor = woc_econ_m_conv"):
+            self.assertIn(line + "\n", dm)
+        calc = gen.gen_calc_effects()
+        full = calc.split("woc_econ_calc_mods = {")[1].split("\n}\n")[0]
+        lite = calc.split("woc_econ_calc_mods_lite = {")[1].split("\n}\n")[0]
+        for key in gen.PROGRAM_KEYS:
+            self.assertIn(f"var = woc_econ_m_{key}_pp value = 0", full)
+            self.assertIn(f"var = woc_econ_m_{key} value = 0 }}", lite)       # одна операция вместо трёх
+            self.assertNotIn(f"woc_econ_m_{key}_pp", lite)
+        for key in ("out", "pp"):
+            self.assertIn(f"woc_econ_m_{key}_pp", lite)
+        for pr in gen.PROGRAMS:
+            self.assertIn(f"woc_econ_prog_{pr['id']}_left > 0", full)
+        self.assertNotIn("woc_econ_prog_", lite)
+        for text in (full, lite):
+            self.assertIn(f"clamp_variable = {{ var = woc_econ_m_out_pp min = -{gen.OUT_CAP} max = {gen.OUT_CAP} }}", text)
+            self.assertIn("set_temp_variable = { t_c = woc_econ_growth_year }", text)
+        self.assertEqual(gen.PROGRAM_KEYS, ("eff", "loc", "conv"))
+        # ключи программ не заняты законами: программа не дешевле закона, а даёт другое
+        law_keys = {k for law in gen.LAWS for k in law["mods"]}
+        for pr in gen.PROGRAMS:
+            for k in pr["mods"]:
+                self.assertTrue(k in gen.PROGRAM_KEYS or k in ("out", "pp"), (pr["id"], k))
+                self.assertNotIn(k, law_keys)
+
+    def test_side_window_has_presets_programs_handlers_texts_and_light_frames(self):
+        gui, sg, yml, quick = gen.gen_gui(), gen.gen_scripted_gui(), gen.gen_yml(), gen.gen_quick_effects()
+        side_gui = gui.split('name = "woc_economy_side"')[1]
+        side_sg = sg.split("woc_economy_side = {")[1]
+        self.assertIn("has_country_flag = woc_econ_panel_open", side_sg.split("properties")[0])
+        for p in gen.PRESETS:
+            pid, up = p["id"], p["id"].upper()
+            self.assertIn(f'name = "woc_econ_preset_{pid}"', side_gui)
+            self.assertIn(f"woc_econ_preset_{pid}_click = {{\n\t\t\t\tROOT = {{ woc_econ_preset_{pid} = yes }}", side_sg)
+            body = quick.split(f"woc_econ_preset_{pid} = {{")[1].split("\n}\n")[0]
+            for law in gen.LAWS:
+                self.assertIn(f"set_variable = {{ var = woc_econ_tgt_{law['id']} value = {p['levels'][law['id']]} }}", body)
+            for eff in ("woc_econ_fill_all = yes", "woc_econ_calc_pv = yes", "woc_econ_ui_dirty = yes"):
+                self.assertIn(eff, body)
+            self.assertNotIn("woc_econ_goal_", body)                      # пресет трогает только черновик
+            for suffix in ("TEXT", "NOTE", "TOOLTIP"):
+                self.assertIn(f" WOC_ECON_PRESET_{up}_{suffix}:0 ", yml)
+        for pr in gen.PROGRAMS:
+            pid, up = pr["id"], pr["id"].upper()
+            self.assertIn(f'name = "woc_econ_prog_{pid}"', side_gui)
+            self.assertIn(f"woc_econ_prog_{pid}_click = {{\n\t\t\t\tROOT = {{ woc_econ_prog_buy_{pid} = yes }}", side_sg)
+            self.assertIn(f"woc_econ_pl_{pid}_light = {{\n\t\t\t\tframe = woc_econ_pl_{pid}\n", side_sg)
+            self.assertIn(f"multiply_variable = {{ woc_econ_prog_{pid}_cost = {gen.g(pr['cost'] / 100)} }}", quick)
+            buy = quick.split(f"woc_econ_prog_buy_{pid} = {{")[1].split("\n}\n")[0]
+            for cond in (f"woc_econ_prog_{pid}_left < 1", f"woc_econ_prog_{pid}_cd < 1",
+                         f"NOT = {{ check_variable = {{ woc_econ_treasury < woc_econ_prog_{pid}_cost }} }}"):
+                self.assertIn(cond, buy)
+            self.assertIn(f"set_variable = {{ var = woc_econ_prog_{pid}_left value = {gen.PROGRAM_MONTHS} }}", buy)
+            self.assertIn("woc_econ_modify_treasury = yes", buy)
+            for suffix in ("TEXT", "INFO", "TOOLTIP"):
+                self.assertIn(f" WOC_ECON_PROG_{up}_{suffix}:0 ", yml)
+        for lid, _ in gen.LIGHTS:
+            self.assertIn(f'name = "woc_econ_light_{lid}"', gui)
+            self.assertIn(f"woc_econ_light_{lid} = {{\n\t\t\t\tframe = woc_econ_lt_{lid}\n", sg)
+        # у двух кадров светофора и статуса программы нет ни одного значения вне 0..4
+        self.assertEqual(gen.LIGHT_FRAMES, 5)
+
+    def test_side_window_and_lights_fit_the_layout(self):
+        S = gen.side_layout()
+        self.assertEqual([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]],
+                         sorted([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]]))
+        self.assertGreaterEqual(S["gh"], S["p0"] + gen.SIDE_ROW * len(gen.PRESETS))
+        self.assertGreaterEqual(S["height"], S["g0"] + gen.SIDE_PROG_ROW * len(gen.PROGRAMS))
+        self.assertGreaterEqual(gen.SIDE_ROW, 34)                      # высота кнопки GFX_button_148x34
+        self.assertGreaterEqual(gen.SIDE_PROG_ROW, 34)
+        self.assertLessEqual(gen.SIDE_BTN_X + 148, gen.SIDE_TEXT_X)
+        self.assertLessEqual(gen.SIDE_BTN_X + 148, gen.SIDE_PROG_LIGHT_X)
+        self.assertLessEqual(gen.SIDE_PROG_LIGHT_X + gen.LIGHT_SIZE, gen.SIDE_PROG_LIGHT_X + 22)
+        self.assertGreaterEqual(gen.SIDE_X, 20 + gen.PANEL_W)           # окно справа от таблицы, не поверх неё
+        self.assertLessEqual(gen.COL_NAME_X + gen.COL_NAME_W, gen.LIGHT_X)         # светофор между подписью и пояснением строки
+        self.assertLess(gen.LIGHT_X + gen.LIGHT_SIZE, gen.TRACK_X)
+        self.assertEqual(gen.panel_layout()["eff"] + 62 + 2 <= gen.panel_layout()["auto"], True)   # три строки «In force» не налезают на автопилот
+        self.assertLess(gen.panel_layout()["height"], 760)
+
+    def test_light_texture_and_sprite(self):
+        head = (Path(gen.ROOT) / "gfx/interface/woc_economy/light.tga").read_bytes()[:18]
+        self.assertEqual(struct.unpack("<HH", head[12:16]), (gen.LIGHT_SIZE * gen.LIGHT_FRAMES, gen.LIGHT_SIZE))
+        self.assertRegex(gen.gen_gfx(), r'name = "GFX_woc_light"\s*texturefile = "gfx/interface/woc_economy/light.tga"\s*noOfFrames = 5')
+
+    def test_quick_budget_is_refreshed_for_humans_only(self):
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        recalc = hand.split("woc_econ_recalc = {")[1].split("\n}\n")[0]
+        human = recalc.split("limit = { is_ai = no }")[1].split("else = {")[0]
+        self.assertIn("woc_econ_calc_quick = yes", human)
+        self.assertNotIn("woc_econ_calc_quick", recalc.split("else = {")[1])
+        monthly = hand.split("woc_econ_monthly = {")[1].split("\n}\n")[0]
+        self.assertEqual(monthly.count("woc_econ_progs_month"), 1)
+        self.assertIn("woc_econ_progs_month = yes", monthly.split("limit = { is_ai = no }")[1].split("# quarter")[0])
+        quick = gen.gen_quick_effects()
+        self.assertIn("woc_econ_calc_progs = yes", quick.split("woc_econ_calc_quick = {")[1])
+        self.assertIn("woc_econ_calc_lights = yes", quick.split("woc_econ_calc_quick = {")[1])
+        init = hand.split("woc_econ_init = {")[1].split("\n}\n")[0]
+        for pr in gen.PROGRAMS:                                         # переменные заданы до первого пересчёта
+            for k in ("left", "cd"):
+                seed = f"set_variable = {{ var = woc_econ_prog_{pr['id']}_{k} value = 0 }}"
+                self.assertLess(init.index(seed), init.index("woc_econ_recalc = yes"))
+
+    def test_preset_levels_cover_every_law_and_stay_in_range(self):
+        ids = [p["id"] for p in gen.PRESETS]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(gen.PRESETS[0]["levels"], {law["id"]: 50 for law in gen.LAWS})     # «Balanced» = все 50
+        for p in gen.PRESETS:
+            self.assertEqual(set(p["levels"]), {law["id"] for law in gen.LAWS})
+            for v in p["levels"].values():
+                self.assertTrue(0 <= v <= 100 and v % 5 == 0, (p["id"], v))
+        bal = {p["id"]: gen.preset_stats(p["levels"]) for p in gen.PRESETS}
+        self.assertGreaterEqual(min(b[0] for b in bal.values()), 0)                 # в мирное время ни один пресет не уходит в дефицит
+        self.assertLess(gen.preset_stats(gen.PRESETS[-1]["levels"], war=True)[0], bal["war"][0])   # на войне военная строка дороже
+
     def test_events_file_is_ascii_with_tabs(self):
         raw = (Path(gen.ROOT) / gen.HAND_EVENTS).read_bytes()
         raw.decode("ascii")
@@ -594,6 +713,186 @@ class ModelTest(unittest.TestCase):
         self.run_months(c, 60)
         self.assertEqual({k: c.lvl("goal_", k) for k in sim.LAWS}, goals)
         self.assertEqual(c.rate, c.rate_n)
+
+
+    # ---- версия 8: связи с игрой, программы, пресеты, светофоры
+    def test_factory_output_follows_gdp_growth_and_is_capped(self):
+        c = sim.C(4.1, ai=False)
+        self.assertEqual(c.m["out"], 0)                              # все уровни 50: рост равен базовому
+        c.pct_invest = 100.0
+        c.recalc()
+        grow = c.growth_year - gen.GROWTH_BASE
+        self.assertGreater(grow, 1.4)
+        self.assertAlmostEqual(c.m["out"], grow * gen.OUT_PER_GROWTH, delta=0.01)
+        c.cycle = -40.0                                              # немыслимый спад: вклад ограничен
+        c.recalc()
+        self.assertEqual(c.m["out"], -gen.OUT_CAP)
+        c.cycle = 40.0
+        c.recalc()
+        self.assertEqual(c.m["out"], gen.OUT_CAP)
+
+    def test_deficit_spending_and_inflation_cost_factory_output_too(self):
+        c = sim.C(4.1, ai=False)
+        c.infl = c.infl_base + gen.INFL_FREE + 10
+        c.recalc()
+        self.assertAlmostEqual(c.m["out"], -10 * gen.INFL_GROWTH_PENALTY * gen.OUT_PER_GROWTH, delta=0.01)
+
+    def test_inflation_and_default_cut_political_power(self):
+        c = sim.C(4.1, ai=False)
+        c.infl = c.infl_base + gen.INFL_FREE + 10
+        c.recalc()
+        self.assertAlmostEqual(c.m["pp"], -10 * gen.PP_INFL, places=2)
+        c.infl = c.infl_base
+        c.default_q = 3
+        c.recalc()
+        self.assertEqual(c.m["pp"], gen.DEFAULT_PENALTY["pp"])
+
+    def test_program_costs_the_treasury_works_twelve_months_then_pauses(self):
+        c = sim.C(4.1, ai=False)
+        c.treasury = 10.0
+        c.recalc()
+        cost = c.prog_cost["ind"]
+        self.assertAlmostEqual(cost, c.gdp * 0.015, places=2)
+        self.assertEqual(c.pl["ind"], 0)
+        self.assertEqual(c.m["eff"], 0)
+        self.assertTrue(c.buy("ind"))
+        self.assertAlmostEqual(c.treasury, 10.0 - cost, places=2)
+        self.assertEqual((c.pl["ind"], c.m["eff"]), (3, 10))
+        self.assertAlmostEqual(c.m["out"], 2.0, places=2)
+        self.assertFalse(c.buy("ind"))                               # уже работает: второй раз не списывает
+        self.assertAlmostEqual(c.treasury, 10.0 - cost, places=2)
+        for _ in range(gen.PROGRAM_MONTHS - 1):
+            c.month()
+            self.assertEqual(c.m["eff"], 10)                         # действует все PROGRAM_MONTHS месяцев
+        c.month()
+        self.assertEqual((c.m["eff"], c.prog_left["ind"], c.prog_cd["ind"], c.pl["ind"]), (0, 0, gen.PROGRAM_COOLDOWN, 4))
+        self.assertFalse(c.buy("ind"))                               # пауза
+        for _ in range(gen.PROGRAM_COOLDOWN - 1):
+            c.month()
+            self.assertEqual(c.pl["ind"], 4)
+        c.month()
+        self.assertEqual((c.prog_cd["ind"], c.pl["ind"]), (0, 0))
+        self.assertTrue(c.buy("ind"))                                # после паузы можно снова
+
+    def test_every_program_gives_exactly_its_modifiers(self):
+        for pr in gen.PROGRAMS:
+            with self.subTest(program=pr["id"]):
+                c = sim.C(4.1, ai=False)
+                c.treasury = 50.0
+                c.recalc()
+                before = dict(c.m)
+                self.assertTrue(c.buy(pr["id"]))
+                for key in c.m:
+                    self.assertAlmostEqual(c.m[key] - before[key], pr["mods"].get(key, 0), places=2, msg=key)
+
+    def test_a_country_in_debt_cannot_buy_a_program(self):
+        c = sim.C(4.1, ai=False)
+        c.debt, c.treasury = 2.0, 0.0
+        c.recalc()
+        self.assertEqual(c.pl["ind"], 1)
+        self.assertFalse(c.buy("ind"))
+        for _ in range(60):
+            c.month()
+            if c.debt > 0:
+                self.assertNotEqual(c.pl["ind"], 0)                   # пока есть долг, казна пуста: программа не готова
+        self.assertEqual(c.debt, 0)
+        self.assertEqual(c.pl["ind"], 0)
+        self.assertTrue(c.buy("ind"))
+
+    def test_the_status_light_shows_poor_ready_working_and_pause(self):
+        c = sim.C(4.1, ai=False)
+        c.recalc()
+        self.assertEqual({k: v for k, v in c.pl.items()}, {pr["id"]: 1 for pr in gen.PROGRAMS})     # казна пуста
+        c.treasury = c.prog_cost["rsc"]                                # ровно цена: хватает (не «меньше»)
+        c.recalc()
+        self.assertEqual(c.pl["rsc"], 0)
+        self.assertTrue(c.buy("rsc"))
+        self.assertEqual(c.treasury, 0)
+        self.assertEqual(c.pl["rsc"], 3)
+
+    def test_programs_do_nothing_for_ai_and_ai_program_keys_stay_zero(self):
+        ai = sim.C(4.1)
+        self.assertEqual([ai.m[k] for k in gen.PROGRAM_KEYS], [0, 0, 0])
+        ai.prog_left["ind"] = 5                                      # даже устаревшее значение не попадает в модификатор ИИ
+        ai.recalc()
+        self.assertEqual([ai.m[k] for k in gen.PROGRAM_KEYS], [0, 0, 0])
+        self.assertEqual(ai.m["out"], 0)
+
+    def test_ai_light_modifiers_match_the_full_ones_for_the_new_hooks(self):
+        class FullAI(sim.C):
+            def laws(self):
+                return sim.LAWS
+        light = self.run_months(sim.C(4.1, debt_cap=gen.DEBT_CAP_RESERVE), 240)
+        full = self.run_months(FullAI(4.1, debt_cap=gen.DEBT_CAP_RESERVE), 240)
+        for key in ("out", "pp"):
+            self.assertLess(abs(light.m[key] - full.m[key]), 0.3, key)
+
+    def test_modifier_values_stay_sane_with_every_program_running(self):
+        for level in (0.0, 100.0):
+            c = sim.C(4.1, ai=False)
+            for k in sim.LAWS:
+                setattr(c, "pct_" + k, level)
+            for pid in sim.PROGS:
+                c.prog_left[pid] = gen.PROGRAM_MONTHS
+            c.recalc()
+            for key in c.m:
+                self.assertLessEqual(abs(c.m[key]), 25, (key, level))
+
+    def test_presets_fill_only_the_draft_apply_makes_them_the_goal_and_the_tooltip_numbers_match(self):
+        for p in gen.PRESETS:
+            with self.subTest(preset=p["id"]):
+                c = sim.C(4.1, ai=False)
+                before = {k: c.lvl("goal_", k) for k in sim.LAWS}
+                c.preset(p["id"])
+                for k, v in p["levels"].items():
+                    self.assertEqual(c.lvl("tgt_", k), v)
+                    self.assertEqual(c.lvl("goal_", k), before[k])    # только черновик
+                c.apply()
+                for k, v in p["levels"].items():
+                    self.assertEqual(c.lvl("goal_", k), v)
+                same = all(v == 50 for v in p["levels"].values())     # «Balanced» при уровнях 50 ничего не меняет
+                self.assertEqual(c.apply_cd, 0 if same else gen.LOCK_MONTHS)         # замок как после ручного «Применить»
+                self.run_months(c, 8)                                 # уровни в силе дошли до цели
+                bal, growth, mods = gen.preset_stats(p["levels"])
+                self.assertAlmostEqual(c.balance * 1200 / c.gdp, bal, delta=0.15)
+                self.assertAlmostEqual(c.growth_year, growth, delta=0.1)
+                for key, v in mods.items():
+                    if key != "out":
+                        self.assertAlmostEqual(c.m[key], v, delta=0.15, msg=key)
+
+    def test_a_preset_that_changes_nothing_does_not_burn_the_lock(self):
+        c = sim.C(4.1, ai=False)
+        c.preset("bal")
+        c.apply()
+        self.assertEqual(c.apply_cd, 0)
+
+    def test_traffic_lights_follow_their_thresholds(self):
+        c = sim.C(4.1, ai=False)
+        self.assertEqual(c.lt, {"debt": 0, "infl": 0, "bal": 0, "grw": 0})
+        for debt, want in ((59.0, 0), (61.0, 1), (89.0, 1), (91.0, 2)):
+            c.debt = debt
+            c.recalc()
+            self.assertEqual(c.lt["debt"], want, debt)
+        c.debt = 0.0
+        for excess, want in ((gen.INFL_FREE, 0), (gen.INFL_FREE + 1, 1), (gen.LIGHT_INFL_RED, 1), (gen.LIGHT_INFL_RED + 1, 2)):
+            c.infl = c.infl_base + excess
+            c.recalc()
+            self.assertEqual(c.lt["infl"], want, excess)
+        c.infl = c.infl_base
+        for social, want in ((50, 0), (60, 0), (70, 1), (80, 2)):
+            c.pct_social = float(social)
+            c.recalc()
+            self.assertEqual(c.lt["bal"], want, social)
+        c.pct_social = 50.0
+        for invest, want in ((50, 0), (30, 1), (0, 2)):
+            c.pct_invest = float(invest)
+            c.recalc()
+            self.assertEqual(c.lt["grw"], want, invest)
+
+    def test_ai_has_no_lights_or_program_costs(self):
+        ai = sim.C(4.1)
+        self.assertEqual(ai.lt, {})
+        self.assertEqual(set(ai.prog_cost.values()), {0.0})
 
 
 if __name__ == "__main__":

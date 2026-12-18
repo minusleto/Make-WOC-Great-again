@@ -4,7 +4,8 @@
 
 Что зеркалится: бюджет (доходы, расходы, проценты), рост ВВП, инфляция и ставка ЦБ раз в квартал, инерция уровней,
 замки «Применить»/ставка/печать денег, автопогашение долга, потолок долга и дефолт, военная надбавка к расходам,
-«Печать денег», простые правила ИИ. Событие «дефолт» и интерфейс не зеркалятся.
+«Печать денег», простые правила ИИ, связи с игрой версии 8 (выпуск заводов от роста ВВП, политическая сила от
+инфляции), программы за счёт казны, пресеты бюджета и светофоры. Событие «дефолт» и интерфейс не зеркалятся.
 
 Запуск из корня репозитория: python3 -I tools/woc_economy_sim.py
 """
@@ -27,6 +28,8 @@ def clamp(x, lo, hi):
 
 
 LAWS = {law["id"]: law for law in gen.LAWS}
+PROGS = {pr["id"]: pr for pr in gen.PROGRAMS}
+PRESETS = {p["id"]: p for p in gen.PRESETS}
 CORE = {law["id"]: law for law in gen.core_laws()}     # ИИ считает только их (облегчённый расчёт)
 
 
@@ -56,6 +59,11 @@ class C:
         s.print_cd = 0
         s.default_q = 0
         s.auto_tax = s.auto_war = s.auto_rate = s.auto_apply = 0      # автопилот игрока (чекбоксы панели)
+        s.prog_left = {k: 0 for k in PROGS}      # программы игрока: месяцев действия и месяцев паузы
+        s.prog_cd = {k: 0 for k in PROGS}
+        s.prog_cost = {k: 0.0 for k in PROGS}
+        s.pl = {k: 0 for k in PROGS}             # кадр статуса программы: 0 готова, 1 мало казны, 3 работает, 4 пауза
+        s.lt = {}                                # светофоры: 0 зелёный, 1 жёлтый, 2 красный
         s.defaults = 0          # счётчик дефолтов для тестов (в скриптах его нет)
         s.prints = 0
         s.bm = 0
@@ -120,6 +128,8 @@ class C:
         s.balance = T(s.income - s.expense)
         s.growth_year = s.growth("pct_")
         s.sh = sh
+        if not s.ai:
+            s.quick()
         if s.has_mod:
             s.mods()
 
@@ -142,7 +152,64 @@ class C:
         m["stab"] = T(m["stab"] - T(x * gen.INFL_STAB_PENALTY))
         m["build"] = T(m["build"] - T(x * gen.INFL_BUILD_PENALTY))
         m["cg"] = T(m["cg"] + T(x * gen.INFL_CG))
+        m["pp"] = T(m["pp"] - T(x * gen.PP_INFL))
+        # выпуск заводов идёт за ростом ВВП
+        m["out"] = T(m["out"] + T(T(s.growth_year - gen.GROWTH_BASE) * gen.OUT_PER_GROWTH))
+        if not s.ai:
+            for pid, pr in PROGS.items():
+                if s.prog_left[pid] > 0:
+                    for key, val in pr["mods"].items():
+                        m[key] = T(m[key] + val)
+        m["out"] = clamp(m["out"], -gen.OUT_CAP, gen.OUT_CAP)
+        if s.ai:
+            for key in gen.PROGRAM_KEYS:
+                m[key] = 0.0        # у ИИ (облегчённый расчёт) эти ключи всегда 0
         s.m = m
+
+    # ---- версия 8: быстрый бюджет (только игрок)
+    def quick(s):
+        """woc_econ_calc_quick: цены и статусы программ, светофоры."""
+        for pid, pr in PROGS.items():
+            s.prog_cost[pid] = T(s.gdp * T(pr["cost"] / 100))
+            pl = 1
+            if not s.treasury < s.prog_cost[pid]:
+                pl = 0
+            if s.prog_cd[pid] > 0:
+                pl = 4
+            if s.prog_left[pid] > 0:
+                pl = 3
+            s.pl[pid] = pl
+        lt = {}
+        lt["debt"] = 2 if s.dr > gen.DEBT_TIERS[1][0] else 1 if s.dr > gen.DEBT_TIERS[0][0] else 0
+        x = T(s.infl - s.infl_base)
+        lt["infl"] = 2 if x > gen.LIGHT_INFL_RED else 1 if x > gen.INFL_FREE else 0
+        t_b = T(T(s.balance * 1000) + T(s.gdp * gen.LIGHT_BAL_RED_PERMILLE))
+        lt["bal"] = 2 if t_b < 0 else 1 if s.balance < 0 else 0
+        lt["grw"] = 2 if s.growth_year < gen.LIGHT_GROWTH_RED else 1 if s.growth_year < gen.LIGHT_GROWTH_GREEN else 0
+        s.lt = lt
+
+    def preset(s, pid):
+        """Кнопка пресета: заполняет только черновик."""
+        for k, v in PRESETS[pid]["levels"].items():
+            setattr(s, "tgt_" + k, float(v))
+
+    def buy(s, pid):
+        """Кнопка программы: цена из казны, если нет ни работы, ни паузы и хватает казны."""
+        if s.prog_left[pid] < 1 and s.prog_cd[pid] < 1 and not s.treasury < s.prog_cost[pid]:
+            s.treasury = T(s.treasury - s.prog_cost[pid])
+            s.prog_left[pid] = gen.PROGRAM_MONTHS
+            s.recalc()
+            return True
+        return False
+
+    def progs_month(s):
+        for pid in PROGS:
+            if s.prog_left[pid] > 0:
+                s.prog_left[pid] -= 1
+                if s.prog_left[pid] < 1:
+                    s.prog_cd[pid] = gen.PROGRAM_COOLDOWN
+            elif s.prog_cd[pid] > 0:
+                s.prog_cd[pid] -= 1
 
     # ---- эффекты из woc_economy_effects.txt
     def settle(s):
@@ -255,6 +322,7 @@ class C:
         s.settle()
         if not s.ai:
             s.inertia(gen.INERTIA)
+            s.progs_month()
             s.apply_cd = max(0, s.apply_cd - 1)
             s.rate_cd = max(0, s.rate_cd - 1)
             s.print_cd = max(0, s.print_cd - 1)

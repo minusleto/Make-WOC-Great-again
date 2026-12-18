@@ -382,6 +382,11 @@ woc_econ_calc_mods = {
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.03 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
+	set_variable = { var = woc_econ_m_out_pp value = 0 }
+	set_variable = { var = woc_econ_m_pp_pp value = 0 }
+	set_variable = { var = woc_econ_m_eff_pp value = 0 }
+	set_variable = { var = woc_econ_m_loc_pp value = 0 }
+	set_variable = { var = woc_econ_m_conv_pp value = 0 }
 	if = {
 		limit = { check_variable = { woc_econ_debt_ratio > 0.6 } }
 		add_to_variable = { woc_econ_m_stab_pp = -2 }
@@ -400,6 +405,7 @@ woc_econ_calc_mods = {
 		limit = { check_variable = { woc_econ_default_q > 0 } }
 		add_to_variable = { woc_econ_m_stab_pp = -5 }
 		add_to_variable = { woc_econ_m_build_pp = -5 }
+		add_to_variable = { woc_econ_m_pp_pp = -10 }
 	}
 	# inflation above the usual level (plus 3 points): stability, construction, consumer goods
 	set_temp_variable = { t_x = woc_econ_infl }
@@ -415,6 +421,32 @@ woc_econ_calc_mods = {
 	set_temp_variable = { t_c = t_x }
 	multiply_temp_variable = { t_c = 0.2 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
+	set_temp_variable = { t_c = t_x }
+	subtract_from_variable = { woc_econ_m_pp_pp = t_c }
+	# factory output follows GDP growth: 2.5 points per point of yearly growth above (below) the base 1.8
+	set_temp_variable = { t_c = woc_econ_growth_year }
+	subtract_from_temp_variable = { t_c = 1.8 }
+	multiply_temp_variable = { t_c = 2.5 }
+	add_to_variable = { woc_econ_m_out_pp = t_c }
+	# programs bought by the player (12 months of effect each)
+	if = {
+		limit = { check_variable = { woc_econ_prog_ind_left > 0 } }
+		add_to_variable = { woc_econ_m_eff_pp = 10 }
+		add_to_variable = { woc_econ_m_out_pp = 2 }
+	}
+	if = {
+		limit = { check_variable = { woc_econ_prog_rsc_left > 0 } }
+		add_to_variable = { woc_econ_m_loc_pp = 10 }
+	}
+	if = {
+		limit = { check_variable = { woc_econ_prog_arm_left > 0 } }
+		add_to_variable = { woc_econ_m_conv_pp = -20 }
+	}
+	if = {
+		limit = { check_variable = { woc_econ_prog_adm_left > 0 } }
+		add_to_variable = { woc_econ_m_pp_pp = 10 }
+	}
+	clamp_variable = { var = woc_econ_m_out_pp min = -15 max = 15 }
 	set_variable = { var = woc_econ_m_stab value = woc_econ_m_stab_pp }
 	multiply_variable = { woc_econ_m_stab = 0.01 }
 	set_variable = { var = woc_econ_m_build value = woc_econ_m_build_pp }
@@ -429,6 +461,16 @@ woc_econ_calc_mods = {
 	multiply_variable = { woc_econ_m_ws = 0.01 }
 	set_variable = { var = woc_econ_m_cg value = woc_econ_m_cg_pp }
 	multiply_variable = { woc_econ_m_cg = 0.01 }
+	set_variable = { var = woc_econ_m_out value = woc_econ_m_out_pp }
+	multiply_variable = { woc_econ_m_out = 0.01 }
+	set_variable = { var = woc_econ_m_pp value = woc_econ_m_pp_pp }
+	multiply_variable = { woc_econ_m_pp = 0.01 }
+	set_variable = { var = woc_econ_m_eff value = woc_econ_m_eff_pp }
+	multiply_variable = { woc_econ_m_eff = 0.01 }
+	set_variable = { var = woc_econ_m_loc value = woc_econ_m_loc_pp }
+	multiply_variable = { woc_econ_m_loc = 0.01 }
+	set_variable = { var = woc_econ_m_conv value = woc_econ_m_conv_pp }
+	multiply_variable = { woc_econ_m_conv = 0.01 }
 }
 
 # The same for non-players: only the core laws.
@@ -466,6 +508,8 @@ woc_econ_calc_mods_lite = {
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.03 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
+	set_variable = { var = woc_econ_m_out_pp value = 0 }
+	set_variable = { var = woc_econ_m_pp_pp value = 0 }
 	if = {
 		limit = { check_variable = { woc_econ_debt_ratio > 0.6 } }
 		add_to_variable = { woc_econ_m_stab_pp = -2 }
@@ -484,6 +528,7 @@ woc_econ_calc_mods_lite = {
 		limit = { check_variable = { woc_econ_default_q > 0 } }
 		add_to_variable = { woc_econ_m_stab_pp = -5 }
 		add_to_variable = { woc_econ_m_build_pp = -5 }
+		add_to_variable = { woc_econ_m_pp_pp = -10 }
 	}
 	# inflation above the usual level (plus 3 points): stability, construction, consumer goods
 	set_temp_variable = { t_x = woc_econ_infl }
@@ -499,6 +544,14 @@ woc_econ_calc_mods_lite = {
 	set_temp_variable = { t_c = t_x }
 	multiply_temp_variable = { t_c = 0.2 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
+	set_temp_variable = { t_c = t_x }
+	subtract_from_variable = { woc_econ_m_pp_pp = t_c }
+	# factory output follows GDP growth: 2.5 points per point of yearly growth above (below) the base 1.8
+	set_temp_variable = { t_c = woc_econ_growth_year }
+	subtract_from_temp_variable = { t_c = 1.8 }
+	multiply_temp_variable = { t_c = 2.5 }
+	add_to_variable = { woc_econ_m_out_pp = t_c }
+	clamp_variable = { var = woc_econ_m_out_pp min = -15 max = 15 }
 	set_variable = { var = woc_econ_m_stab value = woc_econ_m_stab_pp }
 	multiply_variable = { woc_econ_m_stab = 0.01 }
 	set_variable = { var = woc_econ_m_build value = woc_econ_m_build_pp }
@@ -513,4 +566,11 @@ woc_econ_calc_mods_lite = {
 	multiply_variable = { woc_econ_m_ws = 0.01 }
 	set_variable = { var = woc_econ_m_cg value = woc_econ_m_cg_pp }
 	multiply_variable = { woc_econ_m_cg = 0.01 }
+	set_variable = { var = woc_econ_m_out value = woc_econ_m_out_pp }
+	multiply_variable = { woc_econ_m_out = 0.01 }
+	set_variable = { var = woc_econ_m_pp value = woc_econ_m_pp_pp }
+	multiply_variable = { woc_econ_m_pp = 0.01 }
+	set_variable = { var = woc_econ_m_eff value = 0 }
+	set_variable = { var = woc_econ_m_loc value = 0 }
+	set_variable = { var = woc_econ_m_conv value = 0 }
 }

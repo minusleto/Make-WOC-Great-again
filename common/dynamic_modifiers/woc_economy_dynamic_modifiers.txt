@@ -14,4 +14,9 @@ woc_econ_dm = {
 	training_time_factor = woc_econ_m_train
 	war_support_factor = woc_econ_m_ws
 	consumer_goods_factor = woc_econ_m_cg
+	industrial_capacity_factory = woc_econ_m_out
+	political_power_factor = woc_econ_m_pp
+	production_factory_efficiency_gain_factor = woc_econ_m_eff
+	local_resources_factor = woc_econ_m_loc
+	conversion_cost_civ_to_mil_factor = woc_econ_m_conv
 }

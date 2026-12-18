@@ -1,4 +1,4 @@
-# WOC economy: treasury, debt, monthly budget, five budget laws as 0..100 percent levels,
+# WOC economy: treasury, debt, monthly budget, nine budget laws as 0..100 percent levels,
 # inflation, policy rate, debt ceiling and default, one dynamic modifier. Everything is country scope, all variables
 # are woc_econ_*.
 # Units: billions of USD. woc_econ_gdp is annual, income/expense are per month.
@@ -6,10 +6,11 @@
 # few decimals in variables, so small constants like 0.000032 are avoided on purpose.
 # Numbers here are PLACEHOLDERS, not calibrated to 1988. Not checked in game.
 # The budget math (calc_*), law effects (set/step/fill/apply/reset/inertia) and the dynamic modifier are
-# GENERATED from tools/woc_economy_gui_gen.py: woc_economy_calc_effects.txt, woc_economy_law_effects.txt.
+# GENERATED from tools/woc_economy_gui_gen.py: woc_economy_calc_effects.txt, woc_economy_law_effects.txt,
+# woc_economy_quick_effects.txt (presets, programs, traffic lights: human players only).
 # The generator's --check compares the constants used here (periods, lock, rate limits, inflation steps).
 #
-# Law levels, per law <l> in tax corp social military invest:
+# Law levels, per law <l> in tax corp vat social health edu police military invest:
 #   woc_econ_tgt_<l>  draft (edited by the bars)      woc_econ_goal_<l>  applied target
 #   woc_econ_pct_<l>  level in force, moves toward the goal by at most 5 points per month
 #
@@ -20,6 +21,8 @@
 #  - Inflation, the cycle, the default check and the AI budget rule run once per quarter.
 #  - The dynamic modifier exists only for human countries and major powers (one modifier, variable values).
 #  - The UI refresh counter, the draft variables of the bars and the preview exist for human players only in use.
+#  - Version 8: factory output and political power follow GDP growth and inflation through the same dynamic modifier;
+#    programs bought from the treasury add four more keys (human players only, no loops, nothing on_daily).
 
 # Inputs (temp variables):
 #   woc_econ_treasury_delta, woc_econ_debt_delta   for the modify effects
@@ -129,6 +132,14 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_auto_war value = 0 }
 		set_variable = { var = woc_econ_auto_rate value = 0 }
 		set_variable = { var = woc_econ_auto_apply value = 0 }
+		set_variable = { var = woc_econ_prog_ind_left value = 0 }
+		set_variable = { var = woc_econ_prog_ind_cd value = 0 }
+		set_variable = { var = woc_econ_prog_rsc_left value = 0 }
+		set_variable = { var = woc_econ_prog_rsc_cd value = 0 }
+		set_variable = { var = woc_econ_prog_arm_left value = 0 }
+		set_variable = { var = woc_econ_prog_arm_cd value = 0 }
+		set_variable = { var = woc_econ_prog_adm_left value = 0 }
+		set_variable = { var = woc_econ_prog_adm_cd value = 0 }
 		set_variable = { var = woc_econ_default_q value = 0 }
 		set_variable = { var = woc_econ_budget_month value = 0 }
 		set_variable = { var = woc_econ_bd_left value = 12 }
@@ -201,6 +212,8 @@ woc_econ_recalc = {
 	if = {
 		limit = { is_ai = no }
 		woc_econ_calc_cur = yes
+		# program costs and statuses, traffic lights (icon frames): human only
+		woc_econ_calc_quick = yes
 	}
 	else = {
 		woc_econ_calc_cur_lite = yes
@@ -239,6 +252,7 @@ woc_econ_monthly = {
 	if = {
 		limit = { is_ai = no }
 		woc_econ_inertia = yes
+		woc_econ_progs_month = yes
 		# locks and Budget Day
 		if = {
 			limit = { check_variable = { woc_econ_apply_cd > 0 } }

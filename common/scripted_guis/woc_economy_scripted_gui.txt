@@ -600,6 +600,18 @@ scripted_gui = {
 			woc_econ_auto_apply_box = {
 				frame = woc_econ_auto_apply
 			}
+			woc_econ_light_debt = {
+				frame = woc_econ_lt_debt
+			}
+			woc_econ_light_infl = {
+				frame = woc_econ_lt_infl
+			}
+			woc_econ_light_bal = {
+				frame = woc_econ_lt_bal
+			}
+			woc_econ_light_grw = {
+				frame = woc_econ_lt_grw
+			}
 		}
 
 		effects = {
@@ -3749,6 +3761,65 @@ scripted_gui = {
 			}
 			woc_econ_print_click = {
 				ROOT = { woc_econ_print = yes }
+			}
+		}
+	}
+
+	# Side window: presets fill the draft, programs are bought from the treasury (light frame = status).
+	woc_economy_side = {
+		context_type = player_context
+		window_name = "woc_economy_side"
+		dirty = global.woc_econ_ui
+
+		visible = {
+			ROOT = {
+				has_variable = woc_econ_tgt_invest
+				has_country_flag = woc_econ_panel_open
+			}
+		}
+
+		properties = {
+			woc_econ_pl_ind_light = {
+				frame = woc_econ_pl_ind
+			}
+			woc_econ_pl_rsc_light = {
+				frame = woc_econ_pl_rsc
+			}
+			woc_econ_pl_arm_light = {
+				frame = woc_econ_pl_arm
+			}
+			woc_econ_pl_adm_light = {
+				frame = woc_econ_pl_adm
+			}
+		}
+
+		effects = {
+			woc_econ_preset_bal_click = {
+				ROOT = { woc_econ_preset_bal = yes }
+			}
+			woc_econ_preset_aus_click = {
+				ROOT = { woc_econ_preset_aus = yes }
+			}
+			woc_econ_preset_gro_click = {
+				ROOT = { woc_econ_preset_gro = yes }
+			}
+			woc_econ_preset_wel_click = {
+				ROOT = { woc_econ_preset_wel = yes }
+			}
+			woc_econ_preset_war_click = {
+				ROOT = { woc_econ_preset_war = yes }
+			}
+			woc_econ_prog_ind_click = {
+				ROOT = { woc_econ_prog_buy_ind = yes }
+			}
+			woc_econ_prog_rsc_click = {
+				ROOT = { woc_econ_prog_buy_rsc = yes }
+			}
+			woc_econ_prog_arm_click = {
+				ROOT = { woc_econ_prog_buy_arm = yes }
+			}
+			woc_econ_prog_adm_click = {
+				ROOT = { woc_econ_prog_buy_adm = yes }
 			}
 		}
 	}

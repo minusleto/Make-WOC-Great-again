@@ -40,7 +40,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "woc_economy_panel"
 		position = { x = 20 y = 90 }
-		size = { width = 600 height = 736 }
+		size = { width = 600 height = 754 }
 		moveable = yes
 
 		background = {
@@ -4614,16 +4614,42 @@ guiTypes = {
 			text = "WOC_ECON_EFFECTS_TEXT"
 			format = left
 			maxWidth = 576
-			maxHeight = 44
+			maxHeight = 62
 			fixedsize = yes
 			pdx_tooltip = "WOC_ECON_EFFECTS_TOOLTIP"
+		}
+
+		# --- Traffic lights (debt, inflation, balance, growth): frame from woc_econ_lt_<id>, set in the scripted GUI ---
+		iconType = {
+			name = "woc_econ_light_debt"
+			spriteType = "GFX_woc_light"
+			position = { x = 192 y = 454 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "woc_econ_light_infl"
+			spriteType = "GFX_woc_light"
+			position = { x = 192 y = 478 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "woc_econ_light_bal"
+			spriteType = "GFX_woc_light"
+			position = { x = 192 y = 528 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "woc_econ_light_grw"
+			spriteType = "GFX_woc_light"
+			position = { x = 192 y = 554 }
+			alwaystransparent = yes
 		}
 
 		# --- Autopilot: the box shows the state (frame 0 empty, 1 ticked), the button under it takes the click ---
 		buttonType = {
 			name = "woc_econ_auto_tax"
 			spriteType = "GFX_button_148x34"
-			position = { x = 10 y = 622 }
+			position = { x = 10 y = 640 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_AUTO_TAX_TEXT"
 			pdx_tooltip = "WOC_ECON_AUTO_TAX_TOOLTIP"
@@ -4631,13 +4657,13 @@ guiTypes = {
 		iconType = {
 			name = "woc_econ_auto_tax_box"
 			spriteType = "GFX_woc_check"
-			position = { x = 18 y = 630 }
+			position = { x = 18 y = 648 }
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "woc_econ_auto_war"
 			spriteType = "GFX_button_148x34"
-			position = { x = 156 y = 622 }
+			position = { x = 156 y = 640 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_AUTO_WAR_TEXT"
 			pdx_tooltip = "WOC_ECON_AUTO_WAR_TOOLTIP"
@@ -4645,13 +4671,13 @@ guiTypes = {
 		iconType = {
 			name = "woc_econ_auto_war_box"
 			spriteType = "GFX_woc_check"
-			position = { x = 164 y = 630 }
+			position = { x = 164 y = 648 }
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "woc_econ_auto_rate"
 			spriteType = "GFX_button_148x34"
-			position = { x = 302 y = 622 }
+			position = { x = 302 y = 640 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_AUTO_RATE_TEXT"
 			pdx_tooltip = "WOC_ECON_AUTO_RATE_TOOLTIP"
@@ -4659,13 +4685,13 @@ guiTypes = {
 		iconType = {
 			name = "woc_econ_auto_rate_box"
 			spriteType = "GFX_woc_check"
-			position = { x = 310 y = 630 }
+			position = { x = 310 y = 648 }
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "woc_econ_auto_apply"
 			spriteType = "GFX_button_148x34"
-			position = { x = 448 y = 622 }
+			position = { x = 448 y = 640 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_AUTO_APPLY_TEXT"
 			pdx_tooltip = "WOC_ECON_AUTO_APPLY_TOOLTIP"
@@ -4673,7 +4699,7 @@ guiTypes = {
 		iconType = {
 			name = "woc_econ_auto_apply_box"
 			spriteType = "GFX_woc_check"
-			position = { x = 456 y = 630 }
+			position = { x = 456 y = 648 }
 			alwaystransparent = yes
 		}
 
@@ -4681,7 +4707,7 @@ guiTypes = {
 		buttonType = {
 			name = "woc_econ_apply"
 			spriteType = "GFX_button_148x34"
-			position = { x = 12 y = 662 }
+			position = { x = 12 y = 680 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_APPLY_TEXT"
 			pdx_tooltip = "WOC_ECON_APPLY_TOOLTIP"
@@ -4689,7 +4715,7 @@ guiTypes = {
 		buttonType = {
 			name = "woc_econ_reset"
 			spriteType = "GFX_button_148x34"
-			position = { x = 168 y = 662 }
+			position = { x = 168 y = 680 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_RESET_TEXT"
 			pdx_tooltip = "WOC_ECON_RESET_TOOLTIP"
@@ -4697,14 +4723,14 @@ guiTypes = {
 		buttonType = {
 			name = "woc_econ_print"
 			spriteType = "GFX_button_148x34"
-			position = { x = 324 y = 662 }
+			position = { x = 324 y = 680 }
 			buttonFont = "hoi_16mbs"
 			buttonText = "WOC_ECON_PRINT_TEXT"
 			pdx_tooltip = "WOC_ECON_PRINT_TOOLTIP"
 		}
 		instantTextBoxType = {
 			name = "woc_econ_summary"
-			position = { x = 12 y = 702 }
+			position = { x = 12 y = 720 }
 			font = "hoi_16mbs"
 			text = "WOC_ECON_SUMMARY_TEXT"
 			format = left
@@ -4712,6 +4738,251 @@ guiTypes = {
 			maxHeight = 24
 			fixedsize = yes
 			pdx_tooltip = "WOC_ECON_SUMMARY_TOOLTIP"
+		}
+	}
+
+	containerWindowType = {
+		name = "woc_economy_side"
+		position = { x = 628 y = 90 }
+		size = { width = 400 height = 466 }
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_plain_bg"
+		}
+
+		instantTextBoxType = {
+			name = "woc_econ_side_title"
+			position = { x = 12 y = 8 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_SIDE_TITLE"
+			format = left
+			maxWidth = 220
+			maxHeight = 24
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_SIDE_TOOLTIP"
+		}
+
+		# --- Presets: fill the draft bars of the budget table ---
+		instantTextBoxType = {
+			name = "woc_econ_presets_head"
+			position = { x = 12 y = 34 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_PRESETS_HEAD"
+			format = left
+			maxWidth = 376
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESETS_HEAD_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_preset_bal"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 58 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PRESET_BAL_TEXT"
+			pdx_tooltip = "WOC_ECON_PRESET_BAL_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_preset_bal_note"
+			position = { x = 172 y = 58 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PRESET_BAL_NOTE"
+			format = left
+			maxWidth = 218
+			maxHeight = 34
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESET_BAL_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_preset_aus"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 96 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PRESET_AUS_TEXT"
+			pdx_tooltip = "WOC_ECON_PRESET_AUS_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_preset_aus_note"
+			position = { x = 172 y = 96 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PRESET_AUS_NOTE"
+			format = left
+			maxWidth = 218
+			maxHeight = 34
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESET_AUS_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_preset_gro"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 134 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PRESET_GRO_TEXT"
+			pdx_tooltip = "WOC_ECON_PRESET_GRO_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_preset_gro_note"
+			position = { x = 172 y = 134 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PRESET_GRO_NOTE"
+			format = left
+			maxWidth = 218
+			maxHeight = 34
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESET_GRO_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_preset_wel"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 172 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PRESET_WEL_TEXT"
+			pdx_tooltip = "WOC_ECON_PRESET_WEL_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_preset_wel_note"
+			position = { x = 172 y = 172 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PRESET_WEL_NOTE"
+			format = left
+			maxWidth = 218
+			maxHeight = 34
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESET_WEL_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_preset_war"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 210 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PRESET_WAR_TEXT"
+			pdx_tooltip = "WOC_ECON_PRESET_WAR_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "woc_econ_preset_war_note"
+			position = { x = 172 y = 210 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PRESET_WAR_NOTE"
+			format = left
+			maxWidth = 218
+			maxHeight = 34
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PRESET_WAR_TOOLTIP"
+		}
+
+		# --- Programs: bought from the treasury, the light shows the status (frame from woc_econ_pl_<id>) ---
+		instantTextBoxType = {
+			name = "woc_econ_progs_head"
+			position = { x = 12 y = 256 }
+			font = "hoi_18mbs"
+			text = "WOC_ECON_PROGS_HEAD"
+			format = left
+			maxWidth = 376
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PROGS_HEAD_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_prog_ind"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 280 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PROG_IND_TEXT"
+			pdx_tooltip = "WOC_ECON_PROG_IND_TOOLTIP"
+		}
+		iconType = {
+			name = "woc_econ_pl_ind_light"
+			spriteType = "GFX_woc_light"
+			position = { x = 166 y = 290 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "woc_econ_prog_ind_info"
+			position = { x = 188 y = 280 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PROG_IND_INFO"
+			format = left
+			maxWidth = 202
+			maxHeight = 40
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PROG_IND_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_prog_rsc"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 324 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PROG_RSC_TEXT"
+			pdx_tooltip = "WOC_ECON_PROG_RSC_TOOLTIP"
+		}
+		iconType = {
+			name = "woc_econ_pl_rsc_light"
+			spriteType = "GFX_woc_light"
+			position = { x = 166 y = 334 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "woc_econ_prog_rsc_info"
+			position = { x = 188 y = 324 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PROG_RSC_INFO"
+			format = left
+			maxWidth = 202
+			maxHeight = 40
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PROG_RSC_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_prog_arm"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 368 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PROG_ARM_TEXT"
+			pdx_tooltip = "WOC_ECON_PROG_ARM_TOOLTIP"
+		}
+		iconType = {
+			name = "woc_econ_pl_arm_light"
+			spriteType = "GFX_woc_light"
+			position = { x = 166 y = 378 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "woc_econ_prog_arm_info"
+			position = { x = 188 y = 368 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PROG_ARM_INFO"
+			format = left
+			maxWidth = 202
+			maxHeight = 40
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PROG_ARM_TOOLTIP"
+		}
+		buttonType = {
+			name = "woc_econ_prog_adm"
+			spriteType = "GFX_button_148x34"
+			position = { x = 12 y = 412 }
+			buttonFont = "hoi_16mbs"
+			buttonText = "WOC_ECON_PROG_ADM_TEXT"
+			pdx_tooltip = "WOC_ECON_PROG_ADM_TOOLTIP"
+		}
+		iconType = {
+			name = "woc_econ_pl_adm_light"
+			spriteType = "GFX_woc_light"
+			position = { x = 166 y = 422 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "woc_econ_prog_adm_info"
+			position = { x = 188 y = 412 }
+			font = "hoi_16mbs"
+			text = "WOC_ECON_PROG_ADM_INFO"
+			format = left
+			maxWidth = 202
+			maxHeight = 40
+			fixedsize = yes
+			pdx_tooltip = "WOC_ECON_PROG_ADM_TOOLTIP"
 		}
 	}
 }
