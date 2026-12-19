@@ -523,15 +523,25 @@ def check():
             for ref in re.findall(r"(?i)(?:quadTextureSprite|spriteType)\s*=\s*\"([^\"]+)\"", "\n".join(gui[sp[0]:sp[1] + 1])):
                 if ref not in sprites:
                     errors.append("GUI %s: спрайт %s не определён" % (name, ref))
-    # текстуры иконок: не ошибка, а список к проверке в игре
-    missing, total = 0, 0
+    # текстуры иконок: отсутствующие в gfx/, но используемые прежними спрайтами WOC, считаются
+    # ванильными файлами игры (в репозитории их нет); остальные отсутствующие это ошибка
+    used_by_woc = set()
+    for f in glob.glob(str(IFACE_DIR / "**" / "*.gfx"), recursive=True):
+        if not Path(f).name.startswith("tdf_"):
+            used_by_woc.update(t.lower() for t in re.findall(r"(?i)texturefile\s*=\s*\"([^\"]+)\"", read_lossy(f)))
+    total, absent, vanilla = 0, [], 0
     for f in glob.glob(str(IFACE_DIR / "tdf_*_icons.gfx")):
-        for tex in re.findall(r"(?i)texturefile\s*=\s*\"([^\"]+)\"", read_lossy(f)):
+        for tex in set(re.findall(r"(?i)texturefile\s*=\s*\"([^\"]+)\"", read_lossy(f))):
             total += 1
             if not (ROOT / tex).exists():
-                missing += 1
+                if tex.lower() in used_by_woc:
+                    vanilla += 1
+                else:
+                    absent.append(tex)
     if total:
-        notes.append("иконки: текстур не найдено в gfx/ репозитория %d из %d (не проверено в игре: файл мог остаться в ванильных каталогах)" % (missing, total))
+        notes.append("иконки: текстур %d, нет в gfx/ репозитория: %d, ещё %d ванильных (их уже использует WOC); отображение не проверено в игре"
+                     % (total, len(absent), vanilla))
+        errors += ["нет текстуры %s" % t for t in sorted(absent)]
     for e in errors[:25]:
         print("ОШИБКА:", e)
     if len(errors) > 25:
