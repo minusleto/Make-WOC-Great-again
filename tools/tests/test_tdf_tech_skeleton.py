@@ -121,7 +121,7 @@ class SpriteTests(unittest.TestCase):
 class SyntheticRepoTests(unittest.TestCase):
     """check() на минимальном синтетическом репозитории: главный инвариант: у каждого корня есть грид-бокс."""
 
-    def build(self, root: Path, gridbox_for_b: bool):
+    def build(self, root: Path, gridbox_for_b: bool, bom: bool = False):
         (root / "common" / "technologies").mkdir(parents=True)
         (root / "common" / "technology_tags").mkdir(parents=True)
         (root / "interface").mkdir()
@@ -138,7 +138,7 @@ class SyntheticRepoTests(unittest.TestCase):
             "\t\tfolder = {\n\t\t\tname = civilian_folder\n\t\t\tposition = { x = 3 y = 0 }\n\t\t}\n"
             "\t\tcategories = {\n\t\t\tCAT_a\n\t\t}\n\t}\n}\n"
         )
-        (root / "common" / "technologies" / "tdf_t_1.txt").write_text(tech, encoding="utf-8")
+        (root / "common" / "technologies" / "tdf_t_1.txt").write_bytes((b"\xef\xbb\xbf" if bom else b"") + tech.encode("utf-8"))
         (root / "common" / "technology_tags" / "00_technology.txt").write_text(TAGS, encoding="utf-8")
         boxes = '\t\t\tgridboxtype = {\n\t\t\t\tname = "a_tree"\n\t\t\t}\n'
         if gridbox_for_b:
@@ -151,10 +151,10 @@ class SyntheticRepoTests(unittest.TestCase):
                           for n in ("GFX_known", "GFX_a_medium", "GFX_a2_medium", "GFX_b_medium"))
         (root / "interface" / "s.gfx").write_text("spriteTypes = {\n" + sprites + "}\n", encoding="utf-8")
 
-    def run_check(self, gridbox_for_b):
+    def run_check(self, gridbox_for_b, bom=False):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            self.build(root, gridbox_for_b)
+            self.build(root, gridbox_for_b, bom)
             saved = (sk.TECH_DIR, sk.TAGS_FILE, sk.GUI_FILE, sk.IFACE_DIR, sk.ROOT)
             sk.TECH_DIR, sk.TAGS_FILE = root / "common" / "technologies", root / "common" / "technology_tags" / "00_technology.txt"
             sk.GUI_FILE, sk.IFACE_DIR, sk.ROOT = root / "interface" / "countrytechtreeview.gui", root / "interface", root
@@ -175,6 +175,12 @@ class SyntheticRepoTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("у корня b нет грид-бокса b_tree", out)
         self.assertNotIn("корня a ", out)  # a покрыт, a2 не корень
+
+
+    def test_fails_on_bom_in_generated_tech_file(self):
+        code, out = self.run_check(gridbox_for_b=True, bom=True)
+        self.assertEqual(code, 1)
+        self.assertIn("BOM или не-ASCII", out)
 
 
 class RepoCheckTests(unittest.TestCase):
