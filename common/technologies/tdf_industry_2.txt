@@ -1,0 +1,1132 @@
+﻿# Скелет технологий, перенос из TDF (industry.txt), issue #13.
+# Только структура: ID, стоимость, год, позиция, path, categories. Модификаторов нет.
+# Позиции: TDF x+8, пересекающиеся ветки сдвинуты вправо целиком; папка industry_folder вместо civilian_folder.
+# Генератор: tools/tdf_tech_skeleton.py. Не править руками: перегенерировать.
+
+technologies = {
+
+	energy_efficiency8 = {
+		research_cost = 2
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency9
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency9 = {
+		research_cost = 2
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 22 }
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_refining6 = {
+		research_cost = 3
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 11 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = futuristic_oil_refining
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	futuristic_oil_refining = {
+		research_cost = 2
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 11 y = 20 }
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	early_renewables = {
+		research_cost = 3
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	renewables = {
+		research_cost = 2
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = improved_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	improved_renewables = {
+		research_cost = 2
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = advanced_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	advanced_renewables = {
+		research_cost = 2
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = modern_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	modern_renewables = {
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = improved_modern_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	improved_modern_renewables = {
+		research_cost = 2
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = advanced_modern_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	advanced_modern_renewables = {
+		research_cost = 2
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = early_futuristic_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	early_futuristic_renewables = {
+		research_cost = 2
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = futuristic_renewables
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	futuristic_renewables = {
+		research_cost = 2
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 20 }
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_renewable
+			CAT_Civilian
+		}
+	}
+
+	nuclear_technology = {
+		research_cost = 2.5
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = -2 }
+		}
+
+		path = {
+			leads_to_tech = reactor1
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+			CAT_nuclear_weapons
+		}
+	}
+
+	reactor1 = {
+		research_cost = 2.5
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = reactor2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor2 = {
+		research_cost = 2
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = reactor3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor3 = {
+		research_cost = 2.5
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = reactor4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor4 = {
+		research_cost = 2.5
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = reactor5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor5 = {
+		research_cost = 2.5
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = reactor6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor6 = {
+		research_cost = 2.5
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = reactor7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor7 = {
+		research_cost = 2.5
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = reactor8
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor8 = {
+		research_cost = 2.5
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = reactor9
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor9 = {
+		research_cost = 2.5
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 20 }
+		}
+
+		path = {
+			leads_to_tech = reactor10
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	reactor10 = {
+		research_cost = 2.5
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 19 y = 22 }
+		}
+
+		categories = {
+			CAT_Civilian
+			CAT_nuclear
+			CAT_nuclear_reactors
+		}
+	}
+
+	land_fort_building_1 = {
+		research_cost = 2
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 0 }
+		}
+
+		categories = {
+			CAT_industry
+		}
+	}
+
+	stronghold_building_1 = {
+		research_cost = 2
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 11 y = 0 }
+		}
+
+		categories = {
+			CAT_industry
+		}
+	}
+
+	land_fort_building_2 = {
+		research_cost = 2
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 4 }
+		}
+
+		categories = {
+			CAT_industry
+		}
+	}
+
+	land_fort_building_3 = {
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 8 }
+		}
+
+		categories = {
+			CAT_industry
+		}
+	}
+
+	construction6 = {
+		research_cost = 2
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = excavation6
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = construction7
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = land_fort_building_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_Civilian
+		}
+	}
+
+	excavation6 = {
+		research_cost = 2
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 10 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_excavation_tech
+			CAT_Civilian
+		}
+	}
+
+	land_fort_building_4 = {
+		research_cost = 2
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 12 }
+		}
+
+		categories = {
+			CAT_industry
+		}
+	}
+
+	construction7 = {
+		research_cost = 2
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = excavation7
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = construction8
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_Civilian
+		}
+	}
+
+	excavation7 = {
+		research_cost = 2
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 14 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_excavation_tech
+			CAT_Civilian
+		}
+	}
+
+	construction8 = {
+		research_cost = 2
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = excavation8
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = construction9
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_Civilian
+		}
+	}
+
+	excavation8 = {
+		research_cost = 2
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 18 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_excavation_tech
+			CAT_Civilian
+		}
+	}
+
+	construction9 = {
+		research_cost = 2
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = excavation9
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_Civilian
+		}
+	}
+
+	excavation9 = {
+		research_cost = 2
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 22 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_construction_tech
+			CAT_excavation_tech
+			CAT_Civilian
+		}
+	}
+
+	integrated_transportation_system = {
+		research_cost = 2
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = -2 }
+		}
+
+		path = {
+			leads_to_tech = post_conventional_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	post_conventional_rail = {
+		research_cost = 2
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = early_freight_locomotive
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	early_freight_locomotive = {
+		research_cost = 2
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = early_high_speed_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	early_high_speed_rail = {
+		research_cost = 2
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = high_speed_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	high_speed_rail = {
+		research_cost = 2
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = modern_high_speed_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	modern_high_speed_rail = {
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = freight_locomotive
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	freight_locomotive = {
+		research_cost = 2
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = early_maglev_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	early_maglev_rail = {
+		research_cost = 2
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = standardised_maglev_rail
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	standardised_maglev_rail = {
+		research_cost = 2
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = modern_freight_locomotive
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	modern_freight_locomotive = {
+		research_cost = 2
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 22 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_infrastructure
+			CAT_Civilian
+		}
+	}
+
+	gps_agricultural_applications = {
+		research_cost = 1.75
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = automated_irrigation_systems
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	automated_irrigation_systems = {
+		research_cost = 1.75
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = farming_data_analytic_softwares
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	farming_data_analytic_softwares = {
+		research_cost = 1.75
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = limited_automated_harvesting_software
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	limited_automated_harvesting_software = {
+		research_cost = 1.75
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = satellite_based_agricultural_planning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	satellite_based_agricultural_planning = {
+		research_cost = 1.75
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = programmable_harvesters
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	programmable_harvesters = {
+		research_cost = 1.75
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = improved_harvesting_automation
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	improved_harvesting_automation = {
+		research_cost = 1.75
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = robotic_harvesters
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	robotic_harvesters = {
+		research_cost = 2
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = agi_maintained_agricultural_developments
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+
+	agi_maintained_agricultural_developments = {
+		research_cost = 1.75
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 23 y = 16 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_agriculture_tech
+			CAT_Civilian
+		}
+	}
+}

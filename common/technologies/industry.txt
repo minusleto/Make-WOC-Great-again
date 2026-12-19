@@ -778,6 +778,30 @@ technologies = {
 	}
 
 	fuel_silos = {
+		path = {
+			leads_to_tech = early_renewables
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = energy_efficiency
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = fuel_efficiency
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rubber_production
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = utility_scale_battery_storage
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = electrification_1
+			research_cost_coeff = 1
+		}
 
 		enable_building = {
 			building = fuel_silo
@@ -1090,6 +1114,10 @@ technologies = {
 	}
 
 	fuel_refining5 = {
+		path = {
+			leads_to_tech = fuel_refining6
+			research_cost_coeff = 1
+		}
 		
 		fuel_gain_factor = 0.20
 		fuel_gain_factor_from_states = 0.1
@@ -1647,6 +1675,14 @@ technologies = {
 	#####################################
 	
 	construction1 = {
+		path = {
+			leads_to_tech = land_fort_building_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = stronghold_building_1
+			research_cost_coeff = 1
+		}
 		
 		production_speed_buildings_factor = 0.1
 		#production_speed_buildings_powered_factor = 0.05 
@@ -1830,6 +1866,10 @@ technologies = {
 	}	
 	
 	construction3 = {
+		path = {
+			leads_to_tech = land_fort_building_2
+			research_cost_coeff = 1
+		}
 
 		production_speed_buildings_factor = 0.1
 		#production_speed_buildings_powered_factor = 0.075
@@ -2032,6 +2072,14 @@ technologies = {
 	}			
 	
 	construction5 = {
+		path = {
+			leads_to_tech = construction6
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = land_fort_building_3
+			research_cost_coeff = 1
+		}
 
 		production_speed_buildings_factor = 0.1
 		#production_speed_buildings_powered_factor = 0.1

@@ -1,0 +1,1392 @@
+﻿# Скелет технологий, перенос из TDF (industry.txt), issue #13.
+# Только структура: ID, стоимость, год, позиция, path, categories. Модификаторов нет.
+# Позиции: TDF x+8, пересекающиеся ветки сдвинуты вправо целиком; папка industry_folder вместо civilian_folder.
+# Генератор: tools/tdf_tech_skeleton.py. Не править руками: перегенерировать.
+
+technologies = {
+
+	industrial_electrospun_polymeric_nanofibers = {
+		research_cost = 1.5
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = -2 }
+		}
+
+		path = {
+			leads_to_tech = multiwalled_carbon_nanotubes
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	multiwalled_carbon_nanotubes = {
+		research_cost = 1.5
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = modern_electrospinning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	modern_electrospinning = {
+		research_cost = 1.5
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = inorganic_fibers_fabrication
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	inorganic_fibers_fabrication = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = industrial_production_of_nanofibers
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	industrial_production_of_nanofibers = {
+		research_cost = 1.5
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = nanofibers_in_medicine
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	nanofibers_in_medicine = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = centrifugal_spinning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	stereolitography = {
+		research_cost = 1.5
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = -2 }
+		}
+
+		path = {
+			leads_to_tech = early_3D_printers
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	early_3D_printers = {
+		research_cost = 1.5
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = t3D_wax_printer
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	t3D_wax_printer = {
+		research_cost = 1.5
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = large_scale_3D_printing
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	large_scale_3D_printing = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = self-replicated_3D_printer
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	self-replicated_3D_printer = {
+		research_cost = 1.5
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = commercial_nanomanufacturing
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	commercial_nanomanufacturing = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = modern_3D_printing
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	modern_3D_printing = {
+		research_cost = 1.5
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = t3D_printed_nanofibers
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	centrifugal_spinning = {
+		research_cost = 1.5
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 10 }
+		}
+
+		categories = {
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	t3D_printed_nanofibers = {
+		research_cost = 1.5
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = large_scale_nanocellulose_manufacturing
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	large_scale_nanocellulose_manufacturing = {
+		research_cost = 1.5
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = nanocellulose_in_medicine
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_3d
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	nanocellulose_in_medicine = {
+		research_cost = 1.5
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 22 }
+		}
+
+		categories = {
+			CAT_3d
+			CAT_nfibers
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	DNA_fingerprinting = {
+		research_cost = 1.5
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = -2 }
+		}
+
+		path = {
+			leads_to_tech = modern_gmo
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	modern_gmo = {
+		research_cost = 1.5
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = gene_therapy
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = crispr
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	gene_therapy = {
+		research_cost = 1.5
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = genetically_modified_crops
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	genetically_modified_crops = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = human_genome_project
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	gene_targeting_pesticides = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = synthetic_life
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	synthetic_life = {
+		research_cost = 1.5
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = safe_cloning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	safe_cloning = {
+		research_cost = 1.5
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = crispr_treatment
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	crispr_treatment = {
+		research_cost = 1.5
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = crispr_gene_edited_crops
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	crispr_gene_edited_crops = {
+		research_cost = 1.5
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = human_crispr_experiments
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	human_crispr_experiments = {
+		research_cost = 1.5
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = genetically_modified_humans
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	genetically_modified_humans = {
+		research_cost = 1.5
+		start_year = 2045
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 22 }
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	human_genome_project = {
+		research_cost = 1.5
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 17 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = gene_targeting_pesticides
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	crispr = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 15 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = cas9_gene_editing
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	cas9_gene_editing = {
+		research_cost = 1.5
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 15 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = tracrrna
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	tracrrna = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 15 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = crispr_treatment_experimentation
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	crispr_treatment_experimentation = {
+		research_cost = 1.5
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 15 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = crispr_treatment
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_genes
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_1 = {
+		research_cost = 3
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = electrification_2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_2 = {
+		research_cost = 3
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = electrification_3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_3 = {
+		research_cost = 3
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = electrification_4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_4 = {
+		research_cost = 3
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = electrification_5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_5 = {
+		research_cost = 3
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = electrification_6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_6 = {
+		research_cost = 3
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = electrification_7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_7 = {
+		research_cost = 3
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = electrification_8
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_8 = {
+		research_cost = 3
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = electrification_9
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_9 = {
+		research_cost = 3
+		start_year = 2035
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = electrification_10
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	electrification_10 = {
+		research_cost = 3
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 5 y = 20 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	utility_scale_battery_storage = {
+		research_cost = 3
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = utility_scale_battery_storage2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	utility_scale_battery_storage2 = {
+		research_cost = 3
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = utility_scale_battery_storage3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	utility_scale_battery_storage3 = {
+		research_cost = 3
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = utility_scale_battery_storage4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	utility_scale_battery_storage4 = {
+		research_cost = 3
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = utility_scale_battery_storage5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	utility_scale_battery_storage5 = {
+		research_cost = 3
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 20 }
+		}
+
+		categories = {
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production = {
+		research_cost = 1.5
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = rubber_production2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production2 = {
+		research_cost = 1.5
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = rubber_production3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production3 = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = rubber_production4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production4 = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = rubber_production5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production5 = {
+		research_cost = 1.5
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = rubber_production6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	rubber_production6 = {
+		research_cost = 1.5
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = futuristic_rubber_production
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	futuristic_rubber_production = {
+		research_cost = 1.5
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 13 y = 20 }
+		}
+
+		categories = {
+			CAT_rubber
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency = {
+		research_cost = 2
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = fuel_efficiency2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency2 = {
+		research_cost = 2
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = fuel_efficiency3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency3 = {
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = fuel_efficiency4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency4 = {
+		research_cost = 2
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = fuel_efficiency5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency5 = {
+		research_cost = 2
+		start_year = 2030
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = fuel_efficiency6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fuel_efficiency6 = {
+		research_cost = 2
+		start_year = 2040
+
+		folder = {
+			name = industry_folder
+			position = { x = 21 y = 20 }
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency = {
+		research_cost = 2
+		start_year = 1990
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency2 = {
+		research_cost = 2
+		start_year = 1995
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency3 = {
+		research_cost = 2
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency4 = {
+		research_cost = 2
+		start_year = 2005
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency5 = {
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency6 = {
+		research_cost = 2
+		start_year = 2015
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency7
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	energy_efficiency7 = {
+		research_cost = 2
+		start_year = 2025
+
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = energy_efficiency8
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_fuel_oil
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+}

@@ -219,6 +219,23 @@ technology_folders = {
 	electronics_folder = {
 		ledger = civilian
 	}
+
+	# TDF port (issue 13): skeleton categories, no bonuses attached yet
+	CAT_nfibers
+	CAT_industry
+	CAT_Civilian
+	CAT_3d
+	CAT_genes
+	CAT_rubber
+	CAT_fuel_oil
+	CAT_renewable
+	CAT_nuclear
+	CAT_nuclear_reactors
+	CAT_nuclear_weapons
+	CAT_construction_tech
+	CAT_excavation_tech
+	CAT_infrastructure
+	CAT_agriculture_tech
 }
 
  
