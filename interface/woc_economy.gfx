@@ -12,6 +12,11 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_help"
+		texturefile = "gfx/interface/woc_economy/help.tga"
+	}
+
+	spriteType = {
 		name = "GFX_woc_track"
 		texturefile = "gfx/interface/woc_economy/track.tga"
 	}
@@ -24,67 +29,67 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_woc_check"
 		texturefile = "gfx/interface/woc_economy/check.tga"
-		noOfFrames = 2
+		noOfFrames = 4
 	}
 
 	spriteType = {
 		name = "GFX_woc_light"
 		texturefile = "gfx/interface/woc_economy/light.tga"
-		noOfFrames = 5
+		noOfFrames = 10
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_tax"
 		texturefile = "gfx/interface/woc_economy/fill_tax.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_corp"
 		texturefile = "gfx/interface/woc_economy/fill_corp.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_vat"
 		texturefile = "gfx/interface/woc_economy/fill_vat.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_social"
 		texturefile = "gfx/interface/woc_economy/fill_social.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_health"
 		texturefile = "gfx/interface/woc_economy/fill_health.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_edu"
 		texturefile = "gfx/interface/woc_economy/fill_edu.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_police"
 		texturefile = "gfx/interface/woc_economy/fill_police.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_military"
 		texturefile = "gfx/interface/woc_economy/fill_military.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 	spriteType = {
 		name = "GFX_woc_fill_invest"
 		texturefile = "gfx/interface/woc_economy/fill_invest.tga"
-		noOfFrames = 6
+		noOfFrames = 12
 	}
 
 }

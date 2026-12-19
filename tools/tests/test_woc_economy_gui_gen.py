@@ -99,9 +99,12 @@ class GeneratedFilesTest(unittest.TestCase):
             self.assertIn(re.sub(r"_(shift|control)$", "", c), buttons)
 
     def test_columns_do_not_overlap(self):
-        self.assertLess(gen.COL_ARR_X + gen.ARROW_W, gen.COL_SHARE_X)
-        self.assertLessEqual(gen.COL_SHARE_X + gen.COL_SHARE_W, gen.COL_MONEY_X)
-        self.assertLessEqual(gen.COL_MONEY_X + gen.COL_MONEY_W, gen.PANEL_W)
+        # версия 9: четыре колонки вместо шести (подпись, полоска со стрелками, уровень), долей и сумм в таблице нет
+        self.assertLessEqual(gen.COL_NAME_X + gen.COL_NAME_W, gen.COL_ARL_X)
+        self.assertLessEqual(gen.COL_ARL_X + gen.ARROW_W, gen.TRACK_X)
+        self.assertLessEqual(gen.TRACK_X + gen.TRACK_W, gen.COL_ARR_X)
+        self.assertLessEqual(gen.COL_ARR_X + gen.ARROW_W, gen.COL_LEVEL_X)
+        self.assertLessEqual(gen.COL_LEVEL_X + gen.COL_LEVEL_W, gen.PANEL_W)
 
     def test_panel_has_apply_reset_print_and_no_manual_debt_buttons(self):
         import re
@@ -184,7 +187,7 @@ class GeneratedFilesTest(unittest.TestCase):
                 self.assertIn(f'name = "woc_econ_auto_{aid}_box"', gui)
                 self.assertIn("GFX_woc_check", gui)
                 self.assertIn(f"woc_econ_auto_{aid}_click = {{", sg)
-                self.assertRegex(sg, rf"woc_econ_auto_{aid}_box = \{{\s*frame = woc_econ_auto_{aid}\s*\}}")
+                self.assertRegex(sg, rf"woc_econ_auto_{aid}_box = \{{\s*frame = woc_econ_autof_{aid}\s*\}}")
                 for suffix in ("TEXT", "TOOLTIP"):
                     self.assertIn(f" WOC_ECON_AUTO_{aid.upper()}_{suffix}:0 ", yml)
         # the click flips the variable between 0 and 1 and refreshes the UI; nothing else (no immediate rule run)
@@ -192,6 +195,9 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertIn("check_variable = { woc_econ_auto_tax = 0 }", flip)
         self.assertIn("set_variable = { var = woc_econ_auto_tax value = 1 }", flip)
         self.assertIn("set_variable = { var = woc_econ_auto_tax value = 0 }", flip)
+        # версия 9: кадр галочки идёт парой с состоянием, 2s+1: выключено 1, включено 3
+        self.assertIn(f"set_variable = {{ var = woc_econ_autof_tax value = {gen.frame_value(1)} }}", flip)
+        self.assertIn(f"set_variable = {{ var = woc_econ_autof_tax value = {gen.frame_value(0)} }}", flip)
         self.assertIn("woc_econ_ui_dirty = yes", flip)
         self.assertNotIn("woc_econ_rule_", flip)
         self.assertNotIn("woc_econ_auto_quarter", flip)
@@ -217,22 +223,29 @@ class GeneratedFilesTest(unittest.TestCase):
             head = (Path(gen.ROOT) / rel).read_bytes()[:18]
             return struct.unpack("<HH", head[12:16])
         gfx = gen.gen_gfx()
-        self.assertRegex(gfx, r'name = "GFX_woc_check"\s*texturefile = "gfx/interface/woc_economy/check.tga"\s*noOfFrames = 2')
-        self.assertEqual(tga_size("gfx/interface/woc_economy/check.tga"), (gen.CHECK_SIZE * 2, gen.CHECK_SIZE))
+        self.assertRegex(gfx, rf'name = "GFX_woc_check"\s*texturefile = "gfx/interface/woc_economy/check.tga"\s*noOfFrames = {gen.CHECK_FRAMES}\n')
+        self.assertEqual(tga_size("gfx/interface/woc_economy/check.tga"), (gen.CHECK_SIZE * gen.CHECK_FRAMES, gen.CHECK_SIZE))
+        self.assertRegex(gfx, r'name = "GFX_woc_help"\s*texturefile = "gfx/interface/woc_economy/help.tga"')
+        self.assertEqual(tga_size("gfx/interface/woc_economy/help.tga"), (gen.HELP_SIZE, gen.HELP_SIZE))
         self.assertEqual(tga_size("gfx/interface/woc_economy/hit.tga")[0], gen.ZONE_W)
         for rel in re.findall(r'texturefile = "([^"]+)"', gfx):
             with self.subTest(texture=rel):
                 self.assertTrue((Path(gen.ROOT) / rel).exists(), rel)
         for law in gen.LAWS:
             self.assertRegex(gfx, rf'name = "GFX_woc_fill_{law["id"]}"')
-            self.assertEqual(tga_size(f"gfx/interface/woc_economy/fill_{law['id']}.tga")[0] % 6, 0)
+            self.assertRegex(gfx, rf'fill_{law["id"]}.tga"\s*noOfFrames = {gen.FRAMES}\n')
+            self.assertEqual(tga_size(f"gfx/interface/woc_economy/fill_{law['id']}.tga"), (gen.BLOCK_W * gen.FRAMES, gen.BAR_H - 2))
 
     def test_panel_rows_do_not_overlap_and_the_panel_height_matches_the_layout(self):
         L = gen.panel_layout()
-        order = ["adm", "int", "inf", "rate", "bal", "grw", "eff", "auto", "btn1", "sum"]
+        order = ["lights", "rate", "eff", "auto", "btn1"]        # версия 9: девять строк, ряд индикаторов, ставка, эффекты, автопилот, кнопки
         ys = [L[k] for k in order]
         self.assertEqual(ys, sorted(ys))
-        self.assertGreater(L["adm"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))     # below the last law row
+        for a, b in zip(ys, ys[1:]):
+            self.assertGreaterEqual(b - a, 30)                                              # строки по 22-26 px не налезают друг на друга
+        self.assertGreaterEqual(L["height"], L["btn1"] + 34)                               # кнопки целиком внутри окна
+        self.assertLessEqual(L["height"] - (L["btn1"] + 34), 20)                           # и без пустой полосы внизу
+        self.assertGreater(L["lights"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))   # below the last law row
         self.assertLess(L["height"], 760)                                                   # the panel is movable; 768 px screens still fit it by dragging
         gui = gen.gen_gui()
         self.assertIn(f"height = {L['height']}", gui)
@@ -301,8 +314,8 @@ class GeneratedFilesTest(unittest.TestCase):
         for lid, _ in gen.LIGHTS:
             self.assertIn(f'name = "woc_econ_light_{lid}"', gui)
             self.assertIn(f"woc_econ_light_{lid} = {{\n\t\t\t\tframe = woc_econ_lt_{lid}\n", sg)
-        # у двух кадров светофора и статуса программы нет ни одного значения вне 0..4
-        self.assertEqual(gen.LIGHT_FRAMES, 5)
+        # пять состояний светофора по два кадра
+        self.assertEqual(gen.LIGHT_FRAMES, 10)
 
     def test_side_window_and_lights_fit_the_layout(self):
         S = gen.side_layout()
@@ -316,15 +329,23 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertLessEqual(gen.SIDE_BTN_X + 148, gen.SIDE_PROG_LIGHT_X)
         self.assertLessEqual(gen.SIDE_PROG_LIGHT_X + gen.LIGHT_SIZE, gen.SIDE_PROG_LIGHT_X + 22)
         self.assertGreaterEqual(gen.SIDE_X, 20 + gen.PANEL_W)           # окно справа от таблицы, не поверх неё
-        self.assertLessEqual(gen.COL_NAME_X + gen.COL_NAME_W, gen.LIGHT_X)         # светофор между подписью и пояснением строки
-        self.assertLess(gen.LIGHT_X + gen.LIGHT_SIZE, gen.TRACK_X)
-        self.assertEqual(gen.panel_layout()["eff"] + 62 + 2 <= gen.panel_layout()["auto"], True)   # три строки «In force» не налезают на автопилот
+        # ряд из четырёх индикаторов: ячейки не выходят за панель, значок и подпись внутри ячейки
+        self.assertEqual(len(gen.LIGHTS), 4)
+        self.assertLessEqual(gen.LIGHT_X0 + len(gen.LIGHTS) * gen.LIGHT_CELL_W, gen.PANEL_W)
+        self.assertGreater(gen.LIGHT_CELL_W, 20 + 60)
+        self.assertGreaterEqual(gen.panel_layout()["eff"] + 22, gen.panel_layout()["eff"])
+        self.assertLessEqual(gen.panel_layout()["eff"] + 22, gen.panel_layout()["auto"])     # одна строка «Effects» не налезает на автопилот
         self.assertLess(gen.panel_layout()["height"], 760)
+        # гайд: три окна одного размера в точке бокового окна, кнопки внутри окна
+        self.assertEqual(gen.HELP_PAGES, 3)
+        self.assertLessEqual(gen.HELP_BTN_Y + 34, gen.HELP_WIN_H)
+        self.assertLessEqual(gen.HELP_WIN_W - 160 + 148, gen.HELP_WIN_W)
+        self.assertGreaterEqual(gen.SIDE_X, 20 + gen.PANEL_W)
 
     def test_light_texture_and_sprite(self):
         head = (Path(gen.ROOT) / "gfx/interface/woc_economy/light.tga").read_bytes()[:18]
         self.assertEqual(struct.unpack("<HH", head[12:16]), (gen.LIGHT_SIZE * gen.LIGHT_FRAMES, gen.LIGHT_SIZE))
-        self.assertRegex(gen.gen_gfx(), r'name = "GFX_woc_light"\s*texturefile = "gfx/interface/woc_economy/light.tga"\s*noOfFrames = 5')
+        self.assertRegex(gen.gen_gfx(), r'name = "GFX_woc_light"\s*texturefile = "gfx/interface/woc_economy/light.tga"\s*noOfFrames = 10\n')
 
     def test_quick_budget_is_refreshed_for_humans_only(self):
         hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
@@ -355,6 +376,154 @@ class GeneratedFilesTest(unittest.TestCase):
         bal = {p["id"]: gen.preset_stats(p["levels"]) for p in gen.PRESETS}
         self.assertGreaterEqual(min(b[0] for b in bal.values()), 0)                 # в мирное время ни один пресет не уходит в дефицит
         self.assertLess(gen.preset_stats(gen.PRESETS[-1]["levels"], war=True)[0], bal["war"][0])   # на войне военная строка дороже
+
+    # ---- версия 9: двойные кадры, минималистичная панель, гайд
+    def test_every_frame_variable_holds_an_odd_value_inside_its_texture(self):
+        """Состояние s занимает два соседних кадра, переменная хранит 2s+1: тогда картинка верна и при нумерации с нуля, и с единицы."""
+        self.assertEqual([gen.frame_value(s) for s in range(4)], [1, 3, 5, 7])
+        quick, sg, eff = gen.gen_quick_effects(), gen.gen_scripted_gui(), gen.gen_law_effects()
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        values = [int(v) for v in re.findall(r"var = woc_econ_(?:lt|pl)_\w+ value = (\d+) ", quick)]
+        self.assertGreater(len(values), 20)
+        for v in values:
+            self.assertEqual(v % 2, 1, v)
+            self.assertLess(v, gen.LIGHT_FRAMES)
+        for aid, _ in gen.AUTOS:                                           # галочки: исходные значения и обработчик
+            self.assertIn(f"var = woc_econ_autof_{aid} value = {gen.frame_value(0)} ", hand)
+        for v in re.findall(r"var = woc_econ_autof_\w+ value = (\d+) ", sg + hand):
+            self.assertIn(int(v), (gen.frame_value(0), gen.frame_value(1)))
+        self.assertLess(gen.frame_value(1), gen.CHECK_FRAMES)
+        # заливка: min/max клампа это первый и последний нечётный кадр текстуры
+        self.assertEqual(gen.FRAMES, 2 * gen.FILL_STATES)
+        self.assertIn(f"min = {gen.frame_value(0)} max = {gen.frame_value(gen.FILL_STATES - 1)} }}", eff)
+        self.assertEqual(gen.frame_value(gen.FILL_STATES - 1), gen.FRAMES - 1)
+
+    def test_fill_frame_script_equals_the_state_of_the_block(self):
+        """Скрипт считает clamp(2*tgt + 1 - 10b, 1, 11); это то же, что frame_value(clamp(tgt - 5b, 0, 5)) при любом черновике."""
+        eff = gen.gen_law_effects()
+        for b in range(gen.BLOCKS):
+            v = f"woc_econ_fr_tax_{b}"
+            self.assertIn(f"multiply_variable = {{ {v} = 2 }}", eff)
+            self.assertIn(f"add_to_variable = {{ {v} = 1 }}", eff)
+            if b:
+                self.assertIn(f"subtract_from_variable = {{ {v} = {2 * b * gen.BLOCK_PCT} }}", eff)
+            else:
+                self.assertNotIn(f"subtract_from_variable = {{ {v} =", eff)
+            for tgt in range(0, 101):
+                script = min(max(2 * tgt + 1 - 2 * b * gen.BLOCK_PCT, gen.frame_value(0)), gen.frame_value(gen.FILL_STATES - 1))
+                state = min(max(tgt - b * gen.BLOCK_PCT, 0), gen.FILL_STATES - 1)
+                self.assertEqual(script, gen.frame_value(state), (b, tgt))
+        # сумма закрашенных процентов по двадцати блокам равна черновику
+        for tgt in (0, 1, 17, 50, 99, 100):
+            total = sum(min(max(tgt - b * gen.BLOCK_PCT, 0), gen.BLOCK_PCT) for b in range(gen.BLOCKS))
+            self.assertEqual(total, tgt)
+
+    def test_panel_has_no_numeric_columns_only_tooltips_carry_numbers(self):
+        gui, yml = gen.gen_gui(), gen.gen_yml()
+        panel = gui.split('name = "woc_economy_side"')[0]
+        for law in gen.LAWS:
+            lid = law["id"]
+            for old in ("share", "money", "head"):
+                self.assertNotIn(f'name = "woc_econ_{lid}_{old}"', panel)
+        for old in ("WOC_ECON_SUMMARY", "WOC_ECON_ADMIN_", "WOC_ECON_INFL_NOTE", "WOC_ECON_BALANCE_", "_SHARE_TEXT", "_MONEY_TEXT"):
+            self.assertNotIn(old, yml)
+        # числа: в подсказках
+        self.assertIn("[?woc_econ_pv_money_tax|2]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
+        self.assertIn("[?woc_econ_pv_share_tax|1]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
+        # строка уровня: «50% (now 50%)», без долей и сумм
+        level = yml.split(" WOC_ECON_TAX_LEVEL_TEXT:0 ")[1].split("\n")[0]
+        self.assertIn("[?woc_econ_tgt_tax|0]%", level)
+        self.assertIn("(now [?woc_econ_pct_tax|0]%)", level)
+        self.assertNotIn("pv_money", level)
+        # четыре светофора с подписью и подсказкой
+        for lid, _ in gen.LIGHTS:
+            for suffix in ("TEXT", "TOOLTIP"):
+                self.assertIn(f" WOC_ECON_LIGHT_{lid.upper()}_{suffix}:0 ", yml)
+        # у пресетов в строке нет чисел, числа в подсказке
+        for p in gen.PRESETS:
+            self.assertNotIn("[?", gen.preset_text(p))
+            self.assertNotIn("Balance", gen.preset_text(p))
+            self.assertIn("balance", gen.preset_tip(p))
+
+    def test_color_codes_are_the_ones_found_in_the_base(self):
+        """В базе есть §Y §H §R §G (и §T §g §L); §B, §C, §O в базе нет ни разу, поэтому мод их не использует."""
+        yml = gen.gen_yml()
+        self.assertEqual(set(re.findall(r"§(.)", yml)) - {"!"}, {"Y", "H", "R", "G"} & set(re.findall(r"§(.)", yml)))
+        self.assertTrue(set(re.findall(r"§(.)", yml)) <= {"Y", "H", "R", "G", "!"})
+        for law in gen.LAWS:
+            self.assertIn(law["code"], "YHRG")
+
+    def test_every_localisation_key_used_by_the_gui_exists(self):
+        gui, yml = gen.gen_gui(), gen.gen_yml()
+        keys = set(re.findall(r"^ (\S+?):0 ", yml, re.M))
+        used = set(re.findall(r'"(WOC_ECON_\w+)"', gui))
+        self.assertGreater(len(used), 100)
+        self.assertEqual(sorted(used - keys), [])
+        self.assertEqual(len(keys), len(re.findall(r"^ \S+?:0 ", yml, re.M)))        # ключи без повторов
+
+    def test_guide_has_three_pages_with_flags_buttons_and_texts(self):
+        gui, sg, yml = gen.gen_gui(), gen.gen_scripted_gui(), gen.gen_yml()
+        self.assertIn('name = "woc_econ_help"', gui)
+        self.assertIn("GFX_woc_help", gui)
+        self.assertIn("woc_econ_help_click = {", sg)
+        for n in range(1, gen.HELP_PAGES + 1):
+            self.assertIn(f'name = "woc_economy_help_{n}"', gui)
+            win = gui.split(f'name = "woc_economy_help_{n}"')[1].split("\n\tcontainerWindowType")[0]
+            self.assertIn(f"size = {{ width = {gen.HELP_WIN_W} height = {gen.HELP_WIN_H} }}", win)
+            for btn, present in (("back", n > 1), ("next", n < gen.HELP_PAGES), ("close", True)):
+                self.assertEqual(f'name = "woc_econ_help_{n}_{btn}"' in gui, present, (n, btn))
+                self.assertEqual(f"woc_econ_help_{n}_{btn}_click = {{" in sg, present, (n, btn))
+            for suffix in ("TITLE", "TEXT"):
+                self.assertIn(f" WOC_ECON_HELP_{n}_{suffix}:0 ", yml)
+            block = sg.split(f"woc_economy_help_{n} = {{")[1].split("\n\t}\n")[0]
+            self.assertIn(f"has_country_flag = woc_econ_help_{n}", block.split("effects")[0])
+            if n > 1:       # назад: снять свой флаг, поставить флаг предыдущей страницы
+                back = block.split(f"woc_econ_help_{n}_back_click")[1].split("\t\t\t}\n")[0]
+                self.assertIn(f"clr_country_flag = woc_econ_help_{n}", back)
+                self.assertIn(f"set_country_flag = woc_econ_help_{n - 1}", back)
+            if n < gen.HELP_PAGES:
+                nxt = block.split(f"woc_econ_help_{n}_next_click")[1].split("\t\t\t}\n")[0]
+                self.assertIn(f"clr_country_flag = woc_econ_help_{n}", nxt)
+                self.assertIn(f"set_country_flag = woc_econ_help_{n + 1}", nxt)
+            close = block.split(f"woc_econ_help_{n}_close_click")[1]
+            for m in range(1, gen.HELP_PAGES + 1):
+                self.assertIn(f"clr_country_flag = woc_econ_help_{m}", close)
+        for suffix in ("BACK", "NEXT", "CLOSE"):
+            self.assertIn(f" WOC_ECON_HELP_{suffix}:0 ", yml)
+        # «?» открывает страницу 1, а при открытом гайде закрывает его
+        click = sg.split("woc_econ_help_click = {")[1].split("\n\t\t\t}\n")[0]
+        self.assertIn("set_country_flag = woc_econ_help_1", click)
+        for m in range(1, gen.HELP_PAGES + 1):
+            self.assertIn(f"has_country_flag = woc_econ_help_{m}", click)
+            self.assertIn(f"clr_country_flag = woc_econ_help_{m}", click)
+        # пока открыта страница гайда, окно «Quick budget» скрыто, и оно же остаётся скрытым без панели
+        side = sg.split("woc_economy_side = {")[1].split("properties")[0]
+        for m in range(1, gen.HELP_PAGES + 1):
+            self.assertIn(f"NOT = {{ has_country_flag = woc_econ_help_{m} }}", side)
+        self.assertIn("has_country_flag = woc_econ_panel_open", side)
+
+    def test_guide_text_quotes_the_constants_of_the_generator(self):
+        pages = gen.help_pages()
+        self.assertEqual(len(pages), gen.HELP_PAGES)
+        text = " ".join(t for _, t in pages)
+        for needle in (f"{gen.INERTIA} points a month", f"{gen.LOCK_MONTHS} months", f"{gen.BUDGET_MONTHS} months",
+                       f"{int(gen.DEBT_CAP * 100)}% of GDP", f"{int(gen.DEBT_CAP_RESERVE * 100)}%",
+                       f"{gen.PRINT_LOCK} months", f"{gen.PROGRAM_MONTHS} months", f"{gen.PROGRAM_COOLDOWN}"):
+            self.assertIn(needle, text)
+        for title, body in pages:
+            self.assertNotIn('"', title + body)                  # кавычка оборвала бы строку локализации
+            self.assertLess(len(body), 1500)                     # страница в окне 520x400 при шрифте hoi_16mbs
+        self.assertNotIn("§B", text)
+
+    def test_guide_page_fits_the_window_by_a_conservative_estimate(self):
+        """Оценка, не замер: ~9 px на знак и 18 px на строку шрифта hoi_16mbs (Гипотеза, в игре не проверено)."""
+        import textwrap
+        cpl = (gen.HELP_WIN_W - 24) // 9
+        box = gen.HELP_BTN_Y - 46
+        for n, (_, body) in enumerate(gen.help_pages(), 1):
+            plain = re.sub(r"§.", "", body).replace("\\n", "\n")
+            lines = sum(max(1, len(textwrap.wrap(par, cpl))) if par else 1 for par in plain.split("\n"))
+            self.assertLessEqual(lines * 18, box, (n, lines, box))
 
     def test_events_file_is_ascii_with_tabs(self):
         raw = (Path(gen.ROOT) / gen.HAND_EVENTS).read_bytes()

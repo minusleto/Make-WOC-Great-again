@@ -132,6 +132,11 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_auto_war value = 0 }
 		set_variable = { var = woc_econ_auto_rate value = 0 }
 		set_variable = { var = woc_econ_auto_apply value = 0 }
+		# frame of the autopilot tick boxes: two sprite frames per state, the variable holds 2s+1 (0 off = 1, 1 on = 3)
+		set_variable = { var = woc_econ_autof_tax value = 1 }
+		set_variable = { var = woc_econ_autof_war value = 1 }
+		set_variable = { var = woc_econ_autof_rate value = 1 }
+		set_variable = { var = woc_econ_autof_apply value = 1 }
 		set_variable = { var = woc_econ_prog_ind_left value = 0 }
 		set_variable = { var = woc_econ_prog_ind_cd value = 0 }
 		set_variable = { var = woc_econ_prog_rsc_left value = 0 }
