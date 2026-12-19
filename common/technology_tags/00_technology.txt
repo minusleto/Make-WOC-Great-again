@@ -137,6 +137,30 @@ technology_categories = {
 	mio_cat_tech_all_destroyer_and_modules #Includes all DD and all related modules
 	mio_cat_tech_all_motorized_mechanized #Includes all Motorized (incl. Motorized Rocket Artillery) and Mechanized Equipment. (DOES NOT INCLUDE ARMORED CARS)
 	mio_cat_artillery #Includes Artillery only (no AT, AA or Rocketry)
+
+	# TDF port (issue 13): skeleton categories, no bonuses attached yet
+	CAT_nfibers
+	CAT_industry
+	CAT_Civilian
+	CAT_3d
+	CAT_genes
+	CAT_rubber
+	CAT_fuel_oil
+	CAT_renewable
+	CAT_nuclear
+	CAT_nuclear_reactors
+	CAT_nuclear_weapons
+	CAT_construction_tech
+	CAT_excavation_tech
+	CAT_infrastructure
+	CAT_agriculture_tech
+
+	# TDF port (issue 13): skeleton categories, no bonuses attached yet
+	CAT_ai
+	CAT_computing_tech
+	CAT_decryption_tech
+	CAT_encryption_tech
+	CAT_internet_tech
 }
 
 technology_folders = {
@@ -219,23 +243,9 @@ technology_folders = {
 	electronics_folder = {
 		ledger = civilian
 	}
-
-	# TDF port (issue 13): skeleton categories, no bonuses attached yet
-	CAT_nfibers
-	CAT_industry
-	CAT_Civilian
-	CAT_3d
-	CAT_genes
-	CAT_rubber
-	CAT_fuel_oil
-	CAT_renewable
-	CAT_nuclear
-	CAT_nuclear_reactors
-	CAT_nuclear_weapons
-	CAT_construction_tech
-	CAT_excavation_tech
-	CAT_infrastructure
-	CAT_agriculture_tech
+	civilian_folder = {
+		ledger = civilian
+	}
 }
 
  

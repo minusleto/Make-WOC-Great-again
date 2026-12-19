@@ -1,0 +1,498 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_industrial_electrospun_polymeric_nanofibers_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/industrial_electrospun_polymeric_nanofibers.dds"
+	}
+	SpriteType = {
+		name = "GFX_multiwalled_carbon_nanotubes_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/multiwalled_carbon_nanotubes.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_electrospinning_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/modern_electrospinning.dds"
+	}
+	SpriteType = {
+		name = "GFX_inorganic_fibers_fabrication_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/inorganic_fibers_fabrication.dds"
+	}
+	SpriteType = {
+		name = "GFX_industrial_production_of_nanofibers_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/industrial_production_of_nanofibers.dds"
+	}
+	SpriteType = {
+		name = "GFX_nanofibers_in_medicine_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/nanofibers_in_medicine.dds"
+	}
+	SpriteType = {
+		name = "GFX_stereolitography_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/stereolitography.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_3D_printers_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/early_3D_printers.dds"
+	}
+	SpriteType = {
+		name = "GFX_t3D_wax_printer_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/t3D_wax_printer.dds"
+	}
+	SpriteType = {
+		name = "GFX_large_scale_3D_printing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_3D_printing.dds"
+	}
+	SpriteType = {
+		name = "GFX_self-replicated_3D_printer_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/self_replicated_3D_printer.dds"
+	}
+	SpriteType = {
+		name = "GFX_commercial_nanomanufacturing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/commercial_nanomanufacturing.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_3D_printing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/modern_3D_printing.dds"
+	}
+	SpriteType = {
+		name = "GFX_centrifugal_spinning_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/centrifugal_spinning.dds"
+	}
+	SpriteType = {
+		name = "GFX_t3D_printed_nanofibers_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/t3D_printed_nanofibers.dds"
+	}
+	SpriteType = {
+		name = "GFX_large_scale_nanocellulose_manufacturing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_nanocellulose_manufacturing.dds"
+	}
+	SpriteType = {
+		name = "GFX_nanocellulose_in_medicine_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/nanocellulose_in_medicine.dds"
+	}
+	SpriteType = {
+		name = "GFX_DNA_fingerprinting_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/DNA_fingerprinting.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_gmo_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/modern_gmo.dds"
+	}
+	SpriteType = {
+		name = "GFX_gene_therapy_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/gene_therapy.dds"
+	}
+	SpriteType = {
+		name = "GFX_genetically_modified_crops_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_crops.dds"
+	}
+	SpriteType = {
+		name = "GFX_gene_targeting_pesticides_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/gene_targeting_pesticides.dds"
+	}
+	SpriteType = {
+		name = "GFX_synthetic_life_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/synthetic_life.dds"
+	}
+	SpriteType = {
+		name = "GFX_safe_cloning_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/safe_cloning.dds"
+	}
+	SpriteType = {
+		name = "GFX_crispr_treatment_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_treatment.dds"
+	}
+	SpriteType = {
+		name = "GFX_crispr_gene_edited_crops_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_gene_edited_crops.dds"
+	}
+	SpriteType = {
+		name = "GFX_human_crispr_experiments_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/gene_therapy.dds"
+	}
+	SpriteType = {
+		name = "GFX_genetically_modified_humans_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_humans.dds"
+	}
+	SpriteType = {
+		name = "GFX_human_genome_project_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/human_genome_project.dds"
+	}
+	SpriteType = {
+		name = "GFX_crispr_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr.dds"
+	}
+	SpriteType = {
+		name = "GFX_cas9_gene_editing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/cas9_gene_editing.dds"
+	}
+	SpriteType = {
+		name = "GFX_tracrrna_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/tracrrna.dds"
+	}
+	SpriteType = {
+		name = "GFX_crispr_treatment_experimentation_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_treatment_experimentation.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes1.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes2.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes3.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes4.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes5.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes6.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_7_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes7.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_8_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes8.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_9_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes9.dds"
+	}
+	SpriteType = {
+		name = "GFX_electrification_10_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/electric_homes10.dds"
+	}
+	SpriteType = {
+		name = "GFX_utility_scale_battery_storage_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/battery_park1.dds"
+	}
+	SpriteType = {
+		name = "GFX_utility_scale_battery_storage2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/battery_park2.dds"
+	}
+	SpriteType = {
+		name = "GFX_utility_scale_battery_storage3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/battery_park3.dds"
+	}
+	SpriteType = {
+		name = "GFX_utility_scale_battery_storage4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/battery_park4.dds"
+	}
+	SpriteType = {
+		name = "GFX_utility_scale_battery_storage5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/battery_park5.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_1.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_2.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_3.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_4.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_5.dds"
+	}
+	spriteType = {
+		name = "GFX_rubber_production6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_6.dds"
+	}
+	spriteType = {
+		name = "GFX_futuristic_rubber_production_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry_alt/npz_7.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency2.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency3.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency4.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency5.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_efficiency6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/fuel_efficiency6.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right1.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right2.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right3.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right4.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right5.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right6.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency7_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right7.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency8_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right8.dds"
+	}
+	SpriteType = {
+		name = "GFX_energy_efficiency9_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/second_right9.dds"
+	}
+	SpriteType = {
+		name = "GFX_fuel_refining6_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining5.dds"
+	}
+	SpriteType = {
+		name = "GFX_futuristic_oil_refining_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/oil-fut.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables.dds"
+	}
+	SpriteType = {
+		name = "GFX_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables1.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables2.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables2.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables2.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_modern_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables3.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_modern_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables4.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_futuristic_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables5.dds"
+	}
+	SpriteType = {
+		name = "GFX_futuristic_renewables_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/renewables6.dds"
+	}
+	SpriteType = {
+		name = "GFX_nuclear_technology_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/nuclear_energy.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor1.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor2.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor3.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor4.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor5_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor5.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor6.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor7_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor7.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor8_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor8.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor9_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor9.dds"
+	}
+	SpriteType = {
+		name = "GFX_reactor10_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/reactor10.dds"
+	}
+	SpriteType = {
+		name = "GFX_land_fort_building_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/land_fort_building_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_stronghold_building_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/stronghold_building_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_land_fort_building_2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/land_fort_building_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_land_fort_building_3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/land_fort_building_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_construction6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_five.dds"
+	}
+	SpriteType = {
+		name = "GFX_excavation6_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/extraction_sixth.dds"
+	}
+	SpriteType = {
+		name = "GFX_land_fort_building_4_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/land_fort_building_4.dds"
+	}
+	SpriteType = {
+		name = "GFX_construction7_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_six.dds"
+	}
+	SpriteType = {
+		name = "GFX_excavation7_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/extraction_seven.dds"
+	}
+	SpriteType = {
+		name = "GFX_construction8_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_seven.dds"
+	}
+	SpriteType = {
+		name = "GFX_excavation8_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/extraction_eight.dds"
+	}
+	SpriteType = {
+		name = "GFX_construction9_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_seven.dds"
+	}
+	SpriteType = {
+		name = "GFX_excavation9_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/extraction_eight.dds"
+	}
+	SpriteType = {
+		name = "GFX_integrated_transportation_system_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/integrated_transportation_system.dds"
+	}
+	SpriteType = {
+		name = "GFX_post_conventional_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/post_conventional_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_freight_locomotive_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/train_equipment_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_high_speed_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/early_high_speed_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_high_speed_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/high_speed_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_high_speed_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/modern_high_speed_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_freight_locomotive_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/train_equipment_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_maglev_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/early_maglev_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_standardised_maglev_rail_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/standardised_maglev_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_modern_freight_locomotive_medium"
+		texturefile = "gfx/interface/technologies/Generic/Trains/train_equipment_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_gps_agricultural_applications_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture1.dds"
+	}
+	SpriteType = {
+		name = "GFX_automated_irrigation_systems_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture2.dds"
+	}
+	SpriteType = {
+		name = "GFX_farming_data_analytic_softwares_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture3.dds"
+	}
+	SpriteType = {
+		name = "GFX_limited_automated_harvesting_software_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture4.dds"
+	}
+	SpriteType = {
+		name = "GFX_satellite_based_agricultural_planning_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture5.dds"
+	}
+	SpriteType = {
+		name = "GFX_programmable_harvesters_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture6.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_harvesting_automation_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture7.dds"
+	}
+	SpriteType = {
+		name = "GFX_robotic_harvesters_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture8.dds"
+	}
+	SpriteType = {
+		name = "GFX_agi_maintained_agricultural_developments_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/agriculture9.dds"
+	}
+}

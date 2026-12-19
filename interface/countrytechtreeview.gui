@@ -3479,8 +3479,380 @@ guiTypes = {
 
 			}
 
+			gridboxtype = {
+				name = "basic_computing_tree"
+				position = { x=1560 y=172 }
+				size = { width = 680 height = 800 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "radar_tree"
+				position = { x=2260 y=172 }
+				size = { width = 300 height = 800 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "neural_networks_revival_tree"
+				position = { x=2760 y=172 }
+				size = { width = 100 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
 		}
 
+		containerWindowType = {
+			name = "civilian_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 bottom = 24 } #margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+			containerWindowType = {
+				name = "techtree_civilian"
+				position = { x= 0 y= 0 }
+				size = {
+					width = 710 height = 1750
+					min = { width=100%% height=100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_techtree_stripes"
+				}
+				iconType = {
+					name ="industry_techtree_bg"
+					spriteType = "GFX_industry_techtree_bg"
+					position = { x=0 y=0 }
+					alwaystransparent = yes
+				}
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year1"
+				position = { x = 0 y = 100 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "1985"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year2"
+				position = { x = 0 y = 220 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "1990"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year3"
+				position = { x = 0 y = 340 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "1995"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year4"
+				position = { x = 0 y = 460 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2000"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year5"
+				position = { x = 0 y = 580 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2005"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year6"
+				position = { x = 0 y = 700 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2010"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year7"
+				position = { x = 0 y = 820 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2015"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year8"
+				position = { x = 0 y = 940 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2020"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year9"
+				position = { x = 0 y = 1060 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2025"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Civiliantech_year10"
+				position = { x = 0 y = 1180 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2030"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "Civiliantech_year11"
+				position = { x = 0 y = 1300 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2035"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "Civiliantech_year12"
+				position = { x = 0 y = 1420 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2040"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "Civiliantech_year13"
+				position = { x = 0 y = 1540 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "2045"
+				maxWidth = 170
+				maxHeight = 32
+				format = right
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "FWtech_subtitle_railway_system"
+				position = { x = 240 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_TRAIN" #"CIVILIAN_TITLE_CONSTRUCTION"
+				maxWidth = 200
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_TRAIN_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_construction_engineering"
+				position = { x = 470 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_CONSTRUCTION"
+				maxWidth = 300
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_CONSTRUCTION_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_nanofibers_and_printers"
+				position = { x = 795 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS"
+				maxWidth = 250
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_genetics"
+				position = { x = 1090 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_GENETICS"
+				maxWidth = 250
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_GENETICS_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_renewables"
+				position = { x = 1630 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_FUEL"
+				maxWidth = 250
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_FUEL_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_nuclear_reactors"
+				position = { x = 2135 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_NUCLEAR"
+				maxWidth = 200
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_NUCLEAR_DESC"
+			}
+			instantTextBoxType = {
+				name = "FWtech_subtitle_agriculture_digitalization"
+				position = { x = 2300 y = 5 }
+				textureFile = ""
+				font = "hoi_33"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_AGRICULTURE"
+				maxWidth = 250
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_AGRICULTURE_DESC"
+			}
+			gridboxtype = {
+				name = "integrated_transportation_system_tree"
+				position = { x = 220 y = 225 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "construction1_tree"
+				position = { x = 500 y = 225 }
+				size = { width = 100 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "industrial_electrospun_polymeric_nanofibers_tree"
+				position = { x = 250 y = 225 }
+				size = { width = 150 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "stereolitography_tree"
+				position = { x = 350 y = 225 }
+				size = { width = 150 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "DNA_fingerprinting_tree"
+				position = { x = 600 y = 225 }
+				size = { width = 150 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "fuel_silos_tree"
+				position = { x = 1520 y = 225 }
+				size = { width = 100 height = 1200 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "nuclear_technology_tree"
+				position = { x = 1520 y = 225 }
+				size = { width = 100 height = 800 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "gps_agricultural_applications_tree"
+				position = { x = 1520 y = 225 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			iconType = {
+				name = "highlight_industry_1"
+				spriteType = "GFX_tutorial_research_small_item_icon_glow"
+				position = { x=320 y=172}
+				hide = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "highlight_industry_2"
+				spriteType = "GFX_tutorial_research_small_item_icon_glow"
+				position = { x=946 y=312}
+				hide = yes
+				alwaystransparent = yes
+			}
+		}
 		containerWindowType = {
 			name = "folder_tabs"
 			position = { x=0 y=7 }
@@ -3590,6 +3962,13 @@ guiTypes = {
 				position = { x=734 y=0}
 				hide = yes
 				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "civilian_folder_tab"
+				position = { x = 823 y = 0 }
+				quadTextureSprite = "GFX_techtree_engineering_tab"
+				frame = 1
+				clicksound = click_default
 			}
 		}
 
@@ -5289,6 +5668,105 @@ guiTypes = {
 			name = "can_assign_design_team_icon"
 			position = { x=0 y=42 }
 			spriteType = "GFX_design_team_icon"
+		}
+	}
+	containerWindowType = {
+		name = "techtree_civilian_folder_small_item"
+		position = { x=0 y=5 }
+		size = { width = 204 height = 72 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+		iconType = {
+			name = "Icon"
+			position = { x=34 y=35 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "bonus_icon"
+			position = { x=3 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 17 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 50
+			maxHeight = 20
+			format = right
+		}
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+			scale = 0.8
+		}
+	}
+	containerWindowType = {
+		name = "techtree_civilian_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+			scale = 0.8
 		}
 	}
 

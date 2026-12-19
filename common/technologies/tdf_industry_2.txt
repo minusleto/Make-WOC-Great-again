@@ -1,6 +1,6 @@
 ﻿# Скелет технологий, перенос из TDF (industry.txt), issue #13.
 # Только структура: ID, стоимость, год, позиция, path, categories. Модификаторов нет.
-# Позиции: TDF x+8, пересекающиеся ветки сдвинуты вправо целиком; папка industry_folder вместо civilian_folder.
+# Позиции как в TDF (отсчёт внутри грид-бокса корня ветки), папка civilian_folder.
 # Генератор: tools/tdf_tech_skeleton.py. Не править руками: перегенерировать.
 
 technologies = {
@@ -10,8 +10,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 16 y = 18 }
+			name = civilian_folder
+			position = { x = 7 y = 18 }
 		}
 
 		path = {
@@ -31,8 +31,8 @@ technologies = {
 		start_year = 2045
 
 		folder = {
-			name = industry_folder
-			position = { x = 16 y = 22 }
+			name = civilian_folder
+			position = { x = 7 y = 22 }
 		}
 
 		categories = {
@@ -47,8 +47,8 @@ technologies = {
 		start_year = 2030
 
 		folder = {
-			name = industry_folder
-			position = { x = 11 y = 16 }
+			name = civilian_folder
+			position = { x = 3 y = 16 }
 		}
 
 		path = {
@@ -68,8 +68,8 @@ technologies = {
 		start_year = 2040
 
 		folder = {
-			name = industry_folder
-			position = { x = 11 y = 20 }
+			name = civilian_folder
+			position = { x = 3 y = 20 }
 		}
 
 		categories = {
@@ -84,8 +84,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 0 }
+			name = civilian_folder
+			position = { x = 1 y = 0 }
 		}
 
 		path = {
@@ -106,8 +106,8 @@ technologies = {
 		start_year = 1995
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 2 }
+			name = civilian_folder
+			position = { x = 1 y = 2 }
 		}
 
 		path = {
@@ -128,8 +128,8 @@ technologies = {
 		start_year = 2000
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 4 }
+			name = civilian_folder
+			position = { x = 1 y = 4 }
 		}
 
 		path = {
@@ -150,8 +150,8 @@ technologies = {
 		start_year = 2005
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 6 }
+			name = civilian_folder
+			position = { x = 1 y = 6 }
 		}
 
 		path = {
@@ -172,8 +172,8 @@ technologies = {
 		start_year = 2010
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 8 }
+			name = civilian_folder
+			position = { x = 1 y = 8 }
 		}
 
 		path = {
@@ -194,8 +194,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 10 }
+			name = civilian_folder
+			position = { x = 1 y = 10 }
 		}
 
 		path = {
@@ -216,8 +216,8 @@ technologies = {
 		start_year = 2020
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 12 }
+			name = civilian_folder
+			position = { x = 1 y = 12 }
 		}
 
 		path = {
@@ -238,8 +238,8 @@ technologies = {
 		start_year = 2030
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 16 }
+			name = civilian_folder
+			position = { x = 1 y = 16 }
 		}
 
 		path = {
@@ -260,8 +260,8 @@ technologies = {
 		start_year = 2040
 
 		folder = {
-			name = industry_folder
-			position = { x = 9 y = 20 }
+			name = civilian_folder
+			position = { x = 1 y = 20 }
 		}
 
 		categories = {
@@ -277,8 +277,8 @@ technologies = {
 		start_year = 1985
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = -2 }
+			name = civilian_folder
+			position = { x = 11 y = -2 }
 		}
 
 		path = {
@@ -299,8 +299,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 0 }
+			name = civilian_folder
+			position = { x = 11 y = 0 }
 		}
 
 		path = {
@@ -320,8 +320,8 @@ technologies = {
 		start_year = 1995
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 2 }
+			name = civilian_folder
+			position = { x = 11 y = 2 }
 		}
 
 		path = {
@@ -341,8 +341,8 @@ technologies = {
 		start_year = 2005
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 6 }
+			name = civilian_folder
+			position = { x = 11 y = 6 }
 		}
 
 		path = {
@@ -362,8 +362,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 10 }
+			name = civilian_folder
+			position = { x = 11 y = 10 }
 		}
 
 		path = {
@@ -383,8 +383,8 @@ technologies = {
 		start_year = 2020
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 12 }
+			name = civilian_folder
+			position = { x = 11 y = 12 }
 		}
 
 		path = {
@@ -404,8 +404,8 @@ technologies = {
 		start_year = 2025
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 14 }
+			name = civilian_folder
+			position = { x = 11 y = 14 }
 		}
 
 		path = {
@@ -425,8 +425,8 @@ technologies = {
 		start_year = 2030
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 16 }
+			name = civilian_folder
+			position = { x = 11 y = 16 }
 		}
 
 		path = {
@@ -446,8 +446,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 18 }
+			name = civilian_folder
+			position = { x = 11 y = 18 }
 		}
 
 		path = {
@@ -467,8 +467,8 @@ technologies = {
 		start_year = 2040
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 20 }
+			name = civilian_folder
+			position = { x = 11 y = 20 }
 		}
 
 		path = {
@@ -488,8 +488,8 @@ technologies = {
 		start_year = 2045
 
 		folder = {
-			name = industry_folder
-			position = { x = 19 y = 22 }
+			name = civilian_folder
+			position = { x = 11 y = 22 }
 		}
 
 		categories = {
@@ -504,8 +504,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 7 y = 0 }
+			name = civilian_folder
+			position = { x = -1 y = 0 }
 		}
 
 		categories = {
@@ -518,8 +518,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 11 y = 0 }
+			name = civilian_folder
+			position = { x = 3 y = 0 }
 		}
 
 		categories = {
@@ -532,8 +532,8 @@ technologies = {
 		start_year = 2000
 
 		folder = {
-			name = industry_folder
-			position = { x = 8 y = 4 }
+			name = civilian_folder
+			position = { x = -1 y = 4 }
 		}
 
 		categories = {
@@ -546,8 +546,8 @@ technologies = {
 		start_year = 2010
 
 		folder = {
-			name = industry_folder
-			position = { x = 8 y = 8 }
+			name = civilian_folder
+			position = { x = -1 y = 8 }
 		}
 
 		categories = {
@@ -560,8 +560,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 12 y = 10 }
+			name = civilian_folder
+			position = { x = 1 y = 10 }
 		}
 
 		path = {
@@ -591,8 +591,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 14 y = 10 }
+			name = civilian_folder
+			position = { x = 3 y = 10 }
 		}
 
 		categories = {
@@ -608,8 +608,8 @@ technologies = {
 		start_year = 2020
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 12 }
+			name = civilian_folder
+			position = { x = -1 y = 12 }
 		}
 
 		categories = {
@@ -622,8 +622,8 @@ technologies = {
 		start_year = 2025
 
 		folder = {
-			name = industry_folder
-			position = { x = 12 y = 14 }
+			name = civilian_folder
+			position = { x = 1 y = 14 }
 		}
 
 		path = {
@@ -648,8 +648,8 @@ technologies = {
 		start_year = 2025
 
 		folder = {
-			name = industry_folder
-			position = { x = 14 y = 14 }
+			name = civilian_folder
+			position = { x = 3 y = 14 }
 		}
 
 		categories = {
@@ -665,8 +665,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 12 y = 18 }
+			name = civilian_folder
+			position = { x = 1 y = 18 }
 		}
 
 		path = {
@@ -691,8 +691,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 14 y = 18 }
+			name = civilian_folder
+			position = { x = 3 y = 18 }
 		}
 
 		categories = {
@@ -708,8 +708,8 @@ technologies = {
 		start_year = 2045
 
 		folder = {
-			name = industry_folder
-			position = { x = 12 y = 22 }
+			name = civilian_folder
+			position = { x = 1 y = 22 }
 		}
 
 		path = {
@@ -729,8 +729,8 @@ technologies = {
 		start_year = 2045
 
 		folder = {
-			name = industry_folder
-			position = { x = 14 y = 22 }
+			name = civilian_folder
+			position = { x = 3 y = 22 }
 		}
 
 		categories = {
@@ -746,8 +746,8 @@ technologies = {
 		start_year = 1985
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = -2 }
+			name = civilian_folder
+			position = { x = 2 y = -2 }
 		}
 
 		path = {
@@ -767,8 +767,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 0 }
+			name = civilian_folder
+			position = { x = 2 y = 0 }
 		}
 
 		path = {
@@ -788,8 +788,8 @@ technologies = {
 		start_year = 1995
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 2 }
+			name = civilian_folder
+			position = { x = 2 y = 2 }
 		}
 
 		path = {
@@ -809,8 +809,8 @@ technologies = {
 		start_year = 2000
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 4 }
+			name = civilian_folder
+			position = { x = 2 y = 4 }
 		}
 
 		path = {
@@ -830,8 +830,8 @@ technologies = {
 		start_year = 2005
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 6 }
+			name = civilian_folder
+			position = { x = 2 y = 6 }
 		}
 
 		path = {
@@ -851,8 +851,8 @@ technologies = {
 		start_year = 2010
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 8 }
+			name = civilian_folder
+			position = { x = 2 y = 8 }
 		}
 
 		path = {
@@ -872,8 +872,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 10 }
+			name = civilian_folder
+			position = { x = 2 y = 10 }
 		}
 
 		path = {
@@ -893,8 +893,8 @@ technologies = {
 		start_year = 2025
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 14 }
+			name = civilian_folder
+			position = { x = 2 y = 14 }
 		}
 
 		path = {
@@ -914,8 +914,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 18 }
+			name = civilian_folder
+			position = { x = 2 y = 18 }
 		}
 
 		path = {
@@ -935,8 +935,8 @@ technologies = {
 		start_year = 2045
 
 		folder = {
-			name = industry_folder
-			position = { x = 10 y = 22 }
+			name = civilian_folder
+			position = { x = 2 y = 22 }
 		}
 
 		categories = {
@@ -951,8 +951,8 @@ technologies = {
 		start_year = 1990
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 0 }
+			name = civilian_folder
+			position = { x = 15 y = 0 }
 		}
 
 		path = {
@@ -972,8 +972,8 @@ technologies = {
 		start_year = 1995
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 2 }
+			name = civilian_folder
+			position = { x = 15 y = 2 }
 		}
 
 		path = {
@@ -993,8 +993,8 @@ technologies = {
 		start_year = 2000
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 4 }
+			name = civilian_folder
+			position = { x = 15 y = 4 }
 		}
 
 		path = {
@@ -1014,8 +1014,8 @@ technologies = {
 		start_year = 2005
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 6 }
+			name = civilian_folder
+			position = { x = 15 y = 6 }
 		}
 
 		path = {
@@ -1035,8 +1035,8 @@ technologies = {
 		start_year = 2010
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 8 }
+			name = civilian_folder
+			position = { x = 15 y = 8 }
 		}
 
 		path = {
@@ -1056,8 +1056,8 @@ technologies = {
 		start_year = 2015
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 10 }
+			name = civilian_folder
+			position = { x = 15 y = 10 }
 		}
 
 		path = {
@@ -1077,8 +1077,8 @@ technologies = {
 		start_year = 2020
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 12 }
+			name = civilian_folder
+			position = { x = 15 y = 12 }
 		}
 
 		path = {
@@ -1098,8 +1098,8 @@ technologies = {
 		start_year = 2025
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 14 }
+			name = civilian_folder
+			position = { x = 15 y = 14 }
 		}
 
 		path = {
@@ -1119,8 +1119,8 @@ technologies = {
 		start_year = 2035
 
 		folder = {
-			name = industry_folder
-			position = { x = 23 y = 16 }
+			name = civilian_folder
+			position = { x = 15 y = 16 }
 		}
 
 		categories = {

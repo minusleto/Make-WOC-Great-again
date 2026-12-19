@@ -1,0 +1,1043 @@
+﻿# Скелет технологий, перенос из TDF (engineering.txt), issue #13.
+# Только структура: ID, стоимость, год, позиция, path, categories. Модификаторов нет.
+# Позиции как в TDF (отсчёт внутри грид-бокса корня ветки), папка electronics_folder.
+# Генератор: tools/tdf_tech_skeleton.py. Не править руками: перегенерировать.
+
+technologies = {
+
+	neural_networks_revival = {
+		research_cost = 2.5
+		start_year = 1985
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = data_mining
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	data_mining = {
+		research_cost = 2.5
+		start_year = 1990
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = machine_learning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	machine_learning = {
+		research_cost = 2.5
+		start_year = 1990
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = sociable_machines
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	sociable_machines = {
+		research_cost = 2.5
+		start_year = 2000
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = early_ai_robotics
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	early_ai_robotics = {
+		research_cost = 3
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = advanced_ai
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = humanoid_robot
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	humanoid_robot = {
+		research_cost = 2.5
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = advanced_industrial_robotics
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	advanced_industrial_robotics = {
+		research_cost = 3
+		start_year = 2010
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 20 }
+		}
+
+		path = {
+			leads_to_tech = smart_drones
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	smart_drones = {
+		research_cost = 2.5
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = fully_automated_drones
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	fully_automated_drones = {
+		research_cost = 2.5
+		start_year = 2020
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 24 }
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	advanced_ai = {
+		research_cost = 5
+		start_year = 2010
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 20 }
+		}
+
+		path = {
+			leads_to_tech = modern_deep_learning
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	modern_deep_learning = {
+		research_cost = 5
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = human_imitation_ai
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	human_imitation_ai = {
+		research_cost = 5
+		start_year = 2020
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 24 }
+		}
+
+		path = {
+			leads_to_tech = nanorobotics
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	nanorobotics = {
+		research_cost = 5
+		start_year = 2025
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 26 }
+		}
+
+		path = {
+			leads_to_tech = medical_nanorobots
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	medical_nanorobots = {
+		research_cost = 5
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 28 }
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Civilian
+		}
+	}
+
+	basic_computing = {
+		research_cost = 1.5
+		start_year = 1945
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = integrated_circuit
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	integrated_circuit = {
+		research_cost = 1.5
+		start_year = 1958
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 4 }
+		}
+
+		path = {
+			leads_to_tech = computing1
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	computing1 = {
+		research_cost = 1.5
+		start_year = 1965
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 6 }
+		}
+
+		path = {
+			leads_to_tech = microprocessors
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = decryption1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption1
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption1 = {
+		research_cost = 1
+		start_year = 1965
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 6 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption1 = {
+		research_cost = 1
+		start_year = 1965
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	microprocessors = {
+		research_cost = 1.5
+		start_year = 1975
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = computing2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	computing2 = {
+		research_cost = 1.5
+		start_year = 1985
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 10 }
+		}
+
+		path = {
+			leads_to_tech = computing3
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = decryption2
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption2 = {
+		research_cost = 1
+		start_year = 1985
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 10 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption2 = {
+		research_cost = 1
+		start_year = 1985
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	computing3 = {
+		research_cost = 1.5
+		start_year = 1995
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = computing4
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = decryption3
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption3
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption3 = {
+		research_cost = 1
+		start_year = 1995
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 14 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption3 = {
+		research_cost = 1
+		start_year = 1995
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 14 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	computing4 = {
+		research_cost = 1.5
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = computing5
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = decryption4
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption4
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption4 = {
+		research_cost = 1
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 18 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption4 = {
+		research_cost = 1
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 18 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	computing5 = {
+		research_cost = 1.5
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = computing6
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = decryption5
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption5 = {
+		research_cost = 1
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 22 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption5 = {
+		research_cost = 1
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 22 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	computing6 = {
+		research_cost = 1.5
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 28 }
+		}
+
+		path = {
+			leads_to_tech = decryption6
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = encryption6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+	}
+
+	decryption6 = {
+		research_cost = 1
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 28 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_decryption_tech
+			CAT_Civilian
+		}
+	}
+
+	encryption6 = {
+		research_cost = 1
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 28 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_encryption_tech
+			CAT_Civilian
+		}
+	}
+
+	radar = {
+		research_cost = 1.5
+		start_year = 1945
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 2 }
+		}
+
+		path = {
+			leads_to_tech = internet1
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet1 = {
+		research_cost = 1.5
+		start_year = 1975
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 8 }
+		}
+
+		path = {
+			leads_to_tech = internet2
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet2 = {
+		research_cost = 1.5
+		start_year = 1990
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 12 }
+		}
+
+		path = {
+			leads_to_tech = gprs
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	gprs = {
+		research_cost = 1
+		start_year = 1995
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 14 }
+		}
+
+		path = {
+			leads_to_tech = internet3
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = edge
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	edge = {
+		research_cost = 1
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 18 }
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet3 = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = umts
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = wifi
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	umts = {
+		research_cost = 1
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 18 }
+		}
+
+		path = {
+			leads_to_tech = internet4
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = hsupa
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	wifi = {
+		research_cost = 1.5
+		start_year = 2000
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 16 }
+		}
+
+		path = {
+			leads_to_tech = lifi
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet4 = {
+		research_cost = 1.5
+		start_year = 2010
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 20 }
+		}
+
+		path = {
+			leads_to_tech = lte
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = wimax
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	hsupa = {
+		research_cost = 1
+		start_year = 2010
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 20 }
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	lte = {
+		research_cost = 1
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = internet5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	wimax = {
+		research_cost = 1
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 22 }
+		}
+
+		path = {
+			leads_to_tech = internet5
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet5 = {
+		research_cost = 1.5
+		start_year = 2020
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 24 }
+		}
+
+		path = {
+			leads_to_tech = internet6
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	lifi = {
+		research_cost = 2
+		start_year = 2020
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 24 }
+		}
+
+		path = {
+			leads_to_tech = modern_satelite_internet
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	internet6 = {
+		research_cost = 1.5
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 28 }
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+
+	modern_satelite_internet = {
+		research_cost = 2
+		start_year = 2030
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 28 }
+		}
+
+		categories = {
+			CAT_internet_tech
+			CAT_Civilian
+		}
+	}
+}
