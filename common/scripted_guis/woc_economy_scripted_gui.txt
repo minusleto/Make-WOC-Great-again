@@ -4,7 +4,9 @@
 # Bar button z_k sets the DRAFT of the law to 2k percent; fill_b takes its frame from woc_econ_fr_<law>_<b> (1..11, odd).
 # Autopilot: the transparent button auto_<id> over the check box flips woc_econ_auto_<id> (0/1) and the frame variable woc_econ_autof_<id> (1 or 3).
 # Institution rows show the trend icon, frame from woc_econ_tr_<id> (1 flat, 3 up, 5 down).
-# Guide: the ? button sets the country flag woc_econ_help_1 (or clears all three); each page is its own window.
+# One window: the always-visible header (woc_economy_bar: treasury, Effects, ?, status, collapse arrow) and the body
+# (woc_economy_panel: budget table and Quick budget). Guide: the ? button in the header sets the country flag woc_econ_help_1
+# (or clears all three); each page is its own window in the place of the body, which is hidden while a page is open.
 scripted_gui = {
 
 	# Always-visible bar (does not depend on variables): treasury / debt / balance. Arrow toggles the panel.
@@ -33,10 +35,32 @@ scripted_gui = {
 					woc_econ_ui_dirty = yes
 				}
 			}
+			# ? button: opens page 1 of the guide, or closes the guide if any page is open
+			woc_econ_help_click = {
+				ROOT = {
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = woc_econ_help_1
+								has_country_flag = woc_econ_help_2
+								has_country_flag = woc_econ_help_3
+							}
+						}
+						clr_country_flag = woc_econ_help_1
+						clr_country_flag = woc_econ_help_2
+						clr_country_flag = woc_econ_help_3
+					}
+					else = {
+						set_country_flag = woc_econ_help_1
+					}
+					woc_econ_ui_dirty = yes
+				}
+			}
 		}
 	}
 
-	# Panel: draft bars, apply/reset, policy rate, print money, autopilot, the ? button.
+	# Body: draft bars, apply/reset, policy rate, print money, autopilot; on the right presets (fill the draft) and
+	# programs (bought from the treasury, light frame = status). Hidden while a page of the guide is open.
 	woc_economy_panel = {
 		context_type = player_context
 		window_name = "woc_economy_panel"
@@ -46,10 +70,25 @@ scripted_gui = {
 			ROOT = {
 				has_variable = woc_econ_tgt_invest
 				has_country_flag = woc_econ_panel_open
+				NOT = { has_country_flag = woc_econ_help_1 }
+				NOT = { has_country_flag = woc_econ_help_2 }
+				NOT = { has_country_flag = woc_econ_help_3 }
 			}
 		}
 
 		properties = {
+			woc_econ_pl_ind_light = {
+				frame = woc_econ_pl_ind
+			}
+			woc_econ_pl_rsc_light = {
+				frame = woc_econ_pl_rsc
+			}
+			woc_econ_pl_arm_light = {
+				frame = woc_econ_pl_arm
+			}
+			woc_econ_pl_adm_light = {
+				frame = woc_econ_pl_adm
+			}
 			woc_econ_tax_fill_0 = {
 				frame = woc_econ_fr_tax_0
 			}
@@ -3784,63 +3823,6 @@ scripted_gui = {
 			woc_econ_print_click = {
 				ROOT = { woc_econ_print = yes }
 			}
-			# ? button: opens page 1 of the guide, or closes the guide if any page is open
-			woc_econ_help_click = {
-				ROOT = {
-					if = {
-						limit = {
-							OR = {
-								has_country_flag = woc_econ_help_1
-								has_country_flag = woc_econ_help_2
-								has_country_flag = woc_econ_help_3
-							}
-						}
-						clr_country_flag = woc_econ_help_1
-						clr_country_flag = woc_econ_help_2
-						clr_country_flag = woc_econ_help_3
-					}
-					else = {
-						set_country_flag = woc_econ_help_1
-					}
-					woc_econ_ui_dirty = yes
-				}
-			}
-		}
-	}
-
-	# Side window: presets fill the draft, programs are bought from the treasury (light frame = status).
-	# Hidden while a page of the guide is open (the guide stands in the same place).
-	woc_economy_side = {
-		context_type = player_context
-		window_name = "woc_economy_side"
-		dirty = global.woc_econ_ui
-
-		visible = {
-			ROOT = {
-				has_variable = woc_econ_tgt_invest
-				has_country_flag = woc_econ_panel_open
-				NOT = { has_country_flag = woc_econ_help_1 }
-				NOT = { has_country_flag = woc_econ_help_2 }
-				NOT = { has_country_flag = woc_econ_help_3 }
-			}
-		}
-
-		properties = {
-			woc_econ_pl_ind_light = {
-				frame = woc_econ_pl_ind
-			}
-			woc_econ_pl_rsc_light = {
-				frame = woc_econ_pl_rsc
-			}
-			woc_econ_pl_arm_light = {
-				frame = woc_econ_pl_arm
-			}
-			woc_econ_pl_adm_light = {
-				frame = woc_econ_pl_adm
-			}
-		}
-
-		effects = {
 			woc_econ_preset_bal_click = {
 				ROOT = { woc_econ_preset_bal = yes }
 			}
@@ -3870,6 +3852,7 @@ scripted_gui = {
 			}
 		}
 	}
+
 
 	# Guide page 1 of 3.
 	woc_economy_help_1 = {

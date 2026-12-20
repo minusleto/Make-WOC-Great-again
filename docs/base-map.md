@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21088 файлов, 639.6 МБ, ≈ 191.6M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21089 файлов, 639.6 МБ, ≈ 191.6M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -36,8 +36,9 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 309k | локализация, язык english |
+| `localisation/english` | 16 |  | 1.0 МБ | 308k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
+| `localisation/russian` | 1 |  | 48 КБ | 14k | локализация, язык russian |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 18279 |  | 617.7 МБ | 185.0M |  |
 | `events` | 1 |  | 1 КБ | 142 |  |
@@ -117,13 +118,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2811 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2147.
+- Окончания строк: CRLF в 3 из 2812 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 18 из 18 (HOI4 требует его у всех yml), у txt 537 из 2147.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19443.
+Языки: english, russian. Файлов: 18, ключей: 19561.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -133,10 +134,11 @@
 | `english/wtt_events_l_english.yml` | 1103 | 159 КБ |
 | `english/factions_l_english.yml` | 1070 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
+| `russian/woc_economy_l_russian.yml` | 120 | 48 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
-| `english/woc_economy_l_english.yml` | 122 | 31 КБ |
+| `english/woc_economy_l_english.yml` | 120 | 31 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
