@@ -11,7 +11,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 7 y = 18 }
+			position = { x = 5 y = 18 }
 		}
 
 		path = {
@@ -32,7 +32,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 7 y = 22 }
+			position = { x = 5 y = 22 }
 		}
 
 		categories = {
@@ -85,7 +85,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 0 }
+			position = { x = 2 y = 0 }
 		}
 
 		path = {
@@ -107,7 +107,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 2 }
+			position = { x = 2 y = 2 }
 		}
 
 		path = {
@@ -129,7 +129,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 4 }
+			position = { x = 2 y = 4 }
 		}
 
 		path = {
@@ -151,7 +151,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 6 }
+			position = { x = 2 y = 6 }
 		}
 
 		path = {
@@ -173,7 +173,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 8 }
+			position = { x = 2 y = 8 }
 		}
 
 		path = {
@@ -195,7 +195,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 10 }
+			position = { x = 2 y = 10 }
 		}
 
 		path = {
@@ -217,7 +217,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 12 }
+			position = { x = 2 y = 12 }
 		}
 
 		path = {
@@ -239,7 +239,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 16 }
+			position = { x = 2 y = 16 }
 		}
 
 		path = {
@@ -261,7 +261,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 20 }
+			position = { x = 2 y = 20 }
 		}
 
 		categories = {
@@ -278,7 +278,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = -2 }
+			position = { x = 0 y = -2 }
 		}
 
 		path = {
@@ -300,7 +300,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 0 }
+			position = { x = 0 y = 0 }
 		}
 
 		path = {
@@ -321,7 +321,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 2 }
+			position = { x = 0 y = 2 }
 		}
 
 		path = {
@@ -342,7 +342,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 6 }
+			position = { x = 0 y = 6 }
 		}
 
 		path = {
@@ -363,7 +363,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 10 }
+			position = { x = 0 y = 10 }
 		}
 
 		path = {
@@ -384,7 +384,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 12 }
+			position = { x = 0 y = 12 }
 		}
 
 		path = {
@@ -405,7 +405,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 14 }
+			position = { x = 0 y = 14 }
 		}
 
 		path = {
@@ -426,7 +426,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 16 }
+			position = { x = 0 y = 16 }
 		}
 
 		path = {
@@ -447,7 +447,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 18 }
+			position = { x = 0 y = 18 }
 		}
 
 		path = {
@@ -468,7 +468,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 20 }
+			position = { x = 0 y = 20 }
 		}
 
 		path = {
@@ -489,7 +489,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 11 y = 22 }
+			position = { x = 0 y = 22 }
 		}
 
 		categories = {
@@ -505,7 +505,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = -1 y = 0 }
+			position = { x = 0 y = 0 }
 		}
 
 		categories = {
@@ -519,7 +519,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 0 }
+			position = { x = 2 y = 0 }
 		}
 
 		categories = {
@@ -533,7 +533,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = -1 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 
 		categories = {
@@ -547,7 +547,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = -1 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 
 		categories = {
@@ -592,7 +592,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 10 }
+			position = { x = 2 y = 10 }
 		}
 
 		categories = {
@@ -609,7 +609,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = -1 y = 12 }
+			position = { x = 0 y = 12 }
 		}
 
 		categories = {
@@ -649,7 +649,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 14 }
+			position = { x = 2 y = 14 }
 		}
 
 		categories = {
@@ -692,7 +692,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 18 }
+			position = { x = 2 y = 18 }
 		}
 
 		categories = {
@@ -730,7 +730,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 22 }
+			position = { x = 2 y = 22 }
 		}
 
 		categories = {
@@ -747,7 +747,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = -2 }
+			position = { x = 0 y = -2 }
 		}
 
 		path = {
@@ -768,7 +768,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 0 }
+			position = { x = 0 y = 0 }
 		}
 
 		path = {
@@ -789,7 +789,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 2 }
+			position = { x = 0 y = 2 }
 		}
 
 		path = {
@@ -810,7 +810,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 
 		path = {
@@ -831,7 +831,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 6 }
+			position = { x = 0 y = 6 }
 		}
 
 		path = {
@@ -852,7 +852,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 
 		path = {
@@ -873,7 +873,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 10 }
+			position = { x = 0 y = 10 }
 		}
 
 		path = {
@@ -894,7 +894,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 14 }
+			position = { x = 0 y = 14 }
 		}
 
 		path = {
@@ -915,7 +915,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 18 }
+			position = { x = 0 y = 18 }
 		}
 
 		path = {
@@ -936,7 +936,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 22 }
+			position = { x = 0 y = 22 }
 		}
 
 		categories = {
@@ -952,7 +952,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 0 }
+			position = { x = 0 y = 0 }
 		}
 
 		path = {
@@ -973,7 +973,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 2 }
+			position = { x = 0 y = 2 }
 		}
 
 		path = {
@@ -994,7 +994,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 
 		path = {
@@ -1015,7 +1015,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 6 }
+			position = { x = 0 y = 6 }
 		}
 
 		path = {
@@ -1036,7 +1036,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 
 		path = {
@@ -1057,7 +1057,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 10 }
+			position = { x = 0 y = 10 }
 		}
 
 		path = {
@@ -1078,7 +1078,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 12 }
+			position = { x = 0 y = 12 }
 		}
 
 		path = {
@@ -1099,7 +1099,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 14 }
+			position = { x = 0 y = 14 }
 		}
 
 		path = {
@@ -1120,7 +1120,7 @@ technologies = {
 
 		folder = {
 			name = civilian_folder
-			position = { x = 15 y = 16 }
+			position = { x = 0 y = 16 }
 		}
 
 		categories = {

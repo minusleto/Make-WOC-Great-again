@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21230 файлов, 640.5 МБ, ≈ 191.9M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21233 файлов, 640.6 МБ, ≈ 191.9M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -35,7 +35,7 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 15 |  | 1.0 МБ | 300k | локализация, язык english |
+| `localisation/english` | 18 |  | 1.0 МБ | 314k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 18428 |  | 618.9 МБ | 185.4M |  |
@@ -115,13 +115,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2804 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 16 из 16 (HOI4 требует его у всех yml), у txt 537 из 2141.
+- Окончания строк: CRLF в 3 из 2807 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 19 из 19 (HOI4 требует его у всех yml), у txt 537 из 2141.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 16, ключей: 19321.
+Языки: english. Файлов: 19, ключей: 19699.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -132,12 +132,15 @@
 | `english/factions_l_english.yml` | 1070 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
+| `english/tdf_industry_l_english.yml` | 255 | 34 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
+| `english/tdf_engineering_l_english.yml` | 109 | 13 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
 | `english/research_l_english.yml` | 146 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
+| `english/tdf_civilian_folder_gui_l_english.yml` | 14 | 1 КБ |

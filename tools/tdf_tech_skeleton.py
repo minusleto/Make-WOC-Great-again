@@ -13,13 +13,20 @@ interface/countrytechtreeview.gui свой gridboxtype `<ID корня>_tree` с
 Команды (из корня репозитория, --tdf-root это каталог TDF mdredux):
   python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source industry.txt --folder civilian_folder
   python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder civilian_folder --tab-x 823
+  python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source engineering.txt --folder electronics_folder
+  python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder electronics_folder --merge --grid-x 1800 --grid-y 172
+  python3 -I tools/tdf_tech_skeleton.py gui --folder support_folder --stub --tab-x 111 --tab-sprite GFX_support_folder_tab
   python3 -I tools/tdf_tech_skeleton.py check
 
-generate: common/technologies/tdf_<stem>_<n>.txt (новые ID), interface/tdf_<stem>_icons.gfx
-(спрайты GFX_<id>_medium новых ID), второй блок folder и недостающие path в
-технологиях, уже существующих в WOC, категории в technology_categories, папка в
-technology_folders. gui: контейнер папки, контейнеры элементов и кнопка вкладки в
-interface/countrytechtreeview.gui. Повторный запуск идемпотентен. check ничего не пишет.
+generate: common/technologies/tdf_<stem>_<n>.txt (новые ID; ветки с плотными колонками от x=0), interface/tdf_<stem>_icons.gfx
+(спрайты GFX_<id>_medium новых ID), localisation/english/tdf_<stem>_l_english.yml (названия, описания, категории, папка),
+дополнительный блок folder (всегда после прежних) и недостающие path в технологиях, уже существующих в WOC,
+категории в technology_categories, папка в technology_folders.
+gui: контейнер папки, контейнеры элементов, кнопка вкладки и раскладка веток (полосы без наложений, шаг колонки по ширине
+рамки, заголовки по центру) в interface/countrytechtreeview.gui, тексты GUI в localisation/english/tdf_<папка>_gui_*.yml;
+--merge: вкладка уже есть в WOC, добавляются и раскладываются только ветки перенесённых корней (родные заголовки не трогаются);
+--stub: пустой контейнер и скрытая кнопка вкладки для зарегистрированной папки без GUI.
+Повторный запуск идемпотентен. check ничего не пишет и TDF не читает.
 """
 import argparse
 import glob
@@ -33,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TECH_DIR = ROOT / "common" / "technologies"
 TAGS_FILE = ROOT / "common" / "technology_tags" / "00_technology.txt"
 GUI_FILE = ROOT / "interface" / "countrytechtreeview.gui"
+LOC_DIR = ROOT / "localisation" / "english"
 IFACE_DIR = ROOT / "interface"
 GENERATED_GLOB = "tdf_*.txt"
 ALLOWED_KEYS = {"research_cost", "start_year", "folder", "path", "categories"}
@@ -141,6 +149,17 @@ def folder_block(folder, pos):
             "\t\t\tposition = { x = %s y = %s }" % pos, "\t\t}"]
 
 
+def replace_folder_block(block_text, folder, pos):
+    """Текст блока технологии, где блок folder с name = folder заменён на новый; None, если такого блока нет."""
+    lines = block_text.split("\n")
+    for i, line in enumerate(lines):
+        if re.match(r"^\t\tfolder\s*=\s*\{", strip_comment(line)):
+            end = match_span(lines, i)
+            if re.search(r"name\s*=\s*%s\b" % re.escape(folder), "\n".join(strip_comment(x) for x in lines[i:end + 1])):
+                return "\n".join(lines[:i] + folder_block(folder, pos) + lines[end + 1:])
+    return None
+
+
 def render(tech_id, t, folder):
     pos = dict(t["folders"])[folder]
     out = ["\t%s = {" % tech_id,
@@ -226,6 +245,48 @@ def sprite_blocks(path):
     return out
 
 
+# ---------- локализация ----------
+
+LOC_LINE_RE = re.compile(r'^\s+([^\s:#]+):\d*\s+"(.*)"\s*(?:#.*)?$')
+
+
+def load_loc(files):
+    """key -> text по yml-файлам (первое определение побеждает)."""
+    result = {}
+    for f in files:
+        for line in read_lossy(f).split("\n"):
+            m = LOC_LINE_RE.match(line)
+            if m:
+                result.setdefault(m.group(1), m.group(2))
+    return result
+
+
+def woc_loc_keys(skip_prefix="tdf_"):
+    files = [f for f in sorted(LOC_DIR.glob("*.yml")) if not f.name.startswith(skip_prefix)]
+    return set(load_loc(files))
+
+
+def write_loc(path, entries):
+    """yml по правилам AGENTS.md: UTF-8 с BOM, l_english:, ключи с одним пробелом и версией :0."""
+    lines = ["l_english:"] + [' %s:0 "%s"' % (k, entries[k]) for k in sorted(entries)] + [""]
+    Path(path).write_text("\n".join(lines), encoding="utf-8-sig", newline="")
+
+
+def tdf_loc(tdf_root):
+    return load_loc(sorted(glob.glob(str(Path(tdf_root) / "localisation" / "english" / "*.yml"))))
+
+
+def gui_loc_keys(gui, folder):
+    """Строки text/tooltip из GUI-блоков папки, похожие на ключи локализации (без пробелов и дефисов, не числа)."""
+    keys = set()
+    for kind, name in gui_parts(folder).values():
+        sp = named_block(gui, kind, name)
+        if sp:
+            blk = "\n".join(strip_comment(x) for x in gui[sp[0]:sp[1] + 1])
+            keys |= set(re.findall(r"(?i)\b(?:text|pdx_tooltip|pdx_tooltip_delayed|tooltip|tooltip_text)\s*=\s*\"([^\"]+)\"", blk))
+    return {k for k in keys if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{3,}", k)}
+
+
 # ---------- generate ----------
 
 def generate(args):
@@ -260,6 +321,13 @@ def generate(args):
             else:
                 report["dangling"].append((tid, target))
         tdf[tid]["paths"] = kept
+    # ветки в TDF стоят со смещением (первая колонка в x=9, -3 и т. п.) и с шагом колонок 2 под сетку 60 px;
+    # как в ванильных деревьях, колонки ветки нумеруются плотно с x=0, а смещение задаёт грид-бокс в GUI
+    members = {tid: t["folders"][0][1] for tid, t in tdf.items()}
+    for root, tids in branches_of(members, {tid: [tg for tg, _ in t["paths"]] for tid, t in tdf.items()}).items():
+        index = {x: i for i, x in enumerate(sorted({members[t][0] for t in tids}))}
+        for t in tids:
+            tdf[t]["folders"] = [(args.folder, (index[members[t][0]], members[t][1]))]
     # файлы технологий
     for old in TECH_DIR.glob(prefix + "*.txt"):
         old.unlink()
@@ -283,23 +351,45 @@ def generate(args):
         lines = header + [ln for body in chunk for ln in body]
         lines[-1:] = ["}", ""] if lines[-1] == "" else [lines[-1], "}", ""]
         (TECH_DIR / ("%s%d.txt" % (prefix, n))).write_text("\n".join(lines), encoding="ascii", newline="")
-    # существующие технологии WOC: второй блок folder и недостающие path
+    # существующие технологии WOC: дополнительный блок folder (всегда после прежних: первая папка технологии
+    # остаётся родной) и недостающие path
     for tid in overlap:
         f, blk = existing[tid]
-        have_folders = {name for name, _ in parse_folders(blk, {})}
         have = set(woc_leads(blk))
         report["dangling"] += [(tid, tg) for tg, c in tdf[tid]["paths"] if tg not in known]
         add = [(tg, c) for tg, c in tdf[tid]["paths"] if tg not in have and tg in known]
-        ins = ""
-        if args.folder not in have_folders:
-            ins += "\n".join(folder_block(args.folder, tdf[tid]["folders"][0][1])) + "\n"
-            report["folders_added"].append(tid)
-        ins += "".join("\t\tpath = {\n\t\t\tleads_to_tech = %s\n\t\t\tresearch_cost_coeff = %s\n\t\t}\n" % (tg, c) for tg, c in add)
-        if not ins:
-            continue
+        new_pos = tdf[tid]["folders"][0][1]
         ftext = read(f)
-        header = re.search(r"^\t%s\s*=\s*\{[^\n]*\n" % re.escape(tid), ftext, re.M)
-        f.write_text(ftext[:header.end()] + ins + ftext[header.end():], encoding="utf-8", newline="")
+        a, e, cur = find_blocks(ftext)[tid]
+        lines = ftext.split("\n")
+        block = lines[a:e + 1]
+        # убрать прежний блок этой папки, если он есть
+        i = 0
+        while i < len(block):
+            if re.match(r"^\t\tfolder\s*=\s*\{", strip_comment(block[i])):
+                last = match_span(block, i)
+                if re.search(r"name\s*=\s*%s\b" % re.escape(args.folder), "\n".join(strip_comment(x) for x in block[i:last + 1])):
+                    del block[i:last + 1]
+                    continue
+            i += 1
+        # вставить новый после последнего блока folder
+        at, i = None, 0
+        while i < len(block):
+            if re.match(r"^\t\tfolder\s*=\s*\{", strip_comment(block[i])):
+                at = match_span(block, i) + 1
+                i = at
+                continue
+            i += 1
+        if at is None:
+            raise SystemExit("%s: нет блока folder" % tid)
+        block[at:at] = folder_block(args.folder, new_pos)
+        had_folder = args.folder in {n for n, _ in parse_folders(cur, {})}
+        if not had_folder:
+            report["folders_added"].append(tid)
+        block[1:1] = sum((["\t\tpath = {", "\t\t\tleads_to_tech = %s" % tg, "\t\t\tresearch_cost_coeff = %s" % c, "\t\t}"] for tg, c in add), [])
+        if block != lines[a:e + 1]:
+            lines[a:e + 1] = block
+            f.write_text("\n".join(lines), encoding="utf-8", newline="")
         report["links_added"] += [(tid, tg) for tg, c in add]
     # категории и папка в technology_tags
     tags = read(TAGS_FILE)
@@ -337,12 +427,209 @@ def generate(args):
             missing_sprites.append(sp)
     if blocks:
         icons_path.write_text("spriteTypes = {\n" + "\n".join(blocks) + "\n}\n", encoding="utf-8", newline="")
+    # локализация: название и описание технологий, названия категорий, ключ папки (английская, как вся база WOC)
+    src_loc, have_loc = tdf_loc(tdf_root), woc_loc_keys()
+    wanted = []
+    for tid in new:
+        wanted += [tid, tid + "_desc"]
+        wanted += [c for c in tdf[tid]["categories"]]
+    wanted.append(args.folder)
+    entries = {k: src_loc[k] for k in dict.fromkeys(wanted) if k in src_loc and k not in have_loc}
+    no_name = [tid for tid in new if tid not in src_loc]
+    loc_path = LOC_DIR / ("%s_l_english.yml" % prefix.rstrip("_"))
+    if loc_path.exists():
+        loc_path.unlink()
+    if entries:
+        write_loc(loc_path, entries)
+    print("локализация: ключей %d (категории и папка включены), без названия в TDF: %s" % (len(entries), no_name))
     print("новых технологий: %d, файлов: %d, уже есть в WOC: %d" % (len(new), len(chunks), len(overlap)))
     print("второй блок folder добавлен: %d, path добавлено: %d" % (len(report["folders_added"]), len(report["links_added"])))
     print("висячие ссылки (отброшены):", report["dangling"])
     print("новых категорий:", len(used))
     print("спрайтов перенесено: %d, нет в TDF: %s" % (len(blocks), missing_sprites))
     print("отброшенные ключи:", dict(report["dropped_keys"].most_common()))
+
+
+# ---------- раскладка веток ----------
+
+GRID_START_X = 190   # правее подписей годов
+BAND_PAD = 20        # запас у края полосы ветки
+BAND_GAP = 100       # зазор между полосами: покрывает неточность модели движка (сдвиг у боксов с size и т. п.)
+SLOT_PAD = 16
+
+
+def folder_tree(folder):
+    """tid -> (x, y) и tid -> [цели path] по технологиям WOC, лежащим в папке (в т. ч. во втором блоке folder)."""
+    members, paths = {}, {}
+    for f in sorted(TECH_DIR.glob("*.txt")):
+        text = read(f)
+        consts = constants(text)
+        for tid, (a, b, blk) in find_blocks(text).items():
+            for name, pos in parse_folders(blk, consts):
+                if name == folder:
+                    members[tid] = pos
+                    paths[tid] = woc_leads(blk)
+    return members, paths
+
+
+def branches_of(members, paths):
+    """root -> [tid ветки]; ветка = всё, что достижимо от корня по path внутри папки."""
+    targets = {t for k in members for t in paths.get(k, []) if t in members}
+    roots = [k for k in members if k not in targets]
+    taken, result = set(), {}
+    for r in roots:
+        stack, branch = [r], []
+        while stack:
+            u = stack.pop()
+            if u in taken:
+                continue
+            taken.add(u)
+            branch.append(u)
+            stack += [v for v in paths.get(u, []) if v in members]
+        result[r] = branch
+    return result
+
+
+def item_geometry(gui, folder):
+    """(самая левая позиция, самая правая граница, самая большая ширина) контейнеров элементов папки или None."""
+    lefts, rights, widths = [], [], []
+    for name in ("techtree_%s_item" % folder, "techtree_%s_small_item" % folder):
+        span = named_block(gui, "containerWindowType", name)
+        if not span:
+            continue
+        depth, x, w = 0, 0, None
+        for ln in gui[span[0]:span[1] + 1]:
+            ln = strip_comment(ln)
+            if depth == 1:
+                m = re.search(r"position\s*=\s*\{\s*x\s*=\s*(-?\d+)", ln)
+                if m and w is None:
+                    x = int(m.group(1))
+                m = re.search(r"size\s*=\s*\{\s*width\s*=\s*(\d+)", ln)
+                if m and w is None:
+                    w = int(m.group(1))
+            depth += ln.count("{") - ln.count("}")
+        if w:
+            lefts.append(x)
+            rights.append(x + w)
+            widths.append(w)
+    return (min(lefts), max(rights), max(widths)) if widths else None
+
+
+def gridboxes_in(lines, span):
+    """[(первая, последняя строка, имя)] грид-боксов контейнера."""
+    result, i = [], span[0]
+    while i <= span[1]:
+        if re.match(r"\s*gridboxtype\s*=\s*\{", strip_comment(lines[i])):
+            end = match_span(lines, i)
+            m = re.search(r"\bname\s*=\s*\"([^\"]+)\"", "\n".join(lines[i:end + 1]))
+            result.append((i, end, m.group(1)))
+            i = end
+        i += 1
+    return result
+
+
+def box_attr(lines, a, b, key, field):
+    m = re.search(r"%s\s*=\s*\{\s*%s\s*=\s*(-?\d+)" % (key, field), "\n".join(lines[a:b + 1]))
+    return int(m.group(1)) if m else None
+
+
+def set_box_attr(lines, a, b, key, field, value):
+    for i in range(a, b + 1):
+        new = re.sub(r"(%s\s*=\s*\{\s*%s\s*=\s*)-?\d+" % (key, field), lambda m: m.group(1) + str(value), lines[i], count=1)
+        if new != lines[i]:
+            lines[i] = new
+            return True
+    return False
+
+
+def set_box_y(lines, a, b, value):
+    for i in range(a, b + 1):
+        new = re.sub(r"(position\s*=\s*\{\s*x\s*=\s*-?\d+\s+y\s*=\s*)-?\d+", lambda m: m.group(1) + str(value), lines[i], count=1)
+        if new != lines[i]:
+            lines[i] = new
+            return
+
+
+def tdf_original_x(tdf_root, folder):
+    """tid -> исходный x в TDF для технологий папки: нужен только чтобы сохранить порядок веток и привязку заголовков."""
+    result = {}
+    for f in sorted(glob.glob(str(Path(tdf_root) / "common" / "technologies" / "*.txt"))):
+        text = read(f)
+        consts = constants(text)
+        for tid, (a, b, blk) in find_blocks(text).items():
+            for name, pos in parse_folders(blk, consts):
+                if name == folder:
+                    result[tid] = pos[0]
+    return result
+
+
+def layout_gridboxes(dst, folder, only=None, start_x=GRID_START_X, orig_x=None, move_titles=True):
+    """Развести ветки по горизонтали без наложений и выставить шаг колонок по ширине элемента.
+
+    TDF размещает грид-боксы без учёта ширины рамки (183-204 px при шаге колонки 60 px), ветки перекрываются.
+    Здесь шаг колонки = самая широкая рамка + 16, каждой ветке своя полоса, между полосами зазор BAND_GAP.
+    only: имена грид-боксов, которые трогать (по умолчанию все в контейнере); orig_x: исходные x из TDF (порядок и заголовки);
+    move_titles=False для вкладки, чей GUI принадлежит WOC: её родные заголовки не трогаем.
+    Возвращает [(имя, левый край, правый край)]."""
+    span = named_block(dst, "containerWindowType", folder)
+    geo = item_geometry(dst, folder)
+    if span is None or geo is None:
+        raise SystemExit("нет контейнера или элементов папки %s в GUI" % folder)
+    il, ir, wmax = geo
+    slot = wmax + SLOT_PAD
+    members, paths = folder_tree(folder)
+    branches = branches_of(members, paths)
+    boxes = [b for b in gridboxes_in(dst, span) if (only is None or b[2] in only)]
+    info = []
+    for a, e, name in boxes:
+        root = name[:-5] if name.endswith("_tree") else name
+        xs = [members[t][0] for t in branches.get(root, [])]
+        if not xs:
+            continue
+        gx = box_attr(dst, a, e, "position", "x")
+        old_slot = box_attr(dst, a, e, "slotsize", "width") or 60
+        ox = orig_x or {}
+        orig_min = min([ox[t] for t in branches[root] if t in ox] or [0])
+        info.append({"a": a, "e": e, "name": name, "root": root, "gx": gx, "minx": min(xs), "maxx": max(xs),
+                     "old_left": gx + orig_min * old_slot,
+                     "root_center": gx + ox.get(root, members[root][0]) * old_slot + 90})
+    info.sort(key=lambda d: (d["old_left"], d["name"]))
+    cursor = start_x
+    placed = []
+    for d in info:
+        left_off = d["minx"] * slot + il - BAND_PAD
+        right_off = d["maxx"] * slot + ir + BAND_PAD
+        new_gx = cursor - left_off
+        set_box_attr(dst, d["a"], d["e"], "position", "x", new_gx)
+        set_box_attr(dst, d["a"], d["e"], "slotsize", "width", slot)
+        d["band"] = (cursor, cursor + right_off - left_off)
+        placed.append((d["name"], d["band"][0], d["band"][1]))
+        cursor = d["band"][1] + BAND_GAP
+    # заголовки веток: центр над своими полосами; к заголовку относятся ветки, чей корень ближе всего к нему
+    titles = []
+    i = span[0] if move_titles else span[1] + 1
+    while i <= span[1]:
+        if re.match(r"\s*instantTextBoxType\s*=\s*\{", strip_comment(dst[i]), re.I):
+            end = match_span(dst, i)
+            blk = "\n".join(dst[i:end + 1])
+            nm = re.search(r"\bname\s*=\s*\"([^\"]+)\"", blk)
+            if nm and "subtitle" in nm.group(1).lower():
+                tx = box_attr(dst, i, end, "position", "x")
+                mw = re.search(r"maxWidth\s*=\s*(\d+)", blk)
+                titles.append({"a": i, "e": end, "x": tx, "w": int(mw.group(1)) if mw else 250})
+            i = end
+        i += 1
+    groups = {id(t): [] for t in titles}
+    for d in info:
+        if titles:
+            t = min(titles, key=lambda t: abs(d["root_center"] - (t["x"] + t["w"] / 2)))
+            groups[id(t)].append(d)
+    for t in titles:
+        ds = groups[id(t)]
+        if ds:
+            left, right = min(d["band"][0] for d in ds), max(d["band"][1] for d in ds)
+            set_box_attr(dst, t["a"], t["e"], "position", "x", int((left + right) / 2 - t["w"] / 2))
+    return placed
 
 
 # ---------- GUI ----------
@@ -390,20 +677,48 @@ def merge_gridboxes(args):
                 boxes.append(blk)
             i = end
         i += 1
-    if not boxes:
-        print("GUI: все грид-боксы %s уже есть" % args.folder)
-        return
-    xs = [int(re.search(r"position\s*=\s*\{\s*x\s*=\s*(-?\d+)", "\n".join(b)).group(1)) for b in boxes]
-    out = []
-    for blk, x in zip(boxes, xs):
-        pos = "position = { x=%d y=%d }" % (args.grid_x + x - min(xs), args.grid_y)
-        out += [re.sub(r"position\s*=\s*\{[^}]*\}(\s*#.*)?", pos, ln, count=1) if re.search(r"position\s*=", ln) and "slotsize" not in ln else ln for ln in blk]
+    generated_ids = set()
+    for f in TECH_DIR.glob(GENERATED_GLOB):
+        generated_ids.update(find_blocks(read(f)))
+    out = [ln for blk in boxes for ln in blk]
     dst[d_span[1]:d_span[1]] = out
+    # перекладываются все грид-боксы веток, корни которых перенесены из TDF (и только они)
+    mine = {name for a, e, name in gridboxes_in(dst, named_block(dst, "containerWindowType", args.folder))
+            if name.endswith("_tree") and name[:-5] in generated_ids}
+    for a, e, name in gridboxes_in(dst, named_block(dst, "containerWindowType", args.folder)):
+        if name in mine:
+            set_box_y(dst, a, e, args.grid_y)  # ряд как у родных боксов вкладки
+    placed = layout_gridboxes(dst, args.folder, only=mine, start_x=args.grid_x, orig_x=tdf_original_x(args.tdf_root, args.folder), move_titles=False)
     GUI_FILE.write_text("\n".join(dst), encoding="utf-8", newline="")
-    print("GUI: в %s добавлено грид-боксов: %d" % (args.folder, len(boxes)))
+    print("GUI: в %s добавлено новых грид-боксов: %d, разложено %d, полосы: %s" % (args.folder, len(boxes), len(placed), [(n[:-5], a, b) for n, a, b in placed]))
+
+
+def stub_gui(args):
+    """Папка зарегистрирована в technology_tags, а контейнера и кнопки вкладки в GUI нет (движок ругается каждый кадр):
+    добавить пустой контейнер и скрытую кнопку вкладки."""
+    dst = read(GUI_FILE).split("\n")
+    container = ["\t\tcontainerWindowType = {", '\t\t\tname = "%s"' % args.folder, "\t\t\tposition = { x=0 y=47 }",
+                 "\t\t\tsize = { width = 100%% height = 100%% }", "\t\t\tmargin = { top = 13 left = 13 bottom = 24 right = 25}",
+                 "\t\t\tdrag_scroll = { left middle }", '\t\t\tverticalScrollbar = "right_vertical_slider"',
+                 '\t\t\thorizontalScrollbar = "bottom_horizontal_slider"', "\t\t}", ""]
+    tab = ["\t\t\tbuttonType = {", '\t\t\t\tname = "%s_tab"' % args.folder, "\t\t\t\tposition = { x = %d y = 0 }" % args.tab_x,
+           '\t\t\t\tquadTextureSprite = "%s"' % args.tab_sprite, "\t\t\t\tframe = 1", "\t\t\t\thide = yes", "\t\t\t}"]
+    for kind, name, lines, where in (("containerWindowType", args.folder, container, "before_tabs"),
+                                     ("buttonType", args.folder + "_tab", tab, "in_tabs")):
+        span = named_block(dst, kind, name)
+        if span:
+            dst[span[0]:span[1] + 1] = lines[:-1] if where == "before_tabs" else lines
+            continue
+        tabs = named_block(dst, "containerWindowType", "folder_tabs")
+        at = tabs[0] if where == "before_tabs" else tabs[1]
+        dst[at:at] = lines
+    GUI_FILE.write_text("\n".join(dst), encoding="utf-8", newline="")
+    print("GUI: для папки %s добавлены пустой контейнер и скрытая кнопка вкладки (x=%d)" % (args.folder, args.tab_x))
 
 
 def port_gui(args):
+    if args.stub:
+        return stub_gui(args)
     if args.merge:
         return merge_gridboxes(args)
     src = read(Path(args.tdf_root) / "interface" / "countrytechtreeview.gui").split("\n")
@@ -435,8 +750,18 @@ def port_gui(args):
             anchor = named_block(dst, "containerWindowType", "techtree_industry_folder_item")
             at = anchor[1] + 1
         dst[at:at] = lines
+    placed = layout_gridboxes(dst, args.folder, orig_x=tdf_original_x(args.tdf_root, args.folder))
+    src_loc, have_loc = tdf_loc(args.tdf_root), woc_loc_keys()
+    gui_entries = {k: src_loc[k] for k in sorted(gui_loc_keys(dst, args.folder)) if k in src_loc and k not in have_loc}
+    gui_loc_path = LOC_DIR / ("tdf_%s_gui_l_english.yml" % args.folder)
+    if gui_loc_path.exists():
+        gui_loc_path.unlink()
+    if gui_entries:
+        write_loc(gui_loc_path, gui_entries)
+    print("локализация GUI: ключей %d" % len(gui_entries))
     GUI_FILE.write_text("\n".join(dst), encoding="utf-8", newline="")
-    print("GUI: перенесено блоков %d (контейнер %d строк), вкладка x=%d" % (len(parts), len(parts["container"]), args.tab_x))
+    print("GUI: перенесено блоков %d (контейнер %d строк), вкладка x=%d, веток разложено %d, ширина %d px"
+          % (len(parts), len(parts["container"]), args.tab_x, len(placed), placed[-1][2] if placed else 0))
 
 
 # ---------- check ----------
@@ -466,13 +791,16 @@ def check():
     sprites = defined_sprites()
     gui = read(GUI_FILE).split("\n")
     # все технологии с их папками и путями
-    members, paths, generated = {}, {}, set()
+    members, paths, generated, native_in = {}, {}, set(), {}
     for f in sorted(TECH_DIR.glob("*.txt")):
         text = read(f)
         consts = constants(text)
         for tid, (a, b, blk) in find_blocks(text).items():
             paths[tid] = woc_leads(blk)
-            for name, pos in parse_folders(blk, consts):
+            tech_folders = parse_folders(blk, consts)
+            if tech_folders and not f.name.startswith("tdf_"):
+                native_in.setdefault(tech_folders[0][0], set()).add(tid)  # первая папка технологии WOC: её родная вкладка
+            for name, pos in tech_folders:
                 members.setdefault(name, {})[tid] = pos
             if f.name.startswith("tdf_"):
                 t = parse_tech(blk, consts)
@@ -492,6 +820,20 @@ def check():
                         errors.append("%s: папка %s не зарегистрирована в technology_folders" % (tid, name))
                 if "GFX_%s_medium" % tid not in sprites:
                     errors.append("%s: нет спрайта GFX_%s_medium" % (tid, tid))
+    # у каждой не-доктринной папки должны быть контейнер и кнопка вкладки: иначе движок ругается каждый кадр
+    a, b = block_span(tags_text, "technology_folders")
+    body, i = tags_text[a:b].split("\n"), 0
+    while i < len(body):
+        m = re.match(r"^\t(\w+)\s*=\s*\{", strip_comment(body[i]))
+        if m:
+            end = match_span(body, i)
+            if not re.search(r"\bdoctrine\s*=\s*yes", "\n".join(strip_comment(x) for x in body[i:end + 1])):
+                if named_block(gui, "containerWindowType", m.group(1)) is None:
+                    errors.append("папка %s: нет контейнера в countrytechtreeview.gui" % m.group(1))
+                if named_block(gui, "buttonType", m.group(1) + "_tab") is None:
+                    errors.append("папка %s: нет кнопки %s_tab в folder_tabs" % (m.group(1), m.group(1)))
+            i = end
+        i += 1
     # папки с перенесёнными технологиями: контейнер, грид-боксы корней, элементы, вкладка
     for folder in sorted(x for x, m in members.items() if generated & set(m)):
         tids = members[folder]
@@ -503,6 +845,7 @@ def check():
         boxes = set(re.findall(r"gridboxtype\s*=\s*\{\s*name\s*=\s*\"([^\"]+)_tree\"", block))
         targets = {tg for tid in tids for tg in paths.get(tid, []) if tg in tids}
         roots = [tid for tid in tids if tid not in targets]
+        branch_map = branches_of(tids, paths)
         for r in roots:
             if r not in boxes:
                 errors.append("папка %s: у корня %s нет грид-бокса %s_tree" % (folder, r, r))
@@ -519,6 +862,24 @@ def check():
             for cell, n in cells.items():
                 if n > 1:
                     errors.append("папка %s: ветка %s, совпадение позиций %s" % (folder, r, cell))
+        geo = item_geometry(gui, folder)
+        if geo:  # полосы веток (с шагом колонки и шириной рамки) не должны пересекаться, позиции боксов не отрицательные
+            il, ir, _ = geo
+            bands = []
+            for a, e, bname in gridboxes_in(gui, span):
+                root = bname[:-5] if bname.endswith("_tree") else bname
+                xs = [tids[t][0] for t in branch_map.get(root, [])]
+                gx = box_attr(gui, a, e, "position", "x")
+                slot = box_attr(gui, a, e, "slotsize", "width") or 60
+                if xs and gx is not None:
+                    bands.append((gx + min(xs) * slot + il - BAND_PAD, gx + max(xs) * slot + ir + BAND_PAD, root, gx))
+            for lo1, hi1, r1, gx1 in bands:
+                if r1 in generated and gx1 < 0:
+                    errors.append("папка %s: у грид-бокса %s_tree отрицательная позиция x=%d" % (folder, r1, gx1))
+            for i1, (lo1, hi1, r1, _) in enumerate(bands):
+                for lo2, hi2, r2, _ in bands[i1 + 1:]:
+                    if (r1 in generated or r2 in generated) and lo1 < hi2 and lo2 < hi1:
+                        errors.append("папка %s: ветки %s и %s перекрываются по горизонтали" % (folder, r1, r2))
         for key, (kind, name) in gui_parts(folder).items():
             sp = named_block(gui, kind, name)
             if sp is None and key == "small_item":
@@ -529,6 +890,24 @@ def check():
             for ref in re.findall(r"(?i)(?:quadTextureSprite|spriteType)\s*=\s*\"([^\"]+)\"", "\n".join(gui[sp[0]:sp[1] + 1])):
                 if ref not in sprites:
                     errors.append("GUI %s: спрайт %s не определён" % (name, ref))
+    # локализация: формат yml, названия технологий, ключи GUI и папки
+    for f in sorted(LOC_DIR.glob("tdf_*.yml")):
+        raw = f.read_bytes()
+        if not raw.startswith(b"\xef\xbb\xbf") or raw[3:].split(b"\n")[0].strip() != b"l_english:" or b"\r" in raw:
+            errors.append("%s: нужен UTF-8 с BOM, первая строка l_english:, переводы строк LF" % f.name)
+    loc_keys = woc_loc_keys(skip_prefix="\0")
+    nameless = sorted(t for t in generated if t not in loc_keys)
+    if nameless:
+        notes.append("без названия в локализации (в TDF их тоже нет): %s" % nameless)
+    for t in sorted(generated):
+        if t in loc_keys and t + "_desc" not in loc_keys:
+            errors.append("%s: есть название, нет описания %s_desc" % (t, t))
+    for folder in sorted(x for x, m in members.items() if generated & set(m)):
+        if folder not in loc_keys:
+            errors.append("папка %s: нет ключа локализации (подпись кнопки вкладки)" % folder)
+        for key in sorted(gui_loc_keys(gui, folder) if not native_in.get(folder) else ()):  # чужой родной GUI не проверяем
+            if key not in loc_keys:
+                errors.append("GUI папки %s: нет ключа локализации %s" % (folder, key))
     # текстуры иконок: отсутствующие в gfx/, но используемые прежними спрайтами WOC, считаются
     # ванильными файлами игры (в репозитории их нет); остальные отсутствующие это ошибка
     used_by_woc = set()
@@ -568,12 +947,14 @@ def main():
     g.add_argument("--folder", required=True, help="папка WOC, куда класть технологии, например civilian_folder")
     g.add_argument("--ledger", default="civilian", help="ledger новой папки в technology_folders")
     u = sub.add_parser("gui")
-    u.add_argument("--tdf-root", required=True)
+    u.add_argument("--tdf-root", default="")
     u.add_argument("--folder", required=True)
     u.add_argument("--tab-x", type=int, default=0, help="x кнопки вкладки в folder_tabs (без --merge)")
+    u.add_argument("--stub", action="store_true", help="папка уже зарегистрирована, но GUI нет: пустой контейнер и скрытая вкладка")
+    u.add_argument("--tab-sprite", default="", help="с --stub: спрайт кнопки вкладки")
     u.add_argument("--merge", action="store_true", help="вкладка уже есть в WOC: только добавить недостающие грид-боксы")
-    u.add_argument("--grid-x", type=int, default=0, help="с --merge: x первого добавляемого грид-бокса")
-    u.add_argument("--grid-y", type=int, default=0, help="с --merge: y добавляемых грид-боксов")
+    u.add_argument("--grid-x", type=int, default=0, help="с --merge: x левого края первой добавляемой ветки")
+    u.add_argument("--grid-y", type=int, default=0, help="с --merge: y добавляемых грид-боксов (как у родных боксов вкладки)")
     sub.add_parser("check")
     a = p.parse_args()
     if a.cmd == "generate":

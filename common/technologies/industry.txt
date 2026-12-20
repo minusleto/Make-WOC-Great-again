@@ -778,10 +778,6 @@ technologies = {
 	}
 
 	fuel_silos = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = -2 }
-		}
 		path = {
 			leads_to_tech = early_renewables
 			research_cost_coeff = 1
@@ -826,6 +822,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 1 y = 0 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 3 y = -2 }
 		}
 		
 		categories = {
@@ -902,10 +902,6 @@ technologies = {
 	}
 
 	fuel_refining = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 0 }
-		}
 
 		fuel_gain_factor = 0.2
 		fuel_gain_factor_from_states = 0.1
@@ -920,6 +916,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 2 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 3 y = 0 }
 		}
 		
 		categories = {
@@ -971,10 +971,6 @@ technologies = {
 	}
 
 	fuel_refining2 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 2 }
-		}
 		
 		fuel_gain_factor = 0.2
 		fuel_gain_factor_from_states = 0.1
@@ -989,6 +985,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 4 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 3 y = 2 }
 		}
 		
 		categories = {
@@ -1032,10 +1032,6 @@ technologies = {
 	}
 
 	fuel_refining3 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 4 }
-		}
 		
 		fuel_gain_factor = 0.2
 		fuel_gain_factor_from_states = 0.1
@@ -1049,6 +1045,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 6 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 3 y = 4 }
 		}
 		
 		categories = {
@@ -1083,10 +1083,6 @@ technologies = {
 	}
 
 	fuel_refining4 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 8 }
-		}
 		
 		fuel_gain_factor = 0.20
 		fuel_gain_factor_from_states = 0.1
@@ -1099,6 +1095,10 @@ technologies = {
 		start_year = 1941
 		folder = {
 			name = industry_folder
+			position = { x = 3 y = 8 }
+		}
+		folder = {
+			name = civilian_folder
 			position = { x = 3 y = 8 }
 		}
 		
@@ -1134,10 +1134,6 @@ technologies = {
 	}
 
 	fuel_refining5 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 12 }
-		}
 		path = {
 			leads_to_tech = fuel_refining6
 			research_cost_coeff = 1
@@ -1151,6 +1147,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 10 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 3 y = 12 }
 		}
 		
 		categories = {
@@ -1699,10 +1699,6 @@ technologies = {
 	#####################################
 	
 	construction1 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 1 y = -2 }
-		}
 		path = {
 			leads_to_tech = land_fort_building_1
 			research_cost_coeff = 1
@@ -1736,6 +1732,10 @@ technologies = {
 			name = industry_folder
 			position = { x = 0 y = 0 }
 		}
+		folder = {
+			name = civilian_folder
+			position = { x = 1 y = -2 }
+		}
 		
 		ai_will_do = {
 			factor = 50
@@ -1748,10 +1748,6 @@ technologies = {
 	}
 
 	excavation1 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = -2 }
-		}
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -1771,6 +1767,10 @@ technologies = {
 		folder = {
 			name = industry_folder
 			position = { x = 2 y = 0 }
+		}
+		folder = {
+			name = civilian_folder
+			position = { x = 2 y = -2 }
 		}
 		
 		ai_will_do = {
@@ -1805,10 +1805,6 @@ technologies = {
 	}
 	
 	construction2 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 1 y = 2 }
-		}
 
 		production_speed_buildings_factor = 0.1
 		#production_speed_buildings_powered_factor = 0.075 
@@ -1835,6 +1831,10 @@ technologies = {
 			name = industry_folder
 			position = { x = 0 y = 2 }
 		}
+		folder = {
+			name = civilian_folder
+			position = { x = 1 y = 2 }
+		}
 		
 		ai_will_do = {
 			factor = 4
@@ -1847,10 +1847,6 @@ technologies = {
 	}
 
 	excavation2 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 2 }
-		}
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -1871,6 +1867,10 @@ technologies = {
 		
 		folder = {
 			name = industry_folder
+			position = { x = 2 y = 2 }
+		}
+		folder = {
+			name = civilian_folder
 			position = { x = 2 y = 2 }
 		}
 		
@@ -1906,10 +1906,6 @@ technologies = {
 	}	
 	
 	construction3 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 1 y = 4 }
-		}
 		path = {
 			leads_to_tech = land_fort_building_2
 			research_cost_coeff = 1
@@ -1940,6 +1936,10 @@ technologies = {
 			name = industry_folder
 			position = { x = 0 y = 4 }
 		}
+		folder = {
+			name = civilian_folder
+			position = { x = 1 y = 4 }
+		}
 		
 		ai_will_do = {
 			factor = 10
@@ -1963,10 +1963,6 @@ technologies = {
 
 
 	excavation3 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 4 }
-		}
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -1986,6 +1982,10 @@ technologies = {
 		
 		folder = {
 			name = industry_folder
+			position = { x = 2 y = 4 }
+		}
+		folder = {
+			name = civilian_folder
 			position = { x = 2 y = 4 }
 		}
 		
@@ -2021,10 +2021,6 @@ technologies = {
 	}		
 	
 	construction4 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 1 y = 6 }
-		}
 
 		production_speed_buildings_factor = 0.1
 		#production_speed_buildings_powered_factor = 0.1 
@@ -2058,6 +2054,10 @@ technologies = {
 			name = industry_folder
 			position = { x = 0 y = 6 }
 		}
+		folder = {
+			name = civilian_folder
+			position = { x = 1 y = 6 }
+		}
 		
 		ai_will_do = {
 			factor = 4
@@ -2070,10 +2070,6 @@ technologies = {
 	}
 
 	excavation4 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 6 }
-		}
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -2093,6 +2089,10 @@ technologies = {
 		
 		folder = {
 			name = industry_folder
+			position = { x = 2 y = 6 }
+		}
+		folder = {
+			name = civilian_folder
 			position = { x = 2 y = 6 }
 		}
 		
@@ -2128,10 +2128,6 @@ technologies = {
 	}			
 	
 	construction5 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 1 y = 8 }
-		}
 		path = {
 			leads_to_tech = construction6
 			research_cost_coeff = 1
@@ -2163,6 +2159,10 @@ technologies = {
 			name = industry_folder
 			position = { x = 0 y = 8 }
 		}
+		folder = {
+			name = civilian_folder
+			position = { x = 1 y = 8 }
+		}
 		
 		ai_will_do = {
 			factor = 4
@@ -2176,10 +2176,6 @@ technologies = {
 
 
 	excavation5 = {
-		folder = {
-			name = civilian_folder
-			position = { x = 3 y = 8 }
-		}
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -2199,6 +2195,10 @@ technologies = {
 		
 		folder = {
 			name = industry_folder
+			position = { x = 2 y = 8 }
+		}
+		folder = {
+			name = civilian_folder
 			position = { x = 2 y = 8 }
 		}
 		
