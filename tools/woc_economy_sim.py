@@ -5,7 +5,8 @@
 Что зеркалится: бюджет (доходы, расходы, проценты), рост ВВП, инфляция и ставка ЦБ раз в квартал, инерция уровней,
 замки «Применить»/ставка/печать денег, автопогашение долга, потолок долга и дефолт, военная надбавка к расходам,
 «Печать денег», простые правила ИИ, связи с игрой версии 8 (выпуск заводов от роста ВВП, политическая сила от
-инфляции), программы за счёт казны, пресеты бюджета и светофоры. Событие «дефолт» и интерфейс не зеркалятся.
+инфляции), программы за счёт казны, пресеты бюджета и светофоры, институты версии 10 (запас 0..5000, цель, потолок,
+уровень эффектов eff). Событие «дефолт» и интерфейс не зеркалятся.
 
 Запуск из корня репозитория: python3 -I tools/woc_economy_sim.py
 """
@@ -33,10 +34,15 @@ PRESETS = {p["id"]: p for p in gen.PRESETS}
 CORE = {law["id"]: law for law in gen.core_laws()}     # ИИ считает только их (облегчённый расчёт)
 
 
-class C:
-    """Одна страна. ai=False: игрок (месячный пересчёт, замки, черновик не моделируется: цели задаются напрямую)."""
+INSTS = {law["id"]: law for law in gen.inst_laws()}
+TIERS = {t["id"]: t for t in gen.INST_TIERS + [gen.INST_DEFAULT]}
 
-    def __init__(s, infl_base=3.0, planned=False, ai=True, major=True, debt_cap=gen.DEBT_CAP, war=False):
+
+class C:
+    """Одна страна. ai=False: игрок (месячный пересчёт, замки, черновик не моделируется: цели задаются напрямую).
+    tier: ярус развития для институтов (rich, adv, mid, poor)."""
+
+    def __init__(s, infl_base=3.0, planned=False, ai=True, major=True, debt_cap=gen.DEBT_CAP, war=False, tier="mid"):
         s.gdp = 100.0
         s.treasury = 0.0
         s.debt = 0.0
@@ -54,6 +60,12 @@ class C:
             setattr(s, "pct_" + k, 50.0)
             setattr(s, "goal_" + k, 50.0)
             setattr(s, "tgt_" + k, 50.0)
+        # институты (у ИИ их нет, пока фокус не добавит запас: sim это не моделирует, кроме inst_add)
+        s.tier = TIERS[tier]
+        s.cap = float(s.tier["cap"])
+        s.has_inst = ai is False
+        s.stk = {k: float(s.tier["e"]) for k in INSTS}
+        s.E = {k: float(s.tier["e"]) for k in INSTS}
         s.apply_cd = 0
         s.rate_cd = 0
         s.print_cd = 0
@@ -70,8 +82,52 @@ class C:
         s.q = 0
         s.recalc()
 
+    def elv(s, p, k):
+        """Уровень строки для РОСТА и МОДИФИКАТОРОВ: у институтов eff (от запаса) вместо процента бюджета.
+        p = "pct_" (в силе) или "tgt_" (черновик, как предпросмотр); деньги, инерция и замки берут процент бюджета (lvl)."""
+        if k in INSTS and not (s.ai and not s.has_inst):
+            return s.eff(k) if p == "pct_" else s.effp(k)
+        if k in INSTS:
+            return 50.0         # у ИИ без институтов эффект нулевой (уровень 50)
+        return getattr(s, p + k)
+
     def lvl(s, p, k):
         return getattr(s, p + k)
+
+    def eff_of(s, k, stock):
+        return clamp(T(T(T(stock - s.E[k]) / gen.INST_SLOPE) + 50), 0, 100)
+
+    def target(s, k, level):
+        t = T(T(T(level - 50) * gen.INST_SLOPE) + s.E[k])
+        return min(clamp(t, 0, gen.INST_MAX), s.cap)
+
+    def eff(s, k):
+        return s.eff_of(k, s.stk[k])
+
+    def effp(s, k):
+        """Предпросмотр: уровень эффектов при запасе, который дал бы черновик."""
+        return s.eff_of(k, s.target(k, s.lvl("tgt_", k)))
+
+    def il(s, k):
+        return int(s.stk[k] // gen.INST_LEVEL)
+
+    def inst_month(s):
+        for k in INSTS:
+            d = clamp(s.target(k, s.lvl("pct_", k)) - s.stk[k], -gen.INST_DOWN, gen.INST_UP)
+            s.stk[k] += d
+
+    def inst_add(s, k, pts):
+        """Фокус или решение: woc_econ_inst_add_<k>. Запас остаётся в 0..потолок."""
+        s.has_inst = True
+        s.stk[k] = min(clamp(s.stk[k] + pts, 0, gen.INST_MAX), s.cap)
+        s.recalc()
+
+    def cap_add(s, pts):
+        s.has_inst = True
+        s.cap = clamp(s.cap + pts, 0, gen.INST_MAX)
+        for k in INSTS:
+            s.stk[k] = min(s.stk[k], s.cap)
+        s.recalc()
 
     def laws(s):
         return CORE if s.ai else LAWS
@@ -86,11 +142,21 @@ class C:
             out[k] = (share, money)
         return out
 
+    def effect_laws(s):
+        """Законы, чьи рост и модификаторы считаются: у игрока все, у ИИ основные без институтов,
+        плюс институты, если у страны есть запас (фокус создал его)."""
+        if not s.ai:
+            return LAWS
+        out = {k: v for k, v in CORE.items() if k not in INSTS}
+        if s.has_inst:
+            out.update(INSTS)
+        return out
+
     def growth(s, p):
         gy = gen.GROWTH_BASE
-        for k, law in s.laws().items():
+        for k, law in s.effect_laws().items():
             if law["growth"]:
-                t = T(T(s.lvl(p, k) - 50) * abs(law["growth"]))
+                t = T(T(s.elv(p, k) - 50) * abs(law["growth"]))
                 gy = T(gy + t) if law["growth"] > 0 else T(gy - t)
         return T(gy + s.g_ext)
 
@@ -137,9 +203,9 @@ class C:
         m = {}
         for key, _, _ in gen.MODS:
             v = 0.0
-            for k, law in s.laws().items():
+            for k, law in s.effect_laws().items():
                 if key in law["mods"]:
-                    v = T(v + T(T(s.lvl("pct_", k) - 50) * law["mods"][key]))
+                    v = T(v + T(T(s.elv("pct_", k) - 50) * law["mods"][key]))
             m[key] = v
         for thr, eff in gen.DEBT_TIERS:
             if s.dr > thr:
@@ -322,6 +388,7 @@ class C:
         s.settle()
         if not s.ai:
             s.inertia(gen.INERTIA)
+            s.inst_month()
             s.progs_month()
             s.apply_cd = max(0, s.apply_cd - 1)
             s.rate_cd = max(0, s.rate_cd - 1)

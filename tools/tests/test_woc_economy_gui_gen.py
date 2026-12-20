@@ -93,8 +93,11 @@ class GeneratedFilesTest(unittest.TestCase):
         gui, sg = gen.gen_gui(), gen.gen_scripted_gui()
         buttons = set(re.findall(r'buttonType = \{\s*name = "(woc_econ_\w+)"', gui))
         clicks = set(re.findall(r"^\t\t\t(woc_econ_\w+?)_click = \{", sg, re.M))
-        for b in buttons:
+        # значок тренда института несёт только подсказку (прозрачная кнопка без клика), остальные кнопки кликаются
+        tips_only = {f"woc_econ_{law['id']}_trend_hit" for law in gen.inst_laws()}
+        for b in buttons - tips_only:
             self.assertIn(b, clicks)
+        self.assertLessEqual(tips_only, buttons)
         for c in clicks:
             self.assertIn(re.sub(r"_(shift|control)$", "", c), buttons)
 
@@ -168,9 +171,14 @@ class GeneratedFilesTest(unittest.TestCase):
         lite_cur = calc.split("woc_econ_calc_cur_lite = {")[1].split("\n}\n")[0]
         lite_mods = calc.split("woc_econ_calc_mods_lite = {")[1].split("\n}\n")[0]
         inertia_q = gen.gen_law_effects().split("woc_econ_inertia_q = {")[1].split("\n}\n")[0]
+        guard = "has_variable = woc_econ_cap"
         for law in extra:
             for text in (lite_cur, lite_mods, inertia_q):
-                self.assertNotIn(law["id"], text)
+                if law.get("inst") and text is not inertia_q:
+                    # институты есть в облегчённом расчёте только внутри блока «если у страны есть запас»
+                    self.assertNotIn(law["id"], text.split(guard)[0])
+                else:
+                    self.assertNotIn(law["id"], text)
         for law in gen.core_laws():
             self.assertIn(f"woc_econ_pct_{law['id']}", inertia_q)
         full_inertia = gen.gen_law_effects().split("woc_econ_inertia = {")[1].split("\n}\n")[0]
@@ -238,13 +246,16 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_panel_rows_do_not_overlap_and_the_panel_height_matches_the_layout(self):
         L = gen.panel_layout()
-        order = ["lights", "rate", "eff", "auto", "btn1"]        # версия 9: девять строк, ряд индикаторов, ставка, эффекты, автопилот, кнопки
+        order = ["lights", "rate", "auto"]        # версия 10: девять строк, ряд индикаторов, ставка с кнопками, автопилот
         ys = [L[k] for k in order]
         self.assertEqual(ys, sorted(ys))
         for a, b in zip(ys, ys[1:]):
-            self.assertGreaterEqual(b - a, 30)                                              # строки по 22-26 px не налезают друг на друга
-        self.assertGreaterEqual(L["height"], L["btn1"] + 34)                               # кнопки целиком внутри окна
-        self.assertLessEqual(L["height"] - (L["btn1"] + 34), 20)                           # и без пустой полосы внизу
+            self.assertGreaterEqual(b - a, 28)                                              # строки по 22-26 px не налезают друг на друга
+        self.assertGreaterEqual(L["height"], L["auto"] + gen.AUTO_HIT_H)                   # автопилот целиком внутри окна
+        self.assertLessEqual(L["height"] - (L["auto"] + gen.AUTO_HIT_H), 20)               # и без пустой полосы внизу
+        self.assertGreaterEqual(L["rate"] + gen.BTN_H, L["rate"])
+        self.assertLessEqual(L["rate"] + gen.BTN_H, L["auto"])                             # кнопки строки ставки не налезают на автопилот
+        self.assertLess(L["height"], 420)                                                   # версия 10 заметно ниже версии 9 (490)
         self.assertGreater(L["lights"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))   # below the last law row
         self.assertLess(L["height"], 760)                                                   # the panel is movable; 768 px screens still fit it by dragging
         gui = gen.gen_gui()
@@ -295,8 +306,9 @@ class GeneratedFilesTest(unittest.TestCase):
             for eff in ("woc_econ_fill_all = yes", "woc_econ_calc_pv = yes", "woc_econ_ui_dirty = yes"):
                 self.assertIn(eff, body)
             self.assertNotIn("woc_econ_goal_", body)                      # пресет трогает только черновик
-            for suffix in ("TEXT", "NOTE", "TOOLTIP"):
+            for suffix in ("TEXT", "TOOLTIP"):
                 self.assertIn(f" WOC_ECON_PRESET_{up}_{suffix}:0 ", yml)
+            self.assertNotIn(f" WOC_ECON_PRESET_{up}_NOTE:0 ", yml)       # версия 10: пояснения только в подсказках
         for pr in gen.PROGRAMS:
             pid, up = pr["id"], pr["id"].upper()
             self.assertIn(f'name = "woc_econ_prog_{pid}"', side_gui)
@@ -321,25 +333,26 @@ class GeneratedFilesTest(unittest.TestCase):
         S = gen.side_layout()
         self.assertEqual([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]],
                          sorted([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]]))
-        self.assertGreaterEqual(S["gh"], S["p0"] + gen.SIDE_ROW * len(gen.PRESETS))
+        rows = -(-len(gen.PRESETS) // gen.SIDE_COLS)
+        self.assertGreaterEqual(S["gh"], S["p0"] + gen.SIDE_ROW * rows)
         self.assertGreaterEqual(S["height"], S["g0"] + gen.SIDE_PROG_ROW * len(gen.PROGRAMS))
-        self.assertGreaterEqual(gen.SIDE_ROW, 34)                      # высота кнопки GFX_button_148x34
-        self.assertGreaterEqual(gen.SIDE_PROG_ROW, 34)
-        self.assertLessEqual(gen.SIDE_BTN_X + 148, gen.SIDE_TEXT_X)
-        self.assertLessEqual(gen.SIDE_BTN_X + 148, gen.SIDE_PROG_LIGHT_X)
-        self.assertLessEqual(gen.SIDE_PROG_LIGHT_X + gen.LIGHT_SIZE, gen.SIDE_PROG_LIGHT_X + 22)
+        self.assertGreaterEqual(gen.SIDE_ROW, gen.BTN_H + 2)           # кнопка GFX_woc_btn не налезает на соседнюю
+        self.assertGreaterEqual(gen.SIDE_PROG_ROW, gen.BTN_H + 2)
+        self.assertLessEqual(gen.SIDE_BTN_X + gen.BTN_W, gen.SIDE_PROG_LIGHT_X)
+        self.assertLessEqual(gen.SIDE_PROG_LIGHT_X + gen.LIGHT_SIZE, gen.SIDE_PROG_INFO_X)
+        last_x, _ = gen.preset_pos(gen.SIDE_COLS - 1)
+        self.assertLessEqual(last_x + gen.BTN_W, gen.SIDE_W)             # сетка пресетов внутри окна
+        self.assertLess(S["height"], 300)                                # версия 10: боковое окно компактное
         self.assertGreaterEqual(gen.SIDE_X, 20 + gen.PANEL_W)           # окно справа от таблицы, не поверх неё
         # ряд из четырёх индикаторов: ячейки не выходят за панель, значок и подпись внутри ячейки
         self.assertEqual(len(gen.LIGHTS), 4)
         self.assertLessEqual(gen.LIGHT_X0 + len(gen.LIGHTS) * gen.LIGHT_CELL_W, gen.PANEL_W)
         self.assertGreater(gen.LIGHT_CELL_W, 20 + 60)
-        self.assertGreaterEqual(gen.panel_layout()["eff"] + 22, gen.panel_layout()["eff"])
-        self.assertLessEqual(gen.panel_layout()["eff"] + 22, gen.panel_layout()["auto"])     # одна строка «Effects» не налезает на автопилот
         self.assertLess(gen.panel_layout()["height"], 760)
         # гайд: три окна одного размера в точке бокового окна, кнопки внутри окна
         self.assertEqual(gen.HELP_PAGES, 3)
-        self.assertLessEqual(gen.HELP_BTN_Y + 34, gen.HELP_WIN_H)
-        self.assertLessEqual(gen.HELP_WIN_W - 160 + 148, gen.HELP_WIN_W)
+        self.assertLessEqual(gen.HELP_BTN_Y + gen.BTN_H, gen.HELP_WIN_H)
+        self.assertLessEqual(gen.HELP_WIN_W - gen.BTN_W - 12 + gen.BTN_W, gen.HELP_WIN_W)
         self.assertGreaterEqual(gen.SIDE_X, 20 + gen.PANEL_W)
 
     def test_light_texture_and_sprite(self):
@@ -430,11 +443,12 @@ class GeneratedFilesTest(unittest.TestCase):
         # числа: в подсказках
         self.assertIn("[?woc_econ_pv_money_tax|2]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
         self.assertIn("[?woc_econ_pv_share_tax|1]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
-        # строка уровня: «50% (now 50%)», без долей и сумм
+        # строка уровня (версия 10): только процент черновика, «в силе» и цель в подсказке; без долей и сумм
         level = yml.split(" WOC_ECON_TAX_LEVEL_TEXT:0 ")[1].split("\n")[0]
         self.assertIn("[?woc_econ_tgt_tax|0]%", level)
-        self.assertIn("(now [?woc_econ_pct_tax|0]%)", level)
+        self.assertNotIn("now", level)
         self.assertNotIn("pv_money", level)
+        self.assertIn("In force: §Y[?woc_econ_pct_tax|0]%§!", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
         # четыре светофора с подписью и подсказкой
         for lid, _ in gen.LIGHTS:
             for suffix in ("TEXT", "TOOLTIP"):
@@ -531,6 +545,123 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
         for line in raw.decode("ascii").splitlines():
             self.assertFalse(line.startswith(" "), line)
+
+
+    # ---- версия 10: институты и упрощённый интерфейс
+    def test_institutions_are_the_four_budget_lines_and_use_the_effect_level(self):
+        self.assertEqual([law["id"] for law in gen.inst_laws()], ["social", "health", "edu", "police"])
+        self.assertEqual(gen.INST_MAX // gen.INST_LEVEL, 5)                  # пять уровней, как институты Victoria 3 (Внешнее)
+        self.assertLess(gen.INST_DOWN, gen.INST_UP)                          # падает медленнее, чем растёт
+        calc = gen.gen_calc_effects()
+        cur = calc.split("woc_econ_calc_cur = {")[1].split("\n}\n")[0]
+        pv = calc.split("woc_econ_calc_pv = {")[1].split("\n}\n")[0]
+        mods = calc.split("woc_econ_calc_mods = {")[1].split("\n}\n")[0]
+        for law in gen.inst_laws():
+            lid = law["id"]
+            if law["growth"]:
+                self.assertIn(f"t_g_{lid} = woc_econ_eff_{lid} }}", cur)
+                self.assertIn(f"t_g_{lid} = woc_econ_effp_{lid} }}", pv)
+                self.assertNotIn(f"t_g_{lid} = woc_econ_pct_{lid} }}", cur)
+            for key in law["mods"]:
+                self.assertIn(f"= woc_econ_eff_{lid} }}", mods)
+            self.assertNotIn(f"woc_econ_pct_{lid} }}", mods)              # модификаторы не читают процент бюджета
+            self.assertIn(f"woc_econ_{lid}_trend = {{\n\t\t\t\tframe = woc_econ_tr_{lid}\n", gen.gen_scripted_gui())
+        # деньги (доля ВВП) по-прежнему считаются по проценту бюджета, это поток
+        self.assertIn("var = woc_econ_share_social value = woc_econ_pct_social", cur)
+
+    def test_institution_effects_define_init_step_add_cap_and_derived_values(self):
+        inst = gen.gen_inst_effects()
+        for name in ("woc_econ_inst_init", "woc_econ_inst_month", "woc_econ_inst_preview", "woc_econ_inst_refresh", "woc_econ_cap_add"):
+            self.assertIn(f"{name} = {{", inst)
+        for law in gen.inst_laws():
+            lid = law["id"]
+            for name in ("derive", "preview", "step", "add"):
+                self.assertIn(f"woc_econ_inst_{name}_{lid} = {{", inst)
+            step = inst.split(f"woc_econ_inst_step_{lid} = {{")[1].split("\n}\n")[0]
+            self.assertIn(f"clamp_temp_variable = {{ var = t_d min = -{gen.INST_DOWN} max = {gen.INST_UP} }}", step)
+            self.assertIn("check_variable = { t_T > woc_econ_cap }", step)             # цель не выше потолка
+            add = inst.split(f"woc_econ_inst_add_{lid} = {{")[1].split("\n}\n")[0]
+            self.assertIn(f"clamp_variable = {{ var = woc_econ_stk_{lid} min = 0 max = {gen.INST_MAX} }}", add)
+            self.assertIn(f"check_variable = {{ woc_econ_stk_{lid} > woc_econ_cap }}", add)
+            self.assertIn("woc_econ_init = yes", add)                                  # ИИ получает переменные при первом вызове
+            derive = inst.split(f"woc_econ_inst_derive_{lid} = {{")[1].split("\n}\n")[0]
+            for v in ("tstk", "eff", "il", "tr"):
+                self.assertIn(f"var = woc_econ_{v}_{lid} value", derive)
+            # уровень 0..5 задаётся пятью порогами, значок тренда нечётным кадром
+            self.assertEqual(derive.count(f"set_variable = {{ var = woc_econ_il_{lid} value = "), 1 + gen.INST_MAX // gen.INST_LEVEL)
+            for st in (gen.TREND_FLAT, gen.TREND_UP, gen.TREND_DOWN):
+                self.assertIn(f"var = woc_econ_tr_{lid} value = {gen.frame_value(st)} }}", derive)
+        cap_add = inst.split("woc_econ_cap_add = {")[1].split("\n}\n")[0]
+        self.assertIn(f"clamp_variable = {{ var = woc_econ_cap min = 0 max = {gen.INST_MAX} }}", cap_add)
+        # рукописный файл: запас двигается только у игрока, инициализация только у игрока
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        self.assertIn("woc_econ_inst_month = yes", hand.split("woc_econ_monthly = {")[1].split("# quarter")[0])
+        monthly_human = hand.split("woc_econ_monthly = {")[1].split("# quarter")[0].split("limit = { is_ai = no }")[1]
+        self.assertIn("woc_econ_inst_month = yes", monthly_human)
+        init = hand.split("woc_econ_init = {")[1].split("\n}\n")[0]
+        self.assertIn("limit = { is_ai = no }\n\t\t\twoc_econ_inst_init = yes", init)
+
+    def test_tier_tags_exist_are_unique_and_the_stock_fits_the_cap(self):
+        seen = {}
+        files = {f.split(" - ")[0] for f in __import__("os").listdir(Path(gen.ROOT) / "history" / "countries")}
+        for tier in gen.INST_TIERS + [gen.INST_DEFAULT]:
+            self.assertLessEqual(tier["e"], tier["cap"])
+            self.assertLessEqual(tier["cap"], gen.INST_MAX)
+            for tag in tier["tags"]:
+                with self.subTest(tag=tag):
+                    self.assertIn(tag, files)                       # теги ярусов есть в history/countries
+                    self.assertNotIn(tag, seen)
+                    seen[tag] = tier["id"]
+        # ярусы упорядочены: богаче, значит выше ожидаемый запас и потолок
+        order = [t for t in gen.INST_TIERS] + [gen.INST_DEFAULT]
+        self.assertEqual(sorted(order, key=lambda t: -t["e"]), [order[0], order[1], gen.INST_DEFAULT, order[2]])
+
+    def test_interface_v10_uses_own_small_buttons_and_every_element_has_a_tooltip_or_a_label(self):
+        gui, gfx, yml = gen.gen_gui(), gen.gen_gfx(), gen.gen_yml()
+        self.assertNotIn("GFX_button_148x34", gui)
+        for sprite in ("GFX_woc_btn", "GFX_woc_hit_wide", "GFX_woc_hit_small", "GFX_woc_trend"):
+            self.assertIn(f'name = "{sprite}"', gfx)
+        self.assertRegex(gfx, rf'name = "GFX_woc_trend"\s*texturefile = "[^"]+"\s*noOfFrames = {gen.TREND_FRAMES}\n')
+        def tga_size(rel):
+            head = (Path(gen.ROOT) / rel).read_bytes()[:18]
+            return struct.unpack("<HH", head[12:16])
+        self.assertEqual(tga_size("gfx/interface/woc_economy/btn.tga"), (gen.BTN_W, gen.BTN_H))
+        self.assertEqual(tga_size("gfx/interface/woc_economy/trend.tga"), (gen.LIGHT_SIZE * gen.TREND_FRAMES, gen.LIGHT_SIZE))
+        self.assertEqual(tga_size("gfx/interface/woc_economy/hit_wide.tga"), (gen.AUTO_HIT_W, gen.AUTO_HIT_H))
+        # у каждой кнопки панели есть подсказка (кнопки окна гайда и «Back/Next/Close» подписаны текстом)
+        for m in re.finditer(r'buttonType = \{(.*?)\n\t\t\}', gui, re.S):
+            body = m.group(1)
+            name = re.search(r'name = "(\w+)"', body).group(1)
+            if "_help_" in name and name != "woc_econ_help":
+                continue
+            with self.subTest(button=name):
+                self.assertIn("pdx_tooltip", body)
+        for key in re.findall(r'pdx_tooltip = "(\w+)"', gui):
+            self.assertIn(f" {key}:0 ", yml)
+        # у институтов в строке уровень «L» и значок тренда, текст и подсказка есть
+        for law in gen.inst_laws():
+            up = law["id"].upper()
+            for suffix in ("INST_TEXT", "INST_TOOLTIP"):
+                self.assertIn(f" WOC_ECON_{up}_{suffix}:0 ", yml)
+            self.assertIn(f'name = "woc_econ_{law["id"]}_trend"', gui)
+        # автопилот: чекбокс, подпись и прозрачная кнопка лежат в одной ячейке, кнопка последней (сверху)
+        for aid, _ in gen.AUTOS:
+            at = [gui.index(f'name = "woc_econ_auto_{aid}{suf}"') for suf in ("_box", "_label", "")]
+            self.assertEqual(at, sorted(at))
+        # колонка института не выходит за панель и не налезает на процент
+        self.assertLessEqual(gen.COL_LEVEL_X + gen.COL_LEVEL_W, gen.COL_INST_X)
+        self.assertLessEqual(gen.COL_INST_X + gen.COL_INST_W, gen.COL_TREND_X)
+        self.assertLessEqual(gen.COL_TREND_X + gen.LIGHT_SIZE, gen.PANEL_W)
+        # кнопки Apply/Reset/Print в строке ставки помещаются в панель
+        self.assertLessEqual(gen.RATE_BTN_X0 + 3 * gen.BTN_W + 2 * gen.BTN_GAP, gen.PANEL_W)
+        self.assertLessEqual(gen.COL_ARL_X + 88 + gen.ARROW_W, gen.RATE_BTN_X0)
+
+    def test_guide_mentions_the_institutions_with_the_generator_numbers(self):
+        page1 = gen.help_pages()[0][1]
+        self.assertIn("institutions", page1)
+        self.assertIn(str(gen.INST_UP), page1)
+        self.assertIn(str(gen.INST_DOWN), page1)
+        self.assertIn(str(gen.INST_MAX), page1)
 
 
 class ModelTest(unittest.TestCase):
@@ -763,10 +894,13 @@ class ModelTest(unittest.TestCase):
                 with self.subTest(law=law["id"], level=level):
                     c = sim.C(4.1, ai=False)
                     setattr(c, "pct_" + law["id"], level)
+                    if law.get("inst"):
+                        # версия 10: рост и модификаторы идут от запаса: ставим запас, дающий уровень эффектов level
+                        c.stk[law["id"]] = c.E[law["id"]] + (level - 50) * gen.INST_SLOPE
                     c.recalc()
                     sign = 1 if law["kind"] == "income" else -1
                     money = sign * (level - 50) * law["span"] / 100 * (c.gdp / 12) / 100
-                    self.assertAlmostEqual(c.balance - base.balance, money, delta=0.01)
+                    self.assertAlmostEqual(c.balance - base.balance, money, delta=0.01)       # деньги всегда по проценту бюджета
                     g = c.growth_year - base.growth_year
                     self.assertAlmostEqual(g, (level - 50) * law["growth"], delta=0.01)
                     for key, k in law["mods"].items():
@@ -1022,12 +1156,131 @@ class ModelTest(unittest.TestCase):
                 same = all(v == 50 for v in p["levels"].values())     # «Balanced» при уровнях 50 ничего не меняет
                 self.assertEqual(c.apply_cd, 0 if same else gen.LOCK_MONTHS)         # замок как после ручного «Применить»
                 self.run_months(c, 8)                                 # уровни в силе дошли до цели
+                # институты идут годами: в подсказке пресета числа «когда институты догнали». Страна с E=2500 и потолком 5000,
+                # где цель не упирается ни в потолок, ни в 0/5000: eff = уровень бюджета
+                for k in sim.INSTS:
+                    c.cap, c.E[k] = 5000.0, 2500.0
+                    c.stk[k] = c.target(k, c.lvl("pct_", k))
+                c.recalc()
                 bal, growth, mods = gen.preset_stats(p["levels"])
                 self.assertAlmostEqual(c.balance * 1200 / c.gdp, bal, delta=0.15)
                 self.assertAlmostEqual(c.growth_year, growth, delta=0.1)
                 for key, v in mods.items():
                     if key != "out":
                         self.assertAlmostEqual(c.m[key], v, delta=0.15, msg=key)
+
+    # ---- версия 10: институты
+    def human(self, tier="mid", **kw):
+        return sim.C(3.0, ai=False, tier=tier, **kw)
+
+    def test_institutions_start_at_the_expected_stock_with_no_bonus_and_no_penalty(self):
+        for tier in ("rich", "adv", "mid", "poor"):
+            with self.subTest(tier=tier):
+                c = self.human(tier)
+                for k in sim.INSTS:
+                    self.assertEqual(c.stk[k], c.E[k])
+                    self.assertEqual(c.eff(k), 50)
+                self.run_months(c, 120)                                   # бюджет 50% держит запас на месте
+                for k in sim.INSTS:
+                    self.assertEqual(c.stk[k], c.E[k])
+                self.assertEqual(c.m["stab"], 0)
+                self.assertEqual(c.m["res"], 0)
+
+    def test_stock_moves_slowly_stays_within_zero_and_cap_and_never_jumps(self):
+        c = self.human("poor")
+        for k in sim.INSTS:
+            setattr(c, "goal_" + k, 100)
+        prev = dict(c.stk)
+        for m in range(240):
+            c.month()
+            for k in sim.INSTS:
+                step = c.stk[k] - prev[k]
+                self.assertLessEqual(step, gen.INST_UP)
+                self.assertGreaterEqual(step, -gen.INST_DOWN)
+                self.assertLessEqual(c.stk[k], c.cap)
+                self.assertGreaterEqual(c.stk[k], 0)
+            prev = dict(c.stk)
+        self.assertEqual(c.stk["health"], c.cap)                          # дошла до потолка: poor, 2000
+        self.assertEqual(c.il("health"), 2)
+        # максимум бюджета не даёт эффекта сразу: за первый год уровень эффектов вырос меньше, чем на 10 пунктов
+        c = self.human("poor")
+        for k in sim.INSTS:
+            setattr(c, "goal_" + k, 100)
+        self.run_months(c, 12)
+        self.assertLess(c.eff("edu"), 60)
+        self.assertLess(c.m["res"], 1.5)
+
+    def test_the_cap_limits_growth_and_a_focus_can_raise_it(self):
+        c = self.human("poor")
+        for k in sim.INSTS:
+            setattr(c, "goal_" + k, 100)
+        self.run_months(c, 240)
+        self.assertEqual(c.stk["edu"], 2000)
+        c.cap_add(gen.INST_CAP_STEP)
+        self.assertEqual(c.cap, 2500)
+        self.run_months(c, 60)
+        self.assertEqual(c.stk["edu"], 2500)
+        c.cap_add(-10000)                                                 # потолок не уходит ниже нуля, запас режется до него
+        self.assertEqual(c.cap, 0)
+        self.assertEqual(c.stk["edu"], 0)
+        c.cap_add(10000)
+        self.assertEqual(c.cap, gen.INST_MAX)
+
+    def test_focus_points_add_to_the_stock_directly_and_stay_below_the_cap(self):
+        c = self.human("mid")
+        c.inst_add("health", gen.INST_FOCUS_POINTS)
+        self.assertEqual(c.stk["health"], c.E["health"] + gen.INST_FOCUS_POINTS)
+        self.assertGreater(c.eff("health"), 50)
+        self.assertGreater(c.m["stab"], 0)                                 # эффект сразу, без апгрейда уровня 3 на 4
+        c.inst_add("health", 100000)
+        self.assertEqual(c.stk["health"], c.cap)
+        c.inst_add("health", -100000)
+        self.assertEqual(c.stk["health"], 0)
+
+    def test_the_budget_pulls_the_stock_down_more_slowly_than_up(self):
+        up, down = self.human("rich"), self.human("rich")
+        up.goal_edu, down.goal_edu = 100, 0
+        months_up = months_down = 0
+        while up.il("edu") < 4 and months_up < 1000:
+            up.month()
+            months_up += 1
+        while down.il("edu") > 2 and months_down < 1000:
+            down.month()
+            months_down += 1
+        self.assertGreater(months_down, months_up)
+        self.assertGreater(months_down, 60)                                # потерять уровень быстрее чем за пять лет нельзя
+
+    def test_ai_keeps_the_stock_until_a_focus_and_then_gets_the_modifier_in_the_light_calculation(self):
+        ai = sim.C(4.1, tier="rich")
+        self.assertFalse(ai.has_inst)
+        base = dict(ai.m)
+        ai.inst_add("edu", 500)
+        self.assertTrue(ai.has_inst)
+        self.assertAlmostEqual(ai.m["res"] - base["res"], (ai.eff("edu") - 50) * sim.INSTS["edu"]["mods"]["res"], delta=0.01)
+        full = sim.C(4.1, ai=False, tier="rich")
+        full.inst_add("edu", 500)
+        self.assertAlmostEqual(ai.m["res"], full.m["res"], delta=0.01)
+        self.assertAlmostEqual(ai.growth_year, full.growth_year, delta=0.01)
+        before = ai.stk["edu"]
+        self.run_months(ai, 60)
+        self.assertEqual(ai.stk["edu"], before)                            # у ИИ запас сам не двигается
+
+    def test_preview_shows_the_long_run_effect_of_the_draft_limited_by_the_cap(self):
+        c = self.human("poor")                                              # cap 2000, E 700
+        c.tgt_edu = 100.0
+        self.assertEqual(c.effp("edu"), 50 + (2000 - 700) / gen.INST_SLOPE)
+        c.tgt_edu = 50.0
+        self.assertEqual(c.effp("edu"), 50)
+
+    def test_austerity_hurts_but_slowly(self):
+        c = self.human("rich")
+        for k in sim.INSTS:
+            setattr(c, "goal_" + k, 0)
+        self.run_months(c, 12)
+        self.assertLess(c.m["stab"], 0)
+        self.assertGreater(c.m["stab"], -1)                                 # за первый год стабильность падает меньше, чем на пункт
+        self.run_months(c, 120)
+        self.assertLess(c.m["stab"], -2)
 
     def test_a_preset_that_changes_nothing_does_not_burn_the_lock(self):
         c = sim.C(4.1, ai=False)

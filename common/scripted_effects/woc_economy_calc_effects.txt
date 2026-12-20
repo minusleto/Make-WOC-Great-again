@@ -143,15 +143,15 @@ woc_econ_calc_cur = {
 	subtract_from_temp_variable = { t_g_vat = 50 }
 	multiply_temp_variable = { t_g_vat = 0.005 }
 	subtract_from_variable = { woc_econ_growth_year = t_g_vat }
-	set_temp_variable = { t_g_health = woc_econ_pct_health }
+	set_temp_variable = { t_g_health = woc_econ_eff_health }
 	subtract_from_temp_variable = { t_g_health = 50 }
 	multiply_temp_variable = { t_g_health = 0.005 }
 	add_to_variable = { woc_econ_growth_year = t_g_health }
-	set_temp_variable = { t_g_edu = woc_econ_pct_edu }
+	set_temp_variable = { t_g_edu = woc_econ_eff_edu }
 	subtract_from_temp_variable = { t_g_edu = 50 }
 	multiply_temp_variable = { t_g_edu = 0.01 }
 	add_to_variable = { woc_econ_growth_year = t_g_edu }
-	set_temp_variable = { t_g_police = woc_econ_pct_police }
+	set_temp_variable = { t_g_police = woc_econ_eff_police }
 	subtract_from_temp_variable = { t_g_police = 50 }
 	multiply_temp_variable = { t_g_police = 0.01 }
 	subtract_from_variable = { woc_econ_growth_year = t_g_police }
@@ -220,10 +220,27 @@ woc_econ_calc_cur_lite = {
 	subtract_from_temp_variable = { t_g_invest = 50 }
 	multiply_temp_variable = { t_g_invest = 0.03 }
 	add_to_variable = { woc_econ_growth_year = t_g_invest }
+	if = {
+		limit = { has_variable = woc_econ_cap }
+		set_temp_variable = { t_g_health = woc_econ_eff_health }
+		subtract_from_temp_variable = { t_g_health = 50 }
+		multiply_temp_variable = { t_g_health = 0.005 }
+		add_to_variable = { woc_econ_growth_year = t_g_health }
+		set_temp_variable = { t_g_edu = woc_econ_eff_edu }
+		subtract_from_temp_variable = { t_g_edu = 50 }
+		multiply_temp_variable = { t_g_edu = 0.01 }
+		add_to_variable = { woc_econ_growth_year = t_g_edu }
+		set_temp_variable = { t_g_police = woc_econ_eff_police }
+		subtract_from_temp_variable = { t_g_police = 50 }
+		multiply_temp_variable = { t_g_police = 0.01 }
+		subtract_from_variable = { woc_econ_growth_year = t_g_police }
+	}
 	add_to_variable = { woc_econ_growth_year = woc_econ_g_ext }
 }
 
 woc_econ_calc_pv = {
+	# institutions: the preview uses the stock the draft would reach (effp), the others use the draft level
+	woc_econ_inst_preview = yes
 	set_temp_variable = { t_m = woc_econ_gdp }
 	divide_temp_variable = { t_m = 12 }
 	set_variable = { var = woc_econ_pv_share_tax value = woc_econ_tgt_tax }
@@ -307,15 +324,15 @@ woc_econ_calc_pv = {
 	subtract_from_temp_variable = { t_g_vat = 50 }
 	multiply_temp_variable = { t_g_vat = 0.005 }
 	subtract_from_variable = { woc_econ_pv_growth = t_g_vat }
-	set_temp_variable = { t_g_health = woc_econ_tgt_health }
+	set_temp_variable = { t_g_health = woc_econ_effp_health }
 	subtract_from_temp_variable = { t_g_health = 50 }
 	multiply_temp_variable = { t_g_health = 0.005 }
 	add_to_variable = { woc_econ_pv_growth = t_g_health }
-	set_temp_variable = { t_g_edu = woc_econ_tgt_edu }
+	set_temp_variable = { t_g_edu = woc_econ_effp_edu }
 	subtract_from_temp_variable = { t_g_edu = 50 }
 	multiply_temp_variable = { t_g_edu = 0.01 }
 	add_to_variable = { woc_econ_pv_growth = t_g_edu }
-	set_temp_variable = { t_g_police = woc_econ_tgt_police }
+	set_temp_variable = { t_g_police = woc_econ_effp_police }
 	subtract_from_temp_variable = { t_g_police = 50 }
 	multiply_temp_variable = { t_g_police = 0.01 }
 	subtract_from_variable = { woc_econ_pv_growth = t_g_police }
@@ -336,15 +353,15 @@ woc_econ_calc_mods = {
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = -0.04 }
 	add_to_variable = { woc_econ_m_stab_pp = t_c }
-	set_temp_variable = { t_c = woc_econ_pct_social }
+	set_temp_variable = { t_c = woc_econ_eff_social }
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.05 }
 	add_to_variable = { woc_econ_m_stab_pp = t_c }
-	set_temp_variable = { t_c = woc_econ_pct_health }
+	set_temp_variable = { t_c = woc_econ_eff_health }
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.03 }
 	add_to_variable = { woc_econ_m_stab_pp = t_c }
-	set_temp_variable = { t_c = woc_econ_pct_police }
+	set_temp_variable = { t_c = woc_econ_eff_police }
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.06 }
 	add_to_variable = { woc_econ_m_stab_pp = t_c }
@@ -355,7 +372,7 @@ woc_econ_calc_mods = {
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.2 }
 	add_to_variable = { woc_econ_m_build_pp = t_c }
-	set_variable = { var = woc_econ_m_res_pp value = woc_econ_pct_edu }
+	set_variable = { var = woc_econ_m_res_pp value = woc_econ_eff_edu }
 	subtract_from_variable = { woc_econ_m_res_pp = 50 }
 	multiply_variable = { woc_econ_m_res_pp = 0.2 }
 	set_temp_variable = { t_c = woc_econ_pct_invest }
@@ -378,7 +395,7 @@ woc_econ_calc_mods = {
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = -0.05 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
-	set_temp_variable = { t_c = woc_econ_pct_social }
+	set_temp_variable = { t_c = woc_econ_eff_social }
 	subtract_from_temp_variable = { t_c = 50 }
 	multiply_temp_variable = { t_c = 0.03 }
 	add_to_variable = { woc_econ_m_cg_pp = t_c }
@@ -473,15 +490,11 @@ woc_econ_calc_mods = {
 	multiply_variable = { woc_econ_m_conv = 0.01 }
 }
 
-# The same for non-players: only the core laws.
+# The same for non-players: the core laws without institutions; institutions only when the country has them.
 woc_econ_calc_mods_lite = {
 	set_variable = { var = woc_econ_m_stab_pp value = woc_econ_pct_tax }
 	subtract_from_variable = { woc_econ_m_stab_pp = 50 }
 	multiply_variable = { woc_econ_m_stab_pp = -0.05 }
-	set_temp_variable = { t_c = woc_econ_pct_social }
-	subtract_from_temp_variable = { t_c = 50 }
-	multiply_temp_variable = { t_c = 0.05 }
-	add_to_variable = { woc_econ_m_stab_pp = t_c }
 	set_variable = { var = woc_econ_m_build_pp value = woc_econ_pct_corp }
 	subtract_from_variable = { woc_econ_m_build_pp = 50 }
 	multiply_variable = { woc_econ_m_build_pp = -0.1 }
@@ -504,12 +517,31 @@ woc_econ_calc_mods_lite = {
 	set_variable = { var = woc_econ_m_cg_pp value = woc_econ_pct_tax }
 	subtract_from_variable = { woc_econ_m_cg_pp = 50 }
 	multiply_variable = { woc_econ_m_cg_pp = -0.03 }
-	set_temp_variable = { t_c = woc_econ_pct_social }
-	subtract_from_temp_variable = { t_c = 50 }
-	multiply_temp_variable = { t_c = 0.03 }
-	add_to_variable = { woc_econ_m_cg_pp = t_c }
 	set_variable = { var = woc_econ_m_out_pp value = 0 }
 	set_variable = { var = woc_econ_m_pp_pp value = 0 }
+	if = {
+		limit = { has_variable = woc_econ_cap }
+		set_temp_variable = { t_c = woc_econ_eff_social }
+		subtract_from_temp_variable = { t_c = 50 }
+		multiply_temp_variable = { t_c = 0.05 }
+		add_to_variable = { woc_econ_m_stab_pp = t_c }
+		set_temp_variable = { t_c = woc_econ_eff_health }
+		subtract_from_temp_variable = { t_c = 50 }
+		multiply_temp_variable = { t_c = 0.03 }
+		add_to_variable = { woc_econ_m_stab_pp = t_c }
+		set_temp_variable = { t_c = woc_econ_eff_police }
+		subtract_from_temp_variable = { t_c = 50 }
+		multiply_temp_variable = { t_c = 0.06 }
+		add_to_variable = { woc_econ_m_stab_pp = t_c }
+		set_temp_variable = { t_c = woc_econ_eff_edu }
+		subtract_from_temp_variable = { t_c = 50 }
+		multiply_temp_variable = { t_c = 0.2 }
+		add_to_variable = { woc_econ_m_res_pp = t_c }
+		set_temp_variable = { t_c = woc_econ_eff_social }
+		subtract_from_temp_variable = { t_c = 50 }
+		multiply_temp_variable = { t_c = 0.03 }
+		add_to_variable = { woc_econ_m_cg_pp = t_c }
+	}
 	if = {
 		limit = { check_variable = { woc_econ_debt_ratio > 0.6 } }
 		add_to_variable = { woc_econ_m_stab_pp = -2 }

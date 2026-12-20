@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21083 файлов, 639.5 МБ, ≈ 191.6M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21088 файлов, 639.6 МБ, ≈ 191.6M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -18,8 +18,8 @@
 | `common/portraits` | 3 |  | 272 КБ | 79k | наборы портретов |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
 | `common/doctrines` | 27 | 1 | 183 КБ | 53k | доктрины |
+| `common/scripted_effects` | 5 |  | 151 КБ | 44k |  |
 | `common/peace_conference` | 34 | 1 | 136 КБ | 39k | мирная конференция: веса ИИ и стоимости |
-| `common/scripted_effects` | 4 |  | 127 КБ | 37k |  |
 | `common/operations` | 6 | 1 | 103 КБ | 30k | операции разведки |
 | `common/unit_leader` | 12 |  | 95 КБ | 27k | черты и навыки командиров |
 | `common/ai_templates` | 14 |  | 90 КБ | 26k | шаблоны дивизий ИИ |
@@ -36,10 +36,10 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 307k | локализация, язык english |
+| `localisation/english` | 16 |  | 1.0 МБ | 309k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 18275 |  | 617.6 МБ | 185.0M |  |
+| `gfx` | 18279 |  | 617.7 МБ | 185.0M |  |
 | `events` | 1 |  | 1 КБ | 142 |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
@@ -75,7 +75,7 @@
 | `common/on_actions` | 1 |  |
 | `common/peace_conference` | 34 | из них пустых 1 |
 | `common/raids` | 8 |  |
-| `common/scripted_effects` | 4 |  |
+| `common/scripted_effects` | 5 |  |
 | `common/scripted_triggers` | 7 |  |
 | `common/technologies` | 12 |  |
 | `events` | 1 |  |
@@ -117,13 +117,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2810 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2146.
+- Окончания строк: CRLF в 3 из 2811 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 17 из 17 (HOI4 требует его у всех yml), у txt 537 из 2147.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
 
 ## Локализация
 
-Языки: english. Файлов: 17, ключей: 19440.
+Языки: english. Файлов: 17, ключей: 19443.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -136,8 +136,8 @@
 | `english/parties_l_english.yml` | 993 | 48 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
+| `english/woc_economy_l_english.yml` | 122 | 31 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
-| `english/woc_economy_l_english.yml` | 119 | 27 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
 | `english/research_l_english.yml` | 146 | 9 КБ |

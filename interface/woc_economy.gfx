@@ -17,6 +17,27 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_btn"
+		texturefile = "gfx/interface/woc_economy/btn.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_hit_wide"
+		texturefile = "gfx/interface/woc_economy/hit_wide.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_hit_small"
+		texturefile = "gfx/interface/woc_economy/hit_small.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_trend"
+		texturefile = "gfx/interface/woc_economy/trend.tga"
+		noOfFrames = 6
+	}
+
+	spriteType = {
 		name = "GFX_woc_track"
 		texturefile = "gfx/interface/woc_economy/track.tga"
 	}

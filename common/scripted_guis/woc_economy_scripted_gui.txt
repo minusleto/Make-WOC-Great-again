@@ -2,7 +2,8 @@
 # WOC economy GUI wiring. Windows are defined in interface/woc_economy.gui.
 # Element name + _click = click handler; _shift_click and _control_click = with that key held.
 # Bar button z_k sets the DRAFT of the law to 2k percent; fill_b takes its frame from woc_econ_fr_<law>_<b> (1..11, odd).
-# Autopilot boxes: auto_<id>_click flips woc_econ_auto_<id> (0/1) and the frame variable woc_econ_autof_<id> (1 or 3).
+# Autopilot: the transparent button auto_<id> over the check box flips woc_econ_auto_<id> (0/1) and the frame variable woc_econ_autof_<id> (1 or 3).
+# Institution rows show the trend icon, frame from woc_econ_tr_<id> (1 flat, 3 up, 5 down).
 # Guide: the ? button sets the country flag woc_econ_help_1 (or clears all three); each page is its own window.
 scripted_gui = {
 
@@ -588,6 +589,18 @@ scripted_gui = {
 			}
 			woc_econ_invest_fill_19 = {
 				frame = woc_econ_fr_invest_19
+			}
+			woc_econ_social_trend = {
+				frame = woc_econ_tr_social
+			}
+			woc_econ_health_trend = {
+				frame = woc_econ_tr_health
+			}
+			woc_econ_edu_trend = {
+				frame = woc_econ_tr_edu
+			}
+			woc_econ_police_trend = {
+				frame = woc_econ_tr_police
 			}
 			woc_econ_auto_tax_box = {
 				frame = woc_econ_autof_tax

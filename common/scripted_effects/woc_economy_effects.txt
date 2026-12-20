@@ -10,6 +10,10 @@
 # woc_economy_quick_effects.txt (presets, programs, traffic lights: human players only).
 # The generator's --check compares the constants used here (periods, lock, rate limits, inflation steps).
 #
+# Version 10: social, health, edu and police are institutions: a stock 0..5000 (woc_econ_stk_<l>) that the budget level
+# in force pulls toward a target; effects and growth use the effect level woc_econ_eff_<l>, not the budget level.
+# See woc_economy_inst_effects.txt (generated) and docs/economy-institutions.md.
+#
 # Law levels, per law <l> in tax corp vat social health edu police military invest:
 #   woc_econ_tgt_<l>  draft (edited by the bars)      woc_econ_goal_<l>  applied target
 #   woc_econ_pct_<l>  level in force, moves toward the goal by at most 5 points per month
@@ -149,6 +153,26 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_budget_month value = 0 }
 		set_variable = { var = woc_econ_bd_left value = 12 }
 		set_variable = { var = woc_econ_q value = 0 }
+		# institutions (stock 0..5000, expected stock, cap): human countries get them at once, others when a focus
+		# or decision calls woc_econ_inst_add_<id> / woc_econ_cap_add (see woc_economy_inst_effects.txt)
+		if = {
+			limit = { is_ai = no }
+			woc_econ_inst_init = yes
+		}
+		woc_econ_recalc = yes
+		if = {
+			limit = { is_ai = no }
+			woc_econ_fill_all = yes
+			woc_econ_calc_pv = yes
+		}
+	}
+	# a country that became human after it was seeded
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_variable = woc_econ_cap }
+		}
+		woc_econ_inst_init = yes
 		woc_econ_recalc = yes
 		woc_econ_fill_all = yes
 		woc_econ_calc_pv = yes
@@ -257,6 +281,8 @@ woc_econ_monthly = {
 	if = {
 		limit = { is_ai = no }
 		woc_econ_inertia = yes
+		# institutions: the stock moves toward the target of the budget level that is now in force
+		woc_econ_inst_month = yes
 		woc_econ_progs_month = yes
 		# locks and Budget Day
 		if = {
