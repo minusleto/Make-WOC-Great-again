@@ -100,6 +100,13 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_treasury value = 0 }
 		set_variable = { var = woc_econ_debt value = 0 }
 	}
+	# snapshot of the factory capacity: later months move GDP by the change since the previous month
+	if = {
+		limit = { NOT = { has_variable = woc_econ_cap } }
+		woc_econ_cap_now = yes
+		set_variable = { var = woc_econ_cap value = t_cap }
+		set_variable = { var = woc_econ_bld_gain value = 0 }
+	}
 	if = {
 		limit = { NOT = { has_variable = woc_econ_goal_invest } }
 		woc_econ_seed = yes
@@ -274,6 +281,9 @@ woc_econ_monthly = {
 	multiply_temp_variable = { t_d = woc_econ_growth_year }
 	divide_temp_variable = { t_d = 1200 }
 	add_to_variable = { woc_econ_gdp = t_d }
+	clamp_variable = { var = woc_econ_gdp min = 1 max = 1000000 }
+	# factories built, lost or conquered move GDP (generated, woc_economy_gdp_effects.txt)
+	woc_econ_gdp_buildings = yes
 	clamp_variable = { var = woc_econ_gdp min = 1 max = 1000000 }
 
 	# negative treasury turns into debt, positive treasury repays debt

@@ -18,7 +18,7 @@
 | `common/portraits` | 3 |  | 272 КБ | 79k | наборы портретов |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
 | `common/doctrines` | 27 | 1 | 183 КБ | 53k | доктрины |
-| `common/scripted_effects` | 6 |  | 166 КБ | 48k |  |
+| `common/scripted_effects` | 6 |  | 168 КБ | 49k |  |
 | `common/peace_conference` | 34 | 1 | 136 КБ | 39k | мирная конференция: веса ИИ и стоимости |
 | `common/operations` | 6 | 1 | 103 КБ | 30k | операции разведки |
 | `common/unit_leader` | 12 |  | 95 КБ | 27k | черты и навыки командиров |
@@ -136,7 +136,7 @@
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
 | `russian/woc_economy_l_russian.yml` | 138 | 53 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
-| `english/woc_economy_l_english.yml` | 138 | 34 КБ |
+| `english/woc_economy_l_english.yml` | 138 | 35 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |

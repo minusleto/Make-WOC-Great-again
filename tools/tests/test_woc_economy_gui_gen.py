@@ -757,7 +757,7 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_gdp_seed_effect_sets_every_tag_once_and_keeps_the_floor(self):
         d = gen._load_gdp_data()
-        text = gen.gen_gdp_effects()
+        text = gen.gen_gdp_effects().split("# GDP and buildings")[0]
         for tag, (value, _, _) in d.GDP_1988.items():
             self.assertEqual(text.count(f"original_tag = {tag} }}"), 1, tag)
             self.assertIn(f"original_tag = {tag} }} set_variable = {{ var = woc_econ_gdp value = {gen.g(max(value, d.GDP_FLOOR))} }}", text)
@@ -767,6 +767,83 @@ class GeneratedFilesTest(unittest.TestCase):
         hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
         init = hand.split("woc_econ_init = {")[1]
         self.assertLess(init.index("var = woc_econ_gdp value = 100"), init.index("woc_econ_seed_gdp = yes"))
+
+    def test_gdp_follows_factories_by_their_change_and_not_by_their_count(self):
+        """Версия 12: ВВП двигает изменение фабричных мощностей за месяц; число на старте ни на что не влияет."""
+        c = sim.C(4.1, ai=False)
+        c.gdp, c.fac = 1000.0, (100.0, 0.0, 0.0)
+        c.fcap = c.fac_cap()
+        c.gdp_buildings()
+        self.assertEqual(c.gdp, 1000.0)                       # ничего не менялось
+        c.fac = (110.0, 0.0, 0.0)                              # +10% мощностей
+        c.gdp_buildings()
+        self.assertAlmostEqual(c.gdp, 1000 * (1 + 0.3 * 10 / 110), delta=0.01)   # около +2,7%
+        c.fac = (100.0, 0.0, 0.0)                              # потеряли обратно
+        before = c.gdp
+        c.gdp_buildings()
+        self.assertLess(c.gdp, before)
+        self.assertAlmostEqual(c.gdp, 1000, delta=15)
+        # военные и верфи весят меньше гражданских
+        a, b = sim.C(4.1, ai=False), sim.C(4.1, ai=False)
+        for x, fac in ((a, (110.0, 0.0, 0.0)), (b, (100.0, 20.0, 0.0))):
+            x.gdp, x.fac = 1000.0, (100.0, 0.0, 0.0)
+            x.fcap = x.fac_cap()
+            x.fac = fac
+            x.gdp_buildings()
+        self.assertAlmostEqual(a.gdp, b.gdp, delta=0.01)       # 10 гражданских = 20 военных при весе 0,5
+        # малая страна: одна фабрика не даёт десятков процентов
+        t = sim.C(4.1, ai=False)
+        t.gdp, t.fac = 20.0, (2.0, 0.0, 0.0)
+        t.fcap = t.fac_cap()
+        t.fac = (3.0, 0.0, 0.0)
+        t.gdp_buildings()
+        self.assertLess(t.gdp / 20.0, 1.03)
+        # захват огромной промышленности и потеря всей: не больше FAC_MAX_SHARE ВВП в месяц, значения в диапазоне переменной
+        peak = [0.0]
+        real_t = sim.T
+
+        def watching(x):
+            peak[0] = max(peak[0], abs(x))
+            return real_t(x)
+
+        big = sim.C(4.1, ai=False)
+        big.gdp, big.fac = 5236.0, (400.0, 0.0, 0.0)
+        big.fcap = big.fac_cap()
+        sim.T = watching
+        try:
+            big.fac = (4000.0, 0.0, 0.0)
+            big.gdp_buildings()
+            gain = big.gdp / 5236.0
+            big.fac = (0.0, 0.0, 0.0)
+            big.gdp_buildings()
+        finally:
+            sim.T = real_t
+        self.assertLessEqual(gain, 1 + gen.FAC_MAX_SHARE + 1e-9)
+        self.assertLess(peak[0], 2_000_000)
+
+    def test_factory_effects_match_the_model_and_have_no_state_loops(self):
+        text = gen.gen_gdp_effects()
+        eff = text.split("woc_econ_cap_now = {")[1]
+        for needle in ("num_of_civilian_factories", "num_of_military_factories", "num_of_naval_factories",
+                       f"multiply_temp_variable = {{ t_cw = {gen.g(gen.FAC_W_MIL)} }}",
+                       f"multiply_temp_variable = {{ t_cw = {gen.g(gen.FAC_W_NAV)} }}",
+                       f"multiply_temp_variable = {{ t_cd = {gen.g(gen.FAC_ELASTICITY)} }}",
+                       f"add_to_temp_variable = {{ t_cn = {gen.g(gen.FAC_SMOOTH)} }}",
+                       f"multiply_temp_variable = {{ t_cl = {gen.g(gen.FAC_MAX_SHARE)} }}",
+                       f"min = -{gen.g(gen.FAC_MAX_DELTA)} max = {gen.g(gen.FAC_MAX_DELTA)}"):
+            self.assertIn(needle, eff)
+        self.assertNotIn("every_owned_state", eff)
+        self.assertNotIn("every_state", eff)
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        init = hand.split("woc_econ_init = {")[1].split("\n}\n")[0]
+        self.assertIn("woc_econ_cap_now = yes", init)
+        self.assertIn("set_variable = { var = woc_econ_cap value = t_cap }", init)
+        monthly = hand.split("woc_econ_monthly = {")[1].split("\n}\n")[0]
+        self.assertLess(monthly.index("woc_econ_gdp = t_d"), monthly.index("woc_econ_gdp_buildings = yes"))
+        self.assertLess(monthly.index("woc_econ_gdp_buildings = yes"), monthly.index("woc_econ_settle = yes"))
+        for key in ("woc_econ_f_civ", "woc_econ_f_mil", "woc_econ_f_nav", "woc_econ_bld_gain"):
+            self.assertIn(key, gen.gen_yml())
+            self.assertIn(key, gen.gen_yml_ru())
 
     def test_budget_ratios_do_not_depend_on_the_size_of_gdp(self):
         """Бюджет считается долями ВВП: у страны с ВВП 5236 млрд и с ВВП 100 млрд доли и динамика долга те же (с точностью округления)."""

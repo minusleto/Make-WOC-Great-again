@@ -44,6 +44,8 @@ class C:
 
     def __init__(s, infl_base=3.0, planned=False, ai=True, major=True, debt_cap=gen.DEBT_CAP, war=False, tier="mid"):
         s.gdp = 100.0
+        s.fac = (10.0, 5.0, 2.0)      # гражданские, военные, верфи (версия 12); меняется извне, как стройка и потери
+        s.fcap = s.fac_cap()          # снимок мощностей прошлого месяца
         s.treasury = 0.0
         s.debt = 0.0
         s.ai = ai
@@ -382,9 +384,27 @@ class C:
         if s.dr > t_p and s.balance < 0 and T(s.infl - s.infl_base) < gen.AI_PRINT_EXCESS:
             s.print_do()
 
+    def fac_cap(s):
+        civ, mil, nav = s.fac
+        return T(T(civ + T(mil * gen.FAC_W_MIL)) + T(nav * gen.FAC_W_NAV))
+
+    def gdp_buildings(s):
+        """Зеркало woc_econ_gdp_buildings: ВВП двигается на долю изменения фабричных мощностей за месяц."""
+        now = s.fac_cap()
+        d = clamp(T(now - s.fcap), -gen.FAC_MAX_DELTA, gen.FAC_MAX_DELTA)
+        d = T(T(d * gen.FAC_ELASTICITY) * s.gdp)
+        d = T(d / T(s.fcap + gen.FAC_SMOOTH))
+        lim = T(s.gdp * gen.FAC_MAX_SHARE)
+        d = clamp(d, -lim, lim)
+        s.gdp += d
+        s.bld_gain = d
+        s.fcap = now
+
     def month(s):
         s.treasury += s.balance
         s.gdp = clamp(T(s.gdp + T(T(s.gdp * s.growth_year) / 1200)), 1, 1e6)
+        s.gdp_buildings()
+        s.gdp = clamp(s.gdp, 1, 1e6)
         s.settle()
         if not s.ai:
             s.inertia(gen.INERTIA)

@@ -138,6 +138,13 @@ DEFAULT_INTEREST = 3        # пунктов к ставке по долгу в 
 DEFAULT_GROWTH = 1          # пунктов роста, которые отнимает дефолт в эти кварталы
 DEFAULT_PENALTY = {"stab": -5, "build": -5, "pp": -10}
 WAR_COST = 1.5              # во сколько раз дороже военные расходы, пока страна воюет (has_war = yes)
+# ВВП и фабрики (версия 12). ВВП остаётся историческим запасом; фабрики двигают его относительно прошлого месяца.
+FAC_ELASTICITY = 0.3        # доля ВВП, которая движется вместе с фабричными мощностями (Гипотеза)
+FAC_SMOOTH = 10             # добавка к знаменателю: малым странам одна фабрика не даёт +15% ВВП
+FAC_W_MIL = 0.5             # вес военной фабрики против гражданской (Гипотеза; в TDF гражданская весит 10, военная 1: Внешнее)
+FAC_W_NAV = 0.5             # вес верфи
+FAC_MAX_DELTA = 300         # предел месячного прироста мощностей в расчёте (защита от диапазона переменной)
+FAC_MAX_SHARE = 0.3         # предел изменения ВВП за один месяц от фабрик, доля ВВП
 PRINT_PCT_GDP = 1          # «Печать денег»: сколько процентов ВВП добавляет в казну за раз
 PRINT_INFL = 4              # и на сколько пунктов сразу поднимает инфляцию
 PRINT_LOCK = 3              # месяцев до следующей печати у игрока
@@ -1534,6 +1541,9 @@ def gen_yml():
     # верхняя строка: только казна, долг и баланс; процент долга и инфляция в подсказке
     a(' WOC_ECON_BAR_TEXT:0 "GDP §Y[?woc_econ_gdp|1]§! bn  Treasury §Y[?woc_econ_treasury|1]§!  Debt §R[?woc_econ_debt|1]§!  Balance [?woc_econ_balance|+2]/mo"')
     tip = ["§YGDP§!: §Y[?woc_econ_gdp|1]§! bn a year (billions of USD at purchasing power parity, 1988 data for the start)",
+           f"Factories: [?woc_econ_f_civ|0] civilian, [?woc_econ_f_mil|0] military, [?woc_econ_f_nav|0] naval. "
+           f"Building, losing or conquering them moves GDP: 1% of factory capacity is about {g(FAC_ELASTICITY)}% of GDP "
+           f"(military and naval count {g(FAC_W_MIL)}). Last month from factories: [?woc_econ_bld_gain|+2] bn",
            "", "§YMonthly budget§! (billion USD, levels in force)"]
     for law in LAWS:
         if law["kind"] == "income":
@@ -1878,7 +1888,54 @@ def gen_gdp_effects():
                  f"set_variable = {{ var = woc_econ_gdp value = {g(max(val, d.GDP_FLOOR))} }} }}")
         first = False
     o += ["}", ""]
+    o += gen_factory_effects()
     return "\n".join(o)
+
+
+def gen_factory_effects():
+    """ВВП от зданий: каждый месяц считаем взвешенные фабричные мощности и двигаем ВВП на долю их изменения. Без циклов по провинциям."""
+    return [
+        "# GDP and buildings (version 12). Country-scope counts only, no state loops: three reads and a few operations a month.",
+        "# GDP stays a historical stock; the change of factory capacity since the previous month moves it:",
+        f"#   d GDP = GDP * {g(FAC_ELASTICITY)} * (cap_now - cap_prev) / (cap_prev + {g(FAC_SMOOTH)}), capped at {g(FAC_MAX_SHARE * 100)}% of GDP a month.",
+        f"# cap = civilian + {g(FAC_W_MIL)} * military + {g(FAC_W_NAV)} * naval factories. Gaining, losing or conquering factories moves GDP, the start count does not matter.",
+        "",
+        "# t_cap = weighted factory capacity of the country; also stores the counts for the tooltip",
+        "woc_econ_cap_now = {",
+        "\tset_variable = { var = woc_econ_f_civ value = num_of_civilian_factories }",
+        "\tset_variable = { var = woc_econ_f_mil value = num_of_military_factories }",
+        "\tset_variable = { var = woc_econ_f_nav value = num_of_naval_factories }",
+        "\tset_temp_variable = { t_cap = woc_econ_f_civ }",
+        "\tset_temp_variable = { t_cw = woc_econ_f_mil }",
+        f"\tmultiply_temp_variable = {{ t_cw = {g(FAC_W_MIL)} }}",
+        "\tadd_to_temp_variable = { t_cap = t_cw }",
+        "\tset_temp_variable = { t_cw = woc_econ_f_nav }",
+        f"\tmultiply_temp_variable = {{ t_cw = {g(FAC_W_NAV)} }}",
+        "\tadd_to_temp_variable = { t_cap = t_cw }",
+        "}",
+        "",
+        "woc_econ_gdp_buildings = {",
+        "\twoc_econ_cap_now = yes",
+        "\tset_temp_variable = { t_cd = t_cap }",
+        "\tsubtract_from_temp_variable = { t_cd = woc_econ_cap }",
+        f"\tclamp_temp_variable = {{ var = t_cd min = -{g(FAC_MAX_DELTA)} max = {g(FAC_MAX_DELTA)} }}",
+        f"\tmultiply_temp_variable = {{ t_cd = {g(FAC_ELASTICITY)} }}",
+        "\tmultiply_temp_variable = { t_cd = woc_econ_gdp }",
+        "\tset_temp_variable = { t_cn = woc_econ_cap }",
+        f"\tadd_to_temp_variable = {{ t_cn = {g(FAC_SMOOTH)} }}",
+        "\tdivide_temp_variable = { t_cd = t_cn }",
+        "\tset_temp_variable = { t_cl = woc_econ_gdp }",
+        f"\tmultiply_temp_variable = {{ t_cl = {g(FAC_MAX_SHARE)} }}",
+        "\tset_temp_variable = { t_cm = t_cl }",
+        "\tmultiply_temp_variable = { t_cm = -1 }",
+        "\tif = { limit = { check_variable = { t_cd > t_cl } } set_temp_variable = { t_cd = t_cl } }",
+        "\tif = { limit = { check_variable = { t_cd < t_cm } } set_temp_variable = { t_cd = t_cm } }",
+        "\tadd_to_variable = { woc_econ_gdp = t_cd }",
+        "\tset_variable = { var = woc_econ_bld_gain value = t_cd }",
+        "\tset_variable = { var = woc_econ_cap value = t_cap }",
+        "}",
+        "",
+    ]
 
 
 def gen_yml_ru():
