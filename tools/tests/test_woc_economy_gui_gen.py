@@ -246,17 +246,18 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_panel_rows_do_not_overlap_and_the_panel_height_matches_the_layout(self):
         L = gen.panel_layout()
-        order = ["lights", "rate", "auto"]        # версия 10: девять строк, ряд индикаторов, ставка с кнопками, автопилот
+        order = ["totals", "lights", "rate", "auto"]        # версия 11: девять строк, итог, ряд индикаторов, ставка с кнопками, автопилот
         ys = [L[k] for k in order]
         self.assertEqual(ys, sorted(ys))
         for a, b in zip(ys, ys[1:]):
-            self.assertGreaterEqual(b - a, 28)                                              # строки по 22-26 px не налезают друг на друга
+            self.assertGreaterEqual(b - a, 26)                                              # строки по 22-26 px не налезают друг на друга
         self.assertGreaterEqual(L["height"], L["auto"] + gen.AUTO_HIT_H)                   # автопилот целиком внутри окна
         self.assertLessEqual(L["height"] - (L["auto"] + gen.AUTO_HIT_H), 20)               # и без пустой полосы внизу
         self.assertGreaterEqual(L["rate"] + gen.BTN_H, L["rate"])
         self.assertLessEqual(L["rate"] + gen.BTN_H, L["auto"])                             # кнопки строки ставки не налезают на автопилот
-        self.assertLess(L["height"], 420)                                                   # версия 10 заметно ниже версии 9 (490)
-        self.assertGreater(L["lights"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))   # below the last law row
+        self.assertLess(L["height"], 460)                                                   # версия 11: шапка и итог добавили около 60 px
+        self.assertGreater(L["totals"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))   # итог ниже последней строки
+        self.assertEqual(gen.ROW_Y0, gen.HEAD_H + gen.COLHEAD_H)
         self.assertLess(L["height"], 760)                                                   # the panel is movable; 768 px screens still fit it by dragging
         gui = gen.gen_gui()
         self.assertIn(f"height = {L['height']}", gui)
@@ -346,7 +347,7 @@ class GeneratedFilesTest(unittest.TestCase):
         last_x, _ = gen.preset_pos(gen.SIDE_COLS - 1)
         self.assertGreaterEqual(gen.preset_pos(0)[0], gen.SIDE_X0)       # блок правее таблицы, не поверх неё
         self.assertLessEqual(last_x + gen.BTN_W, gen.TOTAL_W)            # сетка пресетов внутри окна
-        self.assertLess(S["height"], 300)                                # версия 10: боковое окно компактное
+        self.assertLess(S["height"], 340)                                # правый блок компактный (с шапкой окна)
         self.assertGreaterEqual(gen.SIDE_X0, gen.PANEL_W)               # блок справа от таблицы, не поверх неё
         self.assertLessEqual(S["height"], gen.panel_layout()["height"])  # правый блок не выше таблицы: высота окна задаётся ею
         # ряд из четырёх индикаторов: ячейки не выходят за панель, значок и подпись внутри ячейки
@@ -354,12 +355,12 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertLessEqual(gen.LIGHT_X0 + len(gen.LIGHTS) * gen.LIGHT_CELL_W, gen.PANEL_W)
         self.assertGreater(gen.LIGHT_CELL_W, 20 + 60)
         self.assertLess(gen.panel_layout()["height"], 760)
-        # гайд: три окна одного размера в точке бокового окна, кнопки внутри окна
+        # гайд: три окна одного размера по центру экрана, кнопки внутри окна
         self.assertEqual(gen.HELP_PAGES, 3)
         self.assertLessEqual(gen.HELP_BTN_Y + gen.BTN_H, gen.HELP_WIN_H)
         self.assertLessEqual(gen.HELP_WIN_W - gen.BTN_W - 12 + gen.BTN_W, gen.HELP_WIN_W)
-        self.assertEqual((gen.HELP_WIN_W, gen.HELP_WIN_H), (gen.TOTAL_W, gen.panel_layout()["height"]))   # гайд на месте тела окна
-        self.assertEqual(gen.BODY_Y, gen.HEAD_Y + gen.HEAD_H)                                              # тело вплотную под шапкой
+        self.assertLessEqual(gen.HELP_WIN_W, 1000)                       # окно гайда помещается и на экране 1280 px
+        self.assertLessEqual(gen.HELP_WIN_H, 700)                        # и на экране 768 px по высоте
 
     def test_light_texture_and_sprite(self):
         head = (Path(gen.ROOT) / "gfx/interface/woc_economy/light.tga").read_bytes()[:18]
@@ -437,24 +438,40 @@ class GeneratedFilesTest(unittest.TestCase):
             total = sum(min(max(tgt - b * gen.BLOCK_PCT, 0), gen.BLOCK_PCT) for b in range(gen.BLOCKS))
             self.assertEqual(total, tgt)
 
-    def test_panel_has_no_numeric_columns_only_tooltips_carry_numbers(self):
+    def test_rows_show_real_numbers_share_of_gdp_and_money_per_month(self):
         gui, yml = gen.gen_gui(), gen.gen_yml()
-        panel = gui.split('name = "woc_economy_side"')[0]
+        panel = gui.split('name = "woc_economy_help_1"')[0]
         for law in gen.LAWS:
             lid = law["id"]
-            for old in ("share", "money", "head"):
-                self.assertNotIn(f'name = "woc_econ_{lid}_{old}"', panel)
-        for old in ("WOC_ECON_SUMMARY", "WOC_ECON_ADMIN_", "WOC_ECON_INFL_NOTE", "WOC_ECON_BALANCE_", "_SHARE_TEXT", "_MONEY_TEXT"):
-            self.assertNotIn(old, yml)
-        # числа: в подсказках
-        self.assertIn("[?woc_econ_pv_money_tax|2]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
-        self.assertIn("[?woc_econ_pv_share_tax|1]", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
-        # строка уровня (версия 10): только процент черновика, «в силе» и цель в подсказке; без долей и сумм
-        level = yml.split(" WOC_ECON_TAX_LEVEL_TEXT:0 ")[1].split("\n")[0]
-        self.assertIn("[?woc_econ_tgt_tax|0]%", level)
-        self.assertNotIn("now", level)
-        self.assertNotIn("pv_money", level)
-        self.assertIn("In force: §Y[?woc_econ_pct_tax|0]%§!", yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0])
+            for col in ("level", "money"):
+                self.assertIn(f'name = "woc_econ_{lid}_{col}"', panel)
+            self.assertNotIn(f'name = "woc_econ_{lid}_share"', panel)
+            level = yml.split(f" WOC_ECON_{lid.upper()}_LEVEL_TEXT:0 ")[1].split("\n")[0]
+            money = yml.split(f" WOC_ECON_{lid.upper()}_MONEY_TEXT:0 ")[1].split("\n")[0]
+            self.assertIn(f"[?woc_econ_pv_share_{lid}|1]%", level)          # доля ВВП при черновике, а не абстрактный уровень 0..100
+            self.assertIn(f"[?woc_econ_pv_money_{lid}|2]", money)
+            self.assertNotIn("woc_econ_tgt_", level)
+        # колонки не налезают друг на друга и лежат внутри таблицы
+        self.assertLessEqual(gen.COL_LEVEL_X + gen.COL_LEVEL_W, gen.COL_MONEY_X)
+        self.assertLessEqual(gen.COL_MONEY_X + gen.COL_MONEY_W, gen.COL_INST_X)
+        self.assertLessEqual(gen.COL_INST_X + gen.COL_INST_W, gen.COL_TREND_X)
+        self.assertLessEqual(gen.COL_TREND_X + gen.LIGHT_SIZE, gen.PANEL_W)
+        self.assertGreaterEqual(gen.COL_LEVEL_X, gen.COL_ARR_X + 24)
+        tip = yml.split(" WOC_ECON_TAX_TOOLTIP:0 ")[1].split("\n")[0]
+        for needle in ("[?woc_econ_pv_money_tax|2]", "[?woc_econ_pv_share_tax|1]", "[?woc_econ_share_tax|1]", "[?woc_econ_inc_tax|2]",
+                       "[?woc_econ_pct_tax|0]"):
+            self.assertIn(needle, tip)
+        # итог при черновике: доходы, расходы с администрацией и процентами, баланс = доходы - расходы
+        calc = gen.gen_calc_effects().split("woc_econ_calc_pv = {")[1].split("\n}\n")[0]
+        self.assertIn("var = woc_econ_pv_inc ", calc)
+        self.assertIn("var = woc_econ_pv_exp value = woc_econ_exp_admin", calc)
+        self.assertIn("woc_econ_pv_exp = woc_econ_interest", calc)
+        self.assertIn("subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_exp }", calc)
+        for key in ("WOC_ECON_TOTALS_TEXT", "WOC_ECON_TOTALS_TOOLTIP", "WOC_ECON_COL_SHARE", "WOC_ECON_COL_MONEY"):
+            self.assertIn(f" {key}:0 ", yml)
+        # ВВП страны в шапке и в подсказке открывашки
+        self.assertIn("[?woc_econ_gdp|1]", yml.split(" WOC_ECON_BAR_TEXT:0 ")[1].split("\n")[0])
+        self.assertIn("[?woc_econ_gdp|1]", yml.split(" WOC_ECON_OPEN_TOOLTIP:0 ")[1].split("\n")[0])
         # четыре светофора с подписью и подсказкой
         for lid, _ in gen.LIGHTS:
             for suffix in ("TEXT", "TOOLTIP"):
@@ -516,14 +533,9 @@ class GeneratedFilesTest(unittest.TestCase):
         for m in range(1, gen.HELP_PAGES + 1):
             self.assertIn(f"has_country_flag = woc_econ_help_{m}", click)
             self.assertIn(f"clr_country_flag = woc_econ_help_{m}", click)
-        # «?» стоит в шапке (она видна, пока открыт гайд): обработчик в окне woc_economy_bar
-        self.assertIn("woc_econ_help_click = {", sg.split("woc_economy_panel = {")[0])
-        self.assertNotIn("woc_econ_help_click = {", sg.split("woc_economy_panel = {")[1])
-        # пока открыта страница гайда, тело окна (таблица и «Quick budget») скрыто, и оно же остаётся скрытым без панели
-        side = sg.split("woc_economy_panel = {")[1].split("properties")[0]
-        for m in range(1, gen.HELP_PAGES + 1):
-            self.assertIn(f"NOT = {{ has_country_flag = woc_econ_help_{m} }}", side)
-        self.assertIn("has_country_flag = woc_econ_panel_open", side)
+        # «?» стоит в шапке окна бюджета, окна гайда отдельные и не скрывают таблицу
+        self.assertIn("woc_econ_help_click = {", sg.split("woc_economy_panel = {")[1])
+        self.assertNotIn("NOT = { has_country_flag = woc_econ_help_", sg)
 
     def test_guide_text_quotes_the_constants_of_the_generator(self):
         pages = gen.help_pages()
@@ -535,18 +547,17 @@ class GeneratedFilesTest(unittest.TestCase):
             self.assertIn(needle, text)
         for title, body in pages:
             self.assertNotIn('"', title + body)                  # кавычка оборвала бы строку локализации
-            self.assertLess(len(body), 1500)                     # страница в окне 520x400 при шрифте hoi_16mbs
+            self.assertLess(len(body), 2000)                     # страница в окне гайда при шрифте hoi_16mbs
         self.assertNotIn("§B", text)
 
     def test_guide_page_fits_the_window_by_a_conservative_estimate(self):
-        """Оценка, не замер: ~9 px на знак и 18 px на строку шрифта hoi_16mbs (Гипотеза, в игре не проверено)."""
-        import textwrap
-        cpl = (gen.HELP_WIN_W - 24) // 9
+        """Оценка, не замер: ~9 px на знак и 18 px на строку шрифта hoi_16mbs (Гипотеза, в игре не проверено); английский и русский."""
         box = gen.HELP_BTN_Y - 46
-        for n, (_, body) in enumerate(gen.help_pages(), 1):
-            plain = re.sub(r"§.", "", body).replace("\\n", "\n")
-            lines = sum(max(1, len(textwrap.wrap(par, cpl))) if par else 1 for par in plain.split("\n"))
-            self.assertLessEqual(lines * 18, box, (n, lines, box))
+        ru = dict(re.findall(r'^ (WOC_ECON_HELP_\d_TEXT):0 "(.*)"$', gen.gen_yml_ru(), re.M))
+        self.assertEqual(len(ru), gen.HELP_PAGES)
+        bodies = [("en", n, body) for n, (_, body) in enumerate(gen.help_pages(), 1)] + [("ru", n, ru[f"WOC_ECON_HELP_{n}_TEXT"]) for n in range(1, gen.HELP_PAGES + 1)]
+        for lang, n, body in bodies:
+            self.assertLessEqual(gen.help_lines(body) * gen.HELP_LINE_H, box, (lang, n, gen.help_lines(body), box))
 
     def test_events_file_is_ascii_with_tabs(self):
         raw = (Path(gen.ROOT) / gen.HAND_EVENTS).read_bytes()
@@ -674,37 +685,113 @@ class GeneratedFilesTest(unittest.TestCase):
 
 
     # ---- версия 10: одно окно и русская локализация
-    def test_one_window_header_and_body_are_attached_and_not_movable(self):
+    def test_one_movable_window_with_an_opener_button_and_movable_guide_windows(self):
         gui, sg = gen.gen_gui(), gen.gen_scripted_gui()
-        head = gui.split('name = "woc_economy_bar"')[1].split('name = "woc_economy_panel"')[0]
-        body = gui.split('name = "woc_economy_panel"')[1].split('name = "woc_economy_help_1"')[0]
-        self.assertIn(f"position = {{ x = {gen.HEAD_X} y = {gen.HEAD_Y} }}", head)
-        self.assertIn(f"size = {{ width = {gen.TOTAL_W} height = {gen.HEAD_H} }}", head)
-        self.assertIn(f"position = {{ x = {gen.HEAD_X} y = {gen.BODY_Y} }}", body)
-        self.assertIn(f"size = {{ width = {gen.TOTAL_W} height = {gen.panel_layout()['height']} }}", body)
-        self.assertNotIn("moveable", gui)                                  # части окна нельзя растащить
-        # всё, что раньше было отдельными окнами, теперь внутри двух частей одного окна: шапка и тело
         windows = re.findall(r'containerWindowType = \{\s*name = "(\w+)"', gui)
-        self.assertEqual(windows, ["woc_economy_bar", "woc_economy_panel"] + [f"woc_economy_help_{n}" for n in range(1, gen.HELP_PAGES + 1)])
-        # шапка: казна, Effects, «?», статус и стрелка; правый блок тела: пресеты и программы
-        for name in ("woc_econ_bar_text", "woc_econ_effects", "woc_econ_help", "woc_econ_status", "woc_econ_toggle"):
-            self.assertIn(f'name = "{name}"', head)
-        for name in ("woc_econ_preset_bal", "woc_econ_prog_ind", "woc_econ_apply", "woc_econ_auto_tax"):
+        self.assertEqual(windows, ["woc_economy_open", "woc_economy_panel"] + [f"woc_economy_help_{n}" for n in range(1, gen.HELP_PAGES + 1)])
+        opener = gui.split('name = "woc_economy_open"')[1].split('name = "woc_economy_panel"')[0]
+        body = gui.split('name = "woc_economy_panel"')[1].split('name = "woc_economy_help_1"')[0]
+        self.assertIn("orientation = lower_right", opener)
+        self.assertIn(f"position = {{ x = {gen.OPEN_X} y = {gen.OPEN_Y} }}", opener)
+        self.assertNotIn("moveable", opener)
+        self.assertLess(gen.OPEN_X, 0)
+        self.assertLess(gen.OPEN_Y, 0)
+        self.assertIn(f"position = {{ x = {gen.HEAD_X} y = {gen.HEAD_Y} }}", body)
+        self.assertIn(f"size = {{ width = {gen.TOTAL_W} height = {gen.panel_layout()['height']} }}", body)
+        self.assertIn("moveable = yes", body)                              # одно окно перетаскивается целиком
+        for n in range(1, gen.HELP_PAGES + 1):
+            page = gui.split(f'name = "woc_economy_help_{n}"')[1].split("containerWindowType")[0]
+            self.assertIn("moveable = yes", page)
+            self.assertIn("orientation = center", page)
+        # шапка, таблица, итог, правый блок и закрытие лежат в одном окне
+        for name in ("woc_econ_bar_text", "woc_econ_effects", "woc_econ_help", "woc_econ_status", "woc_econ_close",
+                     "woc_econ_totals", "woc_econ_preset_bal", "woc_econ_prog_ind", "woc_econ_apply", "woc_econ_auto_tax",
+                     "woc_econ_side_title"):
             self.assertIn(f'name = "{name}"', body)
-        # скобки сбалансированы, а правый блок лежит внутри тела (между его началом и началом первой страницы гайда)
+        self.assertNotIn("woc_econ_toggle", gui)
+        # скобки сбалансированы, окна закрываются на нулевом уровне вложенности
         self.assertEqual(gui.count("{"), gui.count("}"))
-        # каждое окно верхнего уровня закрывается ровно на своём уровне вложенности
         depth = 0
         for line in gui.split("\n"):
             depth += line.count("{") - line.count("}")
-            self.assertGreaterEqual(depth, 1 if line.startswith("\t") or line.startswith("\t}") else 0)
+            self.assertGreaterEqual(depth, 1 if line.startswith("\t") else 0)
             if line == "\t}":
                 self.assertEqual(depth, 1)
         self.assertEqual(depth, 0)
-        self.assertIn("woc_econ_side_title", body)
-        self.assertNotIn("woc_econ_side_title", head)
-        # шапка видна всегда, тело только при открытой таблице и закрытом гайде
-        self.assertIn("always = yes", sg.split("woc_economy_panel = {")[0])
+        # открывашка видна всегда и переключает флаг; окно видно по флагу; закрытие снимает флаг панели и страниц гайда
+        opener_sg = sg.split("woc_economy_open = {")[1].split("woc_economy_panel = {")[0]
+        self.assertIn("always = yes", opener_sg)
+        self.assertIn("woc_econ_open_click = {", opener_sg)
+        self.assertIn("set_country_flag = woc_econ_panel_open", opener_sg)
+        panel_sg = sg.split("woc_economy_panel = {")[1]
+        self.assertIn("has_country_flag = woc_econ_panel_open", panel_sg.split("properties")[0])
+        close = panel_sg.split("woc_econ_close_click = {")[1].split("\n\t\t\t}\n")[0]
+        self.assertIn("clr_country_flag = woc_econ_panel_open", close)
+        for m in range(1, gen.HELP_PAGES + 1):
+            self.assertIn(f"clr_country_flag = woc_econ_help_{m}", close)
+
+    # ---- версия 11: ВВП по странам
+    def test_gdp_table_tags_exist_in_the_mod_and_match_the_country_file_names(self):
+        d = gen._load_gdp_data()
+        names = {f[:3]: f[6:-4] for f in (p.name for p in (Path(gen.ROOT) / "history" / "countries").iterdir())}
+        aliases = {"CHI": "China", "COG": "Congo", "DAH": "Dahomey", "ENG": "Britain", "HOL": "Holland", "KOR": "Korea",
+                   "PER": "Persia", "SIA": "Siam", "TAH": "Tahiti", "USA": "USA", "VOL": "Upper Volta"}
+        for tag, (value, src, country) in d.GDP_1988.items():
+            with self.subTest(tag=tag):
+                self.assertIn(tag, names, "тега нет в history/countries")
+                self.assertIn(src, ("imf", "cia", "wb"))
+                self.assertGreater(value, 0)
+                expect = aliases.get(tag, country).lower().split()[0][:4]
+                self.assertIn(expect, names[tag].lower(), (tag, country, names[tag]))
+        for tag in d.GDP_MISSING:
+            self.assertIn(tag, names)
+            self.assertNotIn(tag, d.GDP_1988)
+        # здравый смысл порядка величин на 1988 год
+        v = {t: x[0] for t, x in d.GDP_1988.items()}
+        self.assertGreater(v["USA"], v["SOV"])
+        self.assertGreater(v["SOV"], v["JAP"])
+        self.assertGreater(v["JAP"], v["PRC"])
+        self.assertGreater(v["JAP"], v["GER"])
+        self.assertGreater(v["GER"], v["FRA"])
+        self.assertGreater(v["ENG"], v["SPR"])
+
+    def test_gdp_seed_effect_sets_every_tag_once_and_keeps_the_floor(self):
+        d = gen._load_gdp_data()
+        text = gen.gen_gdp_effects()
+        for tag, (value, _, _) in d.GDP_1988.items():
+            self.assertEqual(text.count(f"original_tag = {tag} }}"), 1, tag)
+            self.assertIn(f"original_tag = {tag} }} set_variable = {{ var = woc_econ_gdp value = {gen.g(max(value, d.GDP_FLOOR))} }}", text)
+        self.assertEqual(text.count("else_if = {"), len(d.GDP_1988) - 1)
+        self.assertEqual(text.count("\n\tif = {"), 1)
+        self.assertGreaterEqual(min(float(m) for m in re.findall(r"value = ([\d.]+) }", text)), d.GDP_FLOOR)
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        init = hand.split("woc_econ_init = {")[1]
+        self.assertLess(init.index("var = woc_econ_gdp value = 100"), init.index("woc_econ_seed_gdp = yes"))
+
+    def test_budget_ratios_do_not_depend_on_the_size_of_gdp(self):
+        """Бюджет считается долями ВВП: у страны с ВВП 5236 млрд и с ВВП 100 млрд доли и динамика долга те же (с точностью округления)."""
+        small, big = sim.C(4.1, ai=False), sim.C(4.1, ai=False)
+        big.gdp = 5236.0
+        big.recalc()
+        peak = [0.0]
+        real_t = sim.T
+
+        def watching(x):
+            peak[0] = max(peak[0], abs(x))
+            return real_t(x)
+
+        sim.T = watching
+        try:
+            for c in (small, big):
+                for _ in range(120):
+                    c.month()
+        finally:
+            sim.T = real_t
+        self.assertAlmostEqual(small.balance / small.gdp, big.balance / big.gdp, delta=0.0005)
+        self.assertAlmostEqual(small.dr, big.dr, delta=0.02)
+        self.assertAlmostEqual(small.growth_year, big.growth_year, delta=0.05)
+        # промежуточные значения (в модели каждое проходит через T) помещаются в диапазон переменной около 2,1 млн
+        self.assertLess(peak[0], 2_000_000)
 
     def test_russian_localisation_has_the_same_keys_placeholders_and_colours(self):
         def load(text):

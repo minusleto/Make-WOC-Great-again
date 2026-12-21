@@ -33,6 +33,7 @@ woc_econ_fr_<закон>_<блок> через properties = { frame = ... }, т�
 Интерфейс упрощён: свои маленькие кнопки, чекбоксы автопилота, пресеты и программы без пояснительных строк.
 """
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,16 +55,20 @@ BAR_H = 22
 FILL_STATES = 6             # состояния заливки: 0 пусто, 1..5 = 1..5 шагов блока
 FRAMES = FILL_STATES * 2    # кадров в текстуре заливки
 ARROW_W = 22
-PANEL_W = 600
+PANEL_W = 620
 # колонки таблицы (x внутри панели)
 COL_NAME_X, COL_NAME_W = 12, 170
 COL_ARL_X = 186
 TRACK_X = 214
 COL_ARR_X = TRACK_X + TRACK_W + 4          # 422
-COL_LEVEL_X, COL_LEVEL_W = 450, 44         # справа от стрелки: только процент черновика, остальное в подсказке
-COL_INST_X, COL_INST_W = 494, 30           # у институтов: уровень «L2» и значок тренда (версия 10)
-COL_TREND_X = 530
-ROW_Y0, ROW_STEP = 8, 30               # версия 10: строка заголовка ушла в шапку, таблица начинается у верха
+# Версия 11: в строке показаны настоящие числа черновика: доля ВВП («8.0%») и сумма (млрд в месяц), у институтов ещё «L2» и тренд.
+COL_LEVEL_X, COL_LEVEL_W = 450, 54         # доля ВВП при черновике
+COL_MONEY_X, COL_MONEY_W = 506, 56         # млрд в месяц при черновике
+COL_INST_X, COL_INST_W = 566, 28           # у институтов: уровень «L2» и значок тренда
+COL_TREND_X = 598
+HEAD_H = 32                 # шапка внутри окна: ВВП, казна, долг, баланс, «Effects», «?», статус, закрыть
+COLHEAD_H = 22              # строка подписей столбцов над таблицей
+ROW_Y0, ROW_STEP = HEAD_H + COLHEAD_H, 30
 CHECK_SIZE = 18             # чекбокс автопилота: кадр 18x18, два состояния (0 пусто, 1 с галочкой) по два кадра
 CHECK_STATES = 2
 CHECK_FRAMES = CHECK_STATES * 2
@@ -71,9 +76,9 @@ AUTO_X0, AUTO_STEP = 12, 146
 AUTO_HIT_W, AUTO_HIT_H = 140, 22        # прозрачная кнопка поверх чекбокса и подписи
 BTN_W, BTN_H = 90, 24       # собственная маленькая кнопка GFX_woc_btn (вместо GFX_button_148x34, версия 10)
 BTN_GAP = 4
-HELP_SIZE = 22              # кнопка «?» рядом с заголовком панели
-HELP_X = 430                # кнопка «?» в шапке окна
-HELP_PAGES = 3              # страниц гайда: три отдельных окна woc_economy_help_<n>
+HELP_SIZE = 22              # кнопка «?» и кнопка «закрыть» в шапке
+HELP_X = 660                # кнопка «?» в шапке окна
+HELP_PAGES = 3              # страниц гайда: три отдельных окна woc_economy_help_<n> (двигаются, открываются по центру экрана)
 # автопилот игрока: id (переменная woc_econ_auto_<id>, 0/1; кадр галочки woc_econ_autof_<id>), подпись на кнопке
 AUTOS = [("tax", "Auto taxes"), ("war", "War footing"), ("rate", "Auto rate"), ("apply", "Auto apply")]
 
@@ -93,10 +98,12 @@ INST_DOWN = 8               # и падает не быстрее
 # Ожидаемый запас E (с него страна стартует) и потолок cap (административная ёмкость) по ярусам развития.
 # Метод: ярусы по тегам вручную (Гипотеза), страны вне списков получают ярус "mid". Данные UNDP/OECD/World Bank 1988
 # нужны от владельца, чтобы заменить ярусы реальными числами.
+# Версия 11 исправила три тега, которые в версии 10 были не теми странами (имя файла в history/countries, класс WOC):
+# BRD это Бурунди, а не ФРГ (ФРГ в моде GER), SIN это Синд (Сингапур SNG), TAN это Танну-Тува (Танзания TZN).
 INST_TIERS = [
-    dict(id="rich", e=3500, cap=5000, tags="USA CAN ENG FRA GER BRD JAP AST NZL SWE NOR DEN FIN HOL BEL LUX SWI AUS ICE ITA".split()),
-    dict(id="adv", e=2500, cap=4000, tags="SPR POR IRE GRE ISR SOV DDR POL CZE HUN YUG BUL ROM KOR SIN ARG URG".split()),
-    dict(id="poor", e=700, cap=2000, tags="UGA ETH SOM SUD SSD CHA MLI RWA ANG MZB MLW AFG BAN NEP HAI TAN ERI GAM GNB BHU LAO".split()),
+    dict(id="rich", e=3500, cap=5000, tags="USA CAN ENG FRA GER JAP AST NZL SWE NOR DEN FIN HOL BEL LUX SWI AUS ICE ITA".split()),
+    dict(id="adv", e=2500, cap=4000, tags="SPR POR IRE GRE ISR SOV DDR POL CZE HUN YUG BUL ROM KOR SNG ARG URG".split()),
+    dict(id="poor", e=700, cap=2000, tags="UGA ETH SOM SUD SSD CHA MLI RWA ANG MZB MLW AFG BAN NEP HAI TZN ERI GAM GNB BHU LAO BRD".split()),
 ]
 INST_DEFAULT = dict(id="mid", e=1500, cap=3000, tags=[])
 INST_CAP_STEP = 500         # типичная прибавка потолка от фокуса (woc_econ_cap_add); справочное число для документации
@@ -392,11 +399,11 @@ def zone_x(k):
 
 
 def panel_layout():
-    """Вертикальная раскладка панели (версия 10): девять строк таблицы, ряд индикаторов, строка ставки с кнопками,
-    автопилот. Возвращает словарь y-координат и высоту."""
-    y = ROW_Y0 + ROW_STEP * len(LAWS) + 6
+    """Вертикальная раскладка окна (версия 11): шапка, подписи столбцов, девять строк таблицы, итог доходов и расходов,
+    ряд индикаторов, строка ставки с кнопками, автопилот. Возвращает словарь y-координат и высоту окна."""
+    y = ROW_Y0 + ROW_STEP * len(LAWS) + 4
     L = {}
-    for key, step in (("lights", 30), ("rate", 32), ("auto", 28)):
+    for key, step in (("totals", 26), ("lights", 30), ("rate", 32), ("auto", 28)):
         L[key] = y
         y += step
     L["height"] = y + 4
@@ -407,27 +414,44 @@ def panel_layout():
 RATE_BTN_X0 = 306
 
 
-# Версия 10: ОДНО окно. Шапка (казна, «Effects», «?», статус, стрелка свернуть) всегда на экране, под ней тело окна без
-# зазора: слева таблица, справа блок «Quick budget» (пресеты заполняют черновик, программы платит казна).
-HEAD_X, HEAD_Y, HEAD_H = 20, 56, 30
-BODY_Y = HEAD_Y + HEAD_H
-SIDE_X0 = PANEL_W + 8       # левый край блока «Quick budget» внутри тела окна
+# Версия 11: ОДНО перетаскиваемое окно woc_economy_panel. Шапка (ВВП, казна, долг, баланс, «Effects», «?», статус, закрыть)
+# лежит в самом окне, под ней слева таблица, справа блок «Quick budget» (пресеты заполняют черновик, программы платит казна).
+# Открывает окно кнопка woc_economy_open у режимов карты (внизу справа), закрывает кнопка в шапке.
+HEAD_X, HEAD_Y = 20, 56     # где окно появляется (слева сверху, дальше его можно двигать)
+SIDE_X0 = PANEL_W + 8       # левый край блока «Quick budget» внутри окна
 SIDE_W = 340
-TOTAL_W = SIDE_X0 + SIDE_W  # ширина шапки, тела и страниц гайда
+TOTAL_W = SIDE_X0 + SIDE_W  # ширина окна
+# Кнопка открытия: окно 34x34 от нижнего правого угла экрана (orientation = lower_right, левый верхний угол окна на OPEN_X
+# пикселей левее правого края и OPEN_Y выше нижнего). Ванильное окно режимов карты MapmodesInterface_Ingame стоит в точке
+# (-631, -244) со столбцом кнопок от x = 549 (то есть 82 px от правого края) и фоном до y = 190 (то есть 54 px над нижним
+# краем), так что кнопка лежит левее столбца у его нижнего конца. Точку подобрал по числам файла interface/mapmodes_interface.gui
+# (класс WOC), в игре не проверена: сдвигается константами.
+OPEN_W = OPEN_H = 34
+OPEN_X, OPEN_Y = -126, -84
 SIDE_BTN_X = SIDE_X0 + 12
 SIDE_COLS = 3               # пресеты сеткой по три кнопки в ряд
 SIDE_ROW = 30               # шаг рядов пресетов
 SIDE_PROG_ROW = 28          # шаг строк программ
 SIDE_PROG_LIGHT_X = SIDE_BTN_X + BTN_W + 8
 SIDE_PROG_INFO_X = SIDE_PROG_LIGHT_X + 22
-# Гайд («?»): три окна размером с тело окна в той же точке (пока открыт гайд, тело скрыто, шапка и «?» остаются).
-HELP_WIN_W, HELP_WIN_H = TOTAL_W, panel_layout()["height"]   # ~100 знаков в строке (Гипотеза: шрифт hoi_16mbs, в игре не мерили)
+# Гайд («?»): три отдельных перетаскиваемых окна по центру экрана (поверх таблицы они не лежат: окно таблицы можно двигать).
+HELP_WIN_W = 780
+HELP_WIN_H = 620
 HELP_BTN_Y = HELP_WIN_H - 36
+HELP_CHAR_W, HELP_LINE_H = 9, 18      # оценка шрифта hoi_16mbs: ~9 px на знак, 18 px на строку (Гипотеза, в игре не мерили)
+
+
+def help_lines(body, width=None):
+    """Сколько строк займёт текст страницы гайда в окне: консервативная оценка по ширине знака, абзацы по \\n."""
+    import textwrap
+    cpl = ((width or HELP_WIN_W) - 24) // HELP_CHAR_W
+    plain = re.sub(r"§.", "", body).replace("\\n", "\n")
+    return sum(max(1, len(textwrap.wrap(par, cpl))) if par else 1 for par in plain.split("\n"))
 
 
 def side_layout():
     """y-координаты бокового окна: заголовок пресетов, ряды пресетов, заголовок программ, строки программ, высота."""
-    L = {"ph": 34}
+    L = {"ph": HEAD_H + 34}
     L["p0"] = L["ph"] + 24
     rows = -(-len(PRESETS) // SIDE_COLS)
     L["gh"] = L["p0"] + SIDE_ROW * rows + 8
@@ -441,9 +465,11 @@ def preset_pos(i):
     return SIDE_BTN_X + (i % SIDE_COLS) * (BTN_W + 8), i // SIDE_COLS
 
 
-def _window_head(w, name, x, y, width, height, moveable=True):
+def _window_head(w, name, x, y, width, height, moveable=True, orientation=None):
     w("\tcontainerWindowType = {")
     w(f'\t\tname = "{name}"')
+    if orientation:
+        w(f"\t\torientation = {orientation}")
     w(f"\t\tposition = {{ x = {x} y = {y} }}")
     w(f"\t\tsize = {{ width = {width} height = {height} }}")
     if moveable:
@@ -460,9 +486,11 @@ def gen_gui():
     o = []
     w = o.append
     w("# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.")
-    w("# WOC economy GUI, layout B (budget table), version 10: one window (a header with the treasury and a body with the table and Quick budget) and a guide.")
+    w("# WOC economy GUI, layout B (budget table), version 11: ONE movable window (header, table, Quick budget), an opener")
+    w("# button next to the map modes (lower right) and a guide of three movable windows.")
     w("# Level bars edit a DRAFT: a click anywhere on the bar sets the draft level in %d%% steps (%d transparent %d px" % (ZONE_PCT, ZONES, ZONE_W))
     w("# buttons); the fill is 20 icons whose frame comes from variables (properties in the scripted GUI).")
+    w("# Each row shows the REAL numbers of the draft: the share of GDP and the money per month (variables woc_econ_pv_*).")
     w("# Apply makes the draft the target; levels in force move toward it 5 points per month.")
     w("# Frames come in pairs (two sprite frames per state, the variable holds 2s+1), so the picture is the same")
     w("# whether the engine counts frames from 0 or from 1.")
@@ -470,19 +498,36 @@ def gen_gui():
     w("")
     w("guiTypes = {")
     w("")
-    _window_head(w, "woc_economy_bar", HEAD_X, HEAD_Y, TOTAL_W, HEAD_H, moveable=False)
-    _tb(w, "woc_econ_bar_text", 8, 6, HELP_X - 8 - 90, 22, "WOC_ECON_BAR_TEXT",
-        tip="WOC_ECON_BAR_TOOLTIP", delayed="WOC_ECON_BAR_TOOLTIP_DELAYED")
-    _tb(w, "woc_econ_effects", HELP_X - 76, 6, 70, 22, "WOC_ECON_EFFECTS_TEXT", tip="WOC_ECON_EFFECTS_TOOLTIP",
-        font="hoi_16mbs")
-    _btn(w, "woc_econ_help", "GFX_woc_help", HELP_X, 4, tip="WOC_ECON_HELP_TOOLTIP")
-    _tb(w, "woc_econ_status", HELP_X + HELP_SIZE + 10, 6, TOTAL_W - (HELP_X + HELP_SIZE + 10) - 44, 22,
-        "WOC_ECON_STATUS_TEXT", fmt="right", tip="WOC_ECON_STATUS_TOOLTIP")
-    _btn(w, "woc_econ_toggle", "GFX_arrow_down_small", TOTAL_W - 32, 4, tip="WOC_ECON_TOGGLE_TOOLTIP")
+    # --- кнопка открытия у режимов карты
+    w("\t# Opener: a small button at the lower right, left of the map modes column (position is a guess, see OPEN_X/OPEN_Y).")
+    w("\tcontainerWindowType = {")
+    w('\t\tname = "woc_economy_open"')
+    w("\t\torientation = lower_right")
+    w(f"\t\tposition = {{ x = {OPEN_X} y = {OPEN_Y} }}")
+    w(f"\t\tsize = {{ width = {OPEN_W} height = {OPEN_H} }}")
+    w("")
+    _btn(w, "woc_econ_open", "GFX_woc_open", 0, 0, tip="WOC_ECON_OPEN_TOOLTIP")
     w("\t}")
     w("")
     L = panel_layout()
-    _window_head(w, "woc_economy_panel", HEAD_X, BODY_Y, TOTAL_W, L["height"], moveable=False)
+    _window_head(w, "woc_economy_panel", HEAD_X, HEAD_Y, TOTAL_W, L["height"], moveable=True)
+    w("\t\t# --- Header: GDP, treasury, debt, balance; Effects, ?, status, close ---")
+    _tb(w, "woc_econ_bar_text", 10, 7, HELP_X - 80 - 14, 22, "WOC_ECON_BAR_TEXT",
+        tip="WOC_ECON_BAR_TOOLTIP", delayed="WOC_ECON_BAR_TOOLTIP_DELAYED")
+    _tb(w, "woc_econ_effects", HELP_X - 76, 7, 70, 22, "WOC_ECON_EFFECTS_TEXT", tip="WOC_ECON_EFFECTS_TOOLTIP",
+        font="hoi_16mbs")
+    _btn(w, "woc_econ_help", "GFX_woc_help", HELP_X, 5, tip="WOC_ECON_HELP_TOOLTIP")
+    _tb(w, "woc_econ_status", HELP_X + HELP_SIZE + 10, 7, TOTAL_W - (HELP_X + HELP_SIZE + 10) - 40, 22,
+        "WOC_ECON_STATUS_TEXT", fmt="right", tip="WOC_ECON_STATUS_TOOLTIP")
+    _btn(w, "woc_econ_close", "GFX_woc_close", TOTAL_W - HELP_SIZE - 8, 5, tip="WOC_ECON_CLOSE_TOOLTIP")
+    w("")
+    w("\t\t# --- Column captions over the table ---")
+    _tb(w, "woc_econ_col_share", COL_LEVEL_X, HEAD_H + 1, COL_LEVEL_W, 20, "WOC_ECON_COL_SHARE", font="hoi_16mbs",
+        tip="WOC_ECON_COL_SHARE_TOOLTIP")
+    _tb(w, "woc_econ_col_money", COL_MONEY_X, HEAD_H + 1, COL_MONEY_W, 20, "WOC_ECON_COL_MONEY", font="hoi_16mbs",
+        tip="WOC_ECON_COL_MONEY_TOOLTIP")
+    _tb(w, "woc_econ_col_inst", COL_INST_X, HEAD_H + 1, COL_INST_W + 18, 20, "WOC_ECON_COL_INST", font="hoi_16mbs",
+        tip="WOC_ECON_COL_INST_TOOLTIP")
     for i, law in enumerate(LAWS):
         y = ROW_Y0 + ROW_STEP * i
         lid, up = law["id"], law["id"].upper()
@@ -501,12 +546,18 @@ def gen_gui():
         _btn(w, f"woc_econ_{lid}_plus", "GFX_woc_arrow_right", COL_ARR_X, ty, tip="WOC_ECON_ARROWS_TOOLTIP")
         _tb(w, f"woc_econ_{lid}_level", COL_LEVEL_X, ty + 2, COL_LEVEL_W, 22, f"WOC_ECON_{up}_LEVEL_TEXT",
             tip=f"WOC_ECON_{up}_TOOLTIP")
+        _tb(w, f"woc_econ_{lid}_money", COL_MONEY_X, ty + 2, COL_MONEY_W, 22, f"WOC_ECON_{up}_MONEY_TEXT",
+            tip=f"WOC_ECON_{up}_TOOLTIP")
         if is_inst(law):
             _tb(w, f"woc_econ_{lid}_inst", COL_INST_X, ty + 2, COL_INST_W, 22, f"WOC_ECON_{up}_INST_TEXT",
                 tip=f"WOC_ECON_{up}_INST_TOOLTIP")
             _icon(w, f"woc_econ_{lid}_trend", "GFX_woc_trend", COL_TREND_X, ty + 4, transparent=True)
             _btn(w, f"woc_econ_{lid}_trend_hit", "GFX_woc_hit_small", COL_TREND_X, ty + 4,
                  tip=f"WOC_ECON_{up}_INST_TOOLTIP")
+    w("")
+    w("\t\t# --- Totals at the draft: income, spending (with administration and interest), balance; the breakdown is in the tooltip ---")
+    _tb(w, "woc_econ_totals", COL_NAME_X, L["totals"] + 2, PANEL_W - 24, 22, "WOC_ECON_TOTALS_TEXT",
+        tip="WOC_ECON_TOTALS_TOOLTIP")
     w("")
     w("\t\t# --- Four indicators without numbers (balance, growth, inflation, debt): frame from woc_econ_lt_<id>; numbers are in the tooltips ---")
     for i, (lid, _) in enumerate(LIGHTS):
@@ -535,10 +586,10 @@ def gen_gui():
         _tb(w, f"woc_econ_auto_{aid}_label", x + CHECK_SIZE + 6, L["auto"] + 2, AUTO_HIT_W - CHECK_SIZE - 8, 22,
             f"WOC_ECON_AUTO_{up}_TEXT", font="hoi_16mbs")
         _btn(w, f"woc_econ_auto_{aid}", "GFX_woc_hit_wide", x, L["auto"], tip=f"WOC_ECON_AUTO_{up}_TOOLTIP")
-    # правый блок тела окна: пресеты и программы
+    # правый блок окна: пресеты и программы
     S = side_layout()
     w("")
-    _tb(w, "woc_econ_side_title", SIDE_X0 + 12, 8, 220, 24, "WOC_ECON_SIDE_TITLE", tip="WOC_ECON_SIDE_TOOLTIP")
+    _tb(w, "woc_econ_side_title", SIDE_X0 + 12, HEAD_H + 8, 220, 24, "WOC_ECON_SIDE_TITLE", tip="WOC_ECON_SIDE_TOOLTIP")
     w("")
     w("\t\t# --- Presets: small buttons, fill the draft bars of the budget table (notes are in the tooltips) ---")
     _tb(w, "woc_econ_presets_head", SIDE_X0 + 12, S["ph"], SIDE_W - 24, 22, "WOC_ECON_PRESETS_HEAD", tip="WOC_ECON_PRESETS_HEAD_TOOLTIP")
@@ -559,10 +610,11 @@ def gen_gui():
         _tb(w, f"woc_econ_prog_{pr['id']}_info", SIDE_PROG_INFO_X, y + 3, TOTAL_W - SIDE_PROG_INFO_X - 10, 22,
             f"WOC_ECON_PROG_{up}_INFO", tip=f"WOC_ECON_PROG_{up}_TOOLTIP", font="hoi_16mbs")
     w("\t}")
-    # гайд «?»: три страницы, три отдельных окна (видимость задаётся флагами страны woc_econ_help_<n>)
+    # гайд «?»: три страницы, три отдельных окна по центру экрана (видимость задаётся флагами страны woc_econ_help_<n>)
     for n in range(1, HELP_PAGES + 1):
         w("")
-        _window_head(w, f"woc_economy_help_{n}", HEAD_X, BODY_Y, HELP_WIN_W, HELP_WIN_H, moveable=False)
+        _window_head(w, f"woc_economy_help_{n}", -HELP_WIN_W // 2, -HELP_WIN_H // 2, HELP_WIN_W, HELP_WIN_H,
+                     moveable=True, orientation="center")
         _tb(w, f"woc_econ_help_{n}_title", 12, 8, HELP_WIN_W - 24, 24, f"WOC_ECON_HELP_{n}_TITLE")
         _tb(w, f"woc_econ_help_{n}_text", 12, 38, HELP_WIN_W - 24, HELP_BTN_Y - 46, f"WOC_ECON_HELP_{n}_TEXT",
             font="hoi_16mbs")
@@ -595,15 +647,15 @@ def gen_scripted_gui():
     w("# Bar button z_k sets the DRAFT of the law to 2k percent; fill_b takes its frame from woc_econ_fr_<law>_<b> (1..11, odd).")
     w("# Autopilot: the transparent button auto_<id> over the check box flips woc_econ_auto_<id> (0/1) and the frame variable woc_econ_autof_<id> (1 or 3).")
     w("# Institution rows show the trend icon, frame from woc_econ_tr_<id> (1 flat, 3 up, 5 down).")
-    w("# One window: the always-visible header (woc_economy_bar: treasury, Effects, ?, status, collapse arrow) and the body")
-    w("# (woc_economy_panel: budget table and Quick budget). Guide: the ? button in the header sets the country flag woc_econ_help_1")
-    w("# (or clears all three); each page is its own window in the place of the body, which is hidden while a page is open.")
+    w("# Version 11: the opener button (woc_economy_open, lower right next to the map modes) toggles the country flag woc_econ_panel_open;")
+    w("# the one movable window woc_economy_panel is visible while the flag stands (its close button clears it). The ? button sets")
+    w("# woc_econ_help_1 (or clears all three); each guide page is its own movable window in the middle of the screen.")
     w("scripted_gui = {")
     w("")
-    w("\t# Always-visible bar (does not depend on variables): treasury / debt / balance. Arrow toggles the panel.")
-    w("\twoc_economy_bar = {")
+    w("\t# Opener (always visible, does not depend on variables). Click: set up the window data and flip the flag.")
+    w("\twoc_economy_open = {")
     w("\t\tcontext_type = player_context")
-    w('\t\twindow_name = "woc_economy_bar"')
+    w('\t\twindow_name = "woc_economy_open"')
     w("\t\tdirty = global.woc_econ_ui")
     w("")
     w("\t\tvisible = {")
@@ -611,7 +663,7 @@ def gen_scripted_gui():
     w("\t\t}")
     w("")
     w("\t\teffects = {")
-    w("\t\t\twoc_econ_toggle_click = {")
+    w("\t\t\twoc_econ_open_click = {")
     w("\t\t\t\tROOT = {")
     w("\t\t\t\t\twoc_econ_init = yes")
     w("\t\t\t\t\twoc_econ_fill_all = yes")
@@ -619,6 +671,7 @@ def gen_scripted_gui():
     w("\t\t\t\t\tif = {")
     w("\t\t\t\t\t\tlimit = { has_country_flag = woc_econ_panel_open }")
     w("\t\t\t\t\t\tclr_country_flag = woc_econ_panel_open")
+    _clear_help_flags(w, "\t\t\t\t\t\t")
     w("\t\t\t\t\t}")
     w("\t\t\t\t\telse = {")
     w("\t\t\t\t\t\tset_country_flag = woc_econ_panel_open")
@@ -626,29 +679,11 @@ def gen_scripted_gui():
     w("\t\t\t\t\twoc_econ_ui_dirty = yes")
     w("\t\t\t\t}")
     w("\t\t\t}")
-    w("\t\t\t# ? button: opens page 1 of the guide, or closes the guide if any page is open")
-    w("\t\t\twoc_econ_help_click = {")
-    w("\t\t\t\tROOT = {")
-    w("\t\t\t\t\tif = {")
-    w("\t\t\t\t\t\tlimit = {")
-    w("\t\t\t\t\t\t\tOR = {")
-    for n in range(1, HELP_PAGES + 1):
-        w(f"\t\t\t\t\t\t\t\thas_country_flag = woc_econ_help_{n}")
-    w("\t\t\t\t\t\t\t}")
-    w("\t\t\t\t\t\t}")
-    _clear_help_flags(w, "\t\t\t\t\t\t")
-    w("\t\t\t\t\t}")
-    w("\t\t\t\t\telse = {")
-    w("\t\t\t\t\t\tset_country_flag = woc_econ_help_1")
-    w("\t\t\t\t\t}")
-    w("\t\t\t\t\twoc_econ_ui_dirty = yes")
-    w("\t\t\t\t}")
-    w("\t\t\t}")
     w("\t\t}")
     w("\t}")
     w("")
-    w("\t# Body: draft bars, apply/reset, policy rate, print money, autopilot; on the right presets (fill the draft) and")
-    w("\t# programs (bought from the treasury, light frame = status). Hidden while a page of the guide is open.")
+    w("\t# The window: header, draft bars, apply/reset, policy rate, print money, autopilot; on the right presets (fill the draft)")
+    w("\t# and programs (bought from the treasury, light frame = status).")
     w("\twoc_economy_panel = {")
     w("\t\tcontext_type = player_context")
     w('\t\twindow_name = "woc_economy_panel"')
@@ -658,8 +693,6 @@ def gen_scripted_gui():
     w("\t\t\tROOT = {")
     w(f"\t\t\t\thas_variable = woc_econ_tgt_{LAWS[-1]['id']}")
     w("\t\t\t\thas_country_flag = woc_econ_panel_open")
-    for n in range(1, HELP_PAGES + 1):
-        w(f"\t\t\t\tNOT = {{ has_country_flag = woc_econ_help_{n} }}")
     w("\t\t\t}")
     w("\t\t}")
     w("")
@@ -689,6 +722,32 @@ def gen_scripted_gui():
     w("\t\t}")
     w("")
     w("\t\teffects = {")
+    # close button: hides the window and the guide pages
+    w("\t\t\twoc_econ_close_click = {")
+    w("\t\t\t\tROOT = {")
+    w("\t\t\t\t\tclr_country_flag = woc_econ_panel_open")
+    _clear_help_flags(w, "\t\t\t\t\t")
+    w("\t\t\t\t\twoc_econ_ui_dirty = yes")
+    w("\t\t\t\t}")
+    w("\t\t\t}")
+    # ? button: opens page 1 of the guide, or closes the guide if any page is open
+    w("\t\t\twoc_econ_help_click = {")
+    w("\t\t\t\tROOT = {")
+    w("\t\t\t\t\tif = {")
+    w("\t\t\t\t\t\tlimit = {")
+    w("\t\t\t\t\t\t\tOR = {")
+    for n in range(1, HELP_PAGES + 1):
+        w(f"\t\t\t\t\t\t\t\thas_country_flag = woc_econ_help_{n}")
+    w("\t\t\t\t\t\t\t}")
+    w("\t\t\t\t\t\t}")
+    _clear_help_flags(w, "\t\t\t\t\t\t")
+    w("\t\t\t\t\t}")
+    w("\t\t\t\t\telse = {")
+    w("\t\t\t\t\t\tset_country_flag = woc_econ_help_1")
+    w("\t\t\t\t\t}")
+    w("\t\t\t\t\twoc_econ_ui_dirty = yes")
+    w("\t\t\t\t}")
+    w("\t\t\t}")
     for law in LAWS:
         lid = law["id"]
         for k in range(ZONES):
@@ -1179,14 +1238,17 @@ def gen_calc_effects():
     w("\tdivide_temp_variable = { t_m = 12 }")
     _shares(w, "woc_econ_tgt_", lambda i: f"woc_econ_pv_share_{i}", lambda law: f"woc_econ_pv_money_{law['id']}")
     inc = [law for law in LAWS if law["kind"] == "income"]
-    w(f"\tset_variable = {{ var = woc_econ_pv_balance value = woc_econ_pv_money_{inc[0]['id']} }}")
+    # итоги черновика: доходы, расходы (с администрацией и процентами по долгу) и баланс = доходы - расходы
+    w(f"\tset_variable = {{ var = woc_econ_pv_inc value = woc_econ_pv_money_{inc[0]['id']} }}")
     for law in inc[1:]:
-        w(f"\tadd_to_variable = {{ woc_econ_pv_balance = woc_econ_pv_money_{law['id']} }}")
-    w("\tsubtract_from_variable = { woc_econ_pv_balance = woc_econ_exp_admin }")
-    w("\tsubtract_from_variable = { woc_econ_pv_balance = woc_econ_interest }")
+        w(f"\tadd_to_variable = {{ woc_econ_pv_inc = woc_econ_pv_money_{law['id']} }}")
+    w("\tset_variable = { var = woc_econ_pv_exp value = woc_econ_exp_admin }")
+    w("\tadd_to_variable = { woc_econ_pv_exp = woc_econ_interest }")
     for law in LAWS:
         if law["kind"] == "expense":
-            w(f"\tsubtract_from_variable = {{ woc_econ_pv_balance = woc_econ_pv_money_{law['id']} }}")
+            w(f"\tadd_to_variable = {{ woc_econ_pv_exp = woc_econ_pv_money_{law['id']} }}")
+    w("\tset_variable = { var = woc_econ_pv_balance value = woc_econ_pv_inc }")
+    w("\tsubtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_exp }")
     _growth(w, lambda law: f"woc_econ_effp_{law['id']}" if is_inst(law) else f"woc_econ_tgt_{law['id']}",
             "woc_econ_pv_growth")
     w("}")
@@ -1431,7 +1493,10 @@ def help_pages():
     cap, cap_res = int(DEBT_CAP * 100), int(DEBT_CAP_RESERVE * 100)
     years = DEFAULT_QUARTERS // 4
     p1 = ("Page 1/3  The idea",
-          "The budget has nine bars: three taxes bring money in, six kinds of spending cost money. 50% is the normal level of every bar.\\n\\n"
+          "The budget has nine bars: three taxes bring money in, six kinds of spending cost money. Next to each bar are its real numbers at "
+          "your draft: the §Yshare of GDP§! and the §Ybillions of USD per month§!. A bar moves the share between a lowest and a highest value "
+          "(for example healthcare from 1% to 4% of GDP), the middle is the usual level. Under the table are the total income, total spending "
+          "and the balance. §YGDP§! in the header is the size of your economy in 1988 (billions of USD at purchasing power parity).\\n\\n"
           "Click anywhere on a bar to set the §YDRAFT§!. Nothing changes until you press §YApply§!. After that the real levels move "
           f"towards your goals by {INERTIA} points a month and the next budget is locked for {LOCK_MONTHS} months. "
           f"Every {BUDGET_MONTHS} months comes §YBudget Day§! and the lock is lifted.\\n\\n"
@@ -1439,7 +1504,8 @@ def help_pages():
           f"The institution itself (level L0 to L5, a stock of 0 to {INST_MAX}) grows slowly, at most {INST_UP} points a month, falls more slowly still ({INST_DOWN}), "
           "and cannot rise above the administrative capacity of the state. Its effects follow the stock, so a budget cannot buy a welfare state in a month. "
           "Focuses and decisions add to the stock directly.\\n\\n"
-          "Hover over any row, light or button to see the numbers and effects.")
+          "Hover over any row, light or button to see the numbers and effects. Drag the window by an empty place to move it; "
+          "the button at the lower right, next to the map modes, opens and closes it.")
     p2 = ("Page 2/3  Money",
           "§YTreasury§! is what you can spend now. If it is below zero at the end of the month, the shortfall becomes debt; spare money repays "
           "debt first. Debt costs interest, and a high debt slows growth and costs stability and construction speed. If debt stays above the "
@@ -1466,8 +1532,9 @@ def gen_yml():
     a = L.append
     a("l_english:")
     # верхняя строка: только казна, долг и баланс; процент долга и инфляция в подсказке
-    a(' WOC_ECON_BAR_TEXT:0 "Treasury §Y[?woc_econ_treasury|1]§!  Debt §R[?woc_econ_debt|1]§!  Balance [?woc_econ_balance|+2]/mo"')
-    tip = ["§YMonthly budget§! (billion USD, levels in force)"]
+    a(' WOC_ECON_BAR_TEXT:0 "GDP §Y[?woc_econ_gdp|1]§! bn  Treasury §Y[?woc_econ_treasury|1]§!  Debt §R[?woc_econ_debt|1]§!  Balance [?woc_econ_balance|+2]/mo"')
+    tip = ["§YGDP§!: §Y[?woc_econ_gdp|1]§! bn a year (billions of USD at purchasing power parity, 1988 data for the start)",
+           "", "§YMonthly budget§! (billion USD, levels in force)"]
     for law in LAWS:
         if law["kind"] == "income":
             tip.append(f"{law['title']}: §G+[?{money_var(law)}|2]§!")
@@ -1480,8 +1547,17 @@ def gen_yml():
             "§YInflation§!: [?woc_econ_infl|1]% per year", "§YPolicy rate§!: [?woc_econ_rate|1]%", "",
             "Balance light: green in a surplus, yellow in a deficit, red when the deficit is above about 1% of GDP a year."]
     a(' WOC_ECON_BAR_TOOLTIP:0 "' + "\\n".join(tip) + '"')
-    a(' WOC_ECON_BAR_TOOLTIP_DELAYED:0 "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt; a positive treasury repays the debt first.\\n\\nClick the arrow to open or close the budget table. The ? button opens a short guide."')
-    a(' WOC_ECON_TOGGLE_TOOLTIP:0 "Open or close the budget table."')
+    a(' WOC_ECON_BAR_TOOLTIP_DELAYED:0 "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt; a positive treasury repays the debt first.\\n\\nGDP is the size of the economy: every share below is a share of it. Move the window by dragging an empty place; the ? button opens a short guide."')
+    a(' WOC_ECON_OPEN_TOOLTIP:0 "§YBudget§!\\nGDP §Y[?woc_econ_gdp|1]§! bn, treasury §Y[?woc_econ_treasury|1]§! bn, debt §R[?woc_econ_debt|1]§! bn, balance [?woc_econ_balance|+2] bn per month.\\nClick to open or close the budget window."')
+    a(' WOC_ECON_CLOSE_TOOLTIP:0 "Close the budget window."')
+    a(' WOC_ECON_COL_SHARE:0 "§H% GDP§!"')
+    a(' WOC_ECON_COL_SHARE_TOOLTIP:0 "How much of GDP the line takes (taxes) or costs (spending) at your draft."')
+    a(' WOC_ECON_COL_MONEY:0 "§Hbn/mo§!"')
+    a(' WOC_ECON_COL_MONEY_TOOLTIP:0 "The same in billions of USD per month at your draft."')
+    a(' WOC_ECON_COL_INST:0 "§HInstitution§!"')
+    a(' WOC_ECON_COL_INST_TOOLTIP:0 "Social spending, healthcare, education and security services are institutions: the level (L0 to L5) and the arrow show where the accumulated institution is heading."')
+    a(' WOC_ECON_TOTALS_TEXT:0 "§YAt the draft§!  Income §G+[?woc_econ_pv_inc|1]§!  Spending §R-[?woc_econ_pv_exp|1]§!  Balance [?woc_econ_pv_balance|+2] bn/mo"')
+    a(' WOC_ECON_TOTALS_TOOLTIP:0 "§YIncome and spending at the draft§! (billion USD per month)\\nIncome: §G+[?woc_econ_pv_inc|2]§!\\nSpending: §R-[?woc_econ_pv_exp|2]§!, of which administration §R-[?woc_econ_exp_admin|2]§! (fixed, 5% of GDP) and interest on debt §R-[?woc_econ_interest|2]§!.\\nBalance: [?woc_econ_pv_balance|+2]\\n\\nWhat changes after Apply. Now in force: [?woc_econ_balance|+2]."')
     a(' WOC_ECON_HELP_TOOLTIP:0 "A short guide to the budget: what the bars, lights and buttons do. Click again to close it."')
     a(' WOC_ECON_STATUS_TEXT:0 "Next change in §Y[?woc_econ_apply_cd|0]§! mo"')
     a(f' WOC_ECON_STATUS_TOOLTIP:0 "After you apply a budget, the next one is locked for {LOCK_MONTHS} months (0 means you can apply now). On Budget Day, every {BUDGET_MONTHS} months, the lock is lifted at once.\\n\\nBudget Day in §Y[?woc_econ_bd_left|0]§! mo."')
@@ -1490,12 +1566,13 @@ def gen_yml():
         lid, up, t, c = law["id"], law["id"].upper(), law["title"], law["code"]
         lo, hi = law["base"], law["base"] + law["span"]
         a(f' WOC_ECON_{up}_TEXT:0 "§{c}{t}§!"')
-        a(f' WOC_ECON_{up}_LEVEL_TEXT:0 "§{c}[?woc_econ_tgt_{lid}|0]%§!"')
+        a(f' WOC_ECON_{up}_LEVEL_TEXT:0 "§{c}[?woc_econ_pv_share_{lid}|1]%§!"')
+        a(f' WOC_ECON_{up}_MONEY_TEXT:0 "§{c}[?woc_econ_pv_money_{lid}|2]§!"')
         if law["kind"] == "income":
-            money = "Income at the draft: §G+[?woc_econ_pv_money_%s|2]§! bn per month" % lid
+            money = "§G+[?woc_econ_pv_money_%s|2]§! bn per month at the draft, §G+[?%s|2]§! in force" % (lid, money_var(law))
         else:
-            money = "Cost at the draft: §R-[?woc_econ_pv_money_%s|2]§! bn per month" % lid
-        a(f' WOC_ECON_{up}_TOOLTIP:0 "§{c}{t}§!\\nDraft: §Y[?woc_econ_tgt_{lid}|0]%§!   Goal: §Y[?woc_econ_goal_{lid}|0]%§!   In force: §Y[?woc_econ_pct_{lid}|0]%§!\\nShare of GDP at the draft: §Y[?woc_econ_pv_share_{lid}|1]%§!\\n{money}\\n\\nClick anywhere on the bar to set the draft. Arrows: §Y1%§!, §YShift§! 5%, §YCtrl§! 10%.\\nThe draft takes effect after Apply."')
+            money = "§R-[?woc_econ_pv_money_%s|2]§! bn per month at the draft, §R-[?%s|2]§! in force" % (lid, money_var(law))
+        a(f' WOC_ECON_{up}_TOOLTIP:0 "§{c}{t}§!\\nShare of GDP: §Y[?woc_econ_pv_share_{lid}|1]%§! at the draft, §Y[?woc_econ_share_{lid}|1]%§! in force (the bar runs from {lo:g}% to {hi:g}%).\\n{money}.\\nBar position: draft §Y[?woc_econ_tgt_{lid}|0]§!, goal §Y[?woc_econ_goal_{lid}|0]§!, in force §Y[?woc_econ_pct_{lid}|0]§! of 100.\\n\\nClick anywhere on the bar to set the draft. Arrows: §Y1§!, §YShift§! 5, §YCtrl§! 10 points.\\nThe draft takes effect after Apply."')
         verb = "take" if law["kind"] == "income" else "cost"
         extra_unit = "+10 of the effect level" if is_inst(law) else "+10% of level"
         extra = f" Each {extra_unit} gives: {mods_text(law)}." if law["mods"] else ""
@@ -1622,6 +1699,42 @@ def write_textures():
                         px[ox + gx * 2 + dx, oy + gy * 2 + dy] = (217, 188, 106, 255)
     im.save(os.path.join(d, "help.tga"), format="TGA")
 
+    # кнопка закрыть HELP_SIZE x HELP_SIZE: та же плашка и крестик 7x7 пикселей, увеличенный вдвое
+    im = Image.new("RGBA", (HELP_SIZE, HELP_SIZE), (43, 36, 24, 255))
+    px = im.load()
+    for x in range(HELP_SIZE):
+        for y in range(HELP_SIZE):
+            if x in (0, HELP_SIZE - 1) or y in (0, HELP_SIZE - 1):
+                px[x, y] = (107, 90, 58, 255)
+    ox = oy = (HELP_SIZE - 14) // 2
+    for gy in range(7):
+        for gx in range(7):
+            if gx == gy or gx + gy == 6:
+                for dx in range(2):
+                    for dy in range(2):
+                        px[ox + gx * 2 + dx, oy + gy * 2 + dy] = (217, 188, 106, 255)
+    im.save(os.path.join(d, "close.tga"), format="TGA")
+
+    # кнопка открытия OPEN_W x OPEN_H: плашка с двойной рамкой и знак доллара 5x9 пикселей, увеличенный втрое
+    im = Image.new("RGBA", (OPEN_W, OPEN_H), (43, 36, 24, 255))
+    px = im.load()
+    for x in range(OPEN_W):
+        for y in range(OPEN_H):
+            if x in (0, OPEN_W - 1) or y in (0, OPEN_H - 1):
+                px[x, y] = (107, 90, 58, 255)
+            elif x in (2, OPEN_W - 3) or y in (2, OPEN_H - 3):
+                if 2 <= x <= OPEN_W - 3 and 2 <= y <= OPEN_H - 3:
+                    px[x, y] = (62, 52, 34, 255)
+    glyph = ["..X..", ".XXXX", "X.X..", "X.X..", ".XXX.", "..X.X", "..X.X", "XXXX.", "..X.."]
+    ox, oy = (OPEN_W - 15) // 2, (OPEN_H - 27) // 2
+    for gy, row in enumerate(glyph):
+        for gx, ch in enumerate(row):
+            if ch == "X":
+                for dx in range(3):
+                    for dy in range(3):
+                        px[ox + gx * 3 + dx, oy + gy * 3 + dy] = (217, 188, 106, 255)
+    im.save(os.path.join(d, "open.tga"), format="TGA")
+
     # жёлоб полоски 204x22: рамка, тёмное дно, риски каждые 5%, длинная риска на 50%
     im = Image.new("RGBA", (TRACK_W, BAR_H), (24, 24, 24, 240))
     px = im.load()
@@ -1727,7 +1840,8 @@ def write_textures():
 def gen_gfx():
     o = ["# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.", "spriteTypes = {", ""]
     names = [("GFX_woc_arrow_left", "arrow_left.tga", 1), ("GFX_woc_arrow_right", "arrow_right.tga", 1),
-             ("GFX_woc_help", "help.tga", 1), ("GFX_woc_btn", "btn.tga", 1),
+             ("GFX_woc_help", "help.tga", 1), ("GFX_woc_close", "close.tga", 1), ("GFX_woc_open", "open.tga", 1),
+             ("GFX_woc_btn", "btn.tga", 1),
              ("GFX_woc_hit_wide", "hit_wide.tga", 1), ("GFX_woc_hit_small", "hit_small.tga", 1),
              ("GFX_woc_trend", "trend.tga", TREND_FRAMES),
              ("GFX_woc_track", "track.tga", 1), ("GFX_woc_hit", "hit.tga", 1), ("GFX_woc_check", "check.tga", CHECK_FRAMES),
@@ -1740,6 +1854,31 @@ def gen_gfx():
         o += ["\t}", ""]
     o.append("}")
     return "\n".join(o) + "\n"
+
+
+def _load_gdp_data():
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "woc_gdp_1988.py")
+    spec = importlib.util.spec_from_file_location("woc_gdp_1988", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def gen_gdp_effects():
+    """Стартовый ВВП страны по тегу (млрд долларов по ППС, 1988): effect woc_econ_seed_gdp, один раз при инициализации."""
+    d = _load_gdp_data()
+    o = ["# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.",
+         "# Starting GDP by tag, billions of USD at purchasing power parity, 1988. Data and sources: tools/woc_gdp_1988.py.",
+         f"# Tags that are not listed keep the old placeholder ({d.GDP_STUB}); the floor is {d.GDP_FLOOR} (variable precision, about three decimals).",
+         "", "woc_econ_seed_gdp = {"]
+    first = True
+    for tag, (val, src, _) in sorted(d.GDP_1988.items(), key=lambda kv: -kv[1][0]):
+        o.append(f"\t{'if' if first else 'else_if'} = {{ limit = {{ original_tag = {tag} }} "
+                 f"set_variable = {{ var = woc_econ_gdp value = {g(max(val, d.GDP_FLOOR))} }} }}")
+        first = False
+    o += ["}", ""]
+    return "\n".join(o)
 
 
 def gen_yml_ru():
@@ -1767,6 +1906,7 @@ OUTPUTS = {
     "common/scripted_effects/woc_economy_calc_effects.txt": (gen_calc_effects, "ascii"),
     "common/scripted_effects/woc_economy_quick_effects.txt": (gen_quick_effects, "ascii"),
     "common/scripted_effects/woc_economy_inst_effects.txt": (gen_inst_effects, "ascii"),
+    "common/scripted_effects/woc_economy_gdp_effects.txt": (gen_gdp_effects, "ascii"),
     "common/dynamic_modifiers/woc_economy_dynamic_modifiers.txt": (gen_dynamic_modifiers, "ascii"),
     "localisation/english/woc_economy_l_english.yml": (gen_yml, "utf-8-sig"),
     "localisation/russian/woc_economy_l_russian.yml": (gen_yml_ru, "utf-8-sig"),

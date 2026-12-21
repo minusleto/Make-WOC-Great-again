@@ -17,6 +17,16 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_woc_close"
+		texturefile = "gfx/interface/woc_economy/close.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_open"
+		texturefile = "gfx/interface/woc_economy/open.tga"
+	}
+
+	spriteType = {
 		name = "GFX_woc_btn"
 		texturefile = "gfx/interface/woc_economy/btn.tga"
 	}

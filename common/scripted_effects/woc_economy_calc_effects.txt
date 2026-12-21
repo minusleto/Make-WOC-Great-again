@@ -300,17 +300,19 @@ woc_econ_calc_pv = {
 	set_variable = { var = woc_econ_pv_money_invest value = t_m }
 	multiply_variable = { woc_econ_pv_money_invest = woc_econ_pv_share_invest }
 	divide_variable = { woc_econ_pv_money_invest = 100 }
-	set_variable = { var = woc_econ_pv_balance value = woc_econ_pv_money_tax }
-	add_to_variable = { woc_econ_pv_balance = woc_econ_pv_money_corp }
-	add_to_variable = { woc_econ_pv_balance = woc_econ_pv_money_vat }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_exp_admin }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_interest }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_social }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_health }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_edu }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_police }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_military }
-	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_money_invest }
+	set_variable = { var = woc_econ_pv_inc value = woc_econ_pv_money_tax }
+	add_to_variable = { woc_econ_pv_inc = woc_econ_pv_money_corp }
+	add_to_variable = { woc_econ_pv_inc = woc_econ_pv_money_vat }
+	set_variable = { var = woc_econ_pv_exp value = woc_econ_exp_admin }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_interest }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_social }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_health }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_edu }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_police }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_military }
+	add_to_variable = { woc_econ_pv_exp = woc_econ_pv_money_invest }
+	set_variable = { var = woc_econ_pv_balance value = woc_econ_pv_inc }
+	subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_exp }
 	set_variable = { var = woc_econ_pv_growth value = 1.8 }
 	set_temp_variable = { t_g_tax = woc_econ_tgt_tax }
 	subtract_from_temp_variable = { t_g_tax = 50 }

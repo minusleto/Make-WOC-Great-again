@@ -19,7 +19,6 @@ woc_econ_inst_init = {
 					original_tag = ENG
 					original_tag = FRA
 					original_tag = GER
-					original_tag = BRD
 					original_tag = JAP
 					original_tag = AST
 					original_tag = NZL
@@ -60,7 +59,7 @@ woc_econ_inst_init = {
 					original_tag = BUL
 					original_tag = ROM
 					original_tag = KOR
-					original_tag = SIN
+					original_tag = SNG
 					original_tag = ARG
 					original_tag = URG
 				}
@@ -90,12 +89,13 @@ woc_econ_inst_init = {
 					original_tag = BAN
 					original_tag = NEP
 					original_tag = HAI
-					original_tag = TAN
+					original_tag = TZN
 					original_tag = ERI
 					original_tag = GAM
 					original_tag = GNB
 					original_tag = BHU
 					original_tag = LAO
+					original_tag = BRD
 				}
 			}
 			# tier poor: expected stock 700, cap 2000

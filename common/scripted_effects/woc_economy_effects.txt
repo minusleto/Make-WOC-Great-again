@@ -95,7 +95,8 @@ woc_econ_seed = {
 woc_econ_init = {
 	if = {
 		limit = { NOT = { has_variable = woc_econ_gdp } }
-		set_variable = { var = woc_econ_gdp value = 100 } # TODO seed per country
+		set_variable = { var = woc_econ_gdp value = 100 } # placeholder for tags without data (tools/woc_gdp_1988.py)
+		woc_econ_seed_gdp = yes # historical GDP 1988 (PPP) by tag, generated
 		set_variable = { var = woc_econ_treasury value = 0 }
 		set_variable = { var = woc_econ_debt value = 0 }
 	}

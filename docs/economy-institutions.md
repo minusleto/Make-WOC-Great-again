@@ -35,10 +35,10 @@
 
 | Ярус | Ожидаемый запас `E` | Потолок `cap` | Теги |
 |---|---|---|---|
-| `rich` | 3500 (L3) | 5000 | USA CAN ENG FRA GER BRD JAP AST NZL SWE NOR DEN FIN HOL BEL LUX SWI AUS ICE ITA |
-| `adv` | 2500 (L2) | 4000 | SPR POR IRE GRE ISR SOV DDR POL CZE HUN YUG BUL ROM KOR SIN ARG URG |
+| `rich` | 3500 (L3) | 5000 | USA CAN ENG FRA GER JAP AST NZL SWE NOR DEN FIN HOL BEL LUX SWI AUS ICE ITA |
+| `adv` | 2500 (L2) | 4000 | SPR POR IRE GRE ISR SOV DDR POL CZE HUN YUG BUL ROM KOR SNG ARG URG |
 | `mid` | 1500 (L1) | 3000 | все остальные |
-| `poor` | 700 (L0) | 2000 | UGA ETH SOM SUD SSD CHA MLI RWA ANG MZB MLW AFG BAN NEP HAI TAN ERI GAM GNB BHU LAO |
+| `poor` | 700 (L0) | 2000 | UGA ETH SOM SUD SSD CHA MLI RWA ANG MZB MLW AFG BAN NEP HAI TZN ERI GAM GNB BHU LAO BRD |
 
 Тест `test_tier_tags_exist_are_unique_and_the_stock_fits_the_cap` проверяет, что все теги есть в `history/countries` и нет повторов (**WOC**).
 
