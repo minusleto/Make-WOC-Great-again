@@ -35,7 +35,7 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 18 |  | 1.0 МБ | 314k | локализация, язык english |
+| `localisation/english` | 18 |  | 1.1 МБ | 315k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 18428 |  | 618.9 МБ | 185.4M |  |
@@ -121,7 +121,7 @@
 
 ## Локализация
 
-Языки: english. Файлов: 19, ключей: 19699.
+Языки: english. Файлов: 19, ключей: 19731.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -132,7 +132,7 @@
 | `english/factions_l_english.yml` | 1070 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
-| `english/tdf_industry_l_english.yml` | 255 | 34 КБ |
+| `english/tdf_industry_l_english.yml` | 287 | 37 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |

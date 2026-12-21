@@ -3481,22 +3481,22 @@ guiTypes = {
 
 			gridboxtype = {
 				name = "basic_computing_tree"
-				position = { x=1820 y=172 }
-				size = { width = 680 height = 800 }
+				position = { x=1937 y=172 }
+				size = { width = 220 height = 800 }
 				slotsize = { width=220 height= 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "radar_tree"
-				position = { x=2604 y=172 }
-				size = { width = 300 height = 800 }
+				position = { x=2721 y=172 }
+				size = { width = 220 height = 800 }
 				slotsize = { width=220 height= 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "neural_networks_revival_tree"
-				position = { x=3608 y=172 } #position = { x = 20 y = 225 }
-				size = { width = 100 height = 800 }
+				position = { x=3725 y=172 } #position = { x = 20 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
@@ -3695,7 +3695,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "FWtech_subtitle_railway_system"
-				position = { x = 240 y = 5 }
+				position = { x = 212 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3708,7 +3708,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_construction_engineering"
-				position = { x = 810 y = 5 }
+				position = { x = 726 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3721,7 +3721,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_nanofibers_and_printers"
-				position = { x = 1655 y = 5 }
+				position = { x = 1487 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3734,7 +3734,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_genetics"
-				position = { x = 2365 y = 5 }
+				position = { x = 2113 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3747,7 +3747,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_renewables"
-				position = { x = 3535 y = 5 }
+				position = { x = 3227 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3760,7 +3760,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_nuclear_reactors"
-				position = { x = 4620 y = 5 }
+				position = { x = 4256 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3773,7 +3773,7 @@ guiTypes = {
 			}
 			instantTextBoxType = {
 				name = "FWtech_subtitle_agriculture_digitalization"
-				position = { x = 4995 y = 5 }
+				position = { x = 4575 y = 5 }
 				textureFile = ""
 				font = "hoi_33"
 				borderSize = {x = 0 y = 4}
@@ -3786,55 +3786,55 @@ guiTypes = {
 			}
 			gridboxtype = {
 				name = "integrated_transportation_system_tree"
-				position = { x = 266 y = 225 }
+				position = { x = 327 y = 225 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "construction1_tree"
-				position = { x = 666 y = 225 }
-				size = { width = 100 height = 800 }
+				position = { x = 671 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "industrial_electrospun_polymeric_nanofibers_tree"
-				position = { x = 1506 y = 225 }
-				size = { width = 150 height = 800 }
+				position = { x = 1455 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "stereolitography_tree"
-				position = { x = 1906 y = 225 }
-				size = { width = 150 height = 800 }
+				position = { x = 1799 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "DNA_fingerprinting_tree"
-				position = { x = 2306 y = 225 }
-				size = { width = 150 height = 800 }
+				position = { x = 2143 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "fuel_silos_tree"
-				position = { x = 2926 y = 225 }
-				size = { width = 100 height = 1200 }
+				position = { x = 2707 y = 225 }
+				size = { width = 220 height = 1200 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "nuclear_technology_tree"
-				position = { x = 4646 y = 225 }
-				size = { width = 100 height = 800 }
+				position = { x = 4371 y = 225 }
+				size = { width = 220 height = 800 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "gps_agricultural_applications_tree"
-				position = { x = 5046 y = 225 }
+				position = { x = 4715 y = 225 }
 				slotsize = { width = 220 height = 60 }
 				format = "UP"
 			}
@@ -3982,7 +3982,7 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "support_folder_tab"
-				position = { x = 111 y = 0 }
+				position = { x = -300 y = 0 }
 				quadTextureSprite = "GFX_support_folder_tab"
 				frame = 1
 				hide = yes
@@ -5730,10 +5730,22 @@ guiTypes = {
 			spriteType = "GFX_design_team_icon"
 			scale = 0.8
 		}
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 68 y = -3 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 132
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
 	}
 	containerWindowType = {
 		name = "techtree_civilian_folder_item"
-		position = { x=-56 y=-7 }
+		position = { x=0 y=5 }
 		size = { width = 183 height = 84 }
 		clipping = no
 		background = {

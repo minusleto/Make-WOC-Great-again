@@ -15,7 +15,7 @@ interface/countrytechtreeview.gui свой gridboxtype `<ID корня>_tree` с
   python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder civilian_folder --tab-x 823
   python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source engineering.txt --folder electronics_folder
   python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder electronics_folder --merge --grid-x 1800 --grid-y 172
-  python3 -I tools/tdf_tech_skeleton.py gui --folder support_folder --stub --tab-x 111 --tab-sprite GFX_support_folder_tab
+  python3 -I tools/tdf_tech_skeleton.py gui --folder support_folder --stub --tab-x -300 --tab-sprite GFX_support_folder_tab
   python3 -I tools/tdf_tech_skeleton.py check
 
 generate: common/technologies/tdf_<stem>_<n>.txt (новые ID; ветки с плотными колонками от x=0), interface/tdf_<stem>_icons.gfx
@@ -25,7 +25,8 @@ generate: common/technologies/tdf_<stem>_<n>.txt (новые ID; ветки с �
 gui: контейнер папки, контейнеры элементов, кнопка вкладки и раскладка веток (полосы без наложений, шаг колонки по ширине
 рамки, заголовки по центру) в interface/countrytechtreeview.gui, тексты GUI в localisation/english/tdf_<папка>_gui_*.yml;
 --merge: вкладка уже есть в WOC, добавляются и раскладываются только ветки перенесённых корней (родные заголовки не трогаются);
---stub: пустой контейнер и скрытая кнопка вкладки для зарегистрированной папки без GUI.
+--stub: пустой контейнер и кнопка вкладки для зарегистрированной папки без GUI; hide = yes движок игнорирует (вкладка
+появляется), поэтому кнопка уводится за левый край экрана (--tab-x -300).
 Повторный запуск идемпотентен. check ничего не пишет и TDF не читает.
 """
 import argparse
@@ -430,8 +431,9 @@ def generate(args):
     # локализация: название и описание технологий, названия категорий, ключ папки (английская, как вся база WOC)
     src_loc, have_loc = tdf_loc(tdf_root), woc_loc_keys()
     wanted = []
-    for tid in new:
+    for tid in new + overlap:  # у общих ID (construction1 и др.) в WOC названий нет: показываются сырые ID
         wanted += [tid, tid + "_desc"]
+    for tid in new:
         wanted += [c for c in tdf[tid]["categories"]]
     wanted.append(args.folder)
     entries = {k: src_loc[k] for k in dict.fromkeys(wanted) if k in src_loc and k not in have_loc}
@@ -452,8 +454,9 @@ def generate(args):
 
 # ---------- раскладка веток ----------
 
-GRID_START_X = 190   # правее подписей годов
+GRID_START_X = 190   # левый край первой полосы; подписи годов занимают x до ~176
 BAND_PAD = 20        # запас у края полосы ветки
+FRAME_INSET = 7      # рамка элемента стоит на столько левее расчётной точки (по измерениям на скриншотах)
 BAND_GAP = 100       # зазор между полосами: покрывает неточность модели движка (сдвиг у боксов с size и т. п.)
 SLOT_PAD = 16
 
@@ -528,6 +531,15 @@ def gridboxes_in(lines, span):
     return result
 
 
+def frame_edges(gx, width, minx, maxx, slot, il, ir):
+    """(левый, правый) край рамок ветки в координатах контейнера.
+
+    Модель по скриншотам игры: x грид-бокса это его центр (левый край = gx - size.width/2), колонка x начинается
+    в x*slot от левого края; рамка элемента сдвинута на FRAME_INSET и смещение контейнера элемента (il/ir)."""
+    base = gx - width // 2 - FRAME_INSET
+    return base + minx * slot + il, base + maxx * slot + ir
+
+
 def box_attr(lines, a, b, key, field):
     m = re.search(r"%s\s*=\s*\{\s*%s\s*=\s*(-?\d+)" % (key, field), "\n".join(lines[a:b + 1]))
     return int(m.group(1)) if m else None
@@ -597,12 +609,15 @@ def layout_gridboxes(dst, folder, only=None, start_x=GRID_START_X, orig_x=None, 
     cursor = start_x
     placed = []
     for d in info:
-        left_off = d["minx"] * slot + il - BAND_PAD
-        right_off = d["maxx"] * slot + ir + BAND_PAD
-        new_gx = cursor - left_off
+        # ширина грид-бокса = шаг колонки: тогда расчёт левого края однозначен (у TDF там произвольные 100-220)
+        set_box_attr(dst, d["a"], d["e"], "size", "width", slot)
+        width = box_attr(dst, d["a"], d["e"], "size", "width") or 0
+        left0, _ = frame_edges(0, width, d["minx"], d["maxx"], slot, il, ir)
+        new_gx = cursor + BAND_PAD - left0
         set_box_attr(dst, d["a"], d["e"], "position", "x", new_gx)
         set_box_attr(dst, d["a"], d["e"], "slotsize", "width", slot)
-        d["band"] = (cursor, cursor + right_off - left_off)
+        lo, hi = frame_edges(new_gx, width, d["minx"], d["maxx"], slot, il, ir)
+        d["band"] = (lo - BAND_PAD, hi + BAND_PAD)
         placed.append((d["name"], d["band"][0], d["band"][1]))
         cursor = d["band"][1] + BAND_GAP
     # заголовки веток: центр над своими полосами; к заголовку относятся ветки, чей корень ближе всего к нему
@@ -716,6 +731,41 @@ def stub_gui(args):
     print("GUI: для папки %s добавлены пустой контейнер и скрытая кнопка вкладки (x=%d)" % (args.folder, args.tab_x))
 
 
+def depth1_line(lines, pattern):
+    """Индекс строки, найденной на первом уровне блока (не во вложенных)."""
+    depth = 0
+    for i, ln in enumerate(lines):
+        ln = strip_comment(ln)
+        if depth == 1 and re.search(pattern, ln):
+            return i
+        depth += ln.count("{") - ln.count("}")
+    return None
+
+
+def adapt_item_blocks(parts):
+    """Элементы TDF: большой стоит со смещением x=-56 (под сетку 60 px), малый без него, и у малого нет поля Name.
+    Выравниваем левые и верхние края и добавляем малому поле Name, иначе названия видны только у части технологий."""
+    big, small = parts.get("item"), parts.get("small_item")
+    if not big or not small:
+        return
+    i_big = depth1_line(big, r"position\s*=\s*\{\s*x\s*=")
+    i_small = depth1_line(small, r"position\s*=\s*\{\s*x\s*=")
+    xy_small = re.search(r"x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)", small[i_small]).groups()
+    big[i_big] = re.sub(r"x\s*=\s*-?\d+\s+y\s*=\s*-?\d+", lambda m: "x=%s y=%s" % xy_small, big[i_big], count=1)
+    has_name = lambda blk: any(re.search(r"\bname\s*=\s*\"Name\"", ln) for ln in blk)
+    if has_name(big) and not has_name(small):
+        for i, ln in enumerate(big):
+            if re.match(r"\s*instantTextBoxType\s*=\s*\{", ln) and re.search(r"\bname\s*=\s*\"Name\"", big[i + 1]):
+                clone = big[i:match_span(big, i) + 1]
+                break
+        else:
+            return
+        clone = [re.sub(r"(position\s*=\s*\{\s*x\s*=\s*)-?\d+", r"\g<1>68", ln) for ln in clone]
+        clone = [re.sub(r'font\s*=\s*"[^"]*"', 'font = "hoi_16mbs"', ln) for ln in clone]
+        clone = [re.sub(r"maxWidth\s*=\s*\d+", "maxWidth = 132", ln) for ln in clone]
+        small[-1:-1] = clone
+
+
 def port_gui(args):
     if args.stub:
         return stub_gui(args)
@@ -731,6 +781,7 @@ def port_gui(args):
         if span is None:
             raise SystemExit("в GUI TDF нет блока %s %s" % (kind, name))
         parts[key] = src[span[0]:span[1] + 1]
+    adapt_item_blocks(parts)
     # позиция кнопки вкладки
     parts["tab"] = [re.sub(r"(position\s*=\s*\{\s*x\s*=\s*)-?\d+", r"\g<1>%d" % args.tab_x, ln, count=1) if "position" in ln else ln
                     for ln in parts["tab"]]
@@ -871,15 +922,27 @@ def check():
                 xs = [tids[t][0] for t in branch_map.get(root, [])]
                 gx = box_attr(gui, a, e, "position", "x")
                 slot = box_attr(gui, a, e, "slotsize", "width") or 60
+                width = box_attr(gui, a, e, "size", "width") or 0
                 if xs and gx is not None:
-                    bands.append((gx + min(xs) * slot + il - BAND_PAD, gx + max(xs) * slot + ir + BAND_PAD, root, gx))
+                    lo, hi = frame_edges(gx, width, min(xs), max(xs), slot, il, ir)
+                    bands.append((lo - BAND_PAD, hi + BAND_PAD, root, gx))
             for lo1, hi1, r1, gx1 in bands:
                 if r1 in generated and gx1 < 0:
                     errors.append("папка %s: у грид-бокса %s_tree отрицательная позиция x=%d" % (folder, r1, gx1))
+                if r1 in generated and lo1 + BAND_PAD < GRID_START_X:
+                    errors.append("папка %s: ветка %s заходит на подписи годов (левый край %d)" % (folder, r1, lo1 + BAND_PAD))
             for i1, (lo1, hi1, r1, _) in enumerate(bands):
                 for lo2, hi2, r2, _ in bands[i1 + 1:]:
                     if (r1 in generated or r2 in generated) and lo1 < hi2 and lo2 < hi1:
                         errors.append("папка %s: ветки %s и %s перекрываются по горизонтали" % (folder, r1, r2))
+        small_sp, big_sp = named_block(gui, "containerWindowType", "techtree_%s_small_item" % folder), named_block(gui, "containerWindowType", "techtree_%s_item" % folder)
+        if small_sp and big_sp and not native_in.get(folder):
+            has = lambda sp: any(re.search(r"\bname\s*=\s*\"Name\"", x) for x in gui[sp[0]:sp[1] + 1])
+            if has(big_sp) and not has(small_sp):
+                errors.append("папка %s: у малого элемента нет поля Name (названия технологий не видны)" % folder)
+            xs = [re.search(r"x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)", gui[sp[0] + depth1_line(gui[sp[0]:sp[1] + 1], r"position\s*=\s*\{\s*x\s*=")]).groups() for sp in (small_sp, big_sp)]
+            if xs[0] != xs[1]:
+                errors.append("папка %s: края большого и малого элементов не выровнены (x,y: %s и %s)" % (folder, xs[1], xs[0]))
         for key, (kind, name) in gui_parts(folder).items():
             sp = named_block(gui, kind, name)
             if sp is None and key == "small_item":
@@ -908,8 +971,8 @@ def check():
         for key in sorted(gui_loc_keys(gui, folder) if not native_in.get(folder) else ()):  # чужой родной GUI не проверяем
             if key not in loc_keys:
                 errors.append("GUI папки %s: нет ключа локализации %s" % (folder, key))
-    # текстуры иконок: отсутствующие в gfx/, но используемые прежними спрайтами WOC, считаются
-    # ванильными файлами игры (в репозитории их нет); остальные отсутствующие это ошибка
+    # текстуры иконок: отсутствующие в gfx/, но используемые прежними спрайтами WOC, не считаются ошибкой этого переноса
+    # (то же самое уже у WOC), но и не гарантированы в игре: gfx/interface/technologies заменяется в descriptor.mod
     used_by_woc = set()
     for f in glob.glob(str(IFACE_DIR / "**" / "*.gfx"), recursive=True):
         if not Path(f).name.startswith("tdf_"):
@@ -924,7 +987,7 @@ def check():
                 else:
                     absent.append(tex)
     if total:
-        notes.append("иконки: текстур %d, нет в gfx/ репозитория: %d, ещё %d ванильных (их уже использует WOC); отображение не проверено в игре"
+        notes.append("иконки: текстур %d, нет в gfx/ репозитория: %d, ещё %d отсутствуют в репозитории, но на них ссылаются прежние спрайты WOC (descriptor.mod заменяет gfx/interface/technologies, в игре их может не быть); отображение не проверено в игре"
                      % (total, len(absent), vanilla))
         errors += ["нет текстуры %s" % t for t in sorted(absent)]
     for e in errors[:25]:
