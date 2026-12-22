@@ -148,28 +148,12 @@ woc_econ_seed_gdp = {
 	else_if = { limit = { original_tag = FSM } set_variable = { var = woc_econ_gdp value = 1 } }
 }
 
-# GDP and buildings (version 12). Country-scope counts only, no state loops: three reads and a few operations a month.
-# GDP stays a historical stock; the change of factory capacity since the previous month moves it:
-#   d GDP = GDP * 0.3 * (cap_now - cap_prev) / (cap_prev + 10), capped at 30% of GDP a month.
-# cap = civilian + 0.5 * military + 0.5 * naval factories. Gaining, losing or conquering factories moves GDP, the start count does not matter.
-
-# t_cap = weighted factory capacity of the country; also stores the counts for the tooltip
-woc_econ_cap_now = {
-	set_variable = { var = woc_econ_f_civ value = num_of_civilian_factories }
-	set_variable = { var = woc_econ_f_mil value = num_of_military_factories }
-	set_variable = { var = woc_econ_f_nav value = num_of_naval_factories }
-	set_temp_variable = { t_cap = woc_econ_f_civ }
-	set_temp_variable = { t_cw = woc_econ_f_mil }
-	multiply_temp_variable = { t_cw = 0.5 }
-	add_to_temp_variable = { t_cap = t_cw }
-	set_temp_variable = { t_cw = woc_econ_f_nav }
-	multiply_temp_variable = { t_cw = 0.5 }
-	add_to_temp_variable = { t_cap = t_cw }
-}
+# GDP and buildings (version 13). One country-scope game variable, no state loops.
+# num_of_controlled_factories counts civilian, military and naval factories in controlled states, so trade deals do not move GDP.
+#   d GDP = GDP * 0.3 * (now - previous) / (previous + 10), capped at 30% of GDP a month.
 
 woc_econ_gdp_buildings = {
-	woc_econ_cap_now = yes
-	set_temp_variable = { t_cd = t_cap }
+	set_temp_variable = { t_cd = num_of_controlled_factories }
 	subtract_from_temp_variable = { t_cd = woc_econ_cap }
 	clamp_temp_variable = { var = t_cd min = -300 max = 300 }
 	multiply_temp_variable = { t_cd = 0.3 }
@@ -185,5 +169,5 @@ woc_econ_gdp_buildings = {
 	if = { limit = { check_variable = { t_cd < t_cm } } set_temp_variable = { t_cd = t_cm } }
 	add_to_variable = { woc_econ_gdp = t_cd }
 	set_variable = { var = woc_econ_bld_gain value = t_cd }
-	set_variable = { var = woc_econ_cap value = t_cap }
+	set_variable = { var = woc_econ_cap value = num_of_controlled_factories }
 }

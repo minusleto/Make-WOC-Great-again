@@ -100,11 +100,10 @@ woc_econ_init = {
 		set_variable = { var = woc_econ_treasury value = 0 }
 		set_variable = { var = woc_econ_debt value = 0 }
 	}
-	# snapshot of the factory capacity: later months move GDP by the change since the previous month
+	# snapshot of the number of factories: later months move GDP by the change since the previous month
 	if = {
 		limit = { NOT = { has_variable = woc_econ_cap } }
-		woc_econ_cap_now = yes
-		set_variable = { var = woc_econ_cap value = t_cap }
+		set_variable = { var = woc_econ_cap value = num_of_controlled_factories }
 		set_variable = { var = woc_econ_bld_gain value = 0 }
 	}
 	if = {

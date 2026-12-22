@@ -769,33 +769,25 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertLess(init.index("var = woc_econ_gdp value = 100"), init.index("woc_econ_seed_gdp = yes"))
 
     def test_gdp_follows_factories_by_their_change_and_not_by_their_count(self):
-        """Версия 12: ВВП двигает изменение фабричных мощностей за месяц; число на старте ни на что не влияет."""
+        """Версия 13: ВВП двигает изменение числа фабрик за месяц; число на старте ни на что не влияет."""
         c = sim.C(4.1, ai=False)
-        c.gdp, c.fac = 1000.0, (100.0, 0.0, 0.0)
-        c.fcap = c.fac_cap()
+        c.gdp, c.fac = 1000.0, 100.0
+        c.fcap = c.fac
         c.gdp_buildings()
         self.assertEqual(c.gdp, 1000.0)                       # ничего не менялось
-        c.fac = (110.0, 0.0, 0.0)                              # +10% мощностей
+        c.fac = 110.0                              # +10% фабрик
         c.gdp_buildings()
         self.assertAlmostEqual(c.gdp, 1000 * (1 + 0.3 * 10 / 110), delta=0.01)   # около +2,7%
-        c.fac = (100.0, 0.0, 0.0)                              # потеряли обратно
+        c.fac = 100.0                              # потеряли обратно
         before = c.gdp
         c.gdp_buildings()
         self.assertLess(c.gdp, before)
         self.assertAlmostEqual(c.gdp, 1000, delta=15)
-        # военные и верфи весят меньше гражданских
-        a, b = sim.C(4.1, ai=False), sim.C(4.1, ai=False)
-        for x, fac in ((a, (110.0, 0.0, 0.0)), (b, (100.0, 20.0, 0.0))):
-            x.gdp, x.fac = 1000.0, (100.0, 0.0, 0.0)
-            x.fcap = x.fac_cap()
-            x.fac = fac
-            x.gdp_buildings()
-        self.assertAlmostEqual(a.gdp, b.gdp, delta=0.01)       # 10 гражданских = 20 военных при весе 0,5
         # малая страна: одна фабрика не даёт десятков процентов
         t = sim.C(4.1, ai=False)
-        t.gdp, t.fac = 20.0, (2.0, 0.0, 0.0)
-        t.fcap = t.fac_cap()
-        t.fac = (3.0, 0.0, 0.0)
+        t.gdp, t.fac = 20.0, 2.0
+        t.fcap = t.fac
+        t.fac = 3.0
         t.gdp_buildings()
         self.assertLess(t.gdp / 20.0, 1.03)
         # захват огромной промышленности и потеря всей: не больше FAC_MAX_SHARE ВВП в месяц, значения в диапазоне переменной
@@ -807,14 +799,14 @@ class GeneratedFilesTest(unittest.TestCase):
             return real_t(x)
 
         big = sim.C(4.1, ai=False)
-        big.gdp, big.fac = 5236.0, (400.0, 0.0, 0.0)
-        big.fcap = big.fac_cap()
+        big.gdp, big.fac = 5236.0, 400.0
+        big.fcap = big.fac
         sim.T = watching
         try:
-            big.fac = (4000.0, 0.0, 0.0)
+            big.fac = 4000.0
             big.gdp_buildings()
             gain = big.gdp / 5236.0
-            big.fac = (0.0, 0.0, 0.0)
+            big.fac = 0.0
             big.gdp_buildings()
         finally:
             sim.T = real_t
@@ -822,26 +814,24 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertLess(peak[0], 2_000_000)
 
     def test_factory_effects_match_the_model_and_have_no_state_loops(self):
-        text = gen.gen_gdp_effects()
-        eff = text.split("woc_econ_cap_now = {")[1]
-        for needle in ("num_of_civilian_factories", "num_of_military_factories", "num_of_naval_factories",
-                       f"multiply_temp_variable = {{ t_cw = {gen.g(gen.FAC_W_MIL)} }}",
-                       f"multiply_temp_variable = {{ t_cw = {gen.g(gen.FAC_W_NAV)} }}",
+        eff = gen.gen_gdp_effects().split("# GDP and buildings")[1]
+        for needle in ("set_temp_variable = { t_cd = num_of_controlled_factories }",
                        f"multiply_temp_variable = {{ t_cd = {gen.g(gen.FAC_ELASTICITY)} }}",
                        f"add_to_temp_variable = {{ t_cn = {gen.g(gen.FAC_SMOOTH)} }}",
                        f"multiply_temp_variable = {{ t_cl = {gen.g(gen.FAC_MAX_SHARE)} }}",
-                       f"min = -{gen.g(gen.FAC_MAX_DELTA)} max = {gen.g(gen.FAC_MAX_DELTA)}"):
+                       f"min = -{gen.g(gen.FAC_MAX_DELTA)} max = {gen.g(gen.FAC_MAX_DELTA)}",
+                       "set_variable = { var = woc_econ_cap value = num_of_controlled_factories }"):
             self.assertIn(needle, eff)
         self.assertNotIn("every_owned_state", eff)
         self.assertNotIn("every_state", eff)
+        self.assertNotIn("num_of_civilian_factories", eff)   # он, вероятно, зависит от торговли
         hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
         init = hand.split("woc_econ_init = {")[1].split("\n}\n")[0]
-        self.assertIn("woc_econ_cap_now = yes", init)
-        self.assertIn("set_variable = { var = woc_econ_cap value = t_cap }", init)
+        self.assertIn("set_variable = { var = woc_econ_cap value = num_of_controlled_factories }", init)
         monthly = hand.split("woc_econ_monthly = {")[1].split("\n}\n")[0]
         self.assertLess(monthly.index("woc_econ_gdp = t_d"), monthly.index("woc_econ_gdp_buildings = yes"))
         self.assertLess(monthly.index("woc_econ_gdp_buildings = yes"), monthly.index("woc_econ_settle = yes"))
-        for key in ("woc_econ_f_civ", "woc_econ_f_mil", "woc_econ_f_nav", "woc_econ_bld_gain"):
+        for key in ("woc_econ_cap", "woc_econ_bld_gain"):
             self.assertIn(key, gen.gen_yml())
             self.assertIn(key, gen.gen_yml_ru())
 
