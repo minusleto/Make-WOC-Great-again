@@ -137,16 +137,18 @@ def patched_repo(root: Path):
 NAME_BOX = '\t\tinstantTextBoxType = {\n\t\t\tname = "Name"\n\t\t\tposition = { x = 3 y = -3 }\n\t\t\tfont = "hoi_20bs"\n\t\t\ttext = "Happy-Go-Lucky-Tank"\n\t\t\tmaxWidth = 160\n\t\t\tformat = left\n\t\t}\n'
 
 
-def items(big_x=0, small_name=True):
+def items(big_x=-58, small_name=True, small_x=-58):
     return (
         '\tcontainerWindowType = {\n\t\tname = "techtree_civilian_folder_item"\n\t\tposition = { x=%d y=5 }\n\t\tsize = { width = 183 height = 84 }\n' % big_x
         + '\t\ticonType = {\n\t\t\tname = "Icon"\n\t\t\tspriteType = "GFX_known"\n\t\t}\n' + NAME_BOX + '\t}\n'
-        + '\tcontainerWindowType = {\n\t\tname = "techtree_civilian_folder_small_item"\n\t\tposition = { x=0 y=5 }\n\t\tsize = { width = 204 height = 72 }\n'
+        + '\tcontainerWindowType = {\n\t\tname = "techtree_civilian_folder_small_item"\n\t\tposition = { x=%d y=5 }\n\t\tsize = { width = 204 height = 72 }\n' % small_x
+        + '\t\ticonType = {\n\t\t\tname = "Icon"\n\t\t\tposition = { x=34 y=35 }\n\t\t\tspriteType = "GFX_known"\n\t\t}\n'
         + (NAME_BOX if small_name else "") + '\t}\n'
     )
 
 
-ITEMS = items()
+LINE_ITEM = '\tcontainerWindowType = {\n\t\tname = "techtree_line_item"\n\t\tsize = { width = 70 height = 70 }\n\t}\n'
+ITEMS = items() + LINE_ITEM
 TAB = '\t\tbuttonType = {\n\t\t\tname = "civilian_folder_tab"\n\t\t\tquadTextureSprite = "GFX_known"\n\t\t}\n'
 
 
@@ -158,7 +160,7 @@ def tech(tid, x, y, paths=(), folder="civilian_folder"):
     return out + "\t\tcategories = {\n\t\t\tCAT_a\n\t\t}\n\t}\n"
 
 
-def gridbox(name, x, y=225, slot=60):
+def gridbox(name, x, y=225, slot=70):
     return ('\t\t\tgridboxtype = {\n\t\t\t\tname = "%s"\n\t\t\t\tposition = { x = %d y = %d }\n'
             '\t\t\t\tsize = { width = 220 height = 800 }\n'
             '\t\t\t\tslotsize = { width = %d height = 60 }\n\t\t\t\tformat = "UP"\n\t\t\t}\n' % (name, x, y, slot))
@@ -178,7 +180,7 @@ class SyntheticRepoTests(unittest.TestCase):
         (root / "interface").mkdir()
         (root / "localisation" / "english").mkdir(parents=True)
         # ветка a: колонки 0..1 (корень a, потомок a2 в колонке 1), ветка b: одна колонка
-        body = tech("a", 0, 0, ["a2"]) + tech("a2", 1, 2) + tech("b", 0, 0)
+        body = tech("a", 0, 0, ["a2"]) + tech("a2", 3, 2) + tech("b", 0, 0)
         text = "technologies = {\n" + body + "}\n"
         (root / "common" / "technologies" / "tdf_t_1.txt").write_bytes((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
         (root / "common" / "technology_tags" / "00_technology.txt").write_text(tags, encoding="utf-8")
@@ -212,7 +214,7 @@ class SyntheticRepoTests(unittest.TestCase):
         self.assertIn("у корня b нет грид-бокса b_tree", out)
 
     def test_fails_on_horizontal_overlap_of_branches(self):
-        code, out = self.run_check(gx_b=600)  # ветка a занимает ~283..547 (шаг 60, рамка 204), ветка b начинается раньше конца
+        code, out = self.run_check(gx_b=600)  # ветка a занимает ~225..640 (колонки 0 и 3, клетка 70), ветка b начинается раньше конца
         self.assertEqual(code, 1)
         self.assertIn("перекрываются по горизонтали", out)
 
@@ -233,13 +235,54 @@ class SyntheticRepoTests(unittest.TestCase):
         self.assertIn("папка support_folder: нет контейнера", out)
         self.assertIn("нет кнопки support_folder_tab", out)
 
+    def test_fails_when_slot_differs_from_line_cell(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            gui = (root / "interface" / "countrytechtreeview.gui").read_text(encoding="utf-8").replace("slotsize = { width = 70 height = 60 }", "slotsize = { width = 220 height = 60 }")
+            (root / "interface" / "countrytechtreeview.gui").write_text(gui, encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                code = sk.check()
+        self.assertEqual(code, 1)
+        self.assertIn("линии рвутся", out.getvalue())
+
+    def test_fails_when_columns_are_closer_than_frame_width(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            path = root / "common" / "technologies" / "tdf_t_1.txt"
+            path.write_text(path.read_text(encoding="utf-8").replace("position = { x = 3 y = 2 }", "position = { x = 1 y = 2 }"), encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                code = sk.check()
+        self.assertEqual(code, 1)
+        self.assertIn("колонки ближе ширины рамки", out.getvalue())
+
+    def test_layout_inserts_missing_size_and_box_attr_is_strict(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            gui = (root / "interface" / "countrytechtreeview.gui").read_text(encoding="utf-8").replace("\t\t\t\tsize = { width = 220 height = 800 }\n", "")
+            (root / "interface" / "countrytechtreeview.gui").write_text(gui, encoding="utf-8")
+            with patched_repo(root):
+                lines = sk.read(sk.GUI_FILE).split("\n")
+                span = sk.named_block(lines, "containerWindowType", "civilian_folder")
+                a, e, _ = sk.gridboxes_in(lines, span)[0]
+                self.assertIsNone(sk.box_attr(lines, a, e, "size", "width"))  # slotsize не принимается за size
+                self.assertEqual(sk.box_width(lines, a, e), 70)  # без size ширина берётся из slotsize
+                sk.layout_gridboxes(lines, "civilian_folder")
+                span = sk.named_block(lines, "containerWindowType", "civilian_folder")
+                for a, e, name in sk.gridboxes_in(lines, span):
+                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), sk.SIZE_W)
+
     def test_fails_when_small_item_has_no_name_field(self):
-        code, out = self.run_check(item_blocks=items(small_name=False))
+        code, out = self.run_check(item_blocks=items(small_name=False) + LINE_ITEM)
         self.assertEqual(code, 1)
         self.assertIn("у малого элемента нет поля Name", out)
 
     def test_fails_when_big_and_small_items_are_not_aligned(self):
-        code, out = self.run_check(item_blocks=items(big_x=-56))
+        code, out = self.run_check(item_blocks=items(big_x=-56) + LINE_ITEM)
         self.assertEqual(code, 1)
         self.assertIn("не выровнены", out)
 
@@ -268,8 +311,8 @@ class SyntheticRepoTests(unittest.TestCase):
                 self.assertGreaterEqual(lo1 + sk.BAND_PAD, sk.GRID_START_X)  # первая рамка правее подписей годов
                 span = sk.named_block(lines, "containerWindowType", "civilian_folder")
                 for a, e, name in sk.gridboxes_in(lines, span):
-                    self.assertEqual(sk.box_attr(lines, a, e, "slotsize", "width"), 220)  # самая широкая рамка 204 + 16
-                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), 220)  # ширина бокса = шаг колонки
+                    self.assertEqual(sk.box_attr(lines, a, e, "slotsize", "width"), 70)  # клетка = ширина клетки линий
+                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), sk.SIZE_W)
                     self.assertGreaterEqual(sk.box_attr(lines, a, e, "position", "x"), 0)
                 # заголовки стоят по центру полос своих веток (maxWidth 250)
                 text = "\n".join(lines)
@@ -306,17 +349,19 @@ class SyntheticRepoTests(unittest.TestCase):
 
 
 class ItemAdaptTests(unittest.TestCase):
-    def test_aligns_big_item_and_clones_name_into_small(self):
+    def test_centers_both_items_and_clones_name_and_icon(self):
+        small_src = items(small_name=False, small_x=0).split("\n\tcontainerWindowType", 1)[1]
         parts = {"item": items(big_x=-56).split("\n\tcontainerWindowType")[0].split("\n"),
-                 "small_item": ("\tcontainerWindowType" + items(small_name=False).split("\n\tcontainerWindowType", 1)[1]).rstrip("\n").split("\n")}
-        parts["item"] = [ln for ln in parts["item"]]
+                 "small_item": ("\tcontainerWindowType" + small_src).rstrip("\n").split("\n")}
         sk.adapt_item_blocks(parts)
         big, small = "\n".join(parts["item"]), "\n".join(parts["small_item"])
-        self.assertIn("position = { x=0 y=5 }", big)  # смещения -56/-7 убраны: края как у малого
+        self.assertIn("position = { x=%d y=5 }" % sk.ITEM_X, big)    # одинаковый сдвиг: центр рамки на вертикали линий
+        self.assertIn("position = { x=%d y=5 }" % sk.ITEM_X, small)
+        self.assertIn("position = { x=%d y=35 }" % sk.ICON_X, small)  # иконка малого по центру, а не в левом углу
         self.assertIn('name = "Name"', small)
-        self.assertIn("position = { x = 68 y = -3 }", small)
+        self.assertIn("position = { x = 3 y = -3 }", small)          # название сверху, как у большого
         self.assertIn('font = "hoi_16mbs"', small)
-        self.assertIn("maxWidth = 132", small)
+        self.assertIn("maxWidth = 170", small)
         self.assertEqual(small.count("{"), small.count("}"))
         before = list(parts["small_item"])
         sk.adapt_item_blocks(parts)  # повторный вызов ничего не меняет
