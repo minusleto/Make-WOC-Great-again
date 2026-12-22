@@ -102,8 +102,8 @@ woc_econ_init = {
 	}
 	# snapshot of the number of factories: later months move GDP by the change since the previous month
 	if = {
-		limit = { NOT = { has_variable = woc_econ_cap } }
-		set_variable = { var = woc_econ_cap value = num_of_controlled_factories }
+		limit = { NOT = { has_variable = woc_econ_fac } }
+		set_variable = { var = woc_econ_fac value = num_of_controlled_factories }
 		set_variable = { var = woc_econ_bld_gain value = 0 }
 	}
 	if = {

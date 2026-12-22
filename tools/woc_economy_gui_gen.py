@@ -1539,7 +1539,7 @@ def gen_yml():
     # верхняя строка: только казна, долг и баланс; процент долга и инфляция в подсказке
     a(' WOC_ECON_BAR_TEXT:0 "GDP §Y[?woc_econ_gdp|1]§! bn  Treasury §Y[?woc_econ_treasury|1]§!  Debt §R[?woc_econ_debt|1]§!  Balance [?woc_econ_balance|+2]/mo"')
     tip = ["§YGDP§!: §Y[?woc_econ_gdp|1]§! bn a year (billions of USD at purchasing power parity, 1988 data for the start)",
-           f"Factories in controlled states: [?woc_econ_cap|0]. Building, losing or capturing them moves GDP: "
+           f"Factories in controlled states: [?woc_econ_fac|0]. Building, losing or capturing them moves GDP: "
            f"1% more factories is about {g(FAC_ELASTICITY)}% of GDP. Last month from factories: [?woc_econ_bld_gain|+2] bn",
            "", "§YMonthly budget§! (billion USD, levels in force)"]
     for law in LAWS:
@@ -1898,11 +1898,11 @@ def gen_factory_effects():
         "",
         "woc_econ_gdp_buildings = {",
         "\tset_temp_variable = { t_cd = num_of_controlled_factories }",
-        "\tsubtract_from_temp_variable = { t_cd = woc_econ_cap }",
+        "\tsubtract_from_temp_variable = { t_cd = woc_econ_fac }",
         f"\tclamp_temp_variable = {{ var = t_cd min = -{g(FAC_MAX_DELTA)} max = {g(FAC_MAX_DELTA)} }}",
         f"\tmultiply_temp_variable = {{ t_cd = {g(FAC_ELASTICITY)} }}",
         "\tmultiply_temp_variable = { t_cd = woc_econ_gdp }",
-        "\tset_temp_variable = { t_cn = woc_econ_cap }",
+        "\tset_temp_variable = { t_cn = woc_econ_fac }",
         f"\tadd_to_temp_variable = {{ t_cn = {g(FAC_SMOOTH)} }}",
         "\tdivide_temp_variable = { t_cd = t_cn }",
         "\tset_temp_variable = { t_cl = woc_econ_gdp }",
@@ -1913,7 +1913,7 @@ def gen_factory_effects():
         "\tif = { limit = { check_variable = { t_cd < t_cm } } set_temp_variable = { t_cd = t_cm } }",
         "\tadd_to_variable = { woc_econ_gdp = t_cd }",
         "\tset_variable = { var = woc_econ_bld_gain value = t_cd }",
-        "\tset_variable = { var = woc_econ_cap value = num_of_controlled_factories }",
+        "\tset_variable = { var = woc_econ_fac value = num_of_controlled_factories }",
         "}",
         "",
     ]

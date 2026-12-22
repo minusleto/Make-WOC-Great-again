@@ -154,11 +154,11 @@ woc_econ_seed_gdp = {
 
 woc_econ_gdp_buildings = {
 	set_temp_variable = { t_cd = num_of_controlled_factories }
-	subtract_from_temp_variable = { t_cd = woc_econ_cap }
+	subtract_from_temp_variable = { t_cd = woc_econ_fac }
 	clamp_temp_variable = { var = t_cd min = -300 max = 300 }
 	multiply_temp_variable = { t_cd = 0.3 }
 	multiply_temp_variable = { t_cd = woc_econ_gdp }
-	set_temp_variable = { t_cn = woc_econ_cap }
+	set_temp_variable = { t_cn = woc_econ_fac }
 	add_to_temp_variable = { t_cn = 10 }
 	divide_temp_variable = { t_cd = t_cn }
 	set_temp_variable = { t_cl = woc_econ_gdp }
@@ -169,5 +169,5 @@ woc_econ_gdp_buildings = {
 	if = { limit = { check_variable = { t_cd < t_cm } } set_temp_variable = { t_cd = t_cm } }
 	add_to_variable = { woc_econ_gdp = t_cd }
 	set_variable = { var = woc_econ_bld_gain value = t_cd }
-	set_variable = { var = woc_econ_cap value = num_of_controlled_factories }
+	set_variable = { var = woc_econ_fac value = num_of_controlled_factories }
 }

@@ -820,20 +820,27 @@ class GeneratedFilesTest(unittest.TestCase):
                        f"add_to_temp_variable = {{ t_cn = {gen.g(gen.FAC_SMOOTH)} }}",
                        f"multiply_temp_variable = {{ t_cl = {gen.g(gen.FAC_MAX_SHARE)} }}",
                        f"min = -{gen.g(gen.FAC_MAX_DELTA)} max = {gen.g(gen.FAC_MAX_DELTA)}",
-                       "set_variable = { var = woc_econ_cap value = num_of_controlled_factories }"):
+                       "set_variable = { var = woc_econ_fac value = num_of_controlled_factories }"):
             self.assertIn(needle, eff)
         self.assertNotIn("every_owned_state", eff)
         self.assertNotIn("every_state", eff)
         self.assertNotIn("num_of_civilian_factories", eff)   # он, вероятно, зависит от торговли
         hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
         init = hand.split("woc_econ_init = {")[1].split("\n}\n")[0]
-        self.assertIn("set_variable = { var = woc_econ_cap value = num_of_controlled_factories }", init)
+        self.assertIn("set_variable = { var = woc_econ_fac value = num_of_controlled_factories }", init)
         monthly = hand.split("woc_econ_monthly = {")[1].split("\n}\n")[0]
         self.assertLess(monthly.index("woc_econ_gdp = t_d"), monthly.index("woc_econ_gdp_buildings = yes"))
         self.assertLess(monthly.index("woc_econ_gdp_buildings = yes"), monthly.index("woc_econ_settle = yes"))
-        for key in ("woc_econ_cap", "woc_econ_bld_gain"):
+        for key in ("woc_econ_fac", "woc_econ_bld_gain"):
             self.assertIn(key, gen.gen_yml())
             self.assertIn(key, gen.gen_yml_ru())
+
+    def test_institution_cap_is_written_only_by_the_institutions(self):
+        """v12 писала в woc_econ_cap число фабрик: институты считали себя уже заведёнными, а число фабрик становилось потолком."""
+        writes = re.compile(r"(?:(?:set|clamp)_variable = \{ var =|add_to_variable = \{) woc_econ_cap\b")
+        folder = Path(gen.ROOT) / "common/scripted_effects"
+        owners = {p.name for p in folder.glob("woc_economy_*.txt") if writes.search(p.read_text(encoding="utf-8-sig"))}
+        self.assertEqual(owners, {"woc_economy_inst_effects.txt"})
 
     def test_budget_ratios_do_not_depend_on_the_size_of_gdp(self):
         """Бюджет считается долями ВВП: у страны с ВВП 5236 млрд и с ВВП 100 млрд доли и динамика долга те же (с точностью округления)."""
