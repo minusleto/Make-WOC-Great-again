@@ -18,7 +18,7 @@
 | `common/portraits` | 3 |  | 272 КБ | 79k | наборы портретов |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
 | `common/doctrines` | 27 | 1 | 183 КБ | 53k | доктрины |
-| `common/scripted_effects` | 6 |  | 167 КБ | 48k |  |
+| `common/scripted_effects` | 6 |  | 168 КБ | 49k |  |
 | `common/peace_conference` | 34 | 1 | 136 КБ | 39k | мирная конференция: веса ИИ и стоимости |
 | `common/operations` | 6 | 1 | 103 КБ | 30k | операции разведки |
 | `common/unit_leader` | 12 |  | 95 КБ | 27k | черты и навыки командиров |

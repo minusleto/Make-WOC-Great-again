@@ -842,6 +842,11 @@ class GeneratedFilesTest(unittest.TestCase):
         owners = {p.name for p in folder.glob("woc_economy_*.txt") if writes.search(p.read_text(encoding="utf-8-sig"))}
         self.assertEqual(owners, {"woc_economy_inst_effects.txt"})
 
+    def test_ai_majors_get_the_lite_modifiers_from_the_first_day(self):
+        hand = (Path(gen.ROOT) / gen.HAND_EFFECTS).read_text(encoding="ascii")
+        setup = hand.split("woc_econ_mod_setup = {")[1].split("\n}\n")[0]
+        self.assertRegex(setup, r"limit = \{ is_ai = no \}\s*woc_econ_calc_mods = yes\s*\}\s*else = \{\s*woc_econ_calc_mods_lite = yes")
+
     def test_budget_ratios_do_not_depend_on_the_size_of_gdp(self):
         """Бюджет считается долями ВВП: у страны с ВВП 5236 млрд и с ВВП 100 млрд доли и динамика долга те же (с точностью округления)."""
         small, big = sim.C(4.1, ai=False), sim.C(4.1, ai=False)

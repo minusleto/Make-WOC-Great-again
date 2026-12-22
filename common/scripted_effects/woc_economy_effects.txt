@@ -198,7 +198,14 @@ woc_econ_mod_setup = {
 			}
 		}
 		set_country_flag = woc_econ_has_mod
-		woc_econ_calc_mods = yes
+		# AI majors have no institutions: the full calculation would read their missing levels as 0
+		if = {
+			limit = { is_ai = no }
+			woc_econ_calc_mods = yes
+		}
+		else = {
+			woc_econ_calc_mods_lite = yes
+		}
 		add_dynamic_modifier = { modifier = woc_econ_dm }
 	}
 }
