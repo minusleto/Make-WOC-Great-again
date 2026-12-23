@@ -68,6 +68,24 @@ class ParseTests(unittest.TestCase):
         with self.assertRaises(NotImplementedError):
             sk.parse_tech(block, {})
 
+    def test_xor_and_dlc_allow_branch_are_part_of_skeleton(self):
+        block = ("\tlte = {\n\t\tresearch_cost = 1\n\t\tstart_year = 2015\n\t\tXOR = {\n\t\t\twimax\n\t\t}\n"
+                 "\t\tallow_branch = {\n\t\t\tNOT = { has_dlc = \"La Resistance\" }\n\t\t}\n"
+                 "\t\tfolder = {\n\t\t\tname = electronics_folder\n\t\t\tposition = { x = 0 y = 22 }\n\t\t}\n\t}")
+        tech = sk.parse_tech(block, {})
+        self.assertEqual(tech["xor"], ["wimax"])
+        self.assertEqual(set(tech["dropped"]), set())
+        text = "\n".join(sk.render("lte", tech, "electronics_folder"))
+        self.assertIn("\t\tXOR = {\n\t\t\twimax\n\t\t}", text)
+        self.assertIn('\t\tallow_branch = {\n\t\t\tNOT = { has_dlc = "La Resistance" }\n\t\t}', text)
+        back = sk.parse_tech(text, {})
+        self.assertEqual((back["xor"], back["allow_branch"]), (tech["xor"], tech["allow_branch"]))
+
+    def test_allow_branch_with_unknown_trigger_is_not_guessed(self):
+        block = "\tx = {\n\t\tallow_branch = {\n\t\t\thas_country_flag = tdf_only\n\t\t}\n\t}"
+        with self.assertRaises(NotImplementedError):
+            sk.parse_tech(block, {})
+
     def test_render_roundtrip_keeps_only_skeleton_keys(self):
         tech = sk.parse_tech(sk.find_blocks(SAMPLE)["alpha"][2], sk.constants(SAMPLE))
         text = "\n".join(sk.render("alpha", tech, "civilian_folder"))
@@ -162,7 +180,7 @@ def tech(tid, x, y, paths=(), folder="civilian_folder"):
 
 def gridbox(name, x, y=225, slot=70):
     return ('\t\t\tgridboxtype = {\n\t\t\t\tname = "%s"\n\t\t\t\tposition = { x = %d y = %d }\n'
-            '\t\t\t\tsize = { width = 220 height = 800 }\n'
+            '\t\t\t\tsize = { width = 35 height = 800 }\n'
             '\t\t\t\tslotsize = { width = %d height = 60 }\n\t\t\t\tformat = "UP"\n\t\t\t}\n' % (name, x, y, slot))
 
 
@@ -263,7 +281,7 @@ class SyntheticRepoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             self.build(root)
-            gui = (root / "interface" / "countrytechtreeview.gui").read_text(encoding="utf-8").replace("\t\t\t\tsize = { width = 220 height = 800 }\n", "")
+            gui = (root / "interface" / "countrytechtreeview.gui").read_text(encoding="utf-8").replace("\t\t\t\tsize = { width = 35 height = 800 }\n", "")
             (root / "interface" / "countrytechtreeview.gui").write_text(gui, encoding="utf-8")
             with patched_repo(root):
                 lines = sk.read(sk.GUI_FILE).split("\n")
@@ -274,7 +292,33 @@ class SyntheticRepoTests(unittest.TestCase):
                 sk.layout_gridboxes(lines, "civilian_folder")
                 span = sk.named_block(lines, "containerWindowType", "civilian_folder")
                 for a, e, name in sk.gridboxes_in(lines, span):
-                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), sk.SIZE_W)
+                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), 35)  # половина клетки 70
+
+    def test_fails_when_box_width_makes_position_model_dependent(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            path = root / "interface" / "countrytechtreeview.gui"
+            path.write_text(path.read_text(encoding="utf-8").replace("width = 35 height = 800", "width = 220 height = 800"), encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                code = sk.check()
+        self.assertEqual(code, 1)
+        self.assertIn("зависит от модели", out.getvalue())
+
+    def test_fails_when_xor_is_one_sided_or_undefined(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            path = root / "common" / "technologies" / "tdf_t_1.txt"
+            path.write_text(path.read_text(encoding="utf-8").replace(
+                "\talpha_marker", "").replace("\tb = {\n", "\tb = {\n\t\tXOR = {\n\t\t\ta\n\t\t\tghost\n\t\t}\n"), encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                code = sk.check()
+        self.assertEqual(code, 1)
+        self.assertIn("b: XOR с a не взаимный", out.getvalue())
+        self.assertIn("b: XOR -> ghost не определён", out.getvalue())
 
     def test_fails_when_small_item_has_no_name_field(self):
         code, out = self.run_check(item_blocks=items(small_name=False) + LINE_ITEM)
@@ -312,7 +356,7 @@ class SyntheticRepoTests(unittest.TestCase):
                 span = sk.named_block(lines, "containerWindowType", "civilian_folder")
                 for a, e, name in sk.gridboxes_in(lines, span):
                     self.assertEqual(sk.box_attr(lines, a, e, "slotsize", "width"), 70)  # клетка = ширина клетки линий
-                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), sk.SIZE_W)
+                    self.assertEqual(sk.box_attr(lines, a, e, "size", "width"), 35)
                     self.assertGreaterEqual(sk.box_attr(lines, a, e, "position", "x"), 0)
                 # заголовки стоят по центру полос своих веток (maxWidth 250)
                 text = "\n".join(lines)
@@ -346,6 +390,74 @@ class SyntheticRepoTests(unittest.TestCase):
             self.assertIn("hide = yes", "\n".join(lines[span[0]:span[1] + 1]))
             tabs = sk.named_block(lines, "containerWindowType", "folder_tabs")
             self.assertTrue(tabs[0] < span[0] < tabs[1])  # кнопка внутри folder_tabs
+
+
+def textbox(name, x, y, text, font, extra=""):
+    return ('\t\t\tinstantTextBoxType = {\n\t\t\t\tname = "%s"\n\t\t\t\tposition = { x = %d y = %d }\n\t\t\t\tfont = "%s"\n'
+            '\t\t\t\ttext = "%s"\n\t\t\t\tmaxWidth = 300\n%s\t\t\t}\n' % (name, x, y, font, text, extra))
+
+
+class MergeLabelsTests(unittest.TestCase):
+    """gui --merge: ветки TDF в родной вкладке получают свою колонку годов и заголовки."""
+
+    def build(self, root: Path):
+        woc, tdf = root / "woc", root / "tdf"
+        for d in (woc / "common" / "technologies", woc / "interface", woc / "localisation" / "english",
+                  tdf / "common" / "technologies", tdf / "interface", tdf / "localisation" / "english"):
+            d.mkdir(parents=True)
+        techs = tech("comp", 0, 2, folder="electronics_folder") + tech("net", 0, 2, folder="electronics_folder")
+        (woc / "common" / "technologies" / "tdf_engineering_1.txt").write_text("technologies = {\n" + techs + "}\n", encoding="utf-8")
+        (tdf / "common" / "technologies" / "engineering.txt").write_text("technologies = {\n" + techs + "}\n", encoding="utf-8")
+        item = ('\tcontainerWindowType = {\n\t\tname = "techtree_electronics_folder_item"\n\t\tposition = { x=0 y=5 }\n'
+                '\t\tsize = { width = 204 height = 72 }\n\t}\n')
+        native = textbox("native_subtitle", 190, 100, "TITLE_SHARED", "native_font") + gridbox("native_tree", 0, 172)
+        (woc / "interface" / "countrytechtreeview.gui").write_text(
+            'guiTypes = {\n\t\tcontainerWindowType = {\n\t\t\tname = "electronics_folder"\n' + native + "\t\t}\n" + item + LINE_ITEM + "}\n",
+            encoding="utf-8")
+        years = ('\t\t\tcontainerWindowType = {\n\t\t\t\tname = "years_right"\n\t\t\t\tposition = { x=100 y=40 }\n'
+                 '\t\t\t\tsize = { width = 130 height = 100%% }\n'
+                 + textbox("y1", 0, 100, "1945", "f") + "\t\t\t}\n")
+        titles = (textbox("comp_subtitle", 0, 50, "TITLE_SHARED", "tdf_font")
+                  + textbox("net_subtitle", 700, 50, "TITLE_NET", "tdf_font", '\t\t\t\tpdx_tooltip = "TITLE_NET_DESC"\n'))
+        (tdf / "interface" / "countrytechtreeview.gui").write_text(
+            'guiTypes = {\n\t\tcontainerWindowType = {\n\t\t\tname = "electronics_folder"\n' + years + titles
+            + gridbox("comp_tree", 100, 10, 60) + gridbox("net_tree", 800, 10, 60) + "\t\t}\n}\n", encoding="utf-8")
+        (tdf / "localisation" / "english" / "t_l_english.yml").write_text(
+            '\ufeffl_english:\n TITLE_SHARED: "COMPUTING"\n TITLE_NET: "INTERNET"\n TITLE_NET_DESC: "Networks"\n', encoding="utf-8")
+        return woc, tdf
+
+    def test_adds_year_column_and_titles_without_touching_native_ones(self):
+        with tempfile.TemporaryDirectory() as d:
+            woc, tdf = self.build(Path(d))
+            args = type("A", (), {"tdf_root": str(tdf), "folder": "electronics_folder", "grid_x": 1800, "grid_y": 172})()
+            with patched_repo(woc), contextlib.redirect_stdout(io.StringIO()):
+                sk.merge_gridboxes(args)
+                first = sk.read(sk.GUI_FILE)
+                sk.merge_gridboxes(args)
+                self.assertEqual(first, sk.read(sk.GUI_FILE))  # повторный запуск ничего не меняет
+                loc = sk.load_loc([sk.LOC_DIR / "tdf_electronics_folder_gui_l_english.yml"])
+            lines = first.split("\n")
+
+            def block(kind, name):
+                a, e = sk.named_block(lines, kind, name)
+                return lines[a:e + 1]
+
+            # колонка годов: сдвинута по вертикали вместе с боксами (172 - 10) и стоит левее первой рамки
+            years = block("containerWindowType", "tdf_years_right")
+            x, y = sk.position_of(years)
+            self.assertEqual(y, 40 + 162)
+            box = block("gridboxtype", "comp_tree")
+            left = sk.frame_edges(sk.position_of(box)[0], 35, 0, 0, 70, 0, 0)[0]
+            self.assertEqual(x, left - 130 - sk.YEAR_COL_MARGIN)
+            # заголовки: по центру своих веток, шрифт родных, занятый ключ получает префикс TDF_
+            comp = block("instantTextBoxType", "tdf_comp_subtitle")
+            self.assertEqual(sk.position_of(comp), (left + 35 - 150, 50 + 162))
+            self.assertIn('\t\t\t\ttext = "TDF_TITLE_SHARED"', comp)
+            self.assertIn('\t\t\t\tfont = "native_font"', comp)
+            net = "\n".join(block("instantTextBoxType", "tdf_net_subtitle"))
+            self.assertIn('pdx_tooltip = "TITLE_NET_DESC"', net)
+            self.assertIn('text = "TITLE_SHARED"', "\n".join(block("instantTextBoxType", "native_subtitle")))
+            self.assertEqual(loc, {"TDF_TITLE_SHARED": "COMPUTING", "TITLE_NET": "INTERNET", "TITLE_NET_DESC": "Networks"})
 
 
 class ItemAdaptTests(unittest.TestCase):

@@ -3481,24 +3481,233 @@ guiTypes = {
 
 			gridboxtype = {
 				name = "basic_computing_tree"
-				position = { x=1937 y=172 }
-				size = { width = 220 height = 800 }
+				position = { x=1844 y=172 }
+				size = { width = 35 height = 800 }
 				slotsize = { width=70 height= 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "radar_tree"
-				position = { x=2701 y=172 }
-				size = { width = 220 height = 800 }
+				position = { x=2608 y=172 }
+				size = { width = 35 height = 800 }
 				slotsize = { width=70 height= 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "neural_networks_revival_tree"
-				position = { x=3675 y=172 } #position = { x = 20 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x=3582 y=172 } #position = { x = 20 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
+			}
+			containerWindowType = {
+				name = "tdf_engineering_year_right"
+				position = { x=1680 y=202 }
+				size = { width = 130 height = 100% }
+				orientation = upper_left
+
+				instantTextBoxType = {
+					name = "wonderweapon_year2"
+					position = { x = 0 y = 100 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1945"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year3"
+					position = { x = 0 y = 220 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1958"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year4"
+					position = { x = 0 y = 340 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1965"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year5"
+					position = { x = 0 y = 460 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1975"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year6"
+					position = { x = 0 y = 580 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1985"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year7"
+					position = { x = 0 y = 700 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1990"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year8"
+					position = { x = 0 y = 820 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "1995"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year9"
+					position = { x = 0 y = 940 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2000"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year10"
+					position = { x = 0 y = 1060 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2005"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year11"
+					position = { x = 0 y = 1180 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2010"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year12"
+					position = { x = 0 y = 1300 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2015"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year13"
+					position = { x = 0 y = 1420 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2020"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year14"
+					position = { x = 0 y = 1540 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2025"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "wonderweapon_year15"
+					position = { x = 0 y = 1660 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = {x = 0 y = 4}
+					text = "2030"
+					maxWidth = 130
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+			}
+			instantTextBoxType = {
+				name = "tdf_electronic_eng_subtitle"
+				position = { x = 1915 y = 212 }
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "TDF_TITLE_ELECTRONIC_SUBTITLE"
+				maxWidth = 300
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "tdf_internet_eng_subtitle"
+				position = { x = 2784 y = 212 }
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "TITLE_INTERNET_SUBTITLE"
+				maxWidth = 300
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "tdf_nukes_eng_subtitle"
+				position = { x = 3548 y = 212 }
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "CIVILIAN_TITLE_ARTIFICIAL_INTELLIGENCE" #text = "NUCLEAR TECHNOLOGY"
+				maxWidth = 300
+				maxHeight = 74
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "CIVILIAN_TITLE_ARTIFICIAL_INTELLIGENCE_DESC"
 			}
 		}
 
@@ -3786,57 +3995,57 @@ guiTypes = {
 			}
 			gridboxtype = {
 				name = "integrated_transportation_system_tree"
-				position = { x = 385 y = 225 }
-				size = { width = 220 height = 1500 }
+				position = { x = 292 y = 225 }
+				size = { width = 35 height = 1500 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "construction1_tree"
-				position = { x = 729 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x = 636 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "industrial_electrospun_polymeric_nanofibers_tree"
-				position = { x = 1493 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x = 1400 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "stereolitography_tree"
-				position = { x = 1837 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x = 1744 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "DNA_fingerprinting_tree"
-				position = { x = 2181 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x = 2088 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "fuel_silos_tree"
-				position = { x = 2735 y = 225 }
-				size = { width = 220 height = 1200 }
+				position = { x = 2642 y = 225 }
+				size = { width = 35 height = 1200 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "nuclear_technology_tree"
-				position = { x = 4339 y = 225 }
-				size = { width = 220 height = 800 }
+				position = { x = 4246 y = 225 }
+				size = { width = 35 height = 800 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "gps_agricultural_applications_tree"
-				position = { x = 4683 y = 225 }
-				size = { width = 220 height = 1500 }
+				position = { x = 4590 y = 225 }
+				size = { width = 35 height = 1500 }
 				slotsize = { width = 70 height = 60 }
 				format = "UP"
 			}
