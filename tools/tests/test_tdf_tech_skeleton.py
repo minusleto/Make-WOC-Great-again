@@ -208,7 +208,8 @@ class SyntheticRepoTests(unittest.TestCase):
                + '\tcontainerWindowType = {\n\t\tname = "folder_tabs"\n' + TAB + "\t}\n}\n")
         (root / "interface" / "countrytechtreeview.gui").write_text(gui, encoding="utf-8")
         sprites = "".join('SpriteType = {\n name = "%s"\n texturefile = "x.dds"\n}\n' % n
-                          for n in ("GFX_known", "GFX_a_medium", "GFX_a2_medium", "GFX_b_medium"))
+                          for n in ("GFX_known", "GFX_a_medium", "GFX_a2_medium", "GFX_b_medium")
+                          + tuple("GFX_technology_civilian_folder_small_%s_item_bg" % st for st in sk.BG_STATES))
         (root / "interface" / "s.gfx").write_text("spriteTypes = {\n" + sprites + "}\n", encoding="utf-8")
         keys = "".join(' %s:0 "x"\n' % k for k in (("civilian_folder", "CIV_T", "a", "a_desc", "a2", "a2_desc", "b", "b_desc") if with_key else ()))
         (root / "localisation" / "english" / "w_l_english.yml").write_text("\ufeffl_english:\n" + keys, encoding="utf-8")
@@ -270,7 +271,7 @@ class SyntheticRepoTests(unittest.TestCase):
             root = Path(d)
             self.build(root)
             path = root / "common" / "technologies" / "tdf_t_1.txt"
-            path.write_text(path.read_text(encoding="utf-8").replace("position = { x = 3 y = 2 }", "position = { x = 1 y = 2 }"), encoding="utf-8")
+            path.write_text(path.read_text(encoding="utf-8").replace("position = { x = 3 y = 2 }", "position = { x = 1 y = 0 }"), encoding="utf-8")
             out = io.StringIO()
             with patched_repo(root), contextlib.redirect_stdout(out):
                 code = sk.check()
@@ -320,15 +321,16 @@ class SyntheticRepoTests(unittest.TestCase):
         self.assertIn("b: XOR с a не взаимный", out.getvalue())
         self.assertIn("b: XOR -> ghost не определён", out.getvalue())
 
-    def test_fails_when_small_item_has_no_name_field(self):
-        code, out = self.run_check(item_blocks=items(small_name=False) + LINE_ITEM)
-        self.assertEqual(code, 1)
-        self.assertIn("у малого элемента нет поля Name", out)
-
-    def test_fails_when_big_and_small_items_are_not_aligned(self):
-        code, out = self.run_check(item_blocks=items(big_x=-56) + LINE_ITEM)
-        self.assertEqual(code, 1)
-        self.assertIn("не выровнены", out)
+    def test_fails_when_small_item_has_no_square_backgrounds(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.build(root)
+            path = root / "interface" / "s.gfx"
+            path.write_text(path.read_text(encoding="utf-8").replace("_folder_small_", "_folder_other_"), encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                sk.check()
+        self.assertIn("нет квадратных фонов малой рамки", out.getvalue())
 
     def test_fails_when_branch_overlaps_year_labels(self):
         with tempfile.TemporaryDirectory() as d:
@@ -461,23 +463,25 @@ class MergeLabelsTests(unittest.TestCase):
 
 
 class ItemAdaptTests(unittest.TestCase):
-    def test_centers_both_items_and_clones_name_and_icon(self):
-        small_src = items(small_name=False, small_x=0).split("\n\tcontainerWindowType", 1)[1]
-        parts = {"item": items(big_x=-56).split("\n\tcontainerWindowType")[0].split("\n"),
-                 "small_item": ("\tcontainerWindowType" + small_src).rstrip("\n").split("\n")}
-        sk.adapt_item_blocks(parts)
-        big, small = "\n".join(parts["item"]), "\n".join(parts["small_item"])
-        self.assertIn("position = { x=%d y=5 }" % sk.ITEM_X, big)    # одинаковый сдвиг: центр рамки на вертикали линий
-        self.assertIn("position = { x=%d y=5 }" % sk.ITEM_X, small)
-        self.assertIn("position = { x=%d y=35 }" % sk.ICON_X, small)  # иконка малого по центру, а не в левом углу
-        self.assertIn('name = "Name"', small)
-        self.assertIn("position = { x = 3 y = -3 }", small)          # название сверху, как у большого
-        self.assertIn('font = "hoi_16mbs"', small)
-        self.assertIn("maxWidth = 170", small)
-        self.assertEqual(small.count("{"), small.count("}"))
-        before = list(parts["small_item"])
-        sk.adapt_item_blocks(parts)  # повторный вызов ничего не меняет
-        self.assertEqual(before, parts["small_item"])
+    def test_small_item_is_the_donor_square_and_big_item_is_untouched(self):
+        donor = ('\tcontainerWindowType = {\n\t\tname = "techtree_infantry_folder_small_item"\n\t\tposition = { x=0 y=0 }\n'
+                 '\t\tsize = { width = 72 height = 72 }\n\t\ticonType = {\n\t\t\tname = "Icon"\n\t\t\tposition = { x=3 y=3 }\n\t\t}\n\t}').split("\n")
+        parts = {"item": ["big"], "small_item": ["old"], "small_name": "techtree_civilian_folder_small_item"}
+        sk.adapt_item_blocks(parts, donor)
+        small = "\n".join(parts["small_item"])
+        self.assertIn('name = "techtree_civilian_folder_small_item"', small)
+        self.assertIn("size = { width = 72 height = 72 }", small)
+        self.assertIn("position = { x=36 y=36 }", small)
+        self.assertIn("centerposition = yes", small)
+        self.assertEqual(parts["item"], ["big"])
+
+    def test_equipment_is_kept_only_on_request(self):
+        block = ("\tloco = {\n\t\tresearch_cost = 2\n\t\tstart_year = 1995\n\t\tenable_equipments = {\n\t\t\ttrain_equipment_1\n\t\t}\n"
+                 "\t\tfolder = {\n\t\t\tname = civilian_folder\n\t\t\tposition = { x = 0 y = 0 }\n\t\t}\n\t}")
+        tech_ = sk.parse_tech(block, {})
+        self.assertNotIn("enable_equipments", "\n".join(sk.render("loco", tech_, "civilian_folder")))
+        tech_["keep_equipment"] = True
+        self.assertIn("enable_equipments = {\n\t\t\ttrain_equipment_1", "\n".join(sk.render("loco", tech_, "civilian_folder")))
 
 
 class LocTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 """Перенос дерева технологий из TDF в WOC (issue #13): скелет, иконки, GUI вкладки.
 
 Скелет = ID, research_cost, start_year, folder/position, path (leads_to_tech),
-XOR, allow_branch (только условия на DLC), categories. Модификаторы, ai_will_do, эффекты и прочее отбрасываются: это
+XOR, allow_branch (только условия на DLC), categories; с --keep-equipment ещё enable_equipments. Модификаторы, ai_will_do, эффекты и прочее отбрасываются: это
 класс «Внешнее» (AGENTS.md), в WOC такие вещи вписываются отдельным этапом.
 
 Как устроена вкладка (выяснено на данных TDF): каждый корень ветки имеет в
@@ -157,6 +157,8 @@ def parse_tech(block, consts):
         coeff = re.search(r"research_cost_coeff\s*=\s*([\d.]+)", pb)
         if target:  # path без leads_to_tech: пустая заглушка листа, смысла не несёт
             tech["paths"].append((target.group(1), coeff.group(1) if coeff else "1"))
+    tech["equipment"] = [i for eb in sub_blocks(block, "enable_equipments")
+                         for i in re.findall(ID_RE, eb.split("{", 1)[1].rsplit("}", 1)[0])]
     tech["xor"] = xor_ids(block)
     tech["allow_branch"] = allow_branch_lines(block)
     if re.search(r"^\t\tdependencies\s*=\s*\{", s, re.M):
@@ -188,6 +190,8 @@ def render(tech_id, t, folder):
     out = ["\t%s = {" % tech_id,
            "\t\tresearch_cost = %s" % t["research_cost"],
            "\t\tstart_year = %s" % t["start_year"], ""]
+    if t.get("keep_equipment") and t["equipment"]:  # большая рамка с широкой иконкой, как в TDF
+        out += ["\t\tenable_equipments = {"] + ["\t\t\t%s" % e for e in t["equipment"]] + ["\t\t}", ""]
     if t["xor"]:
         out += ["\t\tXOR = {"] + ["\t\t\t%s" % other for other in t["xor"]] + ["\t\t}", ""]
     if t["allow_branch"]:
@@ -240,6 +244,26 @@ def woc_blocks(include_generated=True):
     return result
 
 
+def equipment_ids():
+    """ID техники из common/units/equipment."""
+    ids = set()
+    for f in sorted((TECH_DIR.parent / "units" / "equipment").glob("*.txt")):
+        ids |= set(re.findall(r"^\t(\w+)\s*=\s*\{", read(f), re.M))
+    return ids
+
+
+def sprite_widths():
+    """Имя спрайта -> ширина текстуры (только .dds, которые есть в репозитории)."""
+    widths = {}
+    for f in sorted(glob.glob(str(IFACE_DIR / "**" / "*.gfx"), recursive=True)):
+        for name, blk in sprite_blocks(f).items():
+            m = re.search(r"(?i)texturefile\s*=\s*\"([^\"]+)\"", blk)
+            path = TECH_DIR.parents[1] / re.sub("/+", "/", m.group(1)) if m else None
+            if path and path.suffix.lower() == ".dds" and path.is_file():
+                widths[name] = int.from_bytes(path.read_bytes()[16:20], "little")
+    return widths
+
+
 def woc_leads(block):
     s = "\n".join(strip_comment(x) for x in block.split("\n"))
     return re.findall(r"leads_to_tech\s*=\s*(%s)" % ID_RE, s)
@@ -262,7 +286,7 @@ def sprite_blocks(path):
     lines = read_lossy(path).split("\n")
     out = {}
     for i, line in enumerate(lines):
-        if re.match(r"^\s*spritetype\s*=\s*\{", strip_comment(line), re.I):
+        if re.match(r"^\s*\w*spritetype\s*=\s*\{", strip_comment(line), re.I):
             end = match_span(lines, i)
             raw = [x.rstrip() for x in lines[i:end + 1]]
             indent = min(len(x) - len(x.lstrip("\t")) for x in raw if x.strip())
@@ -334,6 +358,18 @@ def generate(args):
     stem = Path(args.source).stem
     prefix = "tdf_%s_" % stem
     existing = woc_blocks(include_generated=False)
+    if args.keep_equipment:
+        known_equipment = equipment_ids()
+        for tid, t in tdf.items():
+            if t["equipment"] and tid not in existing:
+                lost = [e for e in t["equipment"] if e not in known_equipment]
+                if lost:
+                    raise SystemExit("%s: в WOC нет техники %s" % (tid, lost))
+                t["keep_equipment"] = True
+                del t["dropped"]["enable_equipments"]
+    tdf_gui = Path(args.tdf_root) / "interface" / "countrytechtreeview.gui"
+    has_small = tdf_gui.exists() and named_block(read(tdf_gui).split("\n"), "containerWindowType",
+                                                 "techtree_%s_small_item" % args.folder) is not None
     new = [tid for tid in tdf if tid not in existing]
     overlap = [tid for tid in tdf if tid in existing]
     known = set(existing) | set(new)
@@ -405,6 +441,10 @@ def generate(args):
         a, e, cur = find_blocks(ftext)[tid]
         lines = ftext.split("\n")
         block = lines[a:e + 1]
+        # квадратная иконка: общая технология тоже рисуется малой рамкой (иначе движок берёт большую)
+        if has_small and not tdf[tid]["equipment"] and not any(re.match(r"^\t\tforce_use_small_tech_layout\b", x) for x in block):
+            at_folder = next(i for i, x in enumerate(block) if re.match(r"^\t\tfolder\s*=", strip_comment(x)))
+            block[at_folder:at_folder] = ["\t\tforce_use_small_tech_layout = yes", ""]
         # убрать прежний блок этой папки, если он есть
         i = 0
         while i < len(block):
@@ -478,7 +518,11 @@ def generate(args):
         wanted += [c for c in tdf[tid]["categories"]]
     wanted.append(args.folder)
     entries = {k: src_loc[k] for k in dict.fromkeys(wanted) if k in src_loc and k not in have_loc}
-    no_name = [tid for tid in new if tid not in src_loc]
+    for tid in new:  # большая рамка показывает название, а в TDF у локомотивов его нет
+        if tdf[tid].get("keep_equipment") and tid not in src_loc and tid not in have_loc:
+            entries[tid] = " ".join(w.capitalize() for w in tid.split("_"))
+            entries[tid + "_desc"] = entries[tid] + "."
+    no_name = [tid for tid in new if tid not in entries and tid not in src_loc]
     loc_path = LOC_DIR / ("%s_l_english.yml" % prefix.rstrip("_"))
     if loc_path.exists():
         loc_path.unlink()
@@ -498,9 +542,9 @@ def generate(args):
 GRID_START_X = 190   # левый край первой полосы; подписи годов занимают x до ~176
 BAND_PAD = 20        # запас у края полосы ветки
 FRAME_INSET = 7      # рамка элемента стоит на столько левее расчётной точки (по измерениям на скриншотах)
-ITEM_X = -58         # смещение контейнера элемента: центр рамки (≈176 px) попадает на вертикаль линий (клетка/2 ≈ 31 px)
-ICON_X = 91          # центр иконки малого элемента (как у большого)
-BAND_GAP = 100       # зазор между полосами: покрывает неточность модели движка (сдвиг у боксов с size и т. п.)
+DONOR_FOLDER = "infantry_folder"  # военная вкладка WOC: вид и цвета квадратных рамок
+BG_STATES = ("unavailable", "available", "researched", "branch", "currently_researching")
+BAND_GAP = 20        # зазор между полосами веток
 YEAR_COL_MARGIN = 10  # зазор между колонкой годов перенесённых веток и их первой рамкой (--merge)
 
 
@@ -903,6 +947,15 @@ def merge_gridboxes(args):
             set_box_y(dst, a, e, args.grid_y)  # ряд как у родных боксов вкладки
     placed = layout_gridboxes(dst, args.folder, only=mine, start_x=args.grid_x, orig_x=tdf_original_x(args.tdf_root, args.folder), move_titles=False)
     entries = merge_labels(src, dst, args, mine)
+    # вкладка с квадратными рамками без какого-то состояния (у электроники нет branch, а с XOR оно нужно)
+    frames_path = IFACE_DIR / ("tdf_%s_frames.gfx" % args.folder)
+    if frames_path.exists():
+        frames_path.unlink()
+    have = defined_sprites()
+    missing = [st for st in BG_STATES if "GFX_technology_%s_%s_item_bg" % (args.folder, st) not in have]
+    if 0 < len(missing) < len(BG_STATES):
+        frames = item_bg_sprites(args.folder, DONOR_FOLDER + "_small", kind="", states=missing)
+        frames_path.write_text("spriteTypes = {\n" + "\n".join(frames) + "\n}\n", encoding="utf-8", newline="")
     GUI_FILE.write_text("\n".join(dst), encoding="utf-8", newline="")
     gui_loc_path = LOC_DIR / ("tdf_%s_gui_l_english.yml" % args.folder)
     if gui_loc_path.exists():
@@ -947,35 +1000,55 @@ def depth1_line(lines, pattern):
     return None
 
 
-def adapt_item_blocks(parts):
-    """Элементы TDF рассчитаны на сетку 60 px: большой стоит со смещением, малый без него, иконка малого в левом
-    углу (широкая иконка торчит за рамку), у малого нет поля Name. Движок выбирает тип элемента по содержимому
-    технологии (у техники с enable_equipments большой, у остальных малый), поэтому делаем оба одинаковыми:
-    один и тот же сдвиг (центр рамки на вертикали линий), иконка по центру, название сверху."""
-    big, small = parts.get("item"), parts.get("small_item")
-    if not big or not small:
+def adapt_item_blocks(parts, donor):
+    """Малая рамка берётся из пехотной вкладки WOC (квадрат 72x72), большая остаётся как в TDF (183x84).
+
+    Квадрат ставится с x=0 (центр на вертикали линий при клетке 70), иконка по центру: в TDF и WOC есть 64x64
+    и 61x54. Названия у квадрата нет, как в пехотной вкладке: оно в подсказке."""
+    if "small_item" not in parts:
         return
-    for blk in (big, small):
-        i = depth1_line(blk, r"position\s*=\s*\{\s*x\s*=")
-        blk[i] = re.sub(r"x\s*=\s*-?\d+\s+y\s*=\s*-?\d+", "x=%d y=5" % ITEM_X, blk[i], count=1)
-    # иконка малого элемента по центру рамки
-    for i, ln in enumerate(small):
-        if re.match(r"\s*iconType\s*=\s*\{", ln) and re.search(r"\bname\s*=\s*\"Icon\"", small[i + 1]):
-            end = match_span(small, i)
+    blk = [ln.replace("techtree_%s_small_item" % DONOR_FOLDER, parts["small_name"]) for ln in donor]
+    for i, ln in enumerate(blk):
+        if re.match(r"\s*iconType\s*=\s*\{", ln) and re.search(r"\bname\s*=\s*\"Icon\"", blk[i + 1]):
+            end = match_span(blk, i)
             for j in range(i, end + 1):
-                small[j] = re.sub(r"(position\s*=\s*\{\s*x\s*=\s*)-?\d+", r"\g<1>%d" % ICON_X, small[j], count=1)
+                if re.search(r"position\s*=", blk[j]):
+                    indent = blk[j][:len(blk[j]) - len(blk[j].lstrip())]
+                    blk[j] = indent + "position = { x=36 y=36 }\n" + indent + "centerposition = yes"
             break
-    has_name = lambda blk: any(re.search(r"\bname\s*=\s*\"Name\"", ln) for ln in blk)
-    if has_name(big) and not has_name(small):
-        for i, ln in enumerate(big):
-            if re.match(r"\s*instantTextBoxType\s*=\s*\{", ln) and re.search(r"\bname\s*=\s*\"Name\"", big[i + 1]):
-                clone = big[i:match_span(big, i) + 1]
-                break
-        else:
-            return
-        clone = [re.sub(r'font\s*=\s*"[^"]*"', 'font = "hoi_16mbs"', ln) for ln in clone]
-        clone = [re.sub(r"maxWidth\s*=\s*\d+", "maxWidth = 170", ln) for ln in clone]
-        small[-1:-1] = clone
+    parts["small_item"] = "\n".join(blk).split("\n")
+
+
+def item_bg_sprites(folder, donor_prefix, kind="small_", states=None):
+    """Спрайты фона квадратных рамок папки folder_small: копии блоков donor_prefix из GUI-графики WOC."""
+    have = {}
+    for f in sorted(glob.glob(str(IFACE_DIR / "**" / "*.gfx"), recursive=True)):
+        if not Path(f).name.startswith("tdf_"):
+            have.update(sprite_blocks(f))
+    out = []
+    for state in states or BG_STATES:
+        src = "GFX_technology_%s_%s_item_bg" % (donor_prefix, state)
+        if src not in have:
+            raise SystemExit("в WOC нет спрайта %s" % src)
+        out.append(have[src].replace('"%s"' % src, '"GFX_technology_%s_%s%s_item_bg"' % (folder, kind, state)))
+    return out
+
+
+def forced_small_folders(folder):
+    """Папки общих с folder технологий с force_use_small_tech_layout: в каждой из них нужен малый элемент.
+
+    Родные технологии WOC, у которых этот флаг стоит сам по себе (артиллерия, флот), не трогаем."""
+    out = set()
+    for f in sorted(TECH_DIR.glob("*.txt")):
+        text = read(f)
+        consts = constants(text)
+        for tid, (a, b, blk) in find_blocks(text).items():
+            if f.name.startswith("tdf_") or not re.search(r"^\t\tforce_use_small_tech_layout\s*=\s*yes", blk, re.M):
+                continue
+            names = {name for name, pos in parse_folders(blk, consts)}
+            if folder in names:
+                out |= names
+    return out
 
 
 def port_gui(args):
@@ -993,7 +1066,15 @@ def port_gui(args):
         if span is None:
             raise SystemExit("в GUI TDF нет блока %s %s" % (kind, name))
         parts[key] = src[span[0]:span[1] + 1]
-    adapt_item_blocks(parts)
+    frames = []
+    if "small_item" in parts:
+        donor = named_block(dst, "containerWindowType", "techtree_%s_small_item" % DONOR_FOLDER)
+        if donor is None:
+            raise SystemExit("в GUI WOC нет малого элемента %s" % DONOR_FOLDER)
+        parts["small_name"] = gui_parts(args.folder)["small_item"][1]
+        adapt_item_blocks(parts, dst[donor[0]:donor[1] + 1])
+        del parts["small_name"]
+        frames += item_bg_sprites(args.folder, DONOR_FOLDER + "_small")
     # позиция кнопки вкладки
     parts["tab"] = [re.sub(r"(position\s*=\s*\{\s*x\s*=\s*)-?\d+", r"\g<1>%d" % args.tab_x, ln, count=1) if "position" in ln else ln
                     for ln in parts["tab"]]
@@ -1013,6 +1094,24 @@ def port_gui(args):
             anchor = named_block(dst, "containerWindowType", "techtree_industry_folder_item")
             at = anchor[1] + 1
         dst[at:at] = lines
+    # общим технологиям с принудительно малой рамкой нужен малый элемент и в их родной папке: копия большого
+    for folder in sorted(forced_small_folders(args.folder) - {args.folder}):
+        big_name, small_name = "techtree_%s_item" % folder, "techtree_%s_small_item" % folder
+        big = named_block(dst, "containerWindowType", big_name)
+        if big is None:
+            raise SystemExit("в GUI WOC нет элемента %s" % big_name)
+        copy = [ln.replace('"%s"' % big_name, '"%s"' % small_name) for ln in dst[big[0]:big[1] + 1]]
+        span = named_block(dst, "containerWindowType", small_name)
+        if span:
+            dst[span[0]:span[1] + 1] = copy
+        else:
+            dst[big[1] + 1:big[1] + 1] = copy
+        frames += item_bg_sprites(folder, folder)
+    frames_path = IFACE_DIR / ("tdf_%s_frames.gfx" % args.folder)
+    if frames_path.exists():
+        frames_path.unlink()
+    if frames:
+        frames_path.write_text("spriteTypes = {\n" + "\n".join(frames) + "\n}\n", encoding="utf-8", newline="")
     placed = layout_gridboxes(dst, args.folder, orig_x=tdf_original_x(args.tdf_root, args.folder))
     src_loc, have_loc = tdf_loc(args.tdf_root), woc_loc_keys()
     gui_entries = {k: src_loc[k] for k in sorted(gui_loc_keys(dst, args.folder)) if k in src_loc and k not in have_loc}
@@ -1069,8 +1168,9 @@ def check():
             if f.name.startswith("tdf_"):
                 t = parse_tech(blk, consts)
                 generated.add(tid)
-                if t["dropped"]:
-                    errors.append("%s: лишние ключи %s" % (tid, sorted(t["dropped"])))
+                extra = set(t["dropped"]) - {"enable_equipments"}  # остаётся ради большой рамки (--keep-equipment)
+                if extra:
+                    errors.append("%s: лишние ключи %s" % (tid, sorted(extra)))
                 if t["research_cost"] is None or t["start_year"] is None or not t["folders"]:
                     errors.append("%s: нет research_cost/start_year/folder" % tid)
                 for target in paths[tid]:
@@ -1084,6 +1184,17 @@ def check():
                         errors.append("%s: папка %s не зарегистрирована в technology_folders" % (tid, name))
                 if "GFX_%s_medium" % tid not in sprites:
                     errors.append("%s: нет спрайта GFX_%s_medium" % (tid, tid))
+    widths, equipped = sprite_widths(), set()
+    known_equipment = equipment_ids()
+    for tid, (f, blk) in woc_blocks().items():
+        for eb in sub_blocks(blk, "enable_equipments"):
+            equipped.add(tid)
+            if f.name.startswith("tdf_"):
+                errors += ["%s: в WOC нет техники %s" % (tid, e) for e in re.findall(ID_RE, eb.split("{", 1)[1].rsplit("}", 1)[0])
+                           if e not in known_equipment]
+    for folder in sorted({f for g in members if generated & set(members[g]) for f in forced_small_folders(g)}):
+        if named_block(gui, "containerWindowType", "techtree_%s_small_item" % folder) is None:
+            errors.append("папка %s: технология требует малой рамки, а элемента techtree_%s_small_item нет" % (folder, folder))
     for tid in sorted(generated):
         for other in xors[tid]:
             if other not in all_ids:
@@ -1133,6 +1244,15 @@ def check():
                 if n > 1:
                     errors.append("папка %s: ветка %s, совпадение позиций %s" % (folder, r, cell))
         geo = item_geometry(gui, folder)
+
+        def frame_width(tid, folder=folder):
+            """Ширина видимой рамки: фон папки, иначе ширина контейнера элемента."""
+            small = tid not in equipped and named_block(gui, "containerWindowType", "techtree_%s_small_item" % folder) is not None
+            kind = "_small" if small else ""
+            sp = named_block(gui, "containerWindowType", "techtree_%s%s_item" % (folder, kind))
+            own = widths.get("GFX_technology_%s%s_unavailable_item_bg" % (folder, kind))
+            return own or (first_int(gui[sp[0]:sp[1] + 1], r"size\s*=\s*\{\s*width\s*=\s*(\d+)", 0) if sp else 0)
+
         if geo:  # полосы веток (с шагом колонки и шириной рамки) не должны пересекаться, позиции боксов не отрицательные
             il, ir, wmax = geo
             cell = line_cell_width(gui)
@@ -1150,9 +1270,10 @@ def check():
                         errors.append("папка %s: у грид-бокса %s_tree клетка %d px, а у линий связи %d px (линии рвутся)" % (folder, root, slot, cell))
                     if root in generated and cell and width != cell // 2:
                         errors.append("папка %s: у грид-бокса %s_tree ширина %d px вместо %d (положение зависит от модели движка)" % (folder, root, width, cell // 2))
-                    cols = sorted(set(xs))
-                    if root in generated and any((b - a_) * slot < wmax for a_, b in zip(cols, cols[1:])):
-                        errors.append("папка %s: в ветке %s колонки ближе ширины рамки %d px" % (folder, root, wmax))
+                    cells = sorted((tids[t][1], tids[t][0], frame_width(t)) for t in branch_map.get(root, []))
+                    if root in generated and any(r1 == r2 and (x2 - x1) * slot < (w1 + w2) / 2
+                                                 for (r1, x1, w1), (r2, x2, w2) in zip(cells, cells[1:])):
+                        errors.append("папка %s: в ветке %s колонки ближе ширины рамки" % (folder, root))
             for lo1, hi1, r1, gx1 in bands:
                 if r1 in generated and gx1 < 0:
                     errors.append("папка %s: у грид-бокса %s_tree отрицательная позиция x=%d" % (folder, r1, gx1))
@@ -1162,14 +1283,16 @@ def check():
                 for lo2, hi2, r2, _ in bands[i1 + 1:]:
                     if (r1 in generated or r2 in generated) and lo1 < hi2 and lo2 < hi1:
                         errors.append("папка %s: ветки %s и %s перекрываются по горизонтали" % (folder, r1, r2))
-        small_sp, big_sp = named_block(gui, "containerWindowType", "techtree_%s_small_item" % folder), named_block(gui, "containerWindowType", "techtree_%s_item" % folder)
-        if small_sp and big_sp and not native_in.get(folder):
-            has = lambda sp: any(re.search(r"\bname\s*=\s*\"Name\"", x) for x in gui[sp[0]:sp[1] + 1])
-            if has(big_sp) and not has(small_sp):
-                errors.append("папка %s: у малого элемента нет поля Name (названия технологий не видны)" % folder)
-            xs = [re.search(r"x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)", gui[sp[0] + depth1_line(gui[sp[0]:sp[1] + 1], r"position\s*=\s*\{\s*x\s*=")]).groups() for sp in (small_sp, big_sp)]
-            if xs[0] != xs[1]:
-                errors.append("папка %s: края большого и малого элементов не выровнены (x,y: %s и %s)" % (folder, xs[1], xs[0]))
+        small_sp = named_block(gui, "containerWindowType", "techtree_%s_small_item" % folder)
+        if small_sp:
+            missing = [st for st in BG_STATES if "GFX_technology_%s_small_%s_item_bg" % (folder, st) not in sprites]
+            if missing and not native_in.get(folder):
+                errors.append("папка %s: нет квадратных фонов малой рамки: %s" % (folder, missing))
+            limit = widths.get("GFX_technology_%s_small_unavailable_item_bg" % folder)
+            for tid in sorted(generated & set(tids)):
+                icon = widths.get("GFX_%s_medium" % tid)
+                if limit and icon and icon > limit and tid not in equipped:
+                    errors.append("%s: иконка %d px не помещается в квадрат %d px, нужна большая рамка" % (tid, icon, limit))
         for key, (kind, name) in gui_parts(folder).items():
             sp = named_block(gui, kind, name)
             if sp is None and key == "small_item":
@@ -1242,6 +1365,8 @@ def main():
     g.add_argument("--source", required=True, help="файл в common/technologies TDF, например industry.txt")
     g.add_argument("--folder", required=True, help="папка WOC, куда класть технологии, например civilian_folder")
     g.add_argument("--ledger", default="civilian", help="ledger новой папки в technology_folders")
+    g.add_argument("--keep-equipment", action="store_true",
+                   help="оставить enable_equipments у новых технологий: им нужна большая рамка под широкую иконку")
     g.add_argument("--col-step", type=int, default=3,
                    help="шаг колонок ветки в клетках сетки: ceil(ширина рамки 204 / клетка 70) = 3")
     u = sub.add_parser("gui")
