@@ -484,6 +484,36 @@ class ItemAdaptTests(unittest.TestCase):
         self.assertIn("enable_equipments = {\n\t\t\ttrain_equipment_1", "\n".join(sk.render("loco", tech_, "civilian_folder")))
 
 
+class AsTdfTests(unittest.TestCase):
+    def test_child_of_moved_technology_gets_its_own_gridbox(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "common" / "technologies").mkdir(parents=True)
+            (root / "common" / "technology_tags").mkdir(parents=True)
+            body = tech("silo", 0, 0, ["oil"]) + tech("oil", 1, 1, folder="industry_folder")
+            (root / "common" / "technologies" / "industry.txt").write_text("technologies = {\n" + body + "}\n", encoding="utf-8")
+            (root / "common" / "technology_tags" / "00_technology.txt").write_text(
+                "technology_folders = {\n\tindustry_folder = {\n\t}\n\tcivilian_folder = {\n\t}\n}\n", encoding="utf-8")
+            gui = ('guiTypes = {\n\tcontainerWindowType = {\n\t\tname = "industry_folder"\n' + gridbox("silo_tree", 1150) + "\t}\n}").split("\n")
+            with patched_repo(root):
+                self.assertEqual(sk.adopt_orphans(gui, "civilian_folder"), ["oil"])
+                self.assertEqual(sk.adopt_orphans(gui, "civilian_folder"), [])  # повторно не добавляет
+        text = "\n".join(gui)
+        self.assertIn('name = "oil_tree"', text)
+        self.assertEqual(text.count("position = { x = 1150"), 2)
+
+    def test_layout_rules_are_skipped_for_tabs_copied_from_tdf(self):
+        repo = SyntheticRepoTests()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            repo.build(root, gx_b=600)  # ветки перекрываются: для своей раскладки это ошибка
+            (root / "interface" / "tdf_civilian_folder_frames.gfx").write_text(sk.VERBATIM_MARK + "\nspriteTypes = {\n}\n", encoding="utf-8")
+            out = io.StringIO()
+            with patched_repo(root), contextlib.redirect_stdout(out):
+                code = sk.check()
+        self.assertEqual(code, 0, out.getvalue())
+
+
 class LocTests(unittest.TestCase):
     def test_write_and_load_roundtrip_with_bom(self):
         with tempfile.TemporaryDirectory() as d:

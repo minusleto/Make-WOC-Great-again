@@ -11,7 +11,7 @@
 | `common/units` | 286 | 2 | 2.7 МБ | 815k | подразделения, техника (equipment), имена дивизий и кораблей |
 | `common/ai_equipment` | 22 |  | 806 КБ | 235k | приоритеты техники для ИИ |
 | `common/defines` | 3 |  | 485 КБ | 142k | константы игры (defines), в том числе даты старта |
-| `common/technologies` | 15 |  | 417 КБ | 121k | технологии |
+| `common/technologies` | 15 |  | 415 КБ | 121k | технологии |
 | `common/country_leader` | 3 |  | 379 КБ | 110k | черты лидеров стран |
 | `common/factions` | 24 |  | 374 КБ | 109k | фракции: цели, правила, шаблоны |
 | `common/military_industrial_organization` | 12 |  | 274 КБ | 80k | военно-промышленные организации (MIO) |

@@ -819,15 +819,9 @@ technologies = {
 		
 		research_cost = 1
 		start_year = 1936
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 1 y = 0 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = -2 }
+			position = { x = 3 y = -2 }
 		}
 		
 		categories = {
@@ -915,15 +909,9 @@ technologies = {
 		
 		research_cost = 3
 		start_year = 1936
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 3 y = 2 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = 0 }
+			position = { x = 3 y = 0 }
 		}
 		
 		categories = {
@@ -986,15 +974,9 @@ technologies = {
 		
 		research_cost = 3
 		start_year = 1937
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 3 y = 4 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = 2 }
+			position = { x = 3 y = 2 }
 		}
 		
 		categories = {
@@ -1048,15 +1030,9 @@ technologies = {
 		}
 		research_cost = 3
 		start_year = 1939
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 3 y = 6 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = 4 }
+			position = { x = 3 y = 4 }
 		}
 		
 		categories = {
@@ -1101,15 +1077,9 @@ technologies = {
 		}
 		research_cost = 3
 		start_year = 1941
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 3 y = 8 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = 8 }
+			position = { x = 3 y = 8 }
 		}
 		
 		categories = {
@@ -1154,15 +1124,9 @@ technologies = {
 
 		research_cost = 3
 		start_year = 1943
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 3 y = 10 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 6 y = 12 }
+			position = { x = 3 y = 12 }
 		}
 		
 		categories = {
@@ -1740,15 +1704,9 @@ technologies = {
 			construction_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 0 y = 0 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = -2 }
+			position = { x = 1 y = -2 }
 		}
 		
 		ai_will_do = {
@@ -1778,15 +1736,9 @@ technologies = {
 			excavation_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 2 y = 0 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 4 y = -2 }
+			position = { x = 3 y = -2 }
 		}
 		
 		ai_will_do = {
@@ -1843,15 +1795,9 @@ technologies = {
 			construction_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 0 y = 2 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 2 }
+			position = { x = 1 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -1883,15 +1829,9 @@ technologies = {
 		}
 
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 2 y = 2 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 4 y = 2 }
+			position = { x = 3 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -1952,15 +1892,9 @@ technologies = {
 			construction_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 0 y = 4 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 4 }
+			position = { x = 1 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -2002,15 +1936,9 @@ technologies = {
 			excavation_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 2 y = 4 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 4 y = 4 }
+			position = { x = 3 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -2074,15 +2002,9 @@ technologies = {
 			construction_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 0 y = 6 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 6 }
+			position = { x = 1 y = 6 }
 		}
 		
 		ai_will_do = {
@@ -2113,15 +2035,9 @@ technologies = {
 			excavation_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 2 y = 6 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 4 y = 6 }
+			position = { x = 3 y = 6 }
 		}
 		
 		ai_will_do = {
@@ -2183,15 +2099,9 @@ technologies = {
 			construction_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 0 y = 8 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 2 y = 8 }
+			position = { x = 1 y = 8 }
 		}
 		
 		ai_will_do = {
@@ -2223,15 +2133,9 @@ technologies = {
 			excavation_tech
 		}
 		
-		force_use_small_tech_layout = yes
-
-		folder = {
-			name = industry_folder
-			position = { x = 2 y = 8 }
-		}
 		folder = {
 			name = civilian_folder
-			position = { x = 4 y = 8 }
+			position = { x = 3 y = 8 }
 		}
 		
 		ai_will_do = {
