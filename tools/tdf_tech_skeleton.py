@@ -11,9 +11,9 @@ interface/countrytechtreeview.gui свой gridboxtype `<ID корня>_tree` с
 позиции переносятся как есть, а без грид-бокса корня технологии в игре не видны.
 
 Команды (из корня репозитория, --tdf-root это каталог TDF mdredux):
-  python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source industry.txt --folder civilian_folder --col-step 3
+  python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source industry.txt --folder civilian_folder --col-step 2 --keep-equipment
   python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder civilian_folder --tab-x 823
-  python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source engineering.txt --folder electronics_folder --col-step 3
+  python3 -I tools/tdf_tech_skeleton.py generate --tdf-root R --source engineering.txt --folder electronics_folder --col-step 2
   python3 -I tools/tdf_tech_skeleton.py gui --tdf-root R --folder electronics_folder --merge --grid-x 1800 --grid-y 172
   python3 -I tools/tdf_tech_skeleton.py gui --folder support_folder --stub --tab-x -300 --tab-sprite GFX_support_folder_tab
   python3 -I tools/tdf_tech_skeleton.py check
