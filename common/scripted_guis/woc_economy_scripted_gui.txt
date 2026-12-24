@@ -42,7 +42,7 @@ scripted_gui = {
 	}
 
 	# The window: header, draft bars, apply/reset, policy rate, print money, autopilot; on the right presets (fill the draft)
-	# and programs (bought from the treasury, light frame = status).
+	# and programs (bought from the treasury).
 	woc_economy_panel = {
 		context_type = player_context
 		window_name = "woc_economy_panel"
@@ -56,18 +56,6 @@ scripted_gui = {
 		}
 
 		properties = {
-			woc_econ_pl_ind_light = {
-				frame = woc_econ_pl_ind
-			}
-			woc_econ_pl_rsc_light = {
-				frame = woc_econ_pl_rsc
-			}
-			woc_econ_pl_arm_light = {
-				frame = woc_econ_pl_arm
-			}
-			woc_econ_pl_adm_light = {
-				frame = woc_econ_pl_adm
-			}
 			woc_econ_tax_fill_0 = {
 				frame = woc_econ_fr_tax_0
 			}
@@ -631,18 +619,6 @@ scripted_gui = {
 			}
 			woc_econ_auto_apply_box = {
 				frame = woc_econ_autof_apply
-			}
-			woc_econ_light_bal = {
-				frame = woc_econ_lt_bal
-			}
-			woc_econ_light_grw = {
-				frame = woc_econ_lt_grw
-			}
-			woc_econ_light_infl = {
-				frame = woc_econ_lt_infl
-			}
-			woc_econ_light_debt = {
-				frame = woc_econ_lt_debt
 			}
 		}
 

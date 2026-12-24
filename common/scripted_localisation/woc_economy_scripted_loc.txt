@@ -16,19 +16,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetWocEconTreasuryNote
-	text = {
-		trigger = {
-			check_variable = { woc_econ_debt > 0 }
-		}
-		localization_key = WOC_ECON_SL_TREASURY_DEBT
-	}
-	text = {
-		localization_key = WOC_ECON_SL_TREASURY_FREE
-	}
-}
-
-defined_text = {
 	name = GetWocEconDraftState
 	text = {
 		trigger = {
@@ -166,19 +153,19 @@ defined_text = {
 	name = GetWocEconProgIndStatus
 	text = {
 		trigger = {
-			check_variable = { woc_econ_prog_ind_left > 0 }
-		}
-		localization_key = WOC_ECON_SL_IND_WORKING
-	}
-	text = {
-		trigger = {
-			check_variable = { woc_econ_prog_ind_cd > 0 }
+			check_variable = { woc_econ_pl_ind > 7 }
 		}
 		localization_key = WOC_ECON_SL_IND_PAUSE
 	}
 	text = {
 		trigger = {
-			check_variable = { woc_econ_treasury < woc_econ_prog_ind_cost }
+			check_variable = { woc_econ_pl_ind > 3 }
+		}
+		localization_key = WOC_ECON_SL_IND_WORKING
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_pl_ind > 1 }
 		}
 		localization_key = WOC_ECON_SL_IND_SHORT
 	}
@@ -223,19 +210,19 @@ defined_text = {
 	name = GetWocEconProgRscStatus
 	text = {
 		trigger = {
-			check_variable = { woc_econ_prog_rsc_left > 0 }
-		}
-		localization_key = WOC_ECON_SL_RSC_WORKING
-	}
-	text = {
-		trigger = {
-			check_variable = { woc_econ_prog_rsc_cd > 0 }
+			check_variable = { woc_econ_pl_rsc > 7 }
 		}
 		localization_key = WOC_ECON_SL_RSC_PAUSE
 	}
 	text = {
 		trigger = {
-			check_variable = { woc_econ_treasury < woc_econ_prog_rsc_cost }
+			check_variable = { woc_econ_pl_rsc > 3 }
+		}
+		localization_key = WOC_ECON_SL_RSC_WORKING
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_pl_rsc > 1 }
 		}
 		localization_key = WOC_ECON_SL_RSC_SHORT
 	}
@@ -280,19 +267,19 @@ defined_text = {
 	name = GetWocEconProgArmStatus
 	text = {
 		trigger = {
-			check_variable = { woc_econ_prog_arm_left > 0 }
-		}
-		localization_key = WOC_ECON_SL_ARM_WORKING
-	}
-	text = {
-		trigger = {
-			check_variable = { woc_econ_prog_arm_cd > 0 }
+			check_variable = { woc_econ_pl_arm > 7 }
 		}
 		localization_key = WOC_ECON_SL_ARM_PAUSE
 	}
 	text = {
 		trigger = {
-			check_variable = { woc_econ_treasury < woc_econ_prog_arm_cost }
+			check_variable = { woc_econ_pl_arm > 3 }
+		}
+		localization_key = WOC_ECON_SL_ARM_WORKING
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_pl_arm > 1 }
 		}
 		localization_key = WOC_ECON_SL_ARM_SHORT
 	}
@@ -337,19 +324,19 @@ defined_text = {
 	name = GetWocEconProgAdmStatus
 	text = {
 		trigger = {
-			check_variable = { woc_econ_prog_adm_left > 0 }
-		}
-		localization_key = WOC_ECON_SL_ADM_WORKING
-	}
-	text = {
-		trigger = {
-			check_variable = { woc_econ_prog_adm_cd > 0 }
+			check_variable = { woc_econ_pl_adm > 7 }
 		}
 		localization_key = WOC_ECON_SL_ADM_PAUSE
 	}
 	text = {
 		trigger = {
-			check_variable = { woc_econ_treasury < woc_econ_prog_adm_cost }
+			check_variable = { woc_econ_pl_adm > 3 }
+		}
+		localization_key = WOC_ECON_SL_ADM_WORKING
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_pl_adm > 1 }
 		}
 		localization_key = WOC_ECON_SL_ADM_SHORT
 	}
@@ -463,5 +450,81 @@ defined_text = {
 	}
 	text = {
 		localization_key = WOC_ECON_SL_TREND_FLAT
+	}
+}
+
+defined_text = {
+	name = GetWocEconValBal
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_bal > 3 }
+		}
+		localization_key = WOC_ECON_SL_VAL_BAL_R
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_bal > 1 }
+		}
+		localization_key = WOC_ECON_SL_VAL_BAL_Y
+	}
+	text = {
+		localization_key = WOC_ECON_SL_VAL_BAL_G
+	}
+}
+
+defined_text = {
+	name = GetWocEconValGrw
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_grw > 3 }
+		}
+		localization_key = WOC_ECON_SL_VAL_GRW_R
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_grw > 1 }
+		}
+		localization_key = WOC_ECON_SL_VAL_GRW_Y
+	}
+	text = {
+		localization_key = WOC_ECON_SL_VAL_GRW_G
+	}
+}
+
+defined_text = {
+	name = GetWocEconValInfl
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_infl > 3 }
+		}
+		localization_key = WOC_ECON_SL_VAL_INFL_R
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_infl > 1 }
+		}
+		localization_key = WOC_ECON_SL_VAL_INFL_Y
+	}
+	text = {
+		localization_key = WOC_ECON_SL_VAL_INFL_G
+	}
+}
+
+defined_text = {
+	name = GetWocEconValDebt
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_debt > 3 }
+		}
+		localization_key = WOC_ECON_SL_VAL_DEBT_R
+	}
+	text = {
+		trigger = {
+			check_variable = { woc_econ_lt_debt > 1 }
+		}
+		localization_key = WOC_ECON_SL_VAL_DEBT_Y
+	}
+	text = {
+		localization_key = WOC_ECON_SL_VAL_DEBT_G
 	}
 }

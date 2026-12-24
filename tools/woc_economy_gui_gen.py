@@ -56,13 +56,11 @@ FILL_STATES = 6             # состояния заливки: 0 пусто, 1
 FRAMES = FILL_STATES * 2    # кадров в текстуре заливки
 ARROW_W = 22
 PANEL_W = 620
-# Версия 14 (просьба владельца «как в TDF, понятнее»; идея оформления: Внешнее): окно сверху вниз это строка заголовка,
-# пять плиток с главными числами, список «Доходы», список «Расходы» (с администрацией и процентами по долгу), строка
-# черновика, кнопки и автопилот. Справа пресеты, программы и «Действует сейчас». У строк и кнопок свои значки 18x18.
-ICON_SIZE = 18
+# Версия 14.1 (замечание владельца: «интерфейс слишком нейронный», то есть похож на веб-дашборд): окно собрано из штатных
+# панелей и кнопок интерфейса (текстуры из gfx/ мода, класс WOC): кожаная плашка заголовка, утопленные поля с числами,
+# металлические полосы разделов, ровный список без значков у строк, один цвет полосок. Своих значков и плашек нет.
 # колонки таблицы (x внутри панели)
-COL_ICON_X = 10
-COL_NAME_X, COL_NAME_W = 32, 154
+COL_NAME_X, COL_NAME_W = 16, 168
 COL_ARL_X = 188
 TRACK_X = 216
 COL_ARR_X = TRACK_X + TRACK_W + 4          # 424
@@ -71,34 +69,40 @@ COL_LEVEL_X, COL_LEVEL_W = 448, 50         # доля ВВП при чернов
 COL_MONEY_X, COL_MONEY_W = 500, 62         # млрд в месяц при черновике
 COL_INST_X, COL_INST_W = 566, 28           # у институтов: уровень «L2» и значок тренда
 COL_TREND_X = 602
-SECTION_H = 22              # полоса заголовка раздела («Доходы», «Расходы», «Быстрый бюджет»)
-TITLE_H = 36                # строка заголовка окна
-TILE_Y, TILE_H, TILE_W, TILE_GAP = 40, 58, 186, 6
-BODY_Y = TILE_Y + TILE_H + 6                # 104: под плитками начинаются списки и правый блок
-HEAD_H = BODY_Y                             # заголовок и плитки
+SECTION_H = 24              # металлическая полоса заголовка раздела
+TITLE_W, TITLE_H = 241, 51  # кожаная плашка заголовка (GFX_diplo_details_header, размер текстуры)
+TITLE_Y = 4
+TILE_Y, TILE_W, TILE_GAP = 58, 176, 8
+TILE_LABEL_H, TILE_BOX_H = 17, 34            # подпись над утопленным полем с числом
+TILE_H = TILE_LABEL_H + TILE_BOX_H
+BODY_Y = TILE_Y + TILE_H + 8                # под полями начинаются списки и правый блок
+HEAD_H = BODY_Y                             # заголовок и поля
 COLHEAD_H = SECTION_H + 4                   # полоса раздела с подписями столбцов
 ROW_Y0, ROW_STEP = HEAD_H + COLHEAD_H, 28
-TILES = [("gdp", "grw"), ("treasury", None), ("debt", "debt"), ("balance", "bal"), ("inflation", "infl")]   # плитка, её светофор
-TITLE_BAR_H = 30            # плашка заголовка окна
+TILES = [("gdp", "grw"), ("treasury", None), ("debt", "debt"), ("balance", "bal"), ("inflation", "infl")]   # поле, его порог цвета
+# штатные спрайты интерфейса: не свои, объявлены в interface/*.gfx мода или ванили (класс WOC)
+SPR_BG = "GFX_tiled_plain_bg"
+SPR_TITLE = "GFX_diplo_details_header"
+SPR_HEADER = "GFX_tiled_header_1"
+SPR_BOX = "GFX_tiled_decisions_bg_small"
+SPR_BTN = "GFX_button_123x34"               # бордовая кнопка: главное действие
+SPR_BTN_GRAY = "GFX_button_123x34_gray"
+VANILLA_BTN_W, VANILLA_BTN_H = 123, 36
+BAR_RGB = (170, 138, 76)                    # один приглушённый латунный цвет для всех полосок
 BUTTON_FX = "gfx/FX/buttonstate.lua"        # подсветка при наведении и нажатии, тот же эффект у кнопок интерфейса мода (класс WOC)
-# значки 18x18 (GFX_woc_ico_<id>): в окне как картинки, в подсказках как £woc_ico_<id>. Рисуются Pillow, см. icon_art().
-ICON_IDS = ["budget", "gdp", "treasury", "debt", "balance", "inflation", "income", "spend", "tax", "corp", "vat", "social",
-            "health", "edu", "police", "military", "invest", "admin", "interest", "apply", "print", "ind", "rsc", "arm",
-            "adm", "ws", "morale", "train"]
-ICON_DRAW = 4               # значок рисуется в ICON_SIZE * ICON_DRAW пикселей и уменьшается
 CHECK_SIZE = 18             # чекбокс автопилота: кадр 18x18, два состояния (0 пусто, 1 с галочкой) по два кадра
 CHECK_STATES = 2
 CHECK_FRAMES = CHECK_STATES * 2
 AUTO_X0, AUTO_STEP = 12, 146
 AUTO_HIT_W, AUTO_HIT_H = 140, 22        # прозрачная кнопка поверх чекбокса и подписи
-BTN_W, BTN_H = 90, 24       # собственная маленькая кнопка GFX_woc_btn (вместо GFX_button_148x34, версия 10)
-BTN_GAP = 4
-BIG_BTN_H = 28              # кнопки строки действий: «Применить» (главная, зелёная), «Сброс», «Печать денег»
-APPLY_X, APPLY_W = 10, 150
-RESET_X, RESET_W = APPLY_X + APPLY_W + 6, 90
-PRINT_X, PRINT_W = RESET_X + RESET_W + 6, 130
-RATE_X0 = 400               # ставка ЦБ справа от кнопок: подпись, стрелка, значение, стрелка
-PROG_BTN_W, PROG_BTN_H = 130, 26
+BTN_W, BTN_H = VANILLA_BTN_W, VANILLA_BTN_H
+BTN_GAP = 6
+BIG_BTN_H = VANILLA_BTN_H   # кнопки строки действий: «Применить» (бордовая), «Сброс», «Печать денег» (серые)
+APPLY_X, APPLY_W = 10, VANILLA_BTN_W
+RESET_X, RESET_W = APPLY_X + APPLY_W + 6, VANILLA_BTN_W
+PRINT_X, PRINT_W = RESET_X + RESET_W + 6, VANILLA_BTN_W
+RATE_X0 = 404               # ставка ЦБ справа от кнопок: подпись, стрелка, значение, стрелка
+PROG_BTN_W, PROG_BTN_H = VANILLA_BTN_W, VANILLA_BTN_H
 HELP_SIZE = 22              # кнопка «?» и кнопка «закрыть» в шапке
 HELP_PAGES = 3              # страниц гайда: три отдельных окна woc_economy_help_<n> (двигаются, открываются по центру экрана)
 ADMIN_PCT = 5               # администрация: столько процентов ВВП в год, всегда (не настраивается)
@@ -206,23 +210,23 @@ DM_ICON = "GFX_idea_man_five_year_plan_industry"
 # процентных пунктах ВВП, kind: income или expense, growth: пункты роста ВВП в год на 1% уровня выше 50,
 # mods: пункты модификатора на 1% уровня выше 50 (Гипотеза, числа-заглушки), war: множитель стоимости на войне.
 LAWS = [
-    dict(id="tax", title="Income tax", code="Y", rgb=(230, 200, 60), base=10, span=12, kind="income",
+    dict(id="tax", title="Income tax", base=10, span=12, kind="income",
          growth=-0.01, mods={"stab": -0.05, "cg": -0.03}),
-    dict(id="corp", title="Corporate tax", code="Y", rgb=(235, 135, 45), base=2, span=8, kind="income",
+    dict(id="corp", title="Corporate tax", base=2, span=8, kind="income",
          growth=-0.02, mods={"build": -0.1}),
-    dict(id="vat", title="Consumption tax", code="Y", rgb=(190, 150, 90), base=1.75, span=6, kind="income",
+    dict(id="vat", title="Consumption tax", base=1.75, span=6, kind="income",
          growth=-0.005, mods={"stab": -0.04, "cg": -0.05}, core=False),
-    dict(id="social", title="Social spending", code="G", rgb=(80, 200, 90), base=4, span=8, kind="expense",
+    dict(id="social", title="Social spending", base=4, span=8, kind="expense",
          growth=0, mods={"stab": 0.05, "cg": 0.03}, inst=True),
-    dict(id="health", title="Healthcare", code="G", rgb=(120, 215, 160), base=1, span=3, kind="expense",
+    dict(id="health", title="Healthcare", base=1, span=3, kind="expense",
          growth=0.005, mods={"stab": 0.03}, core=False, inst=True),
-    dict(id="edu", title="Education and science", code="H", rgb=(150, 130, 235), base=0.5, span=1.5, kind="expense",
+    dict(id="edu", title="Education and science", base=0.5, span=1.5, kind="expense",
          growth=0.01, mods={"res": 0.2}, core=False, inst=True),
-    dict(id="police", title="Security services", code="R", rgb=(160, 110, 110), base=0.5, span=1, kind="expense",
+    dict(id="police", title="Security services", base=0.5, span=1, kind="expense",
          growth=-0.01, mods={"stab": 0.06}, core=False, inst=True),
-    dict(id="military", title="Military spending", code="R", rgb=(210, 70, 60), base=2, span=4, kind="expense",
+    dict(id="military", title="Military spending", base=2, span=4, kind="expense",
          growth=0, mods={"ws": 0.08, "morale": 0.1, "train": -0.1}, war=WAR_COST),
-    dict(id="invest", title="Investment", code="H", rgb=(80, 170, 240), base=0, span=8, kind="expense",
+    dict(id="invest", title="Investment", base=0, span=8, kind="expense",
          growth=0.03, mods={"build": 0.2, "res": 0.1}),
 ]
 
@@ -435,7 +439,7 @@ def panel_layout():
     L = {"income_head": BODY_Y, "tax_rows": ROW_Y0}
     n_inc = sum(1 for law in LAWS if law["kind"] == "income")
     L["income_total"] = ROW_Y0 + ROW_STEP * n_inc
-    L["spend_head"] = L["income_total"] + 24
+    L["spend_head"] = L["income_total"] + 26
     L["exp_rows"] = L["spend_head"] + COLHEAD_H
     y = L["exp_rows"] + ROW_STEP * (len(LAWS) - n_inc)
     L["admin"] = y
@@ -443,8 +447,8 @@ def panel_layout():
     L["spend_total"] = y + 48
     L["totals"] = y + 76
     L["rate"] = L["totals"] + 26
-    L["auto"] = L["rate"] + BIG_BTN_H + 6
-    L["height"] = L["auto"] + AUTO_HIT_H + 8
+    L["auto"] = L["rate"] + BIG_BTN_H + 4
+    L["height"] = L["auto"] + AUTO_HIT_H + 14
     return L
 
 
@@ -467,7 +471,7 @@ def tile_x(i):
 # платит казна) и «Действует сейчас». Открывает окно кнопка woc_economy_open у режимов карты, закрывает кнопка в шапке.
 HEAD_X, HEAD_Y = 20, 56     # где окно появляется (слева сверху, дальше его можно двигать)
 SIDE_X0 = PANEL_W + 8       # левый край блока «Quick budget» внутри окна
-SIDE_W = 340
+SIDE_W = 300
 TOTAL_W = SIDE_X0 + SIDE_W  # ширина окна
 HELP_X = TOTAL_W - 2 * HELP_SIZE - 16       # кнопка «?» левее кнопки «закрыть»
 STATUS_W = 280
@@ -479,22 +483,21 @@ STATUS_W = 280
 OPEN_W = OPEN_H = 34
 OPEN_X, OPEN_Y = -126, -84
 SIDE_BTN_X = SIDE_X0 + 12
-SIDE_COLS = 3               # пресеты сеткой по три кнопки в ряд
-SIDE_ROW = 28               # шаг рядов пресетов
-SIDE_PROG_ROW = 28          # шаг строк программ
-SIDE_PROG_LIGHT_X = SIDE_BTN_X + PROG_BTN_W + 6
-SIDE_PROG_INFO_X = SIDE_PROG_LIGHT_X + 20
-# «Действует сейчас»: по строке на модификатор, самые заметные сверху. (ключ, текстовый значок)
+SIDE_COLS = 2               # пресеты сеткой по две штатные кнопки в ряд
+SIDE_ROW = 38               # шаг рядов пресетов (кнопка 36 px)
+SIDE_PROG_ROW = 38          # шаг строк программ
+SIDE_PROG_INFO_X = SIDE_BTN_X + PROG_BTN_W + 8
+# «Действует сейчас»: по строке на модификатор, самые заметные сверху. (ключ, ванильный значок для подсказок или None)
 FX_LINES = [("stab", "stability_texticon"), ("cg", "consumer_goods_texticon"), ("build", "civ_factory"),
-            ("out", "mil_factory"), ("res", "research_icon"), ("pp", "pol_power"), ("ws", "woc_ico_ws"),
-            ("morale", "woc_ico_morale"), ("train", "woc_ico_train")]
-FX_ROW = 20
-FX_VALUE_X = SIDE_X0 + 250  # значение справа, подпись слева от него
+            ("out", "mil_factory"), ("res", "research_icon"), ("pp", "pol_power"), ("ws", None),
+            ("morale", None), ("train", None)]
+FX_ROW = 18
+FX_VALUE_X = SIDE_X0 + 220  # значение справа, подпись слева от него
 LOWER_IS_GOOD = ("cg", "train")   # рост этих чисел игроку вреден: цвет обратный
 # Гайд («?»): три отдельных перетаскиваемых окна по центру экрана (поверх таблицы они не лежат: окно таблицы можно двигать).
 HELP_WIN_W = 780
 HELP_WIN_H = 620
-HELP_BTN_Y = HELP_WIN_H - 36
+HELP_BTN_Y = HELP_WIN_H - VANILLA_BTN_H - 8
 HELP_CHAR_W, HELP_LINE_H = 9, 18      # оценка шрифта hoi_16mbs: ~9 px на знак, 18 px на строку (Гипотеза, в игре не мерили)
 
 
@@ -507,22 +510,21 @@ def help_lines(body, width=None):
 
 
 def side_layout():
-    """y-координаты правого блока: заголовок «Быстрый бюджет», пресеты, программы, «Действует сейчас», высота."""
+    """y-координаты правого блока: «Быстрый бюджет» с пресетами, программы, «Действует сейчас», высота."""
     L = {"head": BODY_Y}
-    L["ph"] = L["head"] + SECTION_H + 4
-    L["p0"] = L["ph"] + 20
+    L["p0"] = L["head"] + SECTION_H + 2
     rows = -(-len(PRESETS) // SIDE_COLS)
-    L["gh"] = L["p0"] + SIDE_ROW * rows + 4
-    L["g0"] = L["gh"] + 20
-    L["fx_head"] = L["g0"] + SIDE_PROG_ROW * len(PROGRAMS) + 4
-    L["fx0"] = L["fx_head"] + SECTION_H + 4
-    L["height"] = L["fx0"] + FX_ROW * len(FX_LINES) + 4
+    L["gh"] = L["p0"] + SIDE_ROW * rows + 2
+    L["g0"] = L["gh"] + SECTION_H + 2
+    L["fx_head"] = L["g0"] + SIDE_PROG_ROW * len(PROGRAMS) + 2
+    L["fx0"] = L["fx_head"] + SECTION_H + 2
+    L["height"] = L["fx0"] + FX_ROW * len(FX_LINES) + 2
     return L
 
 
 def preset_pos(i):
     """x и номер ряда пресета i в сетке правого блока."""
-    return SIDE_BTN_X + (i % SIDE_COLS) * (BTN_W + 10), i // SIDE_COLS
+    return SIDE_BTN_X + (i % SIDE_COLS) * (BTN_W + 8), i // SIDE_COLS
 
 
 def _window_head(w, name, x, y, width, height, moveable=True, orientation=None):
@@ -537,18 +539,30 @@ def _window_head(w, name, x, y, width, height, moveable=True, orientation=None):
     w("")
     w("\t\tbackground = {")
     w('\t\t\tname = "Background"')
-    w('\t\t\tquadTextureSprite = "GFX_tiled_plain_bg"')
+    w(f'\t\t\tquadTextureSprite = "{SPR_BG}"')
     w("\t\t}")
     w("")
 
 
+def _box(w, name, sprite, x, y, width, height):
+    """Панель произвольного размера из плиточного спрайта: вложенный контейнер с фоном, рисуется до своего содержимого."""
+    w("\t\tcontainerWindowType = {")
+    w(f'\t\t\tname = "{name}"')
+    w(f"\t\t\tposition = {{ x = {x} y = {y} }}")
+    w(f"\t\t\tsize = {{ width = {width} height = {height} }}")
+    w("\t\t\tbackground = {")
+    w('\t\t\t\tname = "Background"')
+    w(f'\t\t\t\tquadTextureSprite = "{sprite}"')
+    w("\t\t\t}")
+    w("\t\t}")
+
+
 def _row(w, law, y):
-    """Строка бюджета: значок, название, стрелки, полоска черновика, доля ВВП, сумма в месяц, у институтов уровень и тренд."""
+    """Строка бюджета: название, стрелки, полоска черновика, доля ВВП, сумма в месяц, у институтов уровень и тренд."""
     lid, up = law["id"], law["id"].upper()
     ty = y + 3
     w("")
     w(f"\t\t# --- {law['title']} ---")
-    _icon(w, f"woc_econ_{lid}_icon", f"GFX_woc_ico_{lid}", COL_ICON_X, ty + 2, transparent=True)
     _tb(w, f"woc_econ_{lid}_label", COL_NAME_X, ty + 2, COL_NAME_W, 22, f"WOC_ECON_{up}_TEXT",
         tip=f"WOC_ECON_{up}_TOOLTIP", delayed=f"WOC_ECON_{up}_TOOLTIP_DELAYED")
     _btn(w, f"woc_econ_{lid}_minus", "GFX_woc_arrow_left", COL_ARL_X, ty, tip="WOC_ECON_ARROWS_TOOLTIP")
@@ -571,12 +585,10 @@ def _row(w, law, y):
              tip=f"WOC_ECON_{up}_INST_TOOLTIP", sound=None, over=None)
 
 
-def _sum_row(w, key, y, icon=None, note=None):
+def _sum_row(w, key, y, note=None):
     """Строка без полоски: итог, администрация или проценты по долгу. Название, доля ВВП, сумма в месяц, общая подсказка."""
     up = key.upper()
     tip = f"WOC_ECON_{up}_TOOLTIP"
-    if icon:
-        _icon(w, f"woc_econ_{key}_icon", f"GFX_woc_ico_{icon}", COL_ICON_X, y + 2, transparent=True)
     _tb(w, f"woc_econ_{key}_label", COL_NAME_X, y + 2, COL_NAME_W, 22, f"WOC_ECON_{up}_TEXT", tip=tip)
     if note:
         _tb(w, f"woc_econ_{key}_note", COL_ARL_X, y + 3, COL_LEVEL_X - COL_ARL_X - 8, 20, f"WOC_ECON_{up}_NOTE", tip=tip,
@@ -586,49 +598,43 @@ def _sum_row(w, key, y, icon=None, note=None):
 
 
 def _section(w, key, y):
-    """Полоса заголовка раздела с подписями столбцов."""
+    """Металлическая полоса заголовка раздела с подписями столбцов."""
     w("")
     w(f"\t\t# --- Section: {key} ---")
-    _icon(w, f"woc_econ_sec_{key}", f"GFX_woc_sec_{key}", 6, y, transparent=True)
-    _icon(w, f"woc_econ_sec_{key}_icon", f"GFX_woc_ico_{key}", COL_ICON_X, y + 2, transparent=True)
-    _tb(w, f"woc_econ_{key}_head", COL_NAME_X, y + 2, COL_NAME_W, 20, f"WOC_ECON_{key.upper()}_HEAD")
+    _box(w, f"woc_econ_sec_{key}", SPR_HEADER, 6, y, PANEL_W - 10, SECTION_H)
+    _tb(w, f"woc_econ_{key}_head", COL_NAME_X, y + 3, COL_NAME_W, 20, f"WOC_ECON_{key.upper()}_HEAD")
     suffix = "" if key == "income" else "_2"
-    _tb(w, f"woc_econ_col_share{suffix}", COL_LEVEL_X, y + 3, COL_LEVEL_W, 20, "WOC_ECON_COL_SHARE",
+    _tb(w, f"woc_econ_col_share{suffix}", COL_LEVEL_X, y + 4, COL_LEVEL_W, 18, "WOC_ECON_COL_SHARE",
         tip="WOC_ECON_COL_SHARE_TOOLTIP", font="hoi_16mbs")
-    _tb(w, f"woc_econ_col_money{suffix}", COL_MONEY_X, y + 3, COL_MONEY_W, 20, "WOC_ECON_COL_MONEY",
+    _tb(w, f"woc_econ_col_money{suffix}", COL_MONEY_X, y + 4, COL_MONEY_W, 18, "WOC_ECON_COL_MONEY",
         tip="WOC_ECON_COL_MONEY_TOOLTIP", font="hoi_16mbs")
     if key == "spend":
-        _tb(w, "woc_econ_col_inst", COL_INST_X - 2, y + 3, COL_INST_W + 24, 20, "WOC_ECON_COL_INST",
+        _tb(w, "woc_econ_col_inst", COL_INST_X - 2, y + 4, COL_INST_W + 24, 18, "WOC_ECON_COL_INST",
             tip="WOC_ECON_COL_INST_TOOLTIP", font="hoi_16mbs")
 
 
 def _tile(w, i, tid, light):
-    """Плитка с главным числом: значок, название (у плиток со светофором подписи и ключи светофоров), число, строка под ним."""
+    """Поле с главным числом: название над утопленной панелью, в панели число (цвет по порогам задаёт scripted localisation)."""
     x = tile_x(i)
     w("")
-    w(f"\t\t# --- Tile: {tid} ---")
-    _icon(w, f"woc_econ_tile_{tid}_bg", "GFX_woc_tile", x, TILE_Y, transparent=True)
-    _icon(w, f"woc_econ_tile_{tid}_icon", f"GFX_woc_ico_{tid}", x + 8, TILE_Y + 4, transparent=True)
+    w(f"\t\t# --- Field: {tid} ---")
     if light:
-        up = light.upper()
-        label, key = f"woc_econ_light_{light}_label", f"WOC_ECON_LIGHT_{up}_TEXT"
-        tip = f"WOC_ECON_LIGHT_{up}_TOOLTIP"
-        _icon(w, f"woc_econ_light_{light}", "GFX_woc_light", x + TILE_W - LIGHT_SIZE - 8, TILE_Y + 8, transparent=True)
+        label, key = f"woc_econ_light_{light}_label", f"WOC_ECON_LIGHT_{light.upper()}_TEXT"
+        tip = f"WOC_ECON_LIGHT_{light.upper()}_TOOLTIP"
     else:
         label, key = f"woc_econ_tile_{tid}_label", f"WOC_ECON_{tid.upper()}_TEXT"
         tip = f"WOC_ECON_{tid.upper()}_TOOLTIP"
-    _tb(w, label, x + 30, TILE_Y + 5, TILE_W - 30 - LIGHT_SIZE - 14, 17, key, tip=tip, font="hoi_16mbs")
-    _tb(w, f"woc_econ_tile_{tid}_value", x + 8, TILE_Y + 22, TILE_W - 16, 20, f"WOC_ECON_TILE_{tid.upper()}_VALUE",
-        tip=tip, font="hoi_20b")
-    _tb(w, f"woc_econ_tile_{tid}_sub", x + 8, TILE_Y + 42, TILE_W - 16, 16, f"WOC_ECON_TILE_{tid.upper()}_SUB",
-        tip=tip, font="hoi_16mbs")
+    _tb(w, label, x, TILE_Y, TILE_W, TILE_LABEL_H, key, fmt="center", tip=tip, font="hoi_16mbs")
+    _box(w, f"woc_econ_tile_{tid}_bg", SPR_BOX, x, TILE_Y + TILE_LABEL_H, TILE_W, TILE_BOX_H)
+    _tb(w, f"woc_econ_tile_{tid}_value", x + 6, TILE_Y + TILE_LABEL_H + 8, TILE_W - 12, 20,
+        f"WOC_ECON_TILE_{tid.upper()}_VALUE", fmt="center", tip=tip)
 
 
 def gen_gui():
     o = []
     w = o.append
     w("# GENERATED by tools/woc_economy_gui_gen.py, do not edit by hand.")
-    w("# WOC economy GUI, version 14: ONE movable window (title, five tiles, income and spending lists with icons, buttons,")
+    w("# WOC economy GUI, version 14.1 (stock panels and buttons): ONE movable window (title, number fields, income and spending lists, buttons,")
     w("# Quick budget and the effects in force), an opener button next to the map modes (lower right) and a guide of three")
     w("# movable windows.")
     w("# Level bars edit a DRAFT: a click anywhere on the bar sets the draft level in %d%% steps (%d transparent %d px" % (ZONE_PCT, ZONES, ZONE_W))
@@ -655,15 +661,15 @@ def gen_gui():
     w("")
     L = panel_layout()
     _window_head(w, "woc_economy_panel", HEAD_X, HEAD_Y, TOTAL_W, L["height"], moveable=True)
-    w("\t\t# --- Title bar: name, lock status, ?, close ---")
-    _icon(w, "woc_econ_title_bg", "GFX_woc_title", 6, 4, transparent=True)
-    _icon(w, "woc_econ_title_icon", "GFX_woc_ico_budget", 14, 10, transparent=True)
-    _tb(w, "woc_econ_bar_text", 40, 8, 330, 24, "WOC_ECON_BAR_TEXT",
+    w("\t\t# --- Title plaque in the middle, lock status on the left, ? and close on the right ---")
+    title_x = (TOTAL_W - TITLE_W) // 2
+    _icon(w, "woc_econ_title_bg", SPR_TITLE, title_x, TITLE_Y, transparent=True)
+    _tb(w, "woc_econ_bar_text", title_x + 14, TITLE_Y + 14, TITLE_W - 28, 24, "WOC_ECON_BAR_TEXT", fmt="center",
         tip="WOC_ECON_BAR_TOOLTIP", delayed="WOC_ECON_BAR_TOOLTIP_DELAYED", font="hoi_24header")
-    _tb(w, "woc_econ_status", HELP_X - STATUS_W - 12, 10, STATUS_W, 22, "WOC_ECON_STATUS_TEXT", fmt="right",
-        tip="WOC_ECON_STATUS_TOOLTIP")
-    _btn(w, "woc_econ_help", "GFX_woc_help", HELP_X, 8, tip="WOC_ECON_HELP_TOOLTIP")
-    _btn(w, "woc_econ_close", "GFX_woc_close", TOTAL_W - HELP_SIZE - 14, 8, tip="WOC_ECON_CLOSE_TOOLTIP",
+    _tb(w, "woc_econ_status", 14, TITLE_Y + 16, STATUS_W, 22, "WOC_ECON_STATUS_TEXT", tip="WOC_ECON_STATUS_TOOLTIP",
+        font="hoi_16mbs")
+    _btn(w, "woc_econ_help", "GFX_woc_help", HELP_X, 14, tip="WOC_ECON_HELP_TOOLTIP")
+    _btn(w, "woc_econ_close", "GFX_woc_close", TOTAL_W - HELP_SIZE - 14, 14, tip="WOC_ECON_CLOSE_TOOLTIP",
          sound="click_close")
     for i, (tid, light) in enumerate(TILES):
         _tile(w, i, tid, light)
@@ -680,28 +686,26 @@ def gen_gui():
         _row(w, law, row_y(law, L))
     w("")
     w("\t\t# --- Administration (fixed) and interest on debt, then the total ---")
-    _sum_row(w, "admin", L["admin"], icon="admin", note=True)
-    _sum_row(w, "interest", L["interest"], icon="interest", note=True)
+    _sum_row(w, "admin", L["admin"], note=True)
+    _sum_row(w, "interest", L["interest"], note=True)
     _sum_row(w, "spend_total", L["spend_total"])
     w("")
     w("\t\t# --- The draft: balance and growth it gives, and whether it is applied ---")
-    _tb(w, "woc_econ_totals", COL_ICON_X, L["totals"] + 2, PANEL_W - 20, 22, "WOC_ECON_TOTALS_TEXT",
+    _tb(w, "woc_econ_totals", COL_NAME_X, L["totals"] + 2, PANEL_W - 20, 22, "WOC_ECON_TOTALS_TEXT",
         tip="WOC_ECON_TOTALS_TOOLTIP")
     w("")
     w("\t\t# --- Apply, reset, print money and the policy rate ---")
-    _btn(w, "woc_econ_apply", "GFX_woc_btn_apply", APPLY_X, L["rate"], tip="WOC_ECON_APPLY_TOOLTIP",
-         text="WOC_ECON_APPLY_TEXT", font="hoi_16mbs", sound="click_ok")
-    _icon(w, "woc_econ_apply_icon", "GFX_woc_ico_apply", APPLY_X + 8, L["rate"] + 5, transparent=True)
-    _btn(w, "woc_econ_reset", "GFX_woc_btn_reset", RESET_X, L["rate"], tip="WOC_ECON_RESET_TOOLTIP",
-         text="WOC_ECON_RESET_TEXT", font="hoi_16mbs")
-    _btn(w, "woc_econ_print", "GFX_woc_btn_print", PRINT_X, L["rate"], tip="WOC_ECON_PRINT_TOOLTIP",
-         text="WOC_ECON_PRINT_TEXT", font="hoi_16mbs")
-    _icon(w, "woc_econ_print_icon", "GFX_woc_ico_print", PRINT_X + 6, L["rate"] + 5, transparent=True)
-    _tb(w, "woc_econ_rate_label", RATE_X0, L["rate"] + 5, 90, 22, "WOC_ECON_RATE_LABEL", tip="WOC_ECON_RATE_TOOLTIP")
-    _btn(w, "woc_econ_rate_minus", "GFX_woc_arrow_left", RATE_X0 + 94, L["rate"] + 3, tip="WOC_ECON_RATE_ARROWS_TOOLTIP")
-    _tb(w, "woc_econ_rate_value", RATE_X0 + 118, L["rate"] + 5, 56, 22, "WOC_ECON_RATE_VALUE", fmt="center",
+    _btn(w, "woc_econ_apply", SPR_BTN, APPLY_X, L["rate"], tip="WOC_ECON_APPLY_TOOLTIP",
+         text="WOC_ECON_APPLY_TEXT", font="hoi_18mbs", sound="click_ok")
+    _btn(w, "woc_econ_reset", SPR_BTN_GRAY, RESET_X, L["rate"], tip="WOC_ECON_RESET_TOOLTIP",
+         text="WOC_ECON_RESET_TEXT", font="hoi_18mbs")
+    _btn(w, "woc_econ_print", SPR_BTN_GRAY, PRINT_X, L["rate"], tip="WOC_ECON_PRINT_TOOLTIP",
+         text="WOC_ECON_PRINT_TEXT", font="hoi_18mbs")
+    _tb(w, "woc_econ_rate_label", RATE_X0, L["rate"] + 9, 90, 22, "WOC_ECON_RATE_LABEL", tip="WOC_ECON_RATE_TOOLTIP")
+    _btn(w, "woc_econ_rate_minus", "GFX_woc_arrow_left", RATE_X0 + 94, L["rate"] + 7, tip="WOC_ECON_RATE_ARROWS_TOOLTIP")
+    _tb(w, "woc_econ_rate_value", RATE_X0 + 118, L["rate"] + 9, 56, 22, "WOC_ECON_RATE_VALUE", fmt="center",
         tip="WOC_ECON_RATE_TOOLTIP")
-    _btn(w, "woc_econ_rate_plus", "GFX_woc_arrow_right", RATE_X0 + 176, L["rate"] + 3, tip="WOC_ECON_RATE_ARROWS_TOOLTIP")
+    _btn(w, "woc_econ_rate_plus", "GFX_woc_arrow_right", RATE_X0 + 176, L["rate"] + 7, tip="WOC_ECON_RATE_ARROWS_TOOLTIP")
     w("")
     w("\t\t# --- Autopilot: a check box (frame variable woc_econ_autof_<id>), a label and a transparent button on top that takes the click ---")
     for i, (aid, _) in enumerate(AUTOS):
@@ -716,39 +720,37 @@ def gen_gui():
     S = side_layout()
     w("")
     w("\t\t# --- Quick budget: presets (they fill the draft) and programs (paid from the treasury) ---")
-    _icon(w, "woc_econ_sec_side", "GFX_woc_sec_side", SIDE_X0 + 2, S["head"], transparent=True)
-    _tb(w, "woc_econ_side_title", SIDE_X0 + 12, S["head"] + 2, 220, 20, "WOC_ECON_SIDE_TITLE", tip="WOC_ECON_SIDE_TOOLTIP")
-    _tb(w, "woc_econ_presets_head", SIDE_BTN_X, S["ph"], SIDE_W - 24, 20, "WOC_ECON_PRESETS_HEAD",
-        tip="WOC_ECON_PRESETS_HEAD_TOOLTIP", font="hoi_16mbs")
+    _box(w, "woc_econ_sec_side", SPR_HEADER, SIDE_X0 + 2, S["head"], SIDE_W - 8, SECTION_H)
+    _tb(w, "woc_econ_side_title", SIDE_X0 + 12, S["head"] + 3, SIDE_W - 24, 20, "WOC_ECON_SIDE_TITLE",
+        tip="WOC_ECON_SIDE_TOOLTIP")
     for i, p in enumerate(PRESETS):
         px, row = preset_pos(i)
         up = p["id"].upper()
-        _btn(w, f"woc_econ_preset_{p['id']}", "GFX_woc_btn", px, S["p0"] + SIDE_ROW * row,
+        _btn(w, f"woc_econ_preset_{p['id']}", SPR_BTN_GRAY, px, S["p0"] + SIDE_ROW * row,
              tip=f"WOC_ECON_PRESET_{up}_TOOLTIP", text=f"WOC_ECON_PRESET_{up}_TEXT", font="hoi_16mbs")
     w("")
-    w("\t\t# --- Programs: bought from the treasury, the light shows the status (frame from woc_econ_pl_<id>) ---")
-    _tb(w, "woc_econ_progs_head", SIDE_BTN_X, S["gh"], SIDE_W - 24, 20, "WOC_ECON_PROGS_HEAD",
-        tip="WOC_ECON_PROGS_HEAD_TOOLTIP", font="hoi_16mbs")
+    w("\t\t# --- Programs: bought from the treasury, the text beside the button shows the status ---")
+    _box(w, "woc_econ_sec_progs", SPR_HEADER, SIDE_X0 + 2, S["gh"], SIDE_W - 8, SECTION_H)
+    _tb(w, "woc_econ_progs_head", SIDE_X0 + 12, S["gh"] + 3, SIDE_W - 24, 20, "WOC_ECON_PROGS_HEAD",
+        tip="WOC_ECON_PROGS_HEAD_TOOLTIP")
     for i, pr in enumerate(PROGRAMS):
         y = S["g0"] + SIDE_PROG_ROW * i
         up = pr["id"].upper()
-        _btn(w, f"woc_econ_prog_{pr['id']}", "GFX_woc_btn_prog", SIDE_BTN_X, y, tip=f"WOC_ECON_PROG_{up}_TOOLTIP",
+        _btn(w, f"woc_econ_prog_{pr['id']}", SPR_BTN_GRAY, SIDE_BTN_X, y, tip=f"WOC_ECON_PROG_{up}_TOOLTIP",
              text=f"WOC_ECON_PROG_{up}_TEXT", font="hoi_16mbs")
-        _icon(w, f"woc_econ_prog_{pr['id']}_icon", f"GFX_woc_ico_{pr['id']}", SIDE_BTN_X + 6, y + 4, transparent=True)
-        _icon(w, f"woc_econ_pl_{pr['id']}_light", "GFX_woc_light", SIDE_PROG_LIGHT_X, y + 6, transparent=True)
-        _tb(w, f"woc_econ_prog_{pr['id']}_info", SIDE_PROG_INFO_X, y + 4, TOTAL_W - SIDE_PROG_INFO_X - 6, 20,
+        _tb(w, f"woc_econ_prog_{pr['id']}_info", SIDE_PROG_INFO_X, y + 9, TOTAL_W - SIDE_PROG_INFO_X - 6, 20,
             f"WOC_ECON_PROG_{up}_INFO", tip=f"WOC_ECON_PROG_{up}_TOOLTIP", font="hoi_16mbs")
     w("")
     w("\t\t# --- In force now: one line per modifier, the tooltip says where it comes from ---")
-    _icon(w, "woc_econ_sec_fx", "GFX_woc_sec_side", SIDE_X0 + 2, S["fx_head"], transparent=True)
-    _tb(w, "woc_econ_effects", SIDE_X0 + 12, S["fx_head"] + 2, 240, 20, "WOC_ECON_EFFECTS_TEXT",
+    _box(w, "woc_econ_sec_fx", SPR_HEADER, SIDE_X0 + 2, S["fx_head"], SIDE_W - 8, SECTION_H)
+    _tb(w, "woc_econ_effects", SIDE_X0 + 12, S["fx_head"] + 3, 240, 20, "WOC_ECON_EFFECTS_TEXT",
         tip="WOC_ECON_EFFECTS_TOOLTIP", delayed="WOC_ECON_EFFECTS_TOOLTIP_DELAYED")
     for i, (key, _) in enumerate(FX_LINES):
         y = S["fx0"] + FX_ROW * i
         up = key.upper()
-        _tb(w, f"woc_econ_fx_{key}_name", SIDE_BTN_X, y, FX_VALUE_X - SIDE_BTN_X - 4, 20, f"WOC_ECON_FX_{up}_TEXT",
+        _tb(w, f"woc_econ_fx_{key}_name", SIDE_BTN_X, y, FX_VALUE_X - SIDE_BTN_X - 4, FX_ROW, f"WOC_ECON_FX_{up}_TEXT",
             tip=f"WOC_ECON_FX_{up}_TOOLTIP", font="hoi_16mbs")
-        _tb(w, f"woc_econ_fx_{key}_value", FX_VALUE_X, y, TOTAL_W - FX_VALUE_X - 12, 20, f"WOC_ECON_FX_{up}_VALUE",
+        _tb(w, f"woc_econ_fx_{key}_value", FX_VALUE_X, y, TOTAL_W - FX_VALUE_X - 12, FX_ROW, f"WOC_ECON_FX_{up}_VALUE",
             fmt="right", tip=f"WOC_ECON_FX_{up}_TOOLTIP", font="hoi_16mbs")
     w("\t}")
     # гайд «?»: три страницы, три отдельных окна по центру экрана (видимость задаётся флагами страны woc_econ_help_<n>)
@@ -760,12 +762,12 @@ def gen_gui():
         _tb(w, f"woc_econ_help_{n}_text", 12, 38, HELP_WIN_W - 24, HELP_BTN_Y - 46, f"WOC_ECON_HELP_{n}_TEXT",
             font="hoi_16mbs")
         if n > 1:
-            _btn(w, f"woc_econ_help_{n}_back", "GFX_woc_btn", 12, HELP_BTN_Y, text="WOC_ECON_HELP_BACK",
+            _btn(w, f"woc_econ_help_{n}_back", SPR_BTN_GRAY, 12, HELP_BTN_Y, text="WOC_ECON_HELP_BACK",
                  font="hoi_16mbs")
         if n < HELP_PAGES:
-            _btn(w, f"woc_econ_help_{n}_next", "GFX_woc_btn", 12 + BTN_W + BTN_GAP, HELP_BTN_Y,
+            _btn(w, f"woc_econ_help_{n}_next", SPR_BTN_GRAY, 12 + BTN_W + BTN_GAP, HELP_BTN_Y,
                  text="WOC_ECON_HELP_NEXT", font="hoi_16mbs")
-        _btn(w, f"woc_econ_help_{n}_close", "GFX_woc_btn", HELP_WIN_W - BTN_W - 12, HELP_BTN_Y,
+        _btn(w, f"woc_econ_help_{n}_close", SPR_BTN_GRAY, HELP_WIN_W - BTN_W - 12, HELP_BTN_Y,
              text="WOC_ECON_HELP_CLOSE", font="hoi_16mbs", sound="click_close")
         w("\t}")
     w("}")
@@ -824,7 +826,7 @@ def gen_scripted_gui():
     w("\t}")
     w("")
     w("\t# The window: header, draft bars, apply/reset, policy rate, print money, autopilot; on the right presets (fill the draft)")
-    w("\t# and programs (bought from the treasury, light frame = status).")
+    w("\t# and programs (bought from the treasury).")
     w("\twoc_economy_panel = {")
     w("\t\tcontext_type = player_context")
     w('\t\twindow_name = "woc_economy_panel"')
@@ -838,10 +840,6 @@ def gen_scripted_gui():
     w("\t\t}")
     w("")
     w("\t\tproperties = {")
-    for pr in PROGRAMS:
-        w(f"\t\t\twoc_econ_pl_{pr['id']}_light = {{")
-        w(f"\t\t\t\tframe = woc_econ_pl_{pr['id']}")
-        w("\t\t\t}")
     for law in LAWS:
         lid = law["id"]
         for b in range(BLOCKS):
@@ -855,10 +853,6 @@ def gen_scripted_gui():
     for aid, _ in AUTOS:
         w(f"\t\t\twoc_econ_auto_{aid}_box = {{")
         w(f"\t\t\t\tframe = woc_econ_autof_{aid}")
-        w("\t\t\t}")
-    for lid, _ in LIGHTS:
-        w(f"\t\t\twoc_econ_light_{lid} = {{")
-        w(f"\t\t\t\tframe = woc_econ_lt_{lid}")
         w("\t\t\t}")
     w("\t\t}")
     w("")
@@ -1695,7 +1689,6 @@ def scripted_texts():
 
     T = []
     T.append(("GetWocEconLock", [(cv("woc_econ_apply_cd > 0"), "WOC_ECON_SL_LOCKED"), (None, "WOC_ECON_SL_UNLOCKED")]))
-    T.append(("GetWocEconTreasuryNote", [(cv("woc_econ_debt > 0"), "WOC_ECON_SL_TREASURY_DEBT"), (None, "WOC_ECON_SL_TREASURY_FREE")]))
     T.append(("GetWocEconDraftState", [(_differs("woc_econ_tgt", "woc_econ_goal"), "WOC_ECON_SL_DRAFT_NEW"),
                                        (_differs("woc_econ_pct", "woc_econ_goal"), "WOC_ECON_SL_DRAFT_MOVING"),
                                        (None, "WOC_ECON_SL_DRAFT_SAME")]))
@@ -1711,9 +1704,12 @@ def scripted_texts():
         left, cd, poor = cv(f"woc_econ_prog_{pid}_left > 0"), cv(f"woc_econ_prog_{pid}_cd > 0"), cv(
             f"woc_econ_treasury < woc_econ_prog_{pid}_cost")
         name = pid.capitalize()
-        # тот же порядок, что у woc_econ_calc_progs: работает, пауза, не хватает казны, можно купить
-        T.append((f"GetWocEconProg{name}Status", [(left, f"WOC_ECON_SL_{up}_WORKING"), (cd, f"WOC_ECON_SL_{up}_PAUSE"),
-                                                  (poor, f"WOC_ECON_SL_{up}_SHORT"), (None, f"WOC_ECON_SL_{up}_READY")]))
+        # статус считает woc_econ_calc_progs: woc_econ_pl_<id> = frame_value(готова, мало казны, работает, пауза)
+        pl = f"woc_econ_pl_{pid}"
+        T.append((f"GetWocEconProg{name}Status", [(cv(f"{pl} > {frame_value(PL_WORKING)}"), f"WOC_ECON_SL_{up}_PAUSE"),
+                                                  (cv(f"{pl} > {frame_value(PL_SHORT)}"), f"WOC_ECON_SL_{up}_WORKING"),
+                                                  (cv(f"{pl} > {frame_value(PL_READY)}"), f"WOC_ECON_SL_{up}_SHORT"),
+                                                  (None, f"WOC_ECON_SL_{up}_READY")]))
         T.append((f"GetWocEconProg{name}Money", [(poor, f"WOC_ECON_SL_{up}_REQ_MONEY_NO"), (None, f"WOC_ECON_SL_{up}_REQ_MONEY_YES")]))
         T.append((f"GetWocEconProg{name}Free", [(left, f"WOC_ECON_SL_{up}_REQ_FREE_WORKING"), (cd, f"WOC_ECON_SL_{up}_REQ_FREE_PAUSE"),
                                                 (None, f"WOC_ECON_SL_{up}_REQ_FREE_YES")]))
@@ -1723,6 +1719,13 @@ def scripted_texts():
             (cv(f"woc_econ_tr_{lid} > {frame_value(TREND_UP)}"), "WOC_ECON_SL_TREND_DOWN"),
             (cv(f"woc_econ_tr_{lid} > {frame_value(TREND_FLAT)}"), "WOC_ECON_SL_TREND_UP"),
             (None, "WOC_ECON_SL_TREND_FLAT")]))
+    # числа в полях сверху: цвет по порогам woc_econ_calc_lights (frame_value(зелёный, жёлтый, красный))
+    for lid, _ in LIGHTS:
+        up = lid.upper()
+        T.append((f"GetWocEconVal{lid.capitalize()}", [
+            (cv(f"woc_econ_lt_{lid} > {frame_value(LIGHT_YELLOW)}"), f"WOC_ECON_SL_VAL_{up}_R"),
+            (cv(f"woc_econ_lt_{lid} > {frame_value(LIGHT_GREEN)}"), f"WOC_ECON_SL_VAL_{up}_Y"),
+            (None, f"WOC_ECON_SL_VAL_{up}_G")]))
     return T
 
 
@@ -1746,8 +1749,16 @@ def gen_scripted_loc():
 # ---------------------------------------------------------------- localisation
 
 # ---- общие куски подсказок (используются и русским файлом)
-FX_ICON = dict(FX_LINES + [("grw", "woc_ico_gdp")])
-PROG_FX_ICON = {"eff": "mil_factory", "out": "mil_factory", "loc": "woc_ico_rsc", "conv": "civ_factory", "pp": "pol_power"}
+FX_ICON = dict(FX_LINES)        # только значки ванили; у строки без значка стоит просто название
+PROG_FX_ICON = {"eff": "mil_factory", "out": "mil_factory", "loc": None, "conv": "civ_factory", "pp": "pol_power"}
+# значение в поле сверху; цвет берётся по порогам (scripted localisation WOC_ECON_SL_VAL_<id>_{G,Y,R})
+VALUE_TEXT = {"grw": "[?woc_econ_growth_year|1]%", "debt": "[?woc_econ_debt_ratio|%0]",
+              "bal": "[?woc_econ_balance|=2]", "infl": "[?woc_econ_infl|1]%"}
+
+
+def icon(name):
+    """«£значок » перед строкой подсказки; пусто, если ванильного значка нет."""
+    return f"£{name} " if name else ""
 
 
 def fx_value(var, key):
@@ -1760,25 +1771,25 @@ def line_effects(law, names, growth_name):
     lid, out = law["id"], []
     for key in line_keys(law):
         if key == "grw":
-            out.append(f"£woc_ico_gdp {growth_name}: [?woc_econ_fx_{lid}_grw|+=2] » [?woc_econ_px_{lid}_grw|+=2]")
+            out.append(f"{growth_name}: [?woc_econ_fx_{lid}_grw|+=2] » [?woc_econ_px_{lid}_grw|+=2]")
         else:
-            out.append(f"£{FX_ICON[key]} {names[key]}: {fx_value(f'woc_econ_fx_{lid}_{key}', key)} » "
+            out.append(f"{icon(FX_ICON[key])}{names[key]}: {fx_value(f'woc_econ_fx_{lid}_{key}', key)} » "
                        f"{fx_value(f'woc_econ_px_{lid}_{key}', key)}")
     return out
 
 
 def fx_sources(key, law_names):
-    """Какие строки бюджета дают модификатор key: значок строки, название, сейчас » с черновиком."""
-    return [f"£woc_ico_{law['id']} {law_names[law['id']]}: {fx_value('woc_econ_fx_%s_%s' % (law['id'], key), key)} » "
+    """Какие строки бюджета дают модификатор key: название строки, сейчас » с черновиком."""
+    return [f"{law_names[law['id']]}: {fx_value('woc_econ_fx_%s_%s' % (law['id'], key), key)} » "
             f"{fx_value('woc_econ_px_%s_%s' % (law['id'], key), key)}" for law in LAWS if key in law["mods"]]
 
 
 def prog_effects(program, names):
-    """Строки эффектов программы: значок, название, число (зелёное, если это на пользу)."""
+    """Строки эффектов программы: значок (если есть), название, число (зелёное, если это на пользу)."""
     out = []
     for key, val in program["mods"].items():
         good = (val > 0) != (key in LOWER_IS_GOOD + ("conv",))
-        out.append(f"£{PROG_FX_ICON[key]} {names[key]}: §{'G' if good else 'R'}{val:+g}%§!")
+        out.append(f"{icon(PROG_FX_ICON[key])}{names[key]}: §{'G' if good else 'R'}{val:+g}%§!")
     return out
 
 
@@ -1804,7 +1815,7 @@ def help_pages():
     cap, cap_res = int(DEBT_CAP * 100), int(DEBT_CAP_RESERVE * 100)
     years = DEFAULT_QUARTERS // 4
     p1 = ("Page 1/3  The idea",
-          "At the top are five tiles: GDP, treasury, debt, balance and inflation. Below them, §GIncome§! (three taxes) and §RSpending§! "
+          "At the top are five fields: GDP, treasury, debt, balance and inflation. Below them, §GIncome§! (three taxes) and §RSpending§! "
           "(six kinds, plus administration and interest on debt). Each bar shows its real numbers at your draft: the §Yshare of GDP§! and "
           "the §Ybillions of USD per month§!. A bar moves the share between a lowest and a highest value (for example healthcare from 1% to "
           "4% of GDP), the middle is the usual level.\\n\\n"
@@ -1827,14 +1838,14 @@ def help_pages():
           f"§YPrint money§! is a last resort: it adds {g(PRINT_PCT_GDP)}% of GDP to the treasury at once and raises inflation by {g(PRINT_INFL)} points. "
           f"You can use it once in {PRINT_LOCK} months.")
     p3 = ("Page 3/3  Signals and shortcuts",
-          "Lights on the GDP, Debt, Balance and Inflation tiles: §Ggreen§! is fine, §Yyellow§! is a warning, §Rred§! is a problem. The tooltips give the exact limits. "
+          "The colour of the growth, debt, balance and inflation numbers on top: §Ggreen§! is fine, §Yyellow§! is a warning, §Rred§! is a problem. The tooltips give the exact limits. "
           "On the right, §YIn force now§! lists what the budget gives your country; hover a line to see where it comes from.\\n\\n"
           "§YQuick budget§!: a preset fills all nine drafts in one click (you still press Apply). A program is an optional investment "
           f"bought from the treasury; it works for {PROGRAM_MONTHS} months, then rests for {PROGRAM_COOLDOWN}.\\n\\n"
           "§YAutopilot§! boxes, each works once a quarter: Auto taxes raises income tax while you are in deficit or debt above 60% of GDP and eases it "
           f"in a surplus. War footing raises military spending in a war (up to {AI_WAR_MILITARY_MAX}%) and brings it back to {AI_PEACE_MILITARY}% in peace. "
           "Auto rate moves the policy rate with inflation. Auto apply applies your draft on Budget Day.\\n\\n"
-          "A good start: leave the bars at 50%, press Apply once, and watch the tiles. Change one bar at a time.")
+          "A good start: leave the bars at 50%, press Apply once, and watch the numbers on top. Change one bar at a time.")
     return [p1, p2, p3]
 
 
@@ -1855,14 +1866,14 @@ def gen_yml():
     # ---- заголовок окна и открывашка
     key("WOC_ECON_BAR_TEXT", "§YNational budget§!")
     key("WOC_ECON_BAR_TOOLTIP", block(
-        "£woc_ico_budget §YNational budget§!",
-        "Tiles on top show the main numbers; the lists show where the money comes from and where it goes.",
+        "§YNational budget§!",
+        "The fields on top show the main numbers; the lists show where the money comes from and where it goes.",
         "Set the §Ydraft§! on the bars, then press §YApply§!. Hover anything to see what it does."))
     key("WOC_ECON_BAR_TOOLTIP_DELAYED", block(
         "Treasury is what we can spend. If it is negative at the end of the month, the shortfall becomes debt; a positive treasury repays the debt first.",
         "", "GDP is the size of the economy: every share is a share of it. Drag the window by an empty place; the ? button opens a short guide."))
     key("WOC_ECON_OPEN_TOOLTIP", block(
-        "£woc_ico_budget §YBudget§!",
+        "§YBudget§!",
         "GDP §Y[?woc_econ_gdp|1]§! bn, treasury §Y[?woc_econ_treasury|1]§! bn, debt §R[?woc_econ_debt|1]§! bn, balance [?woc_econ_balance|+2] bn per month.",
         "Click to open or close the budget window."))
     key("WOC_ECON_CLOSE_TOOLTIP", "Close the budget window.")
@@ -1870,26 +1881,21 @@ def gen_yml():
     key("WOC_ECON_STATUS_TOOLTIP", block(
         f"After you apply a budget, the next one is locked for {LOCK_MONTHS} months. On Budget Day, every {BUDGET_MONTHS} months, the lock is lifted at once.",
         "", "Budget Day in §Y[?woc_econ_bd_left|0]§! mo."))
-    key("WOC_ECON_HELP_TOOLTIP", "A short guide to the budget: what the tiles, bars and buttons do. Click again to close it.")
+    key("WOC_ECON_HELP_TOOLTIP", "A short guide to the budget: what the numbers, bars and buttons do. Click again to close it.")
     # ---- плитки
-    key("WOC_ECON_TILE_GDP_VALUE", "§Y[?woc_econ_gdp|1]§! bn")
-    key("WOC_ECON_TILE_GDP_SUB", "growth [?woc_econ_growth_year|+=1]% a year")
+    key("WOC_ECON_TILE_GDP_VALUE", "[?woc_econ_gdp|1] bn, growth [GetWocEconValGrw]")
     key("WOC_ECON_TREASURY_TEXT", "Treasury")
     key("WOC_ECON_TREASURY_TOOLTIP", block(
-        "£woc_ico_treasury §YTreasury§!: [?woc_econ_treasury|1] bn",
+        "§YTreasury§!: [?woc_econ_treasury|1] bn",
         "Money you can spend now: programs are paid from it.",
         "If it is below zero at the end of a month, the shortfall becomes §Rdebt§!; spare money repays the debt first. Printing money fills it."))
-    key("WOC_ECON_TILE_TREASURY_VALUE", "§Y[?woc_econ_treasury|1]§! bn")
-    key("WOC_ECON_TILE_TREASURY_SUB", "[GetWocEconTreasuryNote]")
-    key("WOC_ECON_TILE_DEBT_VALUE", "§Y[?woc_econ_debt|1]§! bn")
-    key("WOC_ECON_TILE_DEBT_SUB", "[?woc_econ_debt_ratio|%0] of GDP")
-    key("WOC_ECON_TILE_BALANCE_VALUE", "[?woc_econ_balance|+=2] bn/mo")
-    key("WOC_ECON_TILE_BALANCE_SUB", "with draft: [?woc_econ_pv_balance|+=2]")
-    key("WOC_ECON_TILE_INFLATION_VALUE", "§Y[?woc_econ_infl|1]%§!")
-    key("WOC_ECON_TILE_INFLATION_SUB", "usual [?woc_econ_infl_base|1]%")
+    key("WOC_ECON_TILE_TREASURY_VALUE", "[?woc_econ_treasury|1] bn")
+    key("WOC_ECON_TILE_DEBT_VALUE", "[?woc_econ_debt|1] bn ([GetWocEconValDebt] of GDP)")
+    key("WOC_ECON_TILE_BALANCE_VALUE", "[GetWocEconValBal] bn a month")
+    key("WOC_ECON_TILE_INFLATION_VALUE", "[GetWocEconValInfl], usual [?woc_econ_infl_base|1]%")
     key("WOC_ECON_LIGHT_GRW_TEXT", "GDP")
     key("WOC_ECON_LIGHT_GRW_TOOLTIP", block(
-        "£woc_ico_gdp §YGDP§!: §Y[?woc_econ_gdp|1]§! bn a year",
+        "§YGDP§!: §Y[?woc_econ_gdp|1]§! bn a year",
         "The size of your economy (purchasing power parity, 1988 data at the start). Every share in the lists is a share of it.",
         f"Factories in controlled states: [?woc_econ_fac|0], last month from them [?woc_econ_bld_gain|+=2] bn (1% more factories is about {g(FAC_ELASTICITY)}% of GDP).",
         "",
@@ -1897,33 +1903,33 @@ def gen_yml():
         f"{g(GROWTH_BASE)}% with all bars at 50; investment and taxes, the business cycle ([?woc_econ_cycle|+1]), inflation, the policy rate and debt above {int(DEBT_GROWTH_FROM * 100)}% of GDP change it.",
         f"£mil_factory Each point of growth above (below) {g(GROWTH_BASE)}% gives factory output {g(OUT_PER_GROWTH)}% more (less).",
         "",
-        f"Light: §Ggreen§! from {g(LIGHT_GROWTH_GREEN)}%, §Yyellow§! from {g(LIGHT_GROWTH_RED)}%, §Rred§! below."))
+        f"Growth colour: §Ggreen§! from {g(LIGHT_GROWTH_GREEN)}%, §Yyellow§! from {g(LIGHT_GROWTH_RED)}%, §Rred§! below."))
     key("WOC_ECON_LIGHT_DEBT_TEXT", "Debt")
     key("WOC_ECON_LIGHT_DEBT_TOOLTIP", block(
-        "£woc_ico_debt §YDebt§!: §R[?woc_econ_debt|1]§! bn, [?woc_econ_debt_ratio|%0] of GDP",
+        "§YDebt§!: §R[?woc_econ_debt|1]§! bn, [?woc_econ_debt_ratio|%0] of GDP",
         f"Interest is §Y[?woc_econ_interest_rate|1]%§! a year: 4% plus 4 points per 100% of debt to GDP, plus {g(RATE_INTEREST)} points per point of the policy rate above neutral ([?woc_econ_rate_n|1]%). A positive treasury repays the debt every month.",
         f"§RDebt ceiling§!: [?woc_econ_debt_cap|%0] of GDP. Above it at the end of a quarter the country defaults: the debt is cut by {int((1 - DEFAULT_HAIRCUT) * 100)}%, but for {DEFAULT_QUARTERS} quarters interest is +{DEFAULT_INTEREST} points, stability {dp['stab']}%, construction speed {dp['build']}%, political power {dp['pp']}% and yearly growth -{DEFAULT_GROWTH} point. Reserve-currency issuers have a higher ceiling.",
         "Default aftermath left: §R[?woc_econ_default_q|0]§! quarters.",
         "",
-        f"Light: §Ggreen§! up to {int(DEBT_TIERS[0][0] * 100)}% of GDP, §Yyellow§! up to {int(DEBT_TIERS[1][0] * 100)}%, §Rred§! above."))
+        f"Colour: §Ggreen§! up to {int(DEBT_TIERS[0][0] * 100)}% of GDP, §Yyellow§! up to {int(DEBT_TIERS[1][0] * 100)}%, §Rred§! above."))
     key("WOC_ECON_LIGHT_BAL_TEXT", "Balance")
-    month = ["£woc_ico_balance §YBalance§!: [?woc_econ_balance|+=2] bn a month, with your draft [?woc_econ_pv_balance|+=2]", ""]
-    month += [f"£woc_ico_{law['id']} {law['title']}: §G+[?{money_var(law)}|2]§!" for law in LAWS if law["kind"] == "income"]
-    month.append("£woc_ico_admin Administration: §R-[?woc_econ_exp_admin|2]§!")
-    month += [f"£woc_ico_{law['id']} {law['title']}: §R-[?{money_var(law)}|2]§!" for law in LAWS if law["kind"] == "expense"]
-    month += ["£woc_ico_interest Interest on debt: §R-[?woc_econ_interest|2]§!", "",
-              "Light: §Ggreen§! in a surplus, §Yyellow§! in a deficit, §Rred§! when the deficit is above about 1% of GDP a year."]
+    month = ["§YBalance§!: [?woc_econ_balance|+=2] bn a month, with your draft [?woc_econ_pv_balance|+=2]", ""]
+    month += [f"{law['title']}: §G+[?{money_var(law)}|2]§!" for law in LAWS if law["kind"] == "income"]
+    month.append("Administration: §R-[?woc_econ_exp_admin|2]§!")
+    month += [f"{law['title']}: §R-[?{money_var(law)}|2]§!" for law in LAWS if law["kind"] == "expense"]
+    month += ["Interest on debt: §R-[?woc_econ_interest|2]§!", "",
+              "Colour: §Ggreen§! in a surplus, §Yyellow§! in a deficit, §Rred§! when the deficit is above about 1% of GDP a year."]
     key("WOC_ECON_LIGHT_BAL_TOOLTIP", block(*month))
     key("WOC_ECON_LIGHT_INFL_TEXT", "Inflation")
     key("WOC_ECON_LIGHT_INFL_TOOLTIP", block(
-        "£woc_ico_inflation §YInflation§!: §Y[?woc_econ_infl|1]%§! a year, usual level §Y[?woc_econ_infl_base|1]%§!",
+        "§YInflation§!: §Y[?woc_econ_infl|1]%§! a year, usual level §Y[?woc_econ_infl_base|1]%§!",
         f"Price growth (in planned economies: shortages and the money overhang), recalculated every {QUARTER_MONTHS} months. It moves toward the usual level of the country, plus {g(DEFICIT_INFL)} points per point of deficit (percent of GDP), minus {g(RATE_INFL)} points per point of the policy rate above neutral.",
         f"More than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP}): growth -{g(INFL_GROWTH_PENALTY)}, £stability_texticon stability -{g(INFL_STAB_PENALTY)}%, £civ_factory construction -{g(INFL_BUILD_PENALTY)}%, £pol_power political power -{g(PP_INFL)}%, £consumer_goods_texticon consumer goods +{g(INFL_CG)}%.",
         "",
-        f"Light: §Ggreen§! up to {INFL_FREE} points above the usual level, §Yyellow§! up to {LIGHT_INFL_RED}, §Rred§! above."))
+        f"Colour: §Ggreen§! up to {INFL_FREE} points above the usual level, §Yyellow§! up to {LIGHT_INFL_RED}, §Rred§! above."))
     # ---- разделы и столбцы
-    key("WOC_ECON_INCOME_HEAD", "§GIncome§!")
-    key("WOC_ECON_SPEND_HEAD", "§RSpending§!")
+    key("WOC_ECON_INCOME_HEAD", "§YIncome§!")
+    key("WOC_ECON_SPEND_HEAD", "§YSpending§!")
     key("WOC_ECON_COL_SHARE", "§H% GDP§!")
     key("WOC_ECON_COL_SHARE_TOOLTIP", "How much of GDP the line brings in (taxes) or costs (spending) with your draft.")
     key("WOC_ECON_COL_MONEY", "§Hbn/mo§!")
@@ -1934,44 +1940,44 @@ def gen_yml():
     key("WOC_ECON_INC_TOTAL_SHARE", "§Y[?woc_econ_pv_inc_share|1]%§!")
     key("WOC_ECON_INC_TOTAL_MONEY", "§G[?woc_econ_pv_inc|1]§!")
     key("WOC_ECON_INC_TOTAL_TOOLTIP", block(
-        "£woc_ico_income §YTotal income§! with your draft",
+        "§YTotal income§! with your draft",
         "§G+[?woc_econ_pv_inc|2]§! bn a month, [?woc_econ_pv_inc_share|1]% of GDP.",
         "In force now: §G+[?woc_econ_income|2]§!."))
     key("WOC_ECON_ADMIN_TEXT", "Administration")
     key("WOC_ECON_ADMIN_NOTE", "§Hfixed§!")
     key("WOC_ECON_ADMIN_SHARE", f"{ADMIN_PCT:.1f}%")
-    key("WOC_ECON_ADMIN_MONEY", "§R[?woc_econ_exp_admin|2]§!")
+    key("WOC_ECON_ADMIN_MONEY", "[?woc_econ_exp_admin|2]")
     key("WOC_ECON_ADMIN_TOOLTIP", block(
-        "£woc_ico_admin §YAdministration§!",
+        "§YAdministration§!",
         "Salaries and running costs of the state.",
         f"Always {ADMIN_PCT}% of GDP: §R-[?woc_econ_exp_admin|2]§! bn a month. It cannot be changed."))
     key("WOC_ECON_INTEREST_TEXT", "Debt interest")
     key("WOC_ECON_INTEREST_NOTE", "§Hrate [?woc_econ_interest_rate|1]%§!")
     key("WOC_ECON_INTEREST_SHARE", "[?woc_econ_pv_int_share|1]%")
-    key("WOC_ECON_INTEREST_MONEY", "§R[?woc_econ_interest|2]§!")
+    key("WOC_ECON_INTEREST_MONEY", "[?woc_econ_interest|2]")
     key("WOC_ECON_INTEREST_TOOLTIP", block(
-        "£woc_ico_interest §YInterest on debt§!: §R-[?woc_econ_interest|2]§! bn a month",
-        "[?woc_econ_interest_rate|1]% a year on a debt of [?woc_econ_debt|1] bn. The Debt tile explains how the rate is set."))
+        "§YInterest on debt§!: §R-[?woc_econ_interest|2]§! bn a month",
+        "[?woc_econ_interest_rate|1]% a year on a debt of [?woc_econ_debt|1] bn. The Debt field explains how the rate is set."))
     key("WOC_ECON_SPEND_TOTAL_TEXT", "§YTotal spending§!")
     key("WOC_ECON_SPEND_TOTAL_SHARE", "§Y[?woc_econ_pv_exp_share|1]%§!")
     key("WOC_ECON_SPEND_TOTAL_MONEY", "§R[?woc_econ_pv_exp|1]§!")
     key("WOC_ECON_SPEND_TOTAL_TOOLTIP", block(
-        "£woc_ico_spend §YTotal spending§! with your draft",
+        "§YTotal spending§! with your draft",
         "§R-[?woc_econ_pv_exp|2]§! bn a month, [?woc_econ_pv_exp_share|1]% of GDP, administration and interest included.",
         "In force now: §R-[?woc_econ_expense|2]§!."))
     key("WOC_ECON_TOTALS_TEXT", "§YYour draft§!: balance [?woc_econ_pv_balance|+=2] bn/mo, growth [?woc_econ_pv_growth|1]% [GetWocEconDraftState]")
     key("WOC_ECON_TOTALS_TOOLTIP", block(
         "§YYour draft§! compared with what is in force",
-        "£woc_ico_balance Balance (bn a month): [?woc_econ_balance|+=2] » [?woc_econ_pv_balance|+=2]",
-        "£woc_ico_income Income: [?woc_econ_income|2] » [?woc_econ_pv_inc|2]",
-        "£woc_ico_spend Spending: [?woc_econ_expense|2] » [?woc_econ_pv_exp|2]",
-        "£woc_ico_gdp Yearly growth: [?woc_econ_growth_year|1]% » [?woc_econ_pv_growth|1]%",
+        "Balance (bn a month): [?woc_econ_balance|+=2] » [?woc_econ_pv_balance|+=2]",
+        "Income: [?woc_econ_income|2] » [?woc_econ_pv_inc|2]",
+        "Spending: [?woc_econ_expense|2] » [?woc_econ_pv_exp|2]",
+        "Yearly growth: [?woc_econ_growth_year|1]% » [?woc_econ_pv_growth|1]%",
         "",
         f"Press §YApply§! and the levels in force move toward the draft by {INERTIA} points a month."))
     key("WOC_ECON_ARROWS_TOOLTIP", "Click: §Y1§!  Shift: §Y5§!  Ctrl: §Y10§! points of the bar")
     # ---- строки бюджета
     for law in LAWS:
-        lid, up, t, c = law["id"], law["id"].upper(), law["title"], law["code"]
+        lid, up, t = law["id"], law["id"].upper(), law["title"]
         lo, hi = law["base"], law["base"] + law["span"]
         sign, col = ("+", "G") if law["kind"] == "income" else ("-", "R")
         money_pv = f"§{col}{sign}[?woc_econ_pv_money_{lid}|2]§!"
@@ -1979,15 +1985,15 @@ def gen_yml():
         inst = is_inst(law)
         effects_head = ("§YEffects§! (now » when the institution catches up with your draft):" if inst
                         else "§YEffects§! (now » with your draft):")
-        key(f"WOC_ECON_{up}_TEXT", f"§{c}{t}§!")
-        key(f"WOC_ECON_{up}_LEVEL_TEXT", f"§{c}[?woc_econ_pv_share_{lid}|1]%§!")
-        key(f"WOC_ECON_{up}_MONEY_TEXT", f"§{c}[?woc_econ_pv_money_{lid}|2]§!")
-        tip = [f"£woc_ico_{lid} §{c}{t}§!", LAW_NOTE_EN[lid], "",
+        key(f"WOC_ECON_{up}_TEXT", t)
+        key(f"WOC_ECON_{up}_LEVEL_TEXT", f"[?woc_econ_pv_share_{lid}|1]%")
+        key(f"WOC_ECON_{up}_MONEY_TEXT", f"[?woc_econ_pv_money_{lid}|2]")
+        tip = [f"§Y{t}§!", LAW_NOTE_EN[lid], "",
                f"With your draft: §Y[?woc_econ_pv_share_{lid}|1]%§! of GDP, {money_pv} bn a month",
                f"In force: §Y[?woc_econ_share_{lid}|1]%§!, {money_now} bn a month",
                f"Bar: draft §Y[?woc_econ_tgt_{lid}|0]§!, goal §Y[?woc_econ_goal_{lid}|0]§!, in force §Y[?woc_econ_pct_{lid}|0]§!"]
         if inst:
-            tip.append(f"£woc_ico_{lid} Institution level §YL[?woc_econ_il_{lid}|0]§!, [GetWocEconInst{lid.capitalize()}Trend]")
+            tip.append(f"Institution level §YL[?woc_econ_il_{lid}|0]§!, [GetWocEconInst{lid.capitalize()}Trend]")
         tip += ["", effects_head] + line_effects(law, names, "Yearly GDP growth")
         tip += ["", "50 is the usual level: no bonus, no penalty. Click the bar to set the draft, then press Apply."]
         key(f"WOC_ECON_{up}_TOOLTIP", block(*tip))
@@ -2003,7 +2009,7 @@ def gen_yml():
             key(f"WOC_ECON_{up}_TOOLTIP_DELAYED", f"{t} {verb} {lo:g}% of GDP at 0% and {hi:g}% at 100%.{inst_text} {growth_text(law)}{extra}{war}{solo}")
             key(f"WOC_ECON_{up}_INST_TEXT", f"§HL[?woc_econ_il_{lid}|0]§!")
             key(f"WOC_ECON_{up}_INST_TOOLTIP", block(
-                f"£woc_ico_{lid} §{c}{t}§!: institution",
+                f"§Y{t}§!: institution",
                 f"Level §YL[?woc_econ_il_{lid}|0]§! of 5, [GetWocEconInst{lid.capitalize()}Trend] (stock §Y[?woc_econ_stk_{lid}|0]§! of {INST_MAX}, a level every {INST_LEVEL}).",
                 f"Expected for this country: [?woc_econ_e_{lid}|0]. Heading to: §Y[?woc_econ_tstk_{lid}|0]§!. Administrative cap: [?woc_econ_cap|0].",
                 "", effects_head, *line_effects(law, names, "Yearly GDP growth"), "",
@@ -2013,21 +2019,21 @@ def gen_yml():
     # ---- кнопки и ставка
     key("WOC_ECON_APPLY_TEXT", "Apply budget")
     key("WOC_ECON_APPLY_TOOLTIP", block(
-        "£woc_ico_apply §YApply the budget§!", "Your draft becomes the goal.", "",
+        "§YApply the budget§!", "Your draft becomes the goal.", "",
         "§YRequirements§!:", "[GetWocEconReqLock]", "[GetWocEconReqDiff]", "",
         "§YConsequences§!:",
-        "£woc_ico_balance Balance (bn a month): [?woc_econ_balance|+=2] » [?woc_econ_pv_balance|+=2]",
-        "£woc_ico_gdp Yearly growth: [?woc_econ_growth_year|1]% » [?woc_econ_pv_growth|1]%",
+        "Balance (bn a month): [?woc_econ_balance|+=2] » [?woc_econ_pv_balance|+=2]",
+        "Yearly growth: [?woc_econ_growth_year|1]% » [?woc_econ_pv_growth|1]%",
         f"Levels in force move {INERTIA} points a month; the next change is locked for {LOCK_MONTHS} months. Budget Day (in [?woc_econ_bd_left|0] mo) lifts the lock."))
     key("WOC_ECON_RESET_TEXT", "Reset")
     key("WOC_ECON_RESET_TOOLTIP", block("§YReset the draft§!", "Puts the bars back to the goal you applied last.", "", "[GetWocEconReqDiff]"))
     key("WOC_ECON_PRINT_TEXT", "Print money")
     key("WOC_ECON_PRINT_TOOLTIP", block(
-        "£woc_ico_print §YPrint money§!", "The central bank creates money for the treasury.", "",
+        "§YPrint money§!", "The central bank creates money for the treasury.", "",
         "§YRequirements§!:", "[GetWocEconReqPrint]", "",
         "§YConsequences§!:",
-        f"£woc_ico_treasury Treasury: §G+[?woc_econ_print_amt|1]§! bn ({g(PRINT_PCT_GDP)}% of GDP)",
-        f"£woc_ico_inflation Inflation: §R+{g(PRINT_INFL)}§! points at once",
+        f"Treasury: §G+[?woc_econ_print_amt|1]§! bn ({g(PRINT_PCT_GDP)}% of GDP)",
+        f"Inflation: §R+{g(PRINT_INFL)}§! points at once",
         f"While you have debt, the money repays it first. Once in {PRINT_LOCK} months."))
     key("WOC_ECON_RATE_LABEL", "§YPolicy rate§!")
     key("WOC_ECON_RATE_VALUE", "§Y[?woc_econ_rate|1]%§!")
@@ -2036,13 +2042,13 @@ def gen_yml():
         "§YPolicy rate§!: §Y[?woc_econ_rate|1]%§! (neutral [?woc_econ_rate_n|1]%)", "The rate at which the central bank lends.", "",
         "§YRequirements§!:", "[GetWocEconReqRate]", "",
         "§YEach point above neutral§!:",
-        f"£woc_ico_inflation Inflation target: §G-{g(RATE_INFL)}§!",
-        f"£woc_ico_interest Interest on debt: §R+{g(RATE_INTEREST)}§!",
-        f"£woc_ico_gdp Yearly GDP growth: §R-{g(RATE_GROWTH)}§!",
+        f"Inflation target: §G-{g(RATE_INFL)}§!",
+        f"Interest on debt: §R+{g(RATE_INTEREST)}§!",
+        f"Yearly GDP growth: §R-{g(RATE_GROWTH)}§!",
         "Below neutral the effects are reversed."))
     # ---- «Действует сейчас»
     key("WOC_ECON_EFFECTS_TEXT", "§YIn force now§!")
-    inst_summary = [f"£woc_ico_{law['id']} {law['title']}: L[?woc_econ_il_{law['id']}|0] ([?woc_econ_stk_{law['id']}|0])" for law in inst_laws()]
+    inst_summary = [f"{law['title']}: L[?woc_econ_il_{law['id']}|0] ([?woc_econ_stk_{law['id']}|0])" for law in inst_laws()]
     key("WOC_ECON_EFFECTS_TOOLTIP", block(
         "§YIn force now§!", "What the budget gives your country now (not the draft). Hover a line to see where it comes from.", "",
         "§YInstitutions§! (level, stock)", *inst_summary,
@@ -2051,33 +2057,34 @@ def gen_yml():
         f"{n} {v:+g}%" for k, n, _ in MODS for kk, v in eff.items() if kk == k) for thr, eff in DEBT_TIERS)
     key("WOC_ECON_EFFECTS_TOOLTIP_DELAYED", block(
         "§YBesides the bars§!",
-        f"£woc_ico_debt {tiers}.",
-        f"£woc_ico_debt Default aftermath: Stability {dp['stab']:+g}%, Construction speed {dp['build']:+g}%, Political power {dp['pp']:+g}%.",
-        f"£woc_ico_inflation Inflation more than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP}): Stability -{g(INFL_STAB_PENALTY)}%, Construction speed -{g(INFL_BUILD_PENALTY)}%, Political power -{g(PP_INFL)}%, Consumer goods +{g(INFL_CG)}%.",
+        f"{tiers}.",
+        f"Default aftermath: Stability {dp['stab']:+g}%, Construction speed {dp['build']:+g}%, Political power {dp['pp']:+g}%.",
+        f"Inflation more than {INFL_FREE} points above the usual level, per point (up to {INFL_CAP}): Stability -{g(INFL_STAB_PENALTY)}%, Construction speed -{g(INFL_BUILD_PENALTY)}%, Political power -{g(PP_INFL)}%, Consumer goods +{g(INFL_CG)}%.",
         f"£mil_factory Factory output follows GDP growth: {g(OUT_PER_GROWTH)}% per point of yearly growth above (below) {g(GROWTH_BASE)}%, at most {OUT_CAP}% either way.",
-        f"£woc_ico_ind Programs add their effects for {PROGRAM_MONTHS} months.",
+        f"Programs add their effects for {PROGRAM_MONTHS} months.",
         "Countries that are not human or major powers have only the numeric budget."))
-    for fx, icon in FX_LINES:
+    for fx, fx_icon in FX_LINES:
         up = fx.upper()
-        key(f"WOC_ECON_FX_{up}_TEXT", f"£{icon} {names[fx]}")
+        key(f"WOC_ECON_FX_{up}_TEXT", names[fx])
         key(f"WOC_ECON_FX_{up}_VALUE", fx_value(f"woc_econ_m_{fx}_pp", fx))
-        tip = [f"£{icon} §Y{names[fx]}§!: {fx_value(f'woc_econ_m_{fx}_pp', fx)}", FX_NOTE_EN[fx]]
+        tip = [f"{icon(fx_icon)}§Y{names[fx]}§!: {fx_value(f'woc_econ_m_{fx}_pp', fx)}", FX_NOTE_EN[fx]]
         sources = fx_sources(fx, law_names)
         if sources:
             tip += ["", "§YFrom the budget§! (now » with your draft):"] + sources
         if fx in OTHER_KEYS:
-            tip.append(f"£woc_ico_debt Debt, default and inflation: {fx_value(f'woc_econ_fx_other_{fx}', fx)}")
+            tip.append(f"Debt, default and inflation: {fx_value(f'woc_econ_fx_other_{fx}', fx)}")
         if fx == "out":
-            tip += ["", f"£woc_ico_gdp GDP growth: {fx_value('woc_econ_fx_growth_out', fx)}",
-                    f"£woc_ico_ind Programs (limit {OUT_CAP}% either way): {fx_value('woc_econ_fx_other_out', fx)}"]
+            tip += ["", f"GDP growth: {fx_value('woc_econ_fx_growth_out', fx)}",
+                    f"Programs (limit {OUT_CAP}% either way): {fx_value('woc_econ_fx_other_out', fx)}"]
         if fx == "pp":
             tip += ["", "It comes from high inflation, a default and the Reform program."]
         key(f"WOC_ECON_FX_{up}_TOOLTIP", block(*tip))
     # ---- тексты, зависящие от состояния (common/scripted_localisation)
     key("WOC_ECON_SL_LOCKED", "£trigger_no Budget locked: §Y[?woc_econ_apply_cd|0]§! mo")
     key("WOC_ECON_SL_UNLOCKED", "£trigger_yes You can change the budget")
-    key("WOC_ECON_SL_TREASURY_DEBT", "debt is repaid first")
-    key("WOC_ECON_SL_TREASURY_FREE", "free to spend")
+    for lid, text in VALUE_TEXT.items():
+        for state in "GYR":
+            key(f"WOC_ECON_SL_VAL_{lid.upper()}_{state}", f"§{state}{text}§!")
     key("WOC_ECON_SL_DRAFT_NEW", "(§Ynot applied§!)")
     key("WOC_ECON_SL_DRAFT_MOVING", "(applied, phasing in)")
     key("WOC_ECON_SL_DRAFT_SAME", "(in force)")
@@ -2118,7 +2125,7 @@ def gen_yml():
         title = dict(AUTOS)[aid]
         key(f"WOC_ECON_AUTO_{aid.upper()}_TOOLTIP", f"§Y{title}§!\\nState: §Y[?woc_econ_auto_{aid}|0]§! (1 is on, 0 is off).\\n{body}{common}")
     key("woc_econ.1.t", "Default on the national debt")
-    key("woc_econ.1.d", f"The debt has grown beyond what the creditors will carry. The government has announced that it cannot meet its obligations.\\n\\nHalf of the debt is written off. For the next {DEFAULT_QUARTERS} quarters lenders charge §R{DEFAULT_INTEREST}§! points more, stability is §R{dp['stab']}%§!, construction speed §R{dp['build']}%§!, political power §R{dp['pp']}%§! and yearly growth §R-{DEFAULT_GROWTH}§! point. The Debt tile of the budget window shows how long it lasts.")
+    key("woc_econ.1.d", f"The debt has grown beyond what the creditors will carry. The government has announced that it cannot meet its obligations.\\n\\nHalf of the debt is written off. For the next {DEFAULT_QUARTERS} quarters lenders charge §R{DEFAULT_INTEREST}§! points more, stability is §R{dp['stab']}%§!, construction speed §R{dp['build']}%§!, political power §R{dp['pp']}%§! and yearly growth §R-{DEFAULT_GROWTH}§! point. The Debt field of the budget window shows how long it lasts.")
     key("woc_econ.1.a", "The books are cleaner, the bill comes later.")
     # ---- правый блок: пресеты и программы
     key("WOC_ECON_SIDE_TITLE", "§YQuick budget§!")
@@ -2132,7 +2139,7 @@ def gen_yml():
     key("WOC_ECON_PROGS_HEAD", "§HPrograms§!")
     key("WOC_ECON_PROGS_HEAD_TOOLTIP", block(
         f"A program costs a share of the annual GDP, taken from the treasury at once, works for {PROGRAM_MONTHS} months and then pauses for {PROGRAM_COOLDOWN} months.",
-        "Light: §Ggreen§! ready, §Yyellow§! not enough money, blue working, grey pause.",
+        "The text beside the button says whether it is ready, running, paused or too expensive.",
         "A country with debt has an empty treasury (debt is repaid first): repay it before buying. Printing money also fills the treasury."))
     for pr in PROGRAMS:
         pid, up = pr["id"], pr["id"].upper()
@@ -2140,10 +2147,10 @@ def gen_yml():
         key(f"WOC_ECON_PROG_{up}_TEXT", pr["title"])
         key(f"WOC_ECON_PROG_{up}_INFO", f"[GetWocEconProg{name}Status]")
         key(f"WOC_ECON_PROG_{up}_TOOLTIP", block(
-            f"£woc_ico_{pid} §Y{pr['title']}§! program", PROG_NOTE_EN[pid], "",
+            f"§Y{pr['title']}§! program", PROG_NOTE_EN[pid], "",
             "§YRequirements§!:", f"[GetWocEconProg{name}Money]", f"[GetWocEconProg{name}Free]", "",
             "§YConsequences§!:",
-            f"£woc_ico_treasury Treasury: §R-[?woc_econ_prog_{pid}_cost|1]§! bn ({g(pr['cost'])}% of the annual GDP)",
+            f"Treasury: §R-[?woc_econ_prog_{pid}_cost|1]§! bn ({g(pr['cost'])}% of the annual GDP)",
             f"For {PROGRAM_MONTHS} months:", *prog_effects(pr, names),
             f"Then a pause of {PROGRAM_COOLDOWN} months."))
     # ---- гайд
@@ -2158,377 +2165,89 @@ def gen_yml():
 
 # ---------------------------------------------------------------- textures
 
-def icon_art():
-    """Рисунки значков на холсте 72x72 (ICON_SIZE * ICON_DRAW): {id: функция(ImageDraw)}. Свои, простые, без чужих картинок."""
-    gold, gold_d = (235, 195, 70, 255), (150, 115, 30, 255)
-    green, red, blue = (105, 210, 105, 255), (222, 82, 70, 255), (80, 170, 240, 255)
-    white, dark, clear = (240, 240, 240, 255), (30, 26, 18, 255), (0, 0, 0, 0)
-    law_rgb = {law["id"]: tuple(law["rgb"]) + (255,) for law in LAWS}
-
-    def star(d, cx, cy, r, r2, fill):
-        import math
-        pts = []
-        for k in range(10):
-            a = math.radians(-90 + 36 * k)
-            rr = r if k % 2 == 0 else r2
-            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
-        d.polygon(pts, fill=fill)
-
-    def letter_s(d, cx, cy, fill, width):
-        d.arc((cx - 11, cy - 17, cx + 11, cy + 1), 90, 330, fill=fill, width=width)
-        d.arc((cx - 11, cy - 1, cx + 11, cy + 17), 270, 150, fill=fill, width=width)
-
-    def budget(d):
-        d.ellipse((3, 3, 69, 69), fill=gold, outline=gold_d, width=5)
-        letter_s(d, 36, 36, dark, 7)
-        d.line((36, 14, 36, 58), fill=dark, width=5)
-
-    def gdp(d):
-        d.rectangle((8, 42, 22, 62), fill=blue)
-        d.rectangle((29, 28, 43, 62), fill=green)
-        d.rectangle((50, 8, 64, 62), fill=gold)
-        d.line((4, 67, 68, 67), fill=white, width=5)
-
-    def treasury(d):
-        d.polygon([(22, 6), (50, 6), (44, 24), (28, 24)], fill=gold)
-        d.ellipse((8, 22, 64, 70), fill=gold)
-        d.rectangle((24, 20, 48, 27), fill=gold_d)
-        letter_s(d, 36, 47, dark, 6)
-
-    def debt(d):
-        d.rounded_rectangle((3, 22, 44, 50), radius=13, outline=red, width=9)
-        d.rounded_rectangle((28, 22, 69, 50), radius=13, outline=(170, 55, 46, 255), width=9)
-
-    def balance(d):
-        d.line((36, 8, 36, 62), fill=gold, width=6)
-        d.line((12, 18, 60, 18), fill=gold, width=6)
-        d.rectangle((20, 60, 52, 68), fill=gold)
-        for cx in (14, 58):
-            d.line((cx, 18, cx - 11, 40), fill=gold, width=3)
-            d.line((cx, 18, cx + 11, 40), fill=gold, width=3)
-            d.chord((cx - 13, 30, cx + 13, 52), 0, 180, fill=gold)
-        d.ellipse((30, 3, 42, 15), fill=gold)
-
-    def inflation(d):
-        col = (242, 135, 50, 255)
-        d.line([(5, 62), (25, 40), (39, 49), (56, 26)], fill=col, width=9, joint="curve")
-        d.polygon([(42, 14), (68, 7), (63, 34)], fill=col)
-
-    def income(d):
-        d.rectangle((28, 4, 44, 30), fill=green)
-        d.polygon([(14, 28), (58, 28), (36, 52)], fill=green)
-        d.line([(7, 46), (7, 65), (65, 65), (65, 46)], fill=white, width=7)
-
-    def spend(d):
-        d.rectangle((28, 26, 44, 52), fill=red)
-        d.polygon([(14, 30), (58, 30), (36, 5)], fill=red)
-        d.line([(7, 46), (7, 65), (65, 65), (65, 46)], fill=white, width=7)
-
-    def tax(d):
-        col = law_rgb["tax"]
-        d.ellipse((12, 6, 38, 32), fill=col)
-        d.chord((3, 36, 47, 92), 180, 360, fill=col)
-        d.ellipse((36, 36, 70, 70), fill=gold, outline=dark, width=4)
-        d.line((53, 44, 53, 62), fill=dark, width=5)
-
-    def corp(d):
-        col = law_rgb["corp"]
-        d.rectangle((52, 4, 62, 36), fill=col)
-        for x in (6, 26, 46):
-            d.polygon([(x, 38), (x, 20), (x + 20, 38)], fill=col)
-        d.rectangle((6, 36, 66, 66), fill=col)
-        for x in (14, 31, 48):
-            d.rectangle((x, 46, x + 10, 56), fill=dark)
-
-    def vat(d):
-        col = law_rgb["vat"]
-        d.arc((22, 4, 50, 42), 180, 360, fill=col, width=7)
-        d.polygon([(13, 23), (59, 23), (65, 68), (7, 68)], fill=col)
-        d.line((14, 34, 58, 34), fill=dark, width=3)
-
-    def social(d):
-        col, col2 = law_rgb["social"], (150, 225, 150, 255)
-        for x, c in ((2, col2), (36, col)):
-            d.ellipse((x + 7, 8, x + 29, 30), fill=c)
-            d.chord((x, 34, x + 36, 78), 180, 360, fill=c)
-            d.rectangle((x, 55, x + 36, 66), fill=c)
-
-    def health(d):
-        d.rounded_rectangle((4, 4, 68, 68), radius=15, fill=(52, 165, 100, 255))
-        d.rectangle((28, 14, 44, 58), fill=white)
-        d.rectangle((14, 28, 58, 44), fill=white)
-
-    def edu(d):
-        col = law_rgb["edu"]
-        d.polygon([(18, 36), (54, 36), (54, 56), (36, 65), (18, 56)], fill=col)
-        d.polygon([(2, 27), (36, 10), (70, 27), (36, 44)], fill=col)
-        d.line((62, 30, 62, 54), fill=gold, width=4)
-        d.ellipse((56, 50, 68, 64), fill=gold)
-
-    def police(d):
-        col = (205, 125, 110, 255)
-        d.polygon([(36, 3), (65, 13), (62, 42), (36, 69), (10, 42), (7, 13)], fill=col)
-        star(d, 36, 32, 18, 8, white)
-
-    def military(d):
-        star(d, 36, 39, 36, 15, law_rgb["military"])
-
-    def invest(d):
-        col = law_rgb["invest"]
-        d.rectangle((16, 8, 27, 66), fill=col)
-        d.rectangle((6, 8, 68, 18), fill=col)
-        d.line((27, 34, 46, 18), fill=col, width=5)
-        d.line((55, 18, 55, 40), fill=white, width=3)
-        d.rectangle((45, 40, 65, 56), fill=gold)
-        d.rectangle((6, 62, 40, 70), fill=col)
-
-    def admin(d):
-        col = (208, 194, 152, 255)
-        d.polygon([(36, 3), (69, 24), (3, 24)], fill=col)
-        for x in (9, 30, 51):
-            d.rectangle((x, 29, x + 12, 55), fill=col)
-        d.rectangle((4, 58, 68, 69), fill=col)
-
-    def interest(d):
-        col = (242, 142, 62, 255)
-        d.ellipse((5, 5, 31, 31), outline=col, width=8)
-        d.ellipse((41, 41, 67, 67), outline=col, width=8)
-        d.line((59, 9, 13, 63), fill=col, width=9)
-
-    def apply(d):
-        d.line([(9, 38), (28, 57), (63, 16)], fill=white, width=13, joint="curve")
-
-    def print_(d):
-        col = (205, 205, 210, 255)
-        d.rectangle((19, 4, 53, 24), fill=white)
-        d.rounded_rectangle((5, 21, 67, 52), radius=7, fill=col)
-        d.ellipse((52, 27, 62, 37), fill=green)
-        d.rectangle((18, 40, 54, 68), fill=white, outline=dark, width=3)
-        for y in (50, 59):
-            d.line((25, y, 47, y), fill=dark, width=3)
-
-    def gear(d):
-        import math
-        col = (238, 164, 62, 255)
-        for k in range(8):
-            a = math.radians(45 * k)
-            px, py = 36 + 25 * math.cos(a), 36 + 25 * math.sin(a)
-            qx, qy = -math.sin(a) * 8, math.cos(a) * 8
-            ex, ey = math.cos(a) * 10, math.sin(a) * 10
-            d.polygon([(px + qx, py + qy), (px + qx + ex, py + qy + ey), (px - qx + ex, py - qy + ey), (px - qx, py - qy)],
-                      fill=col)
-        d.ellipse((11, 11, 61, 61), fill=col)
-        d.ellipse((26, 26, 46, 46), fill=clear)
-
-    def rsc(d):
-        col = (92, 188, 178, 255)
-        d.rounded_rectangle((15, 4, 57, 68), radius=13, fill=col)
-        for y in (20, 46):
-            d.rectangle((11, y, 61, y + 7), fill=dark)
-
-    def arm(d):
-        col = (188, 182, 92, 255)
-        for x in (7, 29, 51):
-            d.polygon([(x, 30), (x + 7, 6), (x + 14, 30)], fill=col)
-            d.rectangle((x, 30, x + 14, 56), fill=col)
-            d.rectangle((x - 2, 59, x + 16, 66), fill=col)
-
-    def adm(d):
-        d.rectangle((8, 3, 50, 68), fill=white)
-        for y in (15, 27, 39):
-            d.line((16, y, 42, y), fill=(90, 90, 115, 255), width=4)
-        d.line((43, 60, 66, 24), fill=blue, width=11)
-        d.polygon([(36, 70), (39, 56), (49, 62)], fill=dark)
-
-    def ws(d):
-        d.line((12, 3, 12, 69), fill=white, width=7)
-        d.polygon([(16, 7), (66, 15), (52, 27), (66, 39), (16, 45)], fill=red)
-
-    def morale(d):
-        col = (232, 82, 112, 255)
-        d.ellipse((5, 9, 39, 43), fill=col)
-        d.ellipse((33, 9, 67, 43), fill=col)
-        d.polygon([(7, 33), (65, 33), (36, 68)], fill=col)
-
-    def train(d):
-        d.ellipse((4, 4, 68, 68), fill=(150, 200, 240, 255), outline=white, width=6)
-        d.line((36, 36, 36, 15), fill=dark, width=7)
-        d.line((36, 36, 53, 45), fill=dark, width=7)
-
-    art = {"budget": budget, "gdp": gdp, "treasury": treasury, "debt": debt, "balance": balance, "inflation": inflation,
-           "income": income, "spend": spend, "tax": tax, "corp": corp, "vat": vat, "social": social, "health": health,
-           "edu": edu, "police": police, "military": military, "invest": invest, "admin": admin, "interest": interest,
-           "apply": apply, "print": print_, "ind": gear, "rsc": rsc, "arm": arm, "adm": adm, "ws": ws, "morale": morale,
-           "train": train}
-    assert list(art) == ICON_IDS
-    return art
-
-
 def write_textures():
-    from PIL import Image, ImageDraw
+    """Мелкие элементы окна: стрелки, «?», закрыть, «$» из штатной серой кнопки мода, жёлоб и заливка полоски, чекбокс,
+    значок тренда и прозрачные области. Панели, плашки и большие кнопки это штатные спрайты интерфейса, их тут нет."""
+    from PIL import Image
     d = os.path.join(ROOT, "gfx", "interface", "woc_economy")
     os.makedirs(d, exist_ok=True)
+    keep = {f for _, f, _, _ in sprites()}
     for old in os.listdir(d):
-        if old.startswith("slider_"):
+        if old.endswith(".tga") and old not in keep:
             os.remove(os.path.join(d, old))
+    base = Image.open(os.path.join(ROOT, "gfx", "interface", "button_123x34_gray.dds")).convert("RGBA")
+    ink, ink_dark = (214, 205, 178, 255), (12, 11, 10, 255)
 
-    def arrow(direction, path):
-        # треугольник цвета заголовка на тёмной кнопке 22x22
-        im = Image.new("RGBA", (ARROW_W, BAR_H), (43, 36, 24, 255))
+    def small_button(width, height, border=7):
+        """Штатная серая кнопка, ужатая до width x height по девяти частям: края и углы не растягиваются."""
+        bw, bh = base.size
+        b = min(border, width // 2 - 1, height // 2 - 1)
+        out = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        xs, ys = [(0, border, 0, b), (border, bw - border, b, width - b), (bw - border, bw, width - b, width)], [
+            (0, border, 0, b), (border, bh - border, b, height - b), (bh - border, bh, height - b, height)]
+        for sx0, sx1, dx0, dx1 in xs:
+            for sy0, sy1, dy0, dy1 in ys:
+                out.paste(base.crop((sx0, sy0, sx1, sy1)).resize((dx1 - dx0, dy1 - dy0), Image.LANCZOS), (dx0, dy0))
+        return out
+
+    def glyph(im, rows, scale):
         px = im.load()
-        for x in range(ARROW_W):
-            for y in range(BAR_H):
-                if x in (0, ARROW_W - 1) or y in (0, BAR_H - 1):
-                    px[x, y] = (107, 90, 58, 255)
-        cx, cy = ARROW_W // 2, BAR_H // 2
-        for dx in range(-4, 5):
-            n = (dx + 4) if direction == "left" else (4 - dx)   # 0 у острия, 8 у основания
-            half = min(6, n * 6 // 8 + (1 if n else 0))
-            for dy in range(-half, half + 1):
-                px[cx + dx, cy + dy] = (217, 188, 106, 255)
-        im.save(path, format="TGA")
+        ox, oy = (im.width - len(rows[0]) * scale) // 2, (im.height - len(rows) * scale) // 2
+        for shift, col in ((1, ink_dark), (0, ink)):          # тёмная тень на пиксель вниз, потом знак
+            for gy, row in enumerate(rows):
+                for gx, ch in enumerate(row):
+                    if ch == "X":
+                        for dx in range(scale):
+                            for dy in range(scale):
+                                px[ox + gx * scale + dx, oy + gy * scale + dy + shift] = col
+        return im
 
-    arrow("left", os.path.join(d, "arrow_left.tga"))
-    arrow("right", os.path.join(d, "arrow_right.tga"))
+    left = ["...X", "..XX", ".XXX", "XXXX", ".XXX", "..XX", "...X"]
+    glyph(small_button(ARROW_W, BAR_H), left, 1).save(os.path.join(d, "arrow_left.tga"), format="TGA")
+    glyph(small_button(ARROW_W, BAR_H), [r[::-1] for r in left], 1).save(os.path.join(d, "arrow_right.tga"), format="TGA")
+    glyph(small_button(HELP_SIZE, HELP_SIZE), [".XXX.", "X...X", "....X", "...X.", "..X..", ".....", "..X.."], 2).save(
+        os.path.join(d, "help.tga"), format="TGA")
+    glyph(small_button(HELP_SIZE, HELP_SIZE), ["X.....X", ".X...X.", "..X.X..", "...X...", "..X.X..", ".X...X.", "X.....X"], 1).save(
+        os.path.join(d, "close.tga"), format="TGA")
+    glyph(small_button(OPEN_W, OPEN_H), ["..X..", ".XXXX", "X.X..", "X.X..", ".XXX.", "..X.X", "..X.X", "XXXX.", "..X.."], 2).save(
+        os.path.join(d, "open.tga"), format="TGA")
 
-    # кнопка «?» HELP_SIZE x HELP_SIZE: та же плашка, что у стрелок, и знак вопроса 5x7 пикселей, увеличенный вдвое
-    im = Image.new("RGBA", (HELP_SIZE, HELP_SIZE), (43, 36, 24, 255))
-    px = im.load()
-    for x in range(HELP_SIZE):
-        for y in range(HELP_SIZE):
-            if x in (0, HELP_SIZE - 1) or y in (0, HELP_SIZE - 1):
-                px[x, y] = (107, 90, 58, 255)
-    glyph = [".XXX.", "X...X", "....X", "...X.", "..X..", ".....", "..X.."]
-    ox, oy = (HELP_SIZE - 10) // 2, (HELP_SIZE - 14) // 2
-    for gy, row in enumerate(glyph):
-        for gx, ch in enumerate(row):
-            if ch == "X":
-                for dx in range(2):
-                    for dy in range(2):
-                        px[ox + gx * 2 + dx, oy + gy * 2 + dy] = (217, 188, 106, 255)
-    im.save(os.path.join(d, "help.tga"), format="TGA")
-
-    # кнопка закрыть HELP_SIZE x HELP_SIZE: та же плашка и крестик 7x7 пикселей, увеличенный вдвое
-    im = Image.new("RGBA", (HELP_SIZE, HELP_SIZE), (43, 36, 24, 255))
-    px = im.load()
-    for x in range(HELP_SIZE):
-        for y in range(HELP_SIZE):
-            if x in (0, HELP_SIZE - 1) or y in (0, HELP_SIZE - 1):
-                px[x, y] = (107, 90, 58, 255)
-    ox = oy = (HELP_SIZE - 14) // 2
-    for gy in range(7):
-        for gx in range(7):
-            if gx == gy or gx + gy == 6:
-                for dx in range(2):
-                    for dy in range(2):
-                        px[ox + gx * 2 + dx, oy + gy * 2 + dy] = (217, 188, 106, 255)
-    im.save(os.path.join(d, "close.tga"), format="TGA")
-
-    # кнопка открытия OPEN_W x OPEN_H: плашка с двойной рамкой и знак доллара 5x9 пикселей, увеличенный втрое
-    im = Image.new("RGBA", (OPEN_W, OPEN_H), (43, 36, 24, 255))
-    px = im.load()
-    for x in range(OPEN_W):
-        for y in range(OPEN_H):
-            if x in (0, OPEN_W - 1) or y in (0, OPEN_H - 1):
-                px[x, y] = (107, 90, 58, 255)
-            elif x in (2, OPEN_W - 3) or y in (2, OPEN_H - 3):
-                if 2 <= x <= OPEN_W - 3 and 2 <= y <= OPEN_H - 3:
-                    px[x, y] = (62, 52, 34, 255)
-    glyph = ["..X..", ".XXXX", "X.X..", "X.X..", ".XXX.", "..X.X", "..X.X", "XXXX.", "..X.."]
-    ox, oy = (OPEN_W - 15) // 2, (OPEN_H - 27) // 2
-    for gy, row in enumerate(glyph):
-        for gx, ch in enumerate(row):
-            if ch == "X":
-                for dx in range(3):
-                    for dy in range(3):
-                        px[ox + gx * 3 + dx, oy + gy * 3 + dy] = (217, 188, 106, 255)
-    im.save(os.path.join(d, "open.tga"), format="TGA")
-
-    # жёлоб полоски 204x22: рамка, тёмное дно, риски каждые 5%, длинная риска на 50%
-    im = Image.new("RGBA", (TRACK_W, BAR_H), (24, 24, 24, 240))
+    # жёлоб полоски 204x22: утопленный (тёмный верх, светлый нижний край), риски каждые 25%
+    im = Image.new("RGBA", (TRACK_W, BAR_H), (16, 16, 15, 235))
     px = im.load()
     for x in range(TRACK_W):
         for y in range(BAR_H):
-            if x in (0, TRACK_W - 1) or y in (0, BAR_H - 1):
-                px[x, y] = (110, 110, 110, 255)
-    for b in range(1, BLOCKS):
-        x = TRACK_PAD + b * BLOCK_W - 1
-        length = 9 if b == 10 else 4
-        for y in range(BAR_H - 1 - length, BAR_H - 1):
-            px[x, y] = (90, 90, 90, 255)
+            if y == 0 or x == 0:
+                px[x, y] = (4, 4, 4, 255)
+            elif y == BAR_H - 1 or x == TRACK_W - 1:
+                px[x, y] = (78, 76, 70, 255)
+    for b in range(5, BLOCKS, 5):
+        for y in range(BAR_H - 6, BAR_H - 1):
+            px[TRACK_PAD + b * BLOCK_W - 1, y] = (70, 68, 60, 255)
     im.save(os.path.join(d, "track.tga"), format="TGA")
 
-    # прозрачная кнопка-зона 4x22: почти невидимая, чтобы клики попадали в неё
-    im = Image.new("RGBA", (ZONE_W, BAR_H), (255, 255, 255, 3))
-    im.save(os.path.join(d, "hit.tga"), format="TGA")
-
-    # маленькая кнопка BTN_W x BTN_H: та же тёмная плашка с рамкой цвета заголовка, что у стрелок
-    im = Image.new("RGBA", (BTN_W, BTN_H), (43, 36, 24, 255))
-    px = im.load()
-    for x in range(BTN_W):
-        for y in range(BTN_H):
-            if x in (0, BTN_W - 1) or y in (0, BTN_H - 1):
-                px[x, y] = (107, 90, 58, 255)
-            elif y == 1:
-                px[x, y] = (62, 52, 34, 255)         # светлая полоска под верхней рамкой
-    im.save(os.path.join(d, "btn.tga"), format="TGA")
-
-    # кнопки строки действий и программ: та же плашка с рамкой, что у маленькой кнопки, у «Применить» зелёная
-    def plate(path, width, height, fill, border, shine=None, accent=None, top=None):
-        im = Image.new("RGBA", (width, height), fill)
-        px = im.load()
-        if top:                         # мягкий градиент сверху вниз от top к fill
-            for y in range(height):
-                k = y / max(1, height - 1)
-                col = tuple(round(top[i] * (1 - k) + fill[i] * k) for i in range(4))
-                for x in range(width):
-                    px[x, y] = col
-        for x in range(width):
-            for y in range(height):
-                if x in (0, width - 1) or y in (0, height - 1):
-                    px[x, y] = border
-                elif accent and x <= 4:
-                    px[x, y] = accent
-                elif shine and y == 1:
-                    px[x, y] = shine
-        im.save(os.path.join(d, path), format="TGA")
-
-    plate("btn_apply.tga", APPLY_W, BIG_BTN_H, (34, 62, 34, 255), (112, 172, 90, 255), shine=(74, 120, 62, 255))
-    plate("btn_reset.tga", RESET_W, BIG_BTN_H, (43, 36, 24, 255), (107, 90, 58, 255), shine=(62, 52, 34, 255))
-    plate("btn_print.tga", PRINT_W, BIG_BTN_H, (43, 36, 24, 255), (107, 90, 58, 255), shine=(62, 52, 34, 255))
-    plate("btn_prog.tga", PROG_BTN_W, PROG_BTN_H, (43, 36, 24, 255), (107, 90, 58, 255), shine=(62, 52, 34, 255))
-    # плашки: заголовок окна, плитки с числами, полосы разделов (слева цветной край: зелёный доходы, красный расходы)
-    plate("title.tga", TOTAL_W - 12, TITLE_BAR_H, (28, 23, 15, 245), (150, 126, 76, 255), top=(62, 52, 32, 245))
-    plate("tile.tga", TILE_W, TILE_H, (22, 22, 24, 235), (107, 90, 58, 255), shine=(52, 46, 34, 235))
-    plate("sec_income.tga", PANEL_W - 10, SECTION_H, (34, 30, 22, 235), (84, 72, 46, 255), accent=(95, 185, 90, 255))
-    plate("sec_spend.tga", PANEL_W - 10, SECTION_H, (34, 30, 22, 235), (84, 72, 46, 255), accent=(205, 82, 70, 255))
-    plate("sec_side.tga", SIDE_W - 8, SECTION_H, (34, 30, 22, 235), (84, 72, 46, 255), accent=(200, 168, 92, 255))
-    for iid, art in icon_art().items():
-        big = Image.new("RGBA", (ICON_SIZE * ICON_DRAW, ICON_SIZE * ICON_DRAW), (0, 0, 0, 0))
-        art(ImageDraw.Draw(big))
-        big.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS).save(os.path.join(d, f"ico_{iid}.tga"), format="TGA")
-
-    # прозрачные области для кликов и подсказок: поверх чекбокса автопилота и поверх значка тренда
+    # прозрачные области для кликов и подсказок: зона полоски, чекбокс автопилота, значок тренда
+    Image.new("RGBA", (ZONE_W, BAR_H), (255, 255, 255, 3)).save(os.path.join(d, "hit.tga"), format="TGA")
     Image.new("RGBA", (AUTO_HIT_W, AUTO_HIT_H), (255, 255, 255, 3)).save(os.path.join(d, "hit_wide.tga"), format="TGA")
     Image.new("RGBA", (LIGHT_SIZE, LIGHT_SIZE), (255, 255, 255, 3)).save(os.path.join(d, "hit_small.tga"), format="TGA")
 
     # значок тренда института: TREND_FRAMES кадров 14x14, состояние s занимает кадры 2s и 2s+1: 0 ровно (чёрточка),
-    # 1 растёт (стрелка вверх, зелёная), 2 падает (стрелка вниз, красная)
+    # 1 растёт (стрелка вверх), 2 падает (стрелка вниз)
     im = Image.new("RGBA", (LIGHT_SIZE * TREND_FRAMES, LIGHT_SIZE), (0, 0, 0, 0))
     px = im.load()
     for f in range(TREND_FRAMES):
         st = f // 2
-        col = [(150, 150, 150, 255), (110, 220, 110, 255), (225, 90, 80, 255)][st]
+        col = [(130, 126, 112, 255), (128, 176, 90, 255), (190, 90, 72, 255)][st]
         ox = f * LIGHT_SIZE
         if st == TREND_FLAT:
-            for x in range(3, 11):
+            for x in range(4, 10):
                 for y in (6, 7):
                     px[ox + x, y] = col
         else:
-            for row in range(7):
-                half = row if st == TREND_UP else 6 - row
+            for row in range(5):
+                half = row if st == TREND_UP else 4 - row
                 for dx in range(-half, half + 1):
-                    px[ox + 6 + dx, 3 + row] = col
+                    px[ox + 6 + dx, 4 + row] = col
     im.save(os.path.join(d, "trend.tga"), format="TGA")
 
     # чекбокс: CHECK_FRAMES кадров 18x18 подряд, состояние s занимает кадры 2s и 2s+1: 0 пустой, 1 с галочкой
@@ -2537,65 +2256,44 @@ def write_textures():
     for f in range(CHECK_FRAMES):
         for x in range(CHECK_SIZE):
             for y in range(CHECK_SIZE):
-                edge = x in (0, CHECK_SIZE - 1) or y in (0, CHECK_SIZE - 1)
-                px[f * CHECK_SIZE + x, y] = (150, 150, 150, 255) if edge else (24, 24, 24, 255)
-    tick = [(4, 9), (5, 10), (6, 11), (7, 12), (8, 11), (9, 10), (10, 9), (11, 8), (12, 7), (13, 6)]
+                col = (16, 16, 15, 255)
+                if x in (0, CHECK_SIZE - 1) or y in (0, CHECK_SIZE - 1):
+                    col = (86, 82, 72, 255)
+                elif x in (1, CHECK_SIZE - 2) or y in (1, CHECK_SIZE - 2):
+                    col = (4, 4, 4, 255)
+                px[f * CHECK_SIZE + x, y] = col
+    tick = [(4, 8), (5, 9), (6, 10), (7, 11), (8, 10), (9, 9), (10, 8), (11, 7), (12, 6), (13, 5)]
     for f in range(CHECK_FRAMES):
         if f // 2 != 1:
             continue
         for x, y in tick:
-            for dy in (0, 1):
-                px[f * CHECK_SIZE + x, y + dy] = (110, 220, 110, 255)
+            for dy in (0, 1, 2):
+                px[f * CHECK_SIZE + x, y + dy] = (214, 205, 178, 255)
     im.save(os.path.join(d, "check.tga"), format="TGA")
 
-    # светофор: LIGHT_FRAMES кадров 14x14 подряд (круг с тёмной каймой), состояние s занимает кадры 2s и 2s+1:
-    # 0 зелёный, 1 жёлтый, 2 красный, 3 синий, 4 серый
-    colors = [(70, 200, 70), (235, 200, 50), (220, 60, 50), (70, 140, 235), (120, 120, 120)]
-    im = Image.new("RGBA", (LIGHT_SIZE * LIGHT_FRAMES, LIGHT_SIZE), (0, 0, 0, 0))
-    px = im.load()
-    c = (LIGHT_SIZE - 1) / 2
-    for f in range(LIGHT_FRAMES):
-        r, g_, b = colors[f // 2]
-        for x in range(LIGHT_SIZE):
-            for y in range(LIGHT_SIZE):
-                dist = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
-                if dist <= LIGHT_SIZE / 2 - 0.5:
-                    px[f * LIGHT_SIZE + x, y] = (r // 3, g_ // 3, b // 3, 255) if dist > LIGHT_SIZE / 2 - 2 else (r, g_, b, 255)
-    im.save(os.path.join(d, "light.tga"), format="TGA")
-
-    # заливка: полоса из FRAMES кадров 10x20; состояние s (кадры 2s и 2s+1) закрашивает s процентов (2 px на процент)
+    # заливка: полоса из FRAMES кадров 10x20; состояние s (кадры 2s и 2s+1) закрашивает s процентов (2 px на процент);
+    # блоки стыкуются без швов, свет сверху вниз одинаков у всех, поэтому полоска выглядит цельной
+    h = BAR_H - 2
+    shade = [1.28 if y == 0 else 0.55 if y == h - 1 else 1.14 - 0.36 * y / (h - 1) for y in range(h)]
     for law in LAWS:
-        r, g, b = law["rgb"]
-        im = Image.new("RGBA", (BLOCK_W * FRAMES, BAR_H - 2), (0, 0, 0, 0))
+        im = Image.new("RGBA", (BLOCK_W * FRAMES, h), (0, 0, 0, 0))
         px = im.load()
         for f in range(FRAMES):
             for x in range((f // 2) * STEP_PX):
-                for y in range(BAR_H - 2):
-                    col = (r, g, b, 255)
-                    if y in (0, BAR_H - 3):
-                        col = (min(255, r + 30), min(255, g + 30), min(255, b + 30), 255)
-                    px[f * BLOCK_W + x, y] = col
-            if f // 2 == FILL_STATES - 1:      # полный блок: тёмная черта справа, видны границы по 5%
-                for y in range(BAR_H - 2):
-                    px[f * BLOCK_W + BLOCK_W - 1, y] = (r // 2, g // 2, b // 2, 255)
+                for y in range(h):
+                    px[f * BLOCK_W + x, y] = tuple(min(255, round(c * shade[y])) for c in BAR_RGB) + (255,)
         im.save(os.path.join(d, f"fill_{law['id']}.tga"), format="TGA")
 
 
 def sprites():
-    """Все спрайты окна: (имя, файл, кадров, это кнопка). Значки получают legacy_lazy_load = no, чтобы работали в тексте."""
-    plates = [("GFX_woc_title", "title.tga"), ("GFX_woc_tile", "tile.tga"), ("GFX_woc_sec_income", "sec_income.tga"),
-              ("GFX_woc_sec_spend", "sec_spend.tga"), ("GFX_woc_sec_side", "sec_side.tga")]
+    """Свои спрайты окна: (имя, файл, кадров, это кнопка)."""
     buttons = [("GFX_woc_arrow_left", "arrow_left.tga"), ("GFX_woc_arrow_right", "arrow_right.tga"), ("GFX_woc_help", "help.tga"),
-               ("GFX_woc_close", "close.tga"), ("GFX_woc_open", "open.tga"), ("GFX_woc_btn", "btn.tga"),
-               ("GFX_woc_btn_apply", "btn_apply.tga"), ("GFX_woc_btn_reset", "btn_reset.tga"),
-               ("GFX_woc_btn_print", "btn_print.tga"), ("GFX_woc_btn_prog", "btn_prog.tga")]
+               ("GFX_woc_close", "close.tga"), ("GFX_woc_open", "open.tga")]
     other = [("GFX_woc_hit_wide", "hit_wide.tga", 1), ("GFX_woc_hit_small", "hit_small.tga", 1),
              ("GFX_woc_trend", "trend.tga", TREND_FRAMES), ("GFX_woc_track", "track.tga", 1), ("GFX_woc_hit", "hit.tga", 1),
-             ("GFX_woc_check", "check.tga", CHECK_FRAMES), ("GFX_woc_light", "light.tga", LIGHT_FRAMES)]
-    return ([(n, f, 1, False) for n, f in plates] + [(n, f, 1, True) for n, f in buttons]
-            + [(n, f, fr, False) for n, f, fr in other]
-            + [(f"GFX_woc_fill_{law['id']}", f"fill_{law['id']}.tga", FRAMES, False) for law in LAWS]
-            + [(f"GFX_woc_ico_{i}", f"ico_{i}.tga", 1, False) for i in ICON_IDS])
+             ("GFX_woc_check", "check.tga", CHECK_FRAMES)]
+    return ([(n, f, 1, True) for n, f in buttons] + [(n, f, fr, False) for n, f, fr in other]
+            + [(f"GFX_woc_fill_{law['id']}", f"fill_{law['id']}.tga", FRAMES, False) for law in LAWS])
 
 
 def gen_gfx():
@@ -2606,8 +2304,6 @@ def gen_gfx():
             o.append(f"\t\tnoOfFrames = {frames}")
         if button:
             o.append(f'\t\teffectFile = "{BUTTON_FX}"')
-        if n.startswith("GFX_woc_ico_"):
-            o.append("\t\tlegacy_lazy_load = no")
         o += ["\t}", ""]
     o.append("}")
     return "\n".join(o) + "\n"

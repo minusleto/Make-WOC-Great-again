@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21130 файлов, 640.1 МБ, ≈ 191.8M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 21091 файлов, 639.7 МБ, ≈ 191.7M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -36,11 +36,11 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 314k | локализация, язык english |
+| `localisation/english` | 16 |  | 1.0 МБ | 313k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
-| `localisation/russian` | 1 |  | 68 КБ | 19k | локализация, язык russian |
+| `localisation/russian` | 1 |  | 66 КБ | 19k | локализация, язык russian |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 18318 |  | 618.0 МБ | 185.2M |  |
+| `gfx` | 18279 |  | 617.6 МБ | 185.0M |  |
 | `events` | 1 |  | 1 КБ | 142 |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
@@ -124,7 +124,7 @@
 
 ## Локализация
 
-Языки: english, russian. Файлов: 18, ключей: 19827.
+Языки: english, russian. Файлов: 18, ключей: 19837.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -134,9 +134,9 @@
 | `english/wtt_events_l_english.yml` | 1103 | 159 КБ |
 | `english/factions_l_english.yml` | 1070 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
-| `russian/woc_economy_l_russian.yml` | 253 | 68 КБ |
-| `english/woc_economy_l_english.yml` | 253 | 48 КБ |
+| `russian/woc_economy_l_russian.yml` | 258 | 66 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
+| `english/woc_economy_l_english.yml` | 258 | 47 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
