@@ -84,7 +84,7 @@
 
 Нет в репозитории (каталоги верхнего уровня): events, map, music, sound.
 
-Файлов-заглушек (0 байт) во всей базе: 191; больше всего: common/ai_strategy_plans 122, common/ai_strategy 45, common/special_projects 11, common/abilities 5, common/units 2, common 1, common/doctrines 1, common/equipment_graphic_database 1.
+Файлов-заглушек (0 байт) во всей базе: 192; больше всего: common/ai_strategy_plans 122, common/ai_strategy 45, common/special_projects 11, common/abilities 5, common/units 2, common 1, common/bookmarks 1, common/doctrines 1.
 
 ## Старт и закладки
 
@@ -92,7 +92,7 @@
 
 | Файл | name | date | default_country | picture | Стран в списке |
 |---|---|---|---|---|---|
-| `blitzkrieg.txt` | `BLITZKRIEG_NAME` | 1988.8.14.12 | GER | `GFX_select_date_1939` | 0 |
+| `blitzkrieg.txt` | `-` | - | - | `-` | 0 |
 | `the_gathering_storm.txt` | `GATHERING_STORM_NAME` | 1988.1.1.12 | SOV | `GFX_select_date_1936` | 9 |
 
 ## Следы 1936
@@ -103,7 +103,7 @@
 - Технологии, `start_year`: всего 443: до 1946 — 388; 1947–1987 — 27; с 1988 — 28.
 - Техника, записи `year`: всего 318: до 1946 — 275; 1947–1987 — 30; с 1988 — 13.
 - OOB в `history/countries`: активных `set_*oob` — 0, закомментированных — 201.
-- Закладки с ванильными ключами или картинками 1936/1939: 2 из 2.
+- Закладки с ванильными ключами или картинками 1936/1939: 1 из 2.
 
 ## Страны и штаты
 
