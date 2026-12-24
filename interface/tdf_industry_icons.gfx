@@ -5,7 +5,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_multiwalled_carbon_nanotubes_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/multiwalled_carbon_nanotubes.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/inorganic_fibers_fabrication.dds"
 	}
 	SpriteType = {
 		name = "GFX_modern_electrospinning_medium"
@@ -13,19 +13,19 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_inorganic_fibers_fabrication_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/inorganic_fibers_fabrication.dds"
-	}
-	SpriteType = {
-		name = "GFX_industrial_production_of_nanofibers_medium"
 		texturefile = "gfx/interface/technologies/Generic/Industry/industrial_production_of_nanofibers.dds"
 	}
 	SpriteType = {
+		name = "GFX_industrial_production_of_nanofibers_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/multiwalled_carbon_nanotubes.dds"
+	}
+	SpriteType = {
 		name = "GFX_nanofibers_in_medicine_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/nanofibers_in_medicine.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/centrifugal_spinning.dds"
 	}
 	SpriteType = {
 		name = "GFX_stereolitography_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/stereolitography.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_3D_printing.dds"
 	}
 	SpriteType = {
 		name = "GFX_early_3D_printers_medium"
@@ -33,27 +33,27 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_t3D_wax_printer_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/t3D_wax_printer.dds"
-	}
-	SpriteType = {
-		name = "GFX_large_scale_3D_printing_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_3D_printing.dds"
-	}
-	SpriteType = {
-		name = "GFX_self-replicated_3D_printer_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/self_replicated_3D_printer.dds"
-	}
-	SpriteType = {
-		name = "GFX_commercial_nanomanufacturing_medium"
 		texturefile = "gfx/interface/technologies/Generic/Industry/commercial_nanomanufacturing.dds"
 	}
 	SpriteType = {
+		name = "GFX_large_scale_3D_printing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/stereolitography.dds"
+	}
+	SpriteType = {
+		name = "GFX_self-replicated_3D_printer_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/t3D_wax_printer.dds"
+	}
+	SpriteType = {
+		name = "GFX_commercial_nanomanufacturing_medium"
+		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_nanocellulose_manufacturing.dds"
+	}
+	SpriteType = {
 		name = "GFX_modern_3D_printing_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/modern_3D_printing.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/self_replicated_3D_printer.dds"
 	}
 	SpriteType = {
 		name = "GFX_centrifugal_spinning_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/centrifugal_spinning.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/nanofibers_in_medicine.dds"
 	}
 	SpriteType = {
 		name = "GFX_t3D_printed_nanofibers_medium"
@@ -61,7 +61,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_large_scale_nanocellulose_manufacturing_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/large_scale_nanocellulose_manufacturing.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/modern_3D_printing.dds"
 	}
 	SpriteType = {
 		name = "GFX_nanocellulose_in_medicine_medium"
@@ -69,11 +69,11 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_DNA_fingerprinting_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/DNA_fingerprinting.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/tracrrna.dds"
 	}
 	SpriteType = {
 		name = "GFX_modern_gmo_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/modern_gmo.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr.dds"
 	}
 	SpriteType = {
 		name = "GFX_gene_therapy_medium"
@@ -81,19 +81,19 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_genetically_modified_crops_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_crops.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_humans.dds"
 	}
 	SpriteType = {
 		name = "GFX_gene_targeting_pesticides_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/gene_targeting_pesticides.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/cas9_gene_editing.dds"
 	}
 	SpriteType = {
 		name = "GFX_synthetic_life_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/synthetic_life.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/safe_cloning.dds"
 	}
 	SpriteType = {
 		name = "GFX_safe_cloning_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/safe_cloning.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/human_genome_project.dds"
 	}
 	SpriteType = {
 		name = "GFX_crispr_treatment_medium"
@@ -101,35 +101,35 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_crispr_gene_edited_crops_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_gene_edited_crops.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/synthetic_life.dds"
 	}
 	SpriteType = {
 		name = "GFX_human_crispr_experiments_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/gene_therapy.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_treatment_experimentation.dds"
 	}
 	SpriteType = {
 		name = "GFX_genetically_modified_humans_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_humans.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/gene_therapy.dds"
 	}
 	SpriteType = {
 		name = "GFX_human_genome_project_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/human_genome_project.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/DNA_fingerprinting.dds"
 	}
 	SpriteType = {
 		name = "GFX_crispr_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/crispr.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/genetically_modified_crops.dds"
 	}
 	SpriteType = {
 		name = "GFX_cas9_gene_editing_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/cas9_gene_editing.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/modern_gmo.dds"
 	}
 	SpriteType = {
 		name = "GFX_tracrrna_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/tracrrna.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/gene_targeting_pesticides.dds"
 	}
 	SpriteType = {
 		name = "GFX_crispr_treatment_experimentation_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_treatment_experimentation.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/crispr_gene_edited_crops.dds"
 	}
 	SpriteType = {
 		name = "GFX_electrification_1_medium"
@@ -385,7 +385,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_construction6_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/construction_five.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_seven.dds"
 	}
 	SpriteType = {
 		name = "GFX_excavation6_medium"
@@ -413,7 +413,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_construction9_medium"
-		texturefile = "gfx/interface/technologies/Generic/Industry/construction_seven.dds"
+		texturefile = "gfx/interface/technologies/Generic/Industry/construction_five.dds"
 	}
 	SpriteType = {
 		name = "GFX_excavation9_medium"

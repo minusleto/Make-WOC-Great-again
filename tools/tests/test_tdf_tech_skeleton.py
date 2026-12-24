@@ -514,6 +514,18 @@ class AsTdfTests(unittest.TestCase):
         self.assertEqual(code, 0, out.getvalue())
 
 
+class AdaptTableTests(unittest.TestCase):
+    """Таблица 1960-2020 вкладки civilian."""
+
+    def test_years_match_rows_and_every_technology_has_texts(self):
+        data = sk.load_adapt(Path(__file__).resolve().parents[1] / "data" / "civilian_1960_2020.txt")
+        self.assertEqual(len(data["techs"]), 140)
+        self.assertEqual(sorted(data["labels"].values()), [str(y) for y in range(1960, 2025, 5)])
+        for tid, row in data["techs"].items():
+            self.assertTrue(row["name"] and row["desc"], tid)
+            self.assertLessEqual(abs(int(row["year"]) - (1960 + (row["y"] + 2) * 2.5)), 3, tid)  # год у своей строки
+
+
 class LocTests(unittest.TestCase):
     def test_write_and_load_roundtrip_with_bom(self):
         with tempfile.TemporaryDirectory() as d:

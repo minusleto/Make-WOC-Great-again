@@ -818,7 +818,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 1936
+		start_year = 1960
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = -2 }
@@ -908,7 +908,7 @@ technologies = {
 		}
 		
 		research_cost = 3
-		start_year = 1936
+		start_year = 1965
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = 0 }
@@ -973,7 +973,7 @@ technologies = {
 		}
 		
 		research_cost = 3
-		start_year = 1937
+		start_year = 1970
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = 2 }
@@ -1029,7 +1029,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 3
-		start_year = 1939
+		start_year = 1975
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = 4 }
@@ -1076,7 +1076,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 3
-		start_year = 1941
+		start_year = 1985
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = 8 }
@@ -1123,7 +1123,7 @@ technologies = {
 		fuel_gain_factor_from_states = 0.1
 
 		research_cost = 3
-		start_year = 1943
+		start_year = 1995
 		folder = {
 			name = civilian_folder
 			position = { x = 3 y = 12 }
@@ -1698,7 +1698,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1936
+		start_year = 1960
 		categories = {
 			industry
 			construction_tech
@@ -1720,6 +1720,7 @@ technologies = {
 	}
 
 	excavation1 = {
+		start_year = 1960
 		
 		local_resources_factor = 0.10
 		local_resources_coal_factor = 0.05
@@ -1788,7 +1789,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1937
+		start_year = 1970
 		
 		categories = {
 			industry
@@ -1820,7 +1821,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1937
+		start_year = 1970
 		
 		categories = {
 			industry
@@ -1885,7 +1886,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1939
+		start_year = 1975
 		
 		categories = {
 			industry
@@ -1928,7 +1929,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1939
+		start_year = 1975
 		
 		categories = {
 			industry
@@ -1995,7 +1996,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1941
+		start_year = 1982
 		
 		categories = {
 			industry
@@ -2027,7 +2028,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1941
+		start_year = 1982
 		
 		categories = {
 			industry
@@ -2092,7 +2093,7 @@ technologies = {
 
 		
 		research_cost = 2
-		start_year = 1943
+		start_year = 1990
 		
 		categories = {
 			industry
@@ -2101,7 +2102,7 @@ technologies = {
 		
 		folder = {
 			name = civilian_folder
-			position = { x = 1 y = 8 }
+			position = { x = 1 y = 10 }
 		}
 		
 		ai_will_do = {
@@ -2125,7 +2126,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1943
+		start_year = 1990
 		
 		categories = {
 			industry
@@ -2135,7 +2136,7 @@ technologies = {
 		
 		folder = {
 			name = civilian_folder
-			position = { x = 3 y = 8 }
+			position = { x = 3 y = 10 }
 		}
 		
 		ai_will_do = {

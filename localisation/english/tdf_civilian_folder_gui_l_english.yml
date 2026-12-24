@@ -1,5 +1,5 @@
 ﻿l_english:
- CIVILIAN_TITLE_AGRICULTURE:0 "AGRICULTURAL DIGITALIZATION"
+ CIVILIAN_TITLE_AGRICULTURE:0 "AGRICULTURE"
  CIVILIAN_TITLE_AGRICULTURE_DESC:0 "Agriculture still heavily relies on manual labour and human operated machinery. By utilising computers and automatization our agricultural sector could be improved further"
  CIVILIAN_TITLE_CONSTRUCTION:0 "CONSTRUCTION ENGINEERING"
  CIVILIAN_TITLE_CONSTRUCTION_DESC:0 "Improving our construction and excavation methods will allow a faster growth of our economy."
@@ -7,7 +7,7 @@
  CIVILIAN_TITLE_FUEL_DESC:0 "Fuel processing in modern day has drifted from the old focus of oil processing and more towards bio-fuels and the like."
  CIVILIAN_TITLE_GENETICS:0 "GENETIC ENGINEERING"
  CIVILIAN_TITLE_GENETICS_DESC:0 "Genetic engineering is a relative new science. Its primary focus pertains to the editing and understanding of genetics."
- CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS:0 "NANOFIBERS AND 3D PRINTERS"
+ CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS:0 "MATERIALS AND\nMANUFACTURING"
  CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS_DESC:0 "Nanofibers & 3D Printers are more of a new wave approach to the modern day industry sector. They are, however, one of the most important technologies introduced in recent eras."
  CIVILIAN_TITLE_NUCLEAR:0 "NUCLEAR REACTORS"
  CIVILIAN_TITLE_NUCLEAR_DESC:0 "Next generation nuclear reactors will improve the efficiency of all our reactors."

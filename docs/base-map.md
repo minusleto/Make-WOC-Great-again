@@ -35,7 +35,7 @@
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 625 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 19 |  | 1.1 МБ | 315k | локализация, язык english |
+| `localisation/english` | 19 |  | 1.0 МБ | 310k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 18428 |  | 618.9 МБ | 185.4M |  |
@@ -100,7 +100,7 @@
 Счётчики того, что осталось от ванильного старта. Цель после переработки под 1988 — нули там, где это ошибка; пересобирайте карту после правок.
 
 - Строк с датами 1930–1949 в скриптах: 799 (больше всего: common/technologies 340, history/countries 337, common/ai_templates 57, common/factions 18, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
-- Технологии, `start_year`: всего 618: до 1946 — 390; 1947–1987 — 42; с 1988 — 186.
+- Технологии, `start_year`: всего 619: до 1946 — 375; 1947–1987 — 105; с 1988 — 139.
 - Техника, записи `year`: всего 318: до 1946 — 275; 1947–1987 — 30; с 1988 — 13.
 - OOB в `history/countries`: активных `set_*oob` — 0, закомментированных — 201.
 - Закладки с ванильными ключами или картинками 1936/1939: 2 из 2.
@@ -132,10 +132,10 @@
 | `english/factions_l_english.yml` | 1070 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
-| `english/tdf_industry_l_english.yml` | 293 | 37 КБ |
 | `english/victory_points_l_english.yml` | 1027 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
+| `english/tdf_industry_l_english.yml` | 293 | 20 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/tdf_engineering_l_english.yml` | 109 | 13 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |

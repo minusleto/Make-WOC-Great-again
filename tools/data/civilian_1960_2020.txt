@@ -1,0 +1,176 @@
+# Civilian tab adapted to 1960-2020. Columns: id|start_year|row y|icon of id|name|description
+# Rows are 5-year steps: y=-2 is 1960, y=22 is 2020. "-" keeps the own icon. Lines with @ are directives.
+@labels 1985:1960 1990:1965 1995:1970 2000:1975 2005:1980 2010:1985 2015:1990 2020:1995 2025:2000 2030:2005 2035:2010 2040:2015 2045:2020
+@drop-path crispr_treatment_experimentation crispr_treatment
+@text CIVILIAN_TITLE_NANOFIBERS_AND_PRINTERS MATERIALS AND\nMANUFACTURING
+@text CIVILIAN_TITLE_AGRICULTURE AGRICULTURE
+
+# Railways
+integrated_transportation_system|1960|-2|-|Continuous Welded Rail|Long welded rails replace jointed track, allowing heavier and faster trains.
+post_conventional_rail|1965|0|-|Modern Mainline Track|Concrete sleepers and centralised traffic control raise the capacity of main lines.
+early_freight_locomotive|1971|2|-|High-Power Diesel Locomotives|A new generation of diesel-electric locomotives takes over heavy freight work.
+early_high_speed_rail|1976|4|-|200 km/h Inter-City Services|Upgraded lines and new trainsets make 200 km/h an everyday speed.
+high_speed_rail|1981|6|-|High-Speed Rail|Dedicated lines in the manner of the French TGV cut journey times in half.
+modern_high_speed_rail|1989|10|-|300 km/h Lines|Refined track, catenary and signalling allow regular service at 300 km/h.
+freight_locomotive|1993|12|-|AC-Traction Electric Locomotives|Three-phase asynchronous motors bring more power with far less maintenance.
+early_maglev_rail|2004|16|-|Commercial Maglev|Magnetically levitated trains enter regular passenger service.
+standardised_maglev_rail|2015|20|-|Superconducting Maglev|Superconducting magnets carry test trains beyond 600 km/h.
+modern_freight_locomotive|2018|22|-|Next-Generation High-Speed Trains|Lighter, quieter and highly automated trainsets set a new standard.
+
+# Construction
+construction1|1960|-2|-|Prefabricated Panel Construction|Factory-made concrete panels let whole housing districts rise in months.
+construction2|1970|2|-|Monolithic Concrete Frames|Concrete cast on site with reusable formwork allows taller and freer designs.
+construction3|1975|4|-|Slipform Construction|Continuously moving formwork builds towers and silos without joints.
+construction4|1982|6|-|Computer-Aided Design|Drafting software shortens design work and reduces errors on site.
+construction5|1990|10|-|High-Performance Concrete|Stronger and more durable mixes make slender structures possible.
+construction6|2000|14|construction8|GPS Machine Control|Satellite-guided earthmoving machines work to design with centimetre accuracy.
+construction7|2012|18|-|Drone Surveying|Unmanned aircraft map building sites in hours instead of weeks.
+construction8|2015|20|construction9|Modular High-Rise Construction|Complete building modules are stacked into high-rises in a matter of weeks.
+construction9|2020|22|construction6|Robotic Site Inspection|Walking robots patrol sites, scanning progress and spotting hazards.
+land_fort_building_1|1965|0|-|Prefabricated Field Fortifications|Standard precast elements speed up the building of defensive positions.
+land_fort_building_2|1975|4|-|Modular Concrete Barriers|Movable reinforced barriers protect roads, bases and checkpoints.
+land_fort_building_3|2006|16|-|Automated Sentry Posts|Sensor-guided weapon stations watch perimeters around the clock.
+land_fort_building_4|2015|20|-|Hardened Underground Complexes|Deep, self-sufficient facilities are built to survive precision weapons.
+stronghold_building_1|1965|0|-|Hardened Bunkers|Blast-resistant shelters protect command posts in the nuclear age.
+
+# Mining and extraction
+excavation1|1960|-2|-|Hydraulic Excavators|Hydraulic drive replaces cables and winches on digging machines.
+excavation2|1970|2|-|Rotary Blasthole Drilling|Heavy rotary rigs drill wider holes and speed up open-pit mining.
+excavation3|1975|4|-|Enhanced Oil Recovery|Water, gas and steam injection squeeze more oil out of ageing fields.
+excavation4|1982|6|-|Giant Walking Draglines|Enormous draglines strip overburden from vast open-cast mines.
+excavation5|1990|10|-|Horizontal Drilling|Steerable drilling reaches long, thin reservoirs from a single well pad.
+excavation6|2000|14|-|Ultra-Class Haul Trucks|Trucks carrying more than 300 tonnes cut the cost of open-pit haulage.
+excavation7|2012|18|-|Multi-Stage Hydraulic Fracturing|Combined with horizontal wells, fracturing unlocks shale oil and gas.
+excavation8|2015|20|-|Autonomous Haulage|Driverless truck fleets run mines around the clock.
+excavation9|2020|22|-|Remote Operations Centres|Whole mines are controlled from offices hundreds of kilometres away.
+
+# Refining
+fuel_silos|1960|-2|-|Large Oil Refineries|Large integrated refineries and tank farms secure the fuel supply.
+fuel_refining|1965|0|-|Modern Catalytic Cracking|Zeolite catalysts yield far more petrol from every barrel.
+fuel_refining2|1970|2|-|Hydrocracking|Cracking under hydrogen turns heavy fractions into clean fuels.
+fuel_refining3|1975|4|-|Continuous Catalytic Reforming|Catalyst is regenerated on the move, raising octane output.
+fuel_refining4|1985|8|-|Unleaded Fuel Production|New processes deliver high-octane petrol without lead additives.
+fuel_refining5|1995|12|-|Deep Desulphurisation|Hydrotreating removes almost all sulphur from road fuels.
+fuel_refining6|2005|16|-|Residue Upgrading|Cokers and residue crackers turn the bottom of the barrel into fuel.
+futuristic_oil_refining|2015|20|-|Refinery-Petrochemical Complexes|Fuel and chemical production merge into single giant sites.
+
+# Synthetic rubber
+rubber_production|1965|0|-|Synthetic Polyisoprene|Stereoregular catalysts produce a close substitute for natural rubber.
+rubber_production2|1970|2|-|Solution Polymerisation|Solution-polymerised rubbers can be tailored to their use.
+rubber_production3|1975|4|-|Radial Tyre Compounds|Mass production of radial tyres demands new, tougher rubbers.
+rubber_production4|1985|8|-|Neodymium-Catalysed Rubber|Rare-earth catalysts give rubbers with better wear and lower heating.
+rubber_production5|1993|12|-|Silica-Reinforced Compounds|Silica fillers lower rolling resistance without losing grip.
+rubber_production6|2005|16|-|Functionalised Rubbers|Chemically modified polymers bond closely with their fillers.
+futuristic_rubber_production|2015|20|-|Bio-Based Isoprene|Fermentation of plant sugars supplies rubber feedstock.
+
+# Power generation efficiency
+fuel_efficiency|1965|0|-|Pulverised Coal Combustion|Finely milled coal and larger boilers raise power station efficiency.
+fuel_efficiency2|1975|4|-|Flue-Gas Desulphurisation|Scrubbers strip sulphur dioxide from power station exhaust.
+fuel_efficiency3|1985|8|-|Fluidised-Bed Combustion|Poor fuels burn cleanly on a bed of hot suspended particles.
+fuel_efficiency4|1995|12|-|Gasification Combined Cycle|Coal is turned into gas that drives both gas and steam turbines.
+fuel_efficiency5|2006|16|-|Ultra-Supercritical Units|Very high steam temperatures and pressures save fuel.
+fuel_efficiency6|2014|20|-|Carbon Capture and Storage|Carbon dioxide is separated at the plant and stored underground.
+
+# Energy saving
+energy_efficiency|1965|0|-|Cogeneration|Power stations deliver useful heat together with electricity.
+energy_efficiency2|1970|2|-|District Heating Networks|Insulated mains carry heat from central plants to whole cities.
+energy_efficiency3|1974|4|-|Energy Conservation Programmes|The oil shocks make saving energy a state priority.
+energy_efficiency4|1980|6|-|Variable-Frequency Drives|Electric motors run only as fast as the job requires.
+energy_efficiency5|1985|8|-|Compact Fluorescent Lighting|Small fluorescent lamps cut lighting demand by three quarters.
+energy_efficiency6|1990|10|-|Automated Energy Management|Computers schedule heating, cooling and industrial loads.
+energy_efficiency7|2000|14|-|High-Efficiency Motors|Stricter motor classes reduce losses across industry.
+energy_efficiency8|2010|18|-|LED Lighting|Light-emitting diodes replace lamps in homes, streets and factories.
+energy_efficiency9|2019|22|-|AI Energy Management|Learning algorithms forecast demand and tune consumption.
+
+# Electric grid
+electrification_1|1965|0|-|Rural Electrification|Power lines reach the last villages and farms.
+electrification_2|1970|2|-|Electric Mass Transit|Growing metro and tram systems move city dwellers by electricity.
+electrification_3|1975|4|-|Main-Line Electrification|Busy trunk railways switch from diesel to electric traction.
+electrification_4|1980|6|-|Unified Power Grid|Regional grids are linked into one system that shares reserves.
+electrification_5|1985|8|-|HVDC Transmission|High-voltage direct current moves bulk power over great distances.
+electrification_6|1990|10|-|Digital Grid Control|Computerised supervision replaces manual dispatching.
+electrification_7|2001|14|-|Smart Metering|Remotely read meters show when and where power is used.
+electrification_8|2010|18|-|Smart Grids|Two-way communication balances supply and demand automatically.
+electrification_9|2015|20|-|Electric Vehicle Charging Networks|Public fast chargers make electric cars practical.
+electrification_10|2019|22|-|Ultra-High-Voltage Transmission|Lines above 800 kV carry power across a whole continent.
+
+# Energy storage
+utility_scale_battery_storage|1970|2|-|Pumped-Storage Hydropower|Water pumped uphill at night returns as power at peak hours.
+utility_scale_battery_storage2|1988|8|-|Grid Battery Demonstrators|Megawatt-scale lead-acid banks are tried on the public grid.
+utility_scale_battery_storage3|2002|14|-|Sodium-Sulphur Storage|High-temperature batteries go into commercial grid service.
+utility_scale_battery_storage4|2010|18|-|Lithium-Ion Grid Storage|Lithium-ion batteries start balancing power networks.
+utility_scale_battery_storage5|2020|22|-|Gigawatt-Hour Battery Plants|Vast battery parks store renewable power for the evening peak.
+
+# Renewable energy
+early_renewables|1965|0|-|Silicon Solar Cells|Photovoltaic cells prove themselves on satellites and remote sites.
+renewables|1975|4|-|Experimental Wind Turbines|Large test turbines revive wind power after the oil crisis.
+improved_renewables|1980|6|-|First Wind Farms|Groups of turbines feed the grid together.
+advanced_renewables|1984|8|-|Solar Thermal Power Stations|Mirror fields raise steam to drive turbines.
+modern_renewables|1991|10|-|Offshore Wind Power|The first turbines are built at sea, where winds are stronger.
+improved_modern_renewables|2002|14|-|Large Offshore Wind Farms|Dozens of multi-megawatt turbines stand in open water.
+advanced_modern_renewables|2009|18|-|Concentrated Solar Power|Solar towers with heat storage supply power after sunset.
+early_futuristic_renewables|2014|20|-|Multi-Megawatt Turbines|Rotors longer than 150 metres lower the cost of wind power.
+futuristic_renewables|2020|22|-|Perovskite Solar Cells|New absorbers push solar cell efficiency to record levels.
+
+# Materials
+industrial_electrospun_polymeric_nanofibers|1960|-2|-|Synthetic Fibres|Nylon and polyester are produced on an industrial scale.
+multiwalled_carbon_nanotubes|1966|0|inorganic_fibers_fabrication|Carbon Fibre|Carbonised polymer filaments give light and very stiff reinforcement.
+modern_electrospinning|1971|2|-|Aramid Fibres|Fibres several times stronger than steel by weight go into production.
+inorganic_fibers_fabrication|1981|6|industrial_production_of_nanofibers|Advanced Composite Manufacturing|Autoclaves and automated lay-up bring composites into series production.
+industrial_production_of_nanofibers|1991|10|multiwalled_carbon_nanotubes|Carbon Nanotubes|Tubes of carbon a few nanometres wide open a new field of materials.
+nanofibers_in_medicine|2010|18|centrifugal_spinning|Industrial Nanofibres|Centrifugal spinning makes nanofibres by the tonne.
+centrifugal_spinning|2015|20|nanofibers_in_medicine|Medical Nanomaterials|Nanofibre dressings and scaffolds help tissue to heal.
+
+# Manufacturing
+stereolitography|1961|-2|large_scale_3D_printing|Industrial Robots|The first robot arms take over dangerous work on the production line.
+early_3D_printers|1970|2|-|CNC Machine Tools|Computer numerical control makes complex parts repeatable.
+t3D_wax_printer|1975|4|commercial_nanomanufacturing|Microelectronics Fabrication|Photolithography turns silicon wafers into integrated circuits.
+large_scale_3D_printing|1984|8|stereolitography|Stereolithography|A laser hardens liquid resin layer by layer into a solid part.
+self-replicated_3D_printer|1989|10|t3D_wax_printer|Fused Deposition Modelling|Molten plastic is extruded into prototypes straight from a drawing.
+commercial_nanomanufacturing|1996|12|large_scale_nanocellulose_manufacturing|Bioplastics|Polymers made from plants begin to replace oil-based plastics.
+modern_3D_printing|2007|16|self-replicated_3D_printer|Self-Replicating Printers|Open-source printers that print their own parts spread worldwide.
+t3D_printed_nanofibers|2010|18|-|Desktop 3D Printing|Cheap printers bring additive manufacturing to workshops and schools.
+large_scale_nanocellulose_manufacturing|2015|20|modern_3D_printing|Metal Additive Manufacturing|Engine and aircraft parts are printed from metal powder.
+nanocellulose_in_medicine|2019|22|-|3D Bioprinting|Living cells are printed into tissue for research and implants.
+
+# Genetics
+DNA_fingerprinting|1961|-2|tracrrna|The Genetic Code|Scientists work out how DNA spells out proteins.
+modern_gmo|1973|2|crispr|Recombinant DNA|Genes are cut from one organism and spliced into another.
+gene_therapy|1978|4|-|Recombinant Insulin|Engineered bacteria produce human insulin.
+genetically_modified_crops|1978|6|genetically_modified_humans|In Vitro Fertilisation|The first child conceived outside the body is born.
+human_genome_project|1984|8|DNA_fingerprinting|DNA Fingerprinting|Individuals can be identified from traces of their DNA.
+gene_targeting_pesticides|1990|10|cas9_gene_editing|Gene Therapy Trials|Doctors first try to treat an inherited disease by adding a working gene.
+synthetic_life|1996|12|safe_cloning|Somatic Cell Cloning|Dolly the sheep is cloned from an adult cell.
+safe_cloning|2001|14|human_genome_project|Human Genome Sequencing|The first draft of the whole human genome is published.
+crispr_treatment|2006|16|-|Induced Stem Cells|Adult cells are reprogrammed into stem cells.
+crispr_gene_edited_crops|2010|18|synthetic_life|Synthetic Cell|A cell runs on a genome assembled in the laboratory.
+human_crispr_experiments|2013|20|crispr_treatment_experimentation|CRISPR Gene Editing|A simple and precise tool rewrites genes in living cells.
+genetically_modified_humans|2020|22|human_crispr_experiments|mRNA Vaccines|Vaccines that carry genetic instructions are developed in months.
+crispr|1983|8|genetically_modified_crops|Transgenic Plants|The first plants carrying foreign genes are grown.
+cas9_gene_editing|1994|12|modern_gmo|Genetically Modified Foods|The first engineered vegetables reach the shops.
+tracrrna|1997|14|gene_targeting_pesticides|Insect-Resistant Crops|Crops that make their own insecticide spread across commercial farms.
+crispr_treatment_experimentation|2016|20|crispr_gene_edited_crops|Gene-Edited Crops|Precise edits improve crops without adding foreign genes.
+
+# Nuclear power
+nuclear_technology|1960|-2|-|Nuclear Power Technology|The atom is put to work producing electricity.
+reactor1|1964|0|-|First-Generation Power Reactors|The first commercial water and gas-cooled reactors join the grid.
+reactor2|1971|2|-|VVER-440 and PWR Units|Standardised pressurised water reactors are built in series.
+reactor3|1975|4|-|RBMK and BWR Units|Boiling water and graphite-channel designs reach gigawatt scale.
+reactor4|1980|6|-|VVER-1000|A gigawatt pressurised water reactor with full containment.
+reactor5|1986|8|-|Fast Breeder Reactors|Sodium-cooled reactors produce more fuel than they burn.
+reactor6|1996|12|-|Advanced Boiling Water Reactor|The first third-generation reactor starts operation.
+reactor7|2000|14|-|Passive Safety Systems|Cooling that needs no pumps or operators follows the lessons of Chernobyl.
+reactor8|2010|18|-|Generation III+ Reactors|Simplified designs with passive safety go into construction.
+reactor9|2016|20|-|VVER-1200|A modern Russian design with a core catcher enters service.
+reactor10|2020|22|-|Small Modular Reactors|Compact factory-built reactors, including floating plants, come online.
+
+# Agriculture
+gps_agricultural_applications|1960|-2|-|Mechanised Farming|Tractors and combine harvesters complete the move away from horse and hand.
+automated_irrigation_systems|1966|0|-|Green Revolution Varieties|High-yield grain and fertiliser multiply harvests.
+farming_data_analytic_softwares|1970|2|-|Centre-Pivot Irrigation|Rotating sprinkler arms turn dry land into fields.
+limited_automated_harvesting_software|1980|6|-|Integrated Pest Management|Monitoring and biological control reduce pesticide use.
+satellite_based_agricultural_planning|1985|8|-|Satellite Crop Monitoring|Images from orbit forecast harvests and spot drought.
+programmable_harvesters|1996|12|-|GPS-Guided Tractors|Satellite steering eliminates overlaps and missed strips.
+improved_harvesting_automation|2005|16|-|Precision Agriculture|Seed and fertiliser are dosed metre by metre from field maps.
+robotic_harvesters|2015|20|-|Robotic Harvesters|Machines with vision systems pick fruit and vegetables.
+agi_maintained_agricultural_developments|2020|22|-|AI Farm Management|Algorithms combine sensor, weather and satellite data to run the farm.
