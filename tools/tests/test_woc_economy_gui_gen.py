@@ -246,21 +246,82 @@ class GeneratedFilesTest(unittest.TestCase):
 
     def test_panel_rows_do_not_overlap_and_the_panel_height_matches_the_layout(self):
         L = gen.panel_layout()
-        order = ["totals", "lights", "rate", "auto"]        # версия 11: девять строк, итог, ряд индикаторов, ставка с кнопками, автопилот
-        ys = [L[k] for k in order]
+        income = [law for law in gen.LAWS if law["kind"] == "income"]
+        expense = [law for law in gen.LAWS if law["kind"] == "expense"]
+        # версия 14: плитки, «Доходы» (строки и итог), «Расходы» (строки, администрация, проценты, итог), черновик, кнопки, автопилот
+        self.assertGreaterEqual(L["income_head"], gen.TILE_Y + gen.TILE_H)
+        self.assertGreaterEqual(L["tax_rows"], L["income_head"] + gen.SECTION_H)
+        ys = ([gen.row_y(law) for law in income] + [L["income_total"], L["spend_head"]] + [gen.row_y(law) for law in expense]
+              + [L["admin"], L["interest"], L["spend_total"], L["totals"], L["rate"], L["auto"]])
         self.assertEqual(ys, sorted(ys))
         for a, b in zip(ys, ys[1:]):
-            self.assertGreaterEqual(b - a, 26)                                              # строки по 22-26 px не налезают друг на друга
+            self.assertGreaterEqual(b - a, 24)                                              # строки по 22-26 px не налезают
+        self.assertGreaterEqual(L["exp_rows"], L["spend_head"] + gen.SECTION_H)
+        self.assertGreaterEqual(gen.ROW_STEP, gen.BAR_H + 4)
         self.assertGreaterEqual(L["height"], L["auto"] + gen.AUTO_HIT_H)                   # автопилот целиком внутри окна
         self.assertLessEqual(L["height"] - (L["auto"] + gen.AUTO_HIT_H), 20)               # и без пустой полосы внизу
-        self.assertGreaterEqual(L["rate"] + gen.BTN_H, L["rate"])
-        self.assertLessEqual(L["rate"] + gen.BTN_H, L["auto"])                             # кнопки строки ставки не налезают на автопилот
-        self.assertLess(L["height"], 460)                                                   # версия 11: шапка и итог добавили около 60 px
-        self.assertGreater(L["totals"], gen.ROW_Y0 + gen.ROW_STEP * (len(gen.LAWS) - 1))   # итог ниже последней строки
+        self.assertLessEqual(L["rate"] + gen.BIG_BTN_H, L["auto"])                         # кнопки не налезают на автопилот
         self.assertEqual(gen.ROW_Y0, gen.HEAD_H + gen.COLHEAD_H)
-        self.assertLess(L["height"], 760)                                                   # the panel is movable; 768 px screens still fit it by dragging
+        # окно целиком на экране 1280x720 там, где появляется (дальше его можно двигать)
+        self.assertLessEqual(gen.HEAD_Y + L["height"], 720)
+        self.assertLessEqual(gen.HEAD_X + gen.TOTAL_W, 1280)
         gui = gen.gen_gui()
         self.assertIn(f"height = {L['height']}", gui)
+        for law in gen.LAWS:        # полоски и подписи стоят там, где говорит раскладка
+            track = re.search(rf'name = "woc_econ_{law["id"]}_track"\s*spriteType = "\w+"\s*position = {{ x = (\d+) y = (\d+) }}', gui)
+            self.assertEqual((int(track[1]), int(track[2])), (gen.TRACK_X, gen.row_y(law) + 3))
+
+    def _rects(self):
+        """Прямоугольники всех элементов окна бюджета: {имя: (вид, x, y, ширина, высота)}; размеры картинок из TGA."""
+        gui, gfx = gen.gen_gui(), gen.gen_gfx()
+        sizes = {}
+        for block in re.findall(r"spriteType = \{(.*?)\n\t\}", gfx, re.S):
+            name = re.search(r'name = "(\w+)"', block)[1]
+            head = (Path(gen.ROOT) / re.search(r'texturefile = "([^"]+)"', block)[1]).read_bytes()[:18]
+            w, h = struct.unpack("<HH", head[12:16])
+            frames = re.search(r"noOfFrames = (\d+)", block)
+            sizes[name] = (w // int(frames[1]) if frames else w, h)
+        body = gui.split('name = "woc_economy_panel"')[1].split('name = "woc_economy_help_1"')[0]
+        out = {}
+        for kind, block in re.findall(r"(instantTextBoxType|buttonType|iconType) = \{(.*?)\n\t\t\}", body, re.S):
+            name = re.search(r'name = "(\w+)"', block)[1]
+            x, y = map(int, re.search(r"position = \{ x = (-?\d+) y = (-?\d+) \}", block).groups())
+            if kind == "instantTextBoxType":
+                w, h = int(re.search(r"maxWidth = (\d+)", block)[1]), int(re.search(r"maxHeight = (\d+)", block)[1])
+            else:
+                w, h = sizes[re.search(r'spriteType = "(\w+)"', block)[1]]
+            self.assertNotIn(name, out)
+            out[name] = (kind, x, y, w, h)
+        return out
+
+    def test_elements_stay_inside_the_window_and_do_not_cover_each_other(self):
+        rects = self._rects()
+        self.assertGreater(len(rects), 400)
+        height = gen.panel_layout()["height"]
+        for name, (_, x, y, w, h) in rects.items():
+            with self.subTest(element=name):
+                self.assertTrue(0 <= x and x + w <= gen.TOTAL_W and 0 <= y and y + h <= height, (x, y, w, h))
+
+        def overlap(a, b):
+            return a[1] < b[1] + b[3] and b[1] < a[1] + a[3] and a[2] < b[2] + b[4] and b[2] < a[2] + a[4]
+        buttons = [(n, r) for n, r in rects.items() if r[0] == "buttonType"]
+        for i, (n1, a) in enumerate(buttons):
+            for n2, b in buttons[i + 1:]:
+                self.assertFalse(overlap(a, b), (n1, n2))           # щелчок всегда попадает в одну кнопку
+        texts = [(n, r) for n, r in rects.items() if r[0] == "instantTextBoxType"]
+        for i, (n1, a) in enumerate(texts):
+            for n2, b in texts[i + 1:]:
+                # подписи строк 22 px на шаге 24 px: соседние строки касаются, но не налезают
+                self.assertFalse(overlap(a, b), (n1, n2))
+        # значки строк, плиток и разделов стоят левее своих подписей, а не под ними
+        decor = ("woc_econ_apply_icon", "woc_econ_print_icon") + tuple(f"woc_econ_prog_{p['id']}_icon" for p in gen.PROGRAMS)
+        backgrounds = ("_bg", "woc_econ_sec_income", "woc_econ_sec_spend", "woc_econ_sec_side", "woc_econ_sec_fx", "_track", "_fill_")
+        icons = [(n, r) for n, r in rects.items() if r[0] == "iconType" and n not in decor
+                 and not n.endswith(backgrounds[:5]) and "_fill_" not in n and not n.endswith("_track")]
+        self.assertGreater(len(icons), 30)
+        for name, icon in icons:
+            for tname, text in texts:
+                self.assertFalse(overlap(icon, text), (name, tname))
 
     # ---- версия 8: связи с игрой, пресеты, программы, светофоры
     def test_v8_modifier_keys_are_wired_and_ai_lite_zeroes_the_program_keys(self):
@@ -333,28 +394,32 @@ class GeneratedFilesTest(unittest.TestCase):
         # пять состояний светофора по два кадра
         self.assertEqual(gen.LIGHT_FRAMES, 10)
 
-    def test_side_window_and_lights_fit_the_layout(self):
+    def test_side_column_and_tiles_fit_the_layout(self):
         S = gen.side_layout()
-        self.assertEqual([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]],
-                         sorted([S["ph"], S["p0"], S["gh"], S["g0"], S["height"]]))
+        order = [S[k] for k in ("head", "ph", "p0", "gh", "g0", "fx_head", "fx0", "height")]
+        self.assertEqual(order, sorted(order))
         rows = -(-len(gen.PRESETS) // gen.SIDE_COLS)
         self.assertGreaterEqual(S["gh"], S["p0"] + gen.SIDE_ROW * rows)
-        self.assertGreaterEqual(S["height"], S["g0"] + gen.SIDE_PROG_ROW * len(gen.PROGRAMS))
+        self.assertGreaterEqual(S["fx_head"], S["g0"] + gen.SIDE_PROG_ROW * len(gen.PROGRAMS))
+        self.assertGreaterEqual(S["height"], S["fx0"] + gen.FX_ROW * len(gen.FX_LINES))
         self.assertGreaterEqual(gen.SIDE_ROW, gen.BTN_H + 2)           # кнопка GFX_woc_btn не налезает на соседнюю
-        self.assertGreaterEqual(gen.SIDE_PROG_ROW, gen.BTN_H + 2)
-        self.assertLessEqual(gen.SIDE_BTN_X + gen.BTN_W, gen.SIDE_PROG_LIGHT_X)
+        self.assertGreaterEqual(gen.SIDE_PROG_ROW, gen.PROG_BTN_H + 2)
+        self.assertLessEqual(gen.SIDE_BTN_X + gen.PROG_BTN_W, gen.SIDE_PROG_LIGHT_X)
         self.assertLessEqual(gen.SIDE_PROG_LIGHT_X + gen.LIGHT_SIZE, gen.SIDE_PROG_INFO_X)
         last_x, _ = gen.preset_pos(gen.SIDE_COLS - 1)
         self.assertGreaterEqual(gen.preset_pos(0)[0], gen.SIDE_X0)       # блок правее таблицы, не поверх неё
         self.assertLessEqual(last_x + gen.BTN_W, gen.TOTAL_W)            # сетка пресетов внутри окна
-        self.assertLess(S["height"], 340)                                # правый блок компактный (с шапкой окна)
         self.assertGreaterEqual(gen.SIDE_X0, gen.PANEL_W)               # блок справа от таблицы, не поверх неё
+        self.assertGreaterEqual(S["head"], gen.TILE_Y + gen.TILE_H)     # и под плитками
         self.assertLessEqual(S["height"], gen.panel_layout()["height"])  # правый блок не выше таблицы: высота окна задаётся ею
-        # ряд из четырёх индикаторов: ячейки не выходят за панель, значок и подпись внутри ячейки
-        self.assertEqual(len(gen.LIGHTS), 4)
-        self.assertLessEqual(gen.LIGHT_X0 + len(gen.LIGHTS) * gen.LIGHT_CELL_W, gen.PANEL_W)
-        self.assertGreater(gen.LIGHT_CELL_W, 20 + 60)
-        self.assertLess(gen.panel_layout()["height"], 760)
+        # пять плиток в ряд по центру окна, каждый из четырёх светофоров на своей плитке
+        self.assertEqual(len(gen.TILES), 5)
+        self.assertGreaterEqual(gen.tile_x(0), 0)
+        self.assertLessEqual(gen.tile_x(4) + gen.TILE_W, gen.TOTAL_W)
+        for i in range(4):
+            self.assertLessEqual(gen.tile_x(i) + gen.TILE_W, gen.tile_x(i + 1))
+        self.assertLessEqual(gen.TILE_Y + gen.TILE_H, gen.BODY_Y)
+        self.assertEqual(sorted(light for _, light in gen.TILES if light), sorted(lid for lid, _ in gen.LIGHTS))
         # гайд: три окна одного размера по центру экрана, кнопки внутри окна
         self.assertEqual(gen.HELP_PAGES, 3)
         self.assertLessEqual(gen.HELP_BTN_Y + gen.BTN_H, gen.HELP_WIN_H)
@@ -469,8 +534,10 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertIn("subtract_from_variable = { woc_econ_pv_balance = woc_econ_pv_exp }", calc)
         for key in ("WOC_ECON_TOTALS_TEXT", "WOC_ECON_TOTALS_TOOLTIP", "WOC_ECON_COL_SHARE", "WOC_ECON_COL_MONEY"):
             self.assertIn(f" {key}:0 ", yml)
-        # ВВП страны в шапке и в подсказке открывашки
-        self.assertIn("[?woc_econ_gdp|1]", yml.split(" WOC_ECON_BAR_TEXT:0 ")[1].split("\n")[0])
+        # ВВП страны на плитке и в подсказке открывашки
+        self.assertIn('name = "woc_econ_tile_gdp_value"', panel)
+        self.assertIn('text = "WOC_ECON_TILE_GDP_VALUE"', panel)
+        self.assertIn("[?woc_econ_gdp|1]", yml.split(" WOC_ECON_TILE_GDP_VALUE:0 ")[1].split("\n")[0])
         self.assertIn("[?woc_econ_gdp|1]", yml.split(" WOC_ECON_OPEN_TOOLTIP:0 ")[1].split("\n")[0])
         # четыре светофора с подписью и подсказкой
         for lid, _ in gen.LIGHTS:
@@ -566,6 +633,67 @@ class GeneratedFilesTest(unittest.TestCase):
         for line in raw.decode("ascii").splitlines():
             self.assertFalse(line.startswith(" "), line)
 
+
+    # ---- версия 14: тексты по состоянию и значки в тексте
+    def test_scripted_texts_are_defined_used_and_localised_in_both_languages(self):
+        loc = gen.gen_scripted_loc()
+        defined = re.findall(r"^\tname = (\w+)$", loc, re.M)
+        self.assertEqual(len(defined), len(set(defined)))
+        en, ru = gen.gen_yml(), gen.gen_yml_ru()
+        for yml in (en, ru):
+            used = set(re.findall(r"\[(GetWocEcon\w+)\]", yml))
+            self.assertEqual(used, set(defined))                      # нет ни вызова без определения, ни лишнего определения
+        keys = set(re.findall(r"localization_key = (\w+)", loc))
+        for yml in (en, ru):
+            for key in keys:
+                self.assertIn(f" {key}:0 ", yml)
+        for name, cases in gen.scripted_texts():
+            self.assertIsNone(cases[-1][0], name)                     # последняя запись без триггера: текст есть всегда
+            self.assertTrue(all(trigger for trigger, _ in cases[:-1]), name)
+
+    def test_every_text_icon_is_defined_and_loaded_eagerly(self):
+        gfx = gen.gen_gfx() + (Path(gen.ROOT) / "interface/texticons.gfx").read_text(encoding="utf-8-sig", errors="replace")
+        blocks = {}
+        for block in re.findall(r"spriteType\s*=\s*\{(.*?)\}", gfx, re.S | re.I):
+            name = re.search(r'name\s*=\s*"(\w+)"', block)
+            if name:
+                blocks[name[1]] = block
+        for yml in (gen.gen_yml(), gen.gen_yml_ru()):
+            used = set(re.findall(r"£(\w+)", yml))
+            self.assertGreater(len(used), 20)
+            for icon in used:
+                with self.subTest(icon=icon):
+                    self.assertIn(f"GFX_{icon}", blocks)
+                    self.assertRegex(blocks[f"GFX_{icon}"], r"legacy_lazy_load\s*=\s*no")
+        for i in gen.ICON_IDS:
+            head = (Path(gen.ROOT) / f"gfx/interface/woc_economy/ico_{i}.tga").read_bytes()[:18]
+            self.assertEqual(struct.unpack("<HH", head[12:16]), (gen.ICON_SIZE, gen.ICON_SIZE), i)
+
+    def test_program_status_text_has_the_same_priority_as_its_light(self):
+        texts = dict(gen.scripted_texts())
+        quick = gen.gen_quick_effects()
+        calc = quick.split("woc_econ_calc_progs = {")[1].split("\n}\n")[0]
+        for pr in gen.PROGRAMS:
+            pid, up = pr["id"], pr["id"].upper()
+            # в эффекте следующий if перекрывает предыдущий, в тексте выигрывает первая запись: порядок обратный
+            marks = [f"woc_econ_treasury < woc_econ_prog_{pid}_cost", f"woc_econ_prog_{pid}_cd > 0", f"woc_econ_prog_{pid}_left > 0"]
+            self.assertEqual(sorted(marks, key=calc.index), marks)
+            keys = [key for _, key in texts[f"GetWocEconProg{pid.capitalize()}Status"]]
+            self.assertEqual(keys, [f"WOC_ECON_SL_{up}_{k}" for k in ("WORKING", "PAUSE", "SHORT", "READY")])
+
+    def test_buttons_highlight_and_click(self):
+        gfx = gen.gen_gfx()
+        for name, _, _, button in gen.sprites():
+            block = gfx.split(f'name = "{name}"')[1].split("\n\t}")[0]
+            self.assertEqual(f'effectFile = "{gen.BUTTON_FX}"' in block, button, name)
+        # сам .lua лежит в ванильных файлах (в gfx/FX репозитория его нет): тем же эффектом пользуются другие кнопки мода
+        others = [f for f in (Path(gen.ROOT) / "interface").glob("*.gfx") if f.name != "woc_economy.gfx"]
+        self.assertTrue(any(gen.BUTTON_FX in f.read_text(encoding="utf-8-sig", errors="replace") for f in others))
+        gui = gen.gen_gui()
+        for block in re.findall(r"buttonType = \{(.*?)\n\t\t\}", gui, re.S):
+            name = re.search(r'name = "(\w+)"', block)[1]
+            if "_z_" not in name and not name.endswith("_trend_hit"):
+                self.assertIn("clicksound = ", block, name)
 
     # ---- версия 10: институты и упрощённый интерфейс
     def test_institutions_are_the_four_budget_lines_and_use_the_effect_level(self):
@@ -672,9 +800,16 @@ class GeneratedFilesTest(unittest.TestCase):
         self.assertLessEqual(gen.COL_LEVEL_X + gen.COL_LEVEL_W, gen.COL_INST_X)
         self.assertLessEqual(gen.COL_INST_X + gen.COL_INST_W, gen.COL_TREND_X)
         self.assertLessEqual(gen.COL_TREND_X + gen.LIGHT_SIZE, gen.PANEL_W)
-        # кнопки Apply/Reset/Print в строке ставки помещаются в панель
-        self.assertLessEqual(gen.RATE_BTN_X0 + 3 * gen.BTN_W + 2 * gen.BTN_GAP, gen.PANEL_W)
-        self.assertLessEqual(gen.COL_ARL_X + 88 + gen.ARROW_W, gen.RATE_BTN_X0)
+        # кнопки Apply/Reset/Print и ставка ЦБ в одной строке, по порядку и внутри панели
+        self.assertLessEqual(gen.APPLY_X + gen.APPLY_W, gen.RESET_X)
+        self.assertLessEqual(gen.RESET_X + gen.RESET_W, gen.PRINT_X)
+        self.assertLessEqual(gen.PRINT_X + gen.PRINT_W, gen.RATE_X0)
+        x = {n: int(re.search(rf'name = "woc_econ_{n}"\s*(?:spriteType = "\w+"\s*)?position = {{ x = (\d+)', gui)[1])
+             for n in ("rate_label", "rate_minus", "rate_value", "rate_plus")}
+        self.assertLessEqual(x["rate_label"] + 90, x["rate_minus"])
+        self.assertLessEqual(x["rate_minus"] + gen.ARROW_W, x["rate_value"])
+        self.assertLessEqual(x["rate_value"] + 56, x["rate_plus"])
+        self.assertLessEqual(x["rate_plus"] + gen.ARROW_W, gen.PANEL_W)
 
     def test_guide_mentions_the_institutions_with_the_generator_numbers(self):
         page1 = gen.help_pages()[0][1]
@@ -881,6 +1016,8 @@ class GeneratedFilesTest(unittest.TestCase):
         for k in en:
             with self.subTest(key=k):
                 self.assertEqual(sorted(re.findall(r"\[\?[^\]]+\]", en[k])), sorted(re.findall(r"\[\?[^\]]+\]", ru[k])))
+                for rx in (r"\[Get\w+\]", r"£\w+"):              # те же тексты по состоянию и те же значки
+                    self.assertEqual(sorted(re.findall(rx, en[k])), sorted(re.findall(rx, ru[k])))
                 self.assertEqual(en[k].count("§"), ru[k].count("§"))
                 self.assertEqual(en[k].count("\\n"), ru[k].count("\\n"))
                 self.assertEqual(re.findall(r"§(.)", en[k]), re.findall(r"§(.)", ru[k]))

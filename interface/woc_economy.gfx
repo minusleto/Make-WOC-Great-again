@@ -2,33 +2,88 @@
 spriteTypes = {
 
 	spriteType = {
+		name = "GFX_woc_title"
+		texturefile = "gfx/interface/woc_economy/title.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_tile"
+		texturefile = "gfx/interface/woc_economy/tile.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_sec_income"
+		texturefile = "gfx/interface/woc_economy/sec_income.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_sec_spend"
+		texturefile = "gfx/interface/woc_economy/sec_spend.tga"
+	}
+
+	spriteType = {
+		name = "GFX_woc_sec_side"
+		texturefile = "gfx/interface/woc_economy/sec_side.tga"
+	}
+
+	spriteType = {
 		name = "GFX_woc_arrow_left"
 		texturefile = "gfx/interface/woc_economy/arrow_left.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
 		name = "GFX_woc_arrow_right"
 		texturefile = "gfx/interface/woc_economy/arrow_right.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
 		name = "GFX_woc_help"
 		texturefile = "gfx/interface/woc_economy/help.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
 		name = "GFX_woc_close"
 		texturefile = "gfx/interface/woc_economy/close.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
 		name = "GFX_woc_open"
 		texturefile = "gfx/interface/woc_economy/open.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
 		name = "GFX_woc_btn"
 		texturefile = "gfx/interface/woc_economy/btn.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_btn_apply"
+		texturefile = "gfx/interface/woc_economy/btn_apply.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_btn_reset"
+		texturefile = "gfx/interface/woc_economy/btn_reset.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_btn_print"
+		texturefile = "gfx/interface/woc_economy/btn_print.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_woc_btn_prog"
+		texturefile = "gfx/interface/woc_economy/btn_prog.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
 	}
 
 	spriteType = {
@@ -121,6 +176,174 @@ spriteTypes = {
 		name = "GFX_woc_fill_invest"
 		texturefile = "gfx/interface/woc_economy/fill_invest.tga"
 		noOfFrames = 12
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_budget"
+		texturefile = "gfx/interface/woc_economy/ico_budget.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_gdp"
+		texturefile = "gfx/interface/woc_economy/ico_gdp.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_treasury"
+		texturefile = "gfx/interface/woc_economy/ico_treasury.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_debt"
+		texturefile = "gfx/interface/woc_economy/ico_debt.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_balance"
+		texturefile = "gfx/interface/woc_economy/ico_balance.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_inflation"
+		texturefile = "gfx/interface/woc_economy/ico_inflation.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_income"
+		texturefile = "gfx/interface/woc_economy/ico_income.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_spend"
+		texturefile = "gfx/interface/woc_economy/ico_spend.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_tax"
+		texturefile = "gfx/interface/woc_economy/ico_tax.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_corp"
+		texturefile = "gfx/interface/woc_economy/ico_corp.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_vat"
+		texturefile = "gfx/interface/woc_economy/ico_vat.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_social"
+		texturefile = "gfx/interface/woc_economy/ico_social.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_health"
+		texturefile = "gfx/interface/woc_economy/ico_health.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_edu"
+		texturefile = "gfx/interface/woc_economy/ico_edu.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_police"
+		texturefile = "gfx/interface/woc_economy/ico_police.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_military"
+		texturefile = "gfx/interface/woc_economy/ico_military.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_invest"
+		texturefile = "gfx/interface/woc_economy/ico_invest.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_admin"
+		texturefile = "gfx/interface/woc_economy/ico_admin.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_interest"
+		texturefile = "gfx/interface/woc_economy/ico_interest.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_apply"
+		texturefile = "gfx/interface/woc_economy/ico_apply.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_print"
+		texturefile = "gfx/interface/woc_economy/ico_print.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_ind"
+		texturefile = "gfx/interface/woc_economy/ico_ind.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_rsc"
+		texturefile = "gfx/interface/woc_economy/ico_rsc.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_arm"
+		texturefile = "gfx/interface/woc_economy/ico_arm.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_adm"
+		texturefile = "gfx/interface/woc_economy/ico_adm.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_ws"
+		texturefile = "gfx/interface/woc_economy/ico_ws.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_morale"
+		texturefile = "gfx/interface/woc_economy/ico_morale.tga"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_woc_ico_train"
+		texturefile = "gfx/interface/woc_economy/ico_train.tga"
+		legacy_lazy_load = no
 	}
 
 }
