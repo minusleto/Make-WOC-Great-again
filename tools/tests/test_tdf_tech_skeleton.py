@@ -526,6 +526,15 @@ class AdaptTableTests(unittest.TestCase):
             self.assertLessEqual(abs(int(row["year"]) - (1960 + (row["y"] + 2) * 2.5)), 3, tid)  # год у своей строки
 
 
+class StartingTechTests(unittest.TestCase):
+    def test_soviet_union_starts_with_civilian_technologies_up_to_1987(self):
+        root = Path(__file__).resolve().parents[2]
+        data = sk.load_adapt(root / "tools" / "data" / "civilian_1960_2020.txt")
+        history = sk.read(root / "history" / "countries" / "SOV - Soviet union.txt")
+        granted = set(re.findall(r"^\t(\w+) = 1$", history, re.M)) & set(data["techs"])
+        self.assertEqual(granted, {tid for tid, row in data["techs"].items() if int(row["year"]) <= 1987})
+
+
 class LocTests(unittest.TestCase):
     def test_write_and_load_roundtrip_with_bom(self):
         with tempfile.TemporaryDirectory() as d:

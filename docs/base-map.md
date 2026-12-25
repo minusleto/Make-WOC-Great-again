@@ -32,7 +32,7 @@
 | `common` | 2 | 1 | 17 КБ | 4k | файлы прямо в папке: achievements.txt, script_enums.txt |
 | `common/abilities` | 6 | 5 | 5 КБ | 1k |  |
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
-| `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
+| `history/countries` | 368 |  | 537 КБ | 157k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 625 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 19 |  | 1.0 МБ | 310k | локализация, язык english |
