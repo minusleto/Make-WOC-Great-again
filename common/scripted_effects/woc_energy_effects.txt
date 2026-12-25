@@ -1,0 +1,352 @@
+# WOC energy system, design: docs/energy-system.md
+# Units: output and demand in TWh per year, fuel in "units per month".
+# Country scope. woc_t_* are temporary variables, woc_en_* persist.
+
+woc_en_monthly = {
+	if = {
+		limit = { num_of_controlled_states > 0 }
+		woc_en_collect = yes
+		woc_en_multipliers = yes
+		if = {
+			limit = { NOT = { has_country_flag = woc_en_initialized } }
+			woc_en_setup = yes
+		}
+		else = {
+			woc_en_grow_demand = yes
+		}
+		woc_en_fuel = yes
+		woc_en_balance = yes
+	}
+}
+
+# Building levels, hydro and renewable output of all controlled states
+woc_en_collect = {
+	set_temp_variable = { woc_t_coal = 0 }
+	set_temp_variable = { woc_t_hc = 0 }
+	set_temp_variable = { woc_t_nuc = 0 }
+	set_temp_variable = { woc_t_enr = 0 }
+	set_temp_variable = { woc_t_hydro = 0 }
+	set_temp_variable = { woc_t_ren = 0 }
+	every_controlled_state = {
+		add_to_temp_variable = { woc_t_coal = building_level@woc_pp_coal }
+		add_to_temp_variable = { woc_t_hc = building_level@woc_pp_hydrocarbon }
+		add_to_temp_variable = { woc_t_nuc = building_level@woc_pp_nuclear }
+		add_to_temp_variable = { woc_t_enr = building_level@woc_pp_enrichment }
+		if = {
+			limit = { has_variable = woc_en_hydro }
+			add_to_temp_variable = { woc_t_hydro = woc_en_hydro }
+		}
+		if = {
+			limit = { check_variable = { building_level@woc_pp_renewable > 0 } }
+			# capacity factor of the state, output is random between it and 1
+			set_temp_variable = { woc_t_cf = 0.3 }
+			if = {
+				limit = { has_variable = woc_en_cf }
+				set_temp_variable = { woc_t_cf = woc_en_cf }
+			}
+			set_variable_to_random = { var = woc_en_rnd min = 0 max = 1 }
+			set_temp_variable = { woc_t_out = 1 }
+			subtract_from_temp_variable = { woc_t_out = woc_t_cf }
+			multiply_temp_variable = { woc_t_out = woc_en_rnd }
+			add_to_temp_variable = { woc_t_out = woc_t_cf }
+			multiply_temp_variable = { woc_t_out = building_level@woc_pp_renewable }
+			multiply_temp_variable = { woc_t_out = 5 }
+			add_to_temp_variable = { woc_t_ren = woc_t_out }
+		}
+	}
+}
+
+# woc_t_laws: demand multiplier of laws, woc_t_gain: thermal efficiency
+woc_en_multipliers = {
+	set_temp_variable = { woc_t_laws = modifier@factory_energy_consumption }
+	multiply_temp_variable = { woc_t_laws = 0.5 }
+	add_to_temp_variable = { woc_t_laws = 1 }
+	clamp_temp_variable = { var = woc_t_laws min = 0.5 }
+	set_temp_variable = { woc_t_gain = modifier@energy_gain_factor }
+	add_to_temp_variable = { woc_t_gain = 1 }
+}
+
+# First tick: calibrate so that nobody starts with a shortage
+woc_en_setup = {
+	set_variable = { woc_en_factories_start = num_of_controlled_factories }
+	set_variable = { woc_en_factories_prev = num_of_controlled_factories }
+
+	set_variable = { woc_en_base = num_of_controlled_factories }
+	multiply_variable = { woc_en_base = 10 }
+	if = {
+		limit = { original_tag = USA }
+		# 2707 TWh generated in 1988 (EIA, table 8.2a)
+		set_variable = { woc_en_base = 2707 }
+		divide_variable = { woc_en_base = woc_t_laws }
+	}
+
+	# "other" generation covers whatever plants and dams do not
+	set_temp_variable = { woc_t_thermal = woc_t_coal }
+	add_to_temp_variable = { woc_t_thermal = woc_t_hc }
+	multiply_temp_variable = { woc_t_thermal = 10 }
+	multiply_temp_variable = { woc_t_thermal = woc_t_gain }
+	set_temp_variable = { woc_t_built = woc_t_nuc }
+	multiply_temp_variable = { woc_t_built = 10 }
+	add_to_temp_variable = { woc_t_built = woc_t_thermal }
+	add_to_temp_variable = { woc_t_built = woc_t_hydro }
+	add_to_temp_variable = { woc_t_built = woc_t_ren }
+	set_variable = { woc_en_other = woc_en_base }
+	multiply_variable = { woc_en_other = woc_t_laws }
+	subtract_from_variable = { woc_en_other = woc_t_built }
+	clamp_variable = { var = woc_en_other min = 0 }
+
+	# imports the country relies on at the start are free in peacetime
+	set_variable = { woc_en_import_coal = woc_t_coal }
+	multiply_variable = { woc_en_import_coal = 2 }
+	set_temp_variable = { woc_t_have = resource@coal }
+	clamp_temp_variable = { var = woc_t_have min = 0 }
+	subtract_from_variable = { woc_en_import_coal = woc_t_have }
+	clamp_variable = { var = woc_en_import_coal min = 0 }
+
+	set_variable = { woc_en_import_oil = woc_t_hc }
+	multiply_variable = { woc_en_import_oil = 2 }
+	set_temp_variable = { woc_t_have = resource@oil }
+	clamp_temp_variable = { var = woc_t_have min = 0 }
+	subtract_from_variable = { woc_en_import_oil = woc_t_have }
+	clamp_variable = { var = woc_en_import_oil min = 0 }
+
+	set_temp_variable = { woc_t_capacity = woc_t_enr }
+	multiply_temp_variable = { woc_t_capacity = 10 }
+	set_temp_variable = { woc_t_have = resource@uranium }
+	clamp_temp_variable = { var = woc_t_have min = 0 max = woc_t_capacity }
+	set_variable = { woc_en_import_nfuel = woc_t_nuc }
+	subtract_from_variable = { woc_en_import_nfuel = woc_t_have }
+	clamp_variable = { var = woc_en_import_nfuel min = 0 }
+
+	set_variable = { woc_en_fuel_stock = woc_t_nuc }
+	multiply_variable = { woc_en_fuel_stock = 30 }
+
+	set_country_flag = woc_en_initialized
+}
+
+# 2.5% a year plus the effect of new or lost factories
+woc_en_grow_demand = {
+	set_temp_variable = { woc_t_growth = woc_en_base }
+	divide_temp_variable = { woc_t_growth = 480 }
+
+	set_temp_variable = { woc_t_delta = num_of_controlled_factories }
+	subtract_from_temp_variable = { woc_t_delta = woc_en_factories_prev }
+	set_temp_variable = { woc_t_divisor = woc_en_factories_prev }
+	add_to_temp_variable = { woc_t_divisor = 10 }
+	multiply_temp_variable = { woc_t_delta = woc_en_base }
+	multiply_temp_variable = { woc_t_delta = 0.3 }
+	divide_temp_variable = { woc_t_delta = woc_t_divisor }
+
+	add_to_variable = { woc_en_base = woc_t_growth }
+	add_to_variable = { woc_en_base = woc_t_delta }
+	clamp_variable = { var = woc_en_base min = 0 }
+	set_variable = { woc_en_factories_prev = num_of_controlled_factories }
+}
+
+# Fuel supply. woc_t_*_f: share of the plants that has fuel, woc_t_cg: price of imports
+woc_en_fuel = {
+	set_temp_variable = { woc_t_cg = 0 }
+	set_temp_variable = { woc_t_coal_f = 1 }
+	set_temp_variable = { woc_t_hc_f = 1 }
+	set_temp_variable = { woc_t_nuc_f = 1 }
+
+	# coal
+	set_temp_variable = { woc_t_need = woc_t_coal }
+	multiply_temp_variable = { woc_t_need = 2 }
+	set_variable = { woc_en_need_coal = woc_t_need }
+	set_temp_variable = { woc_t_have = resource@coal }
+	clamp_temp_variable = { var = woc_t_have min = 0 }
+	if = {
+		limit = { check_variable = { woc_t_need > woc_t_have } }
+		if = {
+			limit = { any_enemy_country = { is_major = yes } }
+			set_temp_variable = { woc_t_coal_f = woc_t_have }
+			divide_temp_variable = { woc_t_coal_f = woc_t_need }
+		}
+		else = {
+			set_temp_variable = { woc_t_short = woc_t_need }
+			subtract_from_temp_variable = { woc_t_short = woc_t_have }
+			subtract_from_temp_variable = { woc_t_short = woc_en_import_coal }
+			clamp_temp_variable = { var = woc_t_short min = 0 }
+			multiply_temp_variable = { woc_t_short = 0.004 }
+			add_to_temp_variable = { woc_t_cg = woc_t_short }
+		}
+	}
+
+	# oil and gas
+	set_temp_variable = { woc_t_need = woc_t_hc }
+	multiply_temp_variable = { woc_t_need = 2 }
+	set_variable = { woc_en_need_oil = woc_t_need }
+	set_temp_variable = { woc_t_have = resource@oil }
+	clamp_temp_variable = { var = woc_t_have min = 0 }
+	if = {
+		limit = { check_variable = { woc_t_need > woc_t_have } }
+		if = {
+			limit = { any_enemy_country = { is_major = yes } }
+			set_temp_variable = { woc_t_hc_f = woc_t_have }
+			divide_temp_variable = { woc_t_hc_f = woc_t_need }
+		}
+		else = {
+			set_temp_variable = { woc_t_short = woc_t_need }
+			subtract_from_temp_variable = { woc_t_short = woc_t_have }
+			subtract_from_temp_variable = { woc_t_short = woc_en_import_oil }
+			clamp_temp_variable = { var = woc_t_short min = 0 }
+			multiply_temp_variable = { woc_t_short = 0.004 }
+			add_to_temp_variable = { woc_t_cg = woc_t_short }
+		}
+	}
+
+	# nuclear: uranium -> enrichment -> fuel -> reactors
+	set_temp_variable = { woc_t_need = woc_t_nuc }
+	set_temp_variable = { woc_t_capacity = woc_t_enr }
+	multiply_temp_variable = { woc_t_capacity = 10 }
+	set_temp_variable = { woc_t_own = resource@uranium }
+	clamp_temp_variable = { var = woc_t_own min = 0 max = woc_t_capacity }
+	set_variable = { woc_en_need_nfuel = woc_t_need }
+	set_variable = { woc_en_own_nfuel = woc_t_own }
+	if = {
+		limit = { check_variable = { woc_t_need > woc_t_own } }
+		set_temp_variable = { woc_t_short = woc_t_need }
+		subtract_from_temp_variable = { woc_t_short = woc_t_own }
+		if = {
+			limit = { any_enemy_country = { is_major = yes } }
+			# no imports: burn the stock
+			if = {
+				limit = { check_variable = { woc_t_short > woc_en_fuel_stock } }
+				set_temp_variable = { woc_t_nuc_f = woc_t_own }
+				add_to_temp_variable = { woc_t_nuc_f = woc_en_fuel_stock }
+				divide_temp_variable = { woc_t_nuc_f = woc_t_need }
+				set_variable = { woc_en_fuel_stock = 0 }
+			}
+			else = {
+				subtract_from_variable = { woc_en_fuel_stock = woc_t_short }
+			}
+		}
+		else = {
+			subtract_from_temp_variable = { woc_t_short = woc_en_import_nfuel }
+			clamp_temp_variable = { var = woc_t_short min = 0 }
+			multiply_temp_variable = { woc_t_short = 0.002 }
+			add_to_temp_variable = { woc_t_cg = woc_t_short }
+		}
+	}
+	else = {
+		# surplus goes to the stock, up to 60 months
+		add_to_variable = { woc_en_fuel_stock = woc_t_own }
+		subtract_from_variable = { woc_en_fuel_stock = woc_t_need }
+		set_temp_variable = { woc_t_cap = woc_t_capacity }
+		if = {
+			limit = { check_variable = { woc_t_need > woc_t_capacity } }
+			set_temp_variable = { woc_t_cap = woc_t_need }
+		}
+		multiply_temp_variable = { woc_t_cap = 60 }
+		clamp_variable = { var = woc_en_fuel_stock min = 0 max = woc_t_cap }
+	}
+
+	clamp_temp_variable = { var = woc_t_cg max = 0.2 }
+}
+
+woc_en_balance = {
+	set_variable = { woc_en_demand = woc_en_base }
+	multiply_variable = { woc_en_demand = woc_t_laws }
+
+	set_variable = { woc_en_out_coal = woc_t_coal }
+	multiply_variable = { woc_en_out_coal = 10 }
+	multiply_variable = { woc_en_out_coal = woc_t_gain }
+	multiply_variable = { woc_en_out_coal = woc_t_coal_f }
+	set_variable = { woc_en_out_hc = woc_t_hc }
+	multiply_variable = { woc_en_out_hc = 10 }
+	multiply_variable = { woc_en_out_hc = woc_t_gain }
+	multiply_variable = { woc_en_out_hc = woc_t_hc_f }
+	set_variable = { woc_en_out_nuc = woc_t_nuc }
+	multiply_variable = { woc_en_out_nuc = 10 }
+	multiply_variable = { woc_en_out_nuc = woc_t_nuc_f }
+	set_variable = { woc_en_out_hydro = woc_t_hydro }
+	set_variable = { woc_en_out_ren = woc_t_ren }
+
+	# lost territory takes "other" generation with it, conquest does not add it
+	set_temp_variable = { woc_t_share = 1 }
+	if = {
+		limit = { check_variable = { woc_en_factories_start > 0 } }
+		set_temp_variable = { woc_t_share = num_of_controlled_factories }
+		divide_temp_variable = { woc_t_share = woc_en_factories_start }
+		clamp_temp_variable = { var = woc_t_share max = 1 }
+	}
+	set_variable = { woc_en_out_other = woc_en_other }
+	multiply_variable = { woc_en_out_other = woc_t_share }
+
+	set_variable = { woc_en_supply = woc_en_out_coal }
+	add_to_variable = { woc_en_supply = woc_en_out_hc }
+	add_to_variable = { woc_en_supply = woc_en_out_nuc }
+	add_to_variable = { woc_en_supply = woc_en_out_hydro }
+	add_to_variable = { woc_en_supply = woc_en_out_ren }
+	add_to_variable = { woc_en_supply = woc_en_out_other }
+
+	# The AI does not build plants yet: demand growth is covered for it.
+	# Lost fuel is not covered, so blockades still hurt.
+	if = {
+		limit = { is_ai = yes }
+		set_temp_variable = { woc_t_gap = woc_t_coal }
+		add_to_temp_variable = { woc_t_gap = woc_t_hc }
+		multiply_temp_variable = { woc_t_gap = woc_t_gain }
+		add_to_temp_variable = { woc_t_gap = woc_t_nuc }
+		multiply_temp_variable = { woc_t_gap = 10 }
+		add_to_temp_variable = { woc_t_gap = woc_t_hydro }
+		add_to_temp_variable = { woc_t_gap = woc_t_ren }
+		add_to_temp_variable = { woc_t_gap = woc_en_out_other }
+		set_temp_variable = { woc_t_lack = woc_en_demand }
+		subtract_from_temp_variable = { woc_t_lack = woc_t_gap }
+		if = {
+			limit = { check_variable = { woc_t_lack > 0 } }
+			add_to_variable = { woc_en_other = woc_t_lack }
+			add_to_variable = { woc_en_supply = woc_t_lack }
+		}
+	}
+
+	set_temp_variable = { woc_t_penalty = 0 }
+	set_variable = { woc_en_ratio = 1 }
+	# tiny grids are left alone
+	if = {
+		limit = { check_variable = { woc_en_demand > 20 } }
+		set_variable = { woc_en_ratio = woc_en_supply }
+		divide_variable = { woc_en_ratio = woc_en_demand }
+		if = {
+			limit = { check_variable = { woc_en_ratio < 0.98 } }
+			set_temp_variable = { woc_t_penalty = 1 }
+			subtract_from_temp_variable = { woc_t_penalty = woc_en_ratio }
+			clamp_temp_variable = { var = woc_t_penalty min = 0 max = 0.5 }
+		}
+	}
+
+	set_variable = { woc_en_mod_industry = woc_t_penalty }
+	multiply_variable = { woc_en_mod_industry = -0.5 }
+	set_variable = { woc_en_mod_stability = woc_t_penalty }
+	multiply_variable = { woc_en_mod_stability = -0.2 }
+	set_variable = { woc_en_mod_plants = woc_t_penalty }
+	multiply_variable = { woc_en_mod_plants = 0.5 }
+	set_variable = { woc_en_mod_cg = woc_t_cg }
+
+	if = {
+		limit = { check_variable = { woc_t_penalty > 0 } }
+		set_country_flag = woc_en_shortage
+	}
+	else = {
+		clr_country_flag = woc_en_shortage
+	}
+
+	if = {
+		limit = {
+			OR = {
+				check_variable = { woc_t_penalty > 0 }
+				check_variable = { woc_t_cg > 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = woc_energy_dm } } }
+			add_dynamic_modifier = { modifier = woc_energy_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = woc_energy_dm } }
+		remove_dynamic_modifier = { modifier = woc_energy_dm }
+	}
+}

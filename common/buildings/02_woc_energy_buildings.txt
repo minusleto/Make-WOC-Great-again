@@ -1,0 +1,57 @@
+# Power plants of the WOC energy system. Logic: common/scripted_effects/woc_energy_effects.txt
+buildings = {
+	woc_pp_coal = {
+		base_cost = 5000
+		icon_frame = 30
+		value = 5
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 20
+		}
+	}
+
+	woc_pp_hydrocarbon = {
+		base_cost = 5000
+		icon_frame = 30
+		value = 5
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 20
+		}
+	}
+
+	woc_pp_nuclear = {
+		base_cost = 12000
+		icon_frame = 27
+		value = 5
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 20
+		}
+	}
+
+	woc_pp_enrichment = {
+		base_cost = 15000
+		icon_frame = 20
+		value = 5
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 20
+		}
+	}
+
+	woc_pp_renewable = {
+		base_cost = 17500
+		icon_frame = 31
+		value = 5
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 20
+		}
+	}
+}

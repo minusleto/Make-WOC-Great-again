@@ -4885,7 +4885,7 @@ guiTypes = {
 		iconType = {
 			name = "energy_ratio_anim"
 			spriteType = "GFX_ongoing_contruction_anim"
-			position = { x = 5 y = 5 }
+			position = { x = -5000 y = 5 }
 		}
 
 		iconType = {

@@ -1,0 +1,16 @@
+# Values are set monthly by common/scripted_effects/woc_energy_effects.txt
+woc_energy_dm = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource
+
+	industrial_capacity_factory = woc_en_mod_industry
+	industrial_capacity_dockyard = woc_en_mod_industry
+	production_speed_buildings_factor = woc_en_mod_industry
+	stability_factor = woc_en_mod_stability
+	consumer_goods_factor = woc_en_mod_cg
+	production_speed_woc_pp_coal_factor = woc_en_mod_plants
+	production_speed_woc_pp_hydrocarbon_factor = woc_en_mod_plants
+	production_speed_woc_pp_nuclear_factor = woc_en_mod_plants
+	production_speed_woc_pp_enrichment_factor = woc_en_mod_plants
+	production_speed_woc_pp_renewable_factor = woc_en_mod_plants
+}

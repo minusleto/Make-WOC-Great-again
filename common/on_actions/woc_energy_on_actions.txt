@@ -1,0 +1,8 @@
+# Monthly energy balance, ROOT is the country.
+on_actions = {
+	on_monthly = {
+		effect = {
+			woc_en_monthly = yes
+		}
+	}
+}

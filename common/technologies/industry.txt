@@ -246,7 +246,7 @@ technologies = {
 
 			modifier = {
 				factor = 5
-				energy_ratio < 0.9
+				has_country_flag = woc_en_shortage
 			}
 		}
 		
@@ -285,7 +285,7 @@ technologies = {
 			
 			modifier = {
 				factor = 5
-				energy_ratio < 0.9
+				has_country_flag = woc_en_shortage
 			}
 		}
 		

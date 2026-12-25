@@ -11682,7 +11682,7 @@ leader_traits = {
 		random = no
 		
 		consumer_goods_factor = -0.05
-		production_speed_energy_infrastructure_factor = 0.10
+		production_speed_woc_pp_coal_factor = 0.10
 		production_speed_industrial_infrastructure_factor = 0.10
 		out_of_power_impact_factor = 0.25
 
@@ -18229,7 +18229,7 @@ leader_traits = {
 
 		#production_speed_infrastructure_factor = 0.15
 		tank_manufacturer_cost_factor = -0.15
-		production_speed_energy_infrastructure_factor = 0.15
+		production_speed_woc_pp_coal_factor = 0.15
 		production_speed_industrial_infrastructure_factor = 0.15
 	}
 
@@ -18309,7 +18309,7 @@ leader_traits = {
 		land_reinforce_rate = 0.02
 		#civilian_intel_to_others = -5
 		production_speed_industrial_infrastructure_factor = 0.10
-		production_speed_energy_infrastructure_factor = 0.10
+		production_speed_woc_pp_coal_factor = 0.10
 	}
 
 	CZE_minister_of_railways = {
