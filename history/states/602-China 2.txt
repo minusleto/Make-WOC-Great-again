@@ -2,6 +2,7 @@ state={
 	id=602
 	name="STATE_602"
 	resources={
+		uranium = 1
 		tungsten=6.000
 	}
 

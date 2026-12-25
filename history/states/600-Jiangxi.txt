@@ -2,6 +2,10 @@ state={
 	id=600
 	name="STATE_600"
 
+	resources = {
+		uranium = 2
+	}
+
 	history={
 		owner = PRC
 		add_core_of = CHI

@@ -2,6 +2,10 @@ state = {
 	id = 404
 	name = "STATE_404" # Kyzyl Orda
 
+	resources = {
+		uranium = 6
+	}
+
 	history = {
 		owner = SOV
 		victory_points = {

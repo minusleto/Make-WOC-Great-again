@@ -6,6 +6,10 @@ state={
 	
 	state_category = pastoral
 
+	resources = {
+		uranium = 8
+	}
+
 	history={
 		owner = SOV
 		add_core_of = KAZ

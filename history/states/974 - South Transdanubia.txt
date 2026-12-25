@@ -6,6 +6,7 @@ state = {
 	state_category = large_town
 
 	resources = {
+		uranium = 2
 		oil = 1
 		aluminium = 20
 		coal = 2 # initial distribution

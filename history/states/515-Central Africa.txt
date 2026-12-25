@@ -5,6 +5,10 @@ state={
 	state_category = pastoral
 	
 
+	resources = {
+		uranium = 12
+	}
+
 	history={
 		owner = NGR
 		add_core_of = NGR

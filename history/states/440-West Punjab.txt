@@ -4,6 +4,10 @@ state={
 	provinces={
 		4979 8007 8022 8106 9084 10066 10139 10173 10887 10898 12005 13343 12792 10843 13338 13337 13331 13323 13327
 	}
+	resources = {
+		uranium = 1
+	}
+
 	history={
 		owner = PAK
 		add_core_of = PAK

@@ -1,0 +1,8 @@
+# Uranium ore. Added next to the vanilla resources, coal stays frame 7.
+resources = {
+	uranium = {
+		icon_frame = 8
+		cic = 0.125
+		convoys = 0.1
+	}
+}

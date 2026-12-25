@@ -4,6 +4,7 @@ state=
 	name="STATE_79"
 	manpower = 2806400
 	resources = {
+		uranium = 2
 		coal = 2 # initial distribution
 	}
 	state_category = rural

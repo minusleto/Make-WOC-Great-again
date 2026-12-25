@@ -120,10 +120,10 @@ guiTypes = {
 
 			gridBoxType = {
 				name = "resources_grid"
-				position = { x = 101 y = 0 }
+				position = { x = 95 y = 0 }
 				size = { width = 422 height = 100%% }
-				slotsize = { width = 79 height = 156 }
-				max_slots = { x = 7 y = 1 }
+				slotsize = { width = 70 height = 156 }
+				max_slots = { x = 8 y = 1 }
 				format = "UPPER_LEFT"
 			}
 		}
@@ -258,7 +258,7 @@ guiTypes = {
 				name = "resources_grid"
 				position = { x = 0 y = 0 }
 				size = { width = 400 height = 100%% }
-				slotsize = { width = 79 height = 46 }
+				slotsize = { width = 70 height = 46 }
 				max_slots_vertical = 1
 				format = "UPPER_LEFT"
 			}
@@ -562,7 +562,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "resources_info_entry"
 		position = { x = 0 y = 0 }	
-		size = { width = 79 height = 170 }
+		size = { width = 70 height = 170 }
 		clipping = no
 
 		background = {
@@ -659,7 +659,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "resources_filter_entry"
 		position = { x = 0 y = 4 }
-		size = { width = 74 height = 50 }
+		size = { width = 70 height = 50 }
 		clipping = no
 		
 		

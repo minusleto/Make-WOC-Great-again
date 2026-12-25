@@ -7,6 +7,7 @@ state={
 	state_category = rural
 	
 	resources={
+		uranium = 3
 		oil=14 # was: 20
 		aluminium=30 # was: 52
 		coal = 5 # initial distribution = with infra 8.4 / 1280 total

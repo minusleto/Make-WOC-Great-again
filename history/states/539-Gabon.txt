@@ -2,6 +2,10 @@ state={
 	id=539
 	name="STATE_539"
 
+	resources = {
+		uranium = 4
+	}
+
 	history={
 		owner = GAB
 		add_core_of = GAB

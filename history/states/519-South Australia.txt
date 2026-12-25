@@ -3,6 +3,10 @@ state={
 	id=519
 	name="STATE_519"
 
+	resources = {
+		uranium = 2
+	}
+
 	history={
 		owner = AST
 		buildings = {

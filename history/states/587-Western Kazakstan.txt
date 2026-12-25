@@ -2,6 +2,10 @@ state={
 	id=587
 	name="STATE_587"
 
+	resources = {
+		uranium = 6
+	}
+
 	history={
 		owner = SOV
 		add_core_of = KAZ

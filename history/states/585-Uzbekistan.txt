@@ -2,6 +2,10 @@ state = {
 	id = 585
 	name = "STATE_585" #Navoiy
 
+	resources = {
+		uranium = 14
+	}
+
 	history = {
 		
 		owner = SOV
