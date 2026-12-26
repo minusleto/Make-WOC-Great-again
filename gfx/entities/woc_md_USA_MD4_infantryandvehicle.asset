@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/USA_MD4_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/entities/USA_MD4_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "USA_MD4_infantry_2_entity"####Empty entity for vanilla replace
 	pdxmesh = "USA_MD4infantry_mesh"

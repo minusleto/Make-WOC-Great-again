@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/KOR/KOR__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/KOR/KOR__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "m48_idle_animation"
 	file = "m48_idle.anim"

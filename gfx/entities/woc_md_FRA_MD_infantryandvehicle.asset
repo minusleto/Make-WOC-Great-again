@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/FRA_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/entities/FRA_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "FRA_infantry_entity"
 	pdxmesh = "FRA_MDinfantry1_mesh"

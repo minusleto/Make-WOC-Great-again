@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/CZE/CZE_SLO_animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/CZE/CZE_SLO_animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "CZE_medium_tank_03_T72M4CZ_attack_animation"
 	file = "CZE_medium_tank_03_T72M4CZ_attack.anim"

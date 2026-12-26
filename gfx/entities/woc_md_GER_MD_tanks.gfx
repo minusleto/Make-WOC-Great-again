@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/GER_MD_tanks.gfx. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/entities/GER_MD_tanks.gfx. Источник графики: Millennium Dawn, CC BY-SA 4.0
 objectTypes = {
 	pdxmesh = {
 		name = "GER_medium_tank_Leopard_2A4_mesh"

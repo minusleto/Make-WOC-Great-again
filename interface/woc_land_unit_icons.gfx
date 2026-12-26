@@ -1,4 +1,4 @@
-# Иконки наземной техники и юнитов, отобраны из TDF (992b572), mdredux/interface. Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+# Иконки наземной техники и юнитов, отобраны из TDF (992b572), mdredux/interface. Millennium Dawn, CC BY-SA 4.0
 spriteTypes = {
 	SpriteType = {
 		name = "GFX_AA_upgrade_1_medium"

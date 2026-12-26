@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD4_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD4_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "SOV_MD4_medium_armor_entity"
 	pdxmesh = "T72B_mesh"
