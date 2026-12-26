@@ -9,6 +9,7 @@ state={
 	history={
 		owner = CAN
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 3 #was: 5
 			industrial_complex = 2
 			4285 = {

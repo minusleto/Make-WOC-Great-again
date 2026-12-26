@@ -12,6 +12,7 @@ state = {
 		add_core_of = BAY
 
 		buildings = {
+			woc_pp_nuclear = 3
 			infrastructure = 3
 			industrial_complex = 1
 		}

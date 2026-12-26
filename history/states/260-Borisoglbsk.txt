@@ -9,6 +9,7 @@ state={
 	history={
 		owner = SOV
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 3
 			arms_factory = 1
 		}

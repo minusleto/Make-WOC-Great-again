@@ -11,6 +11,7 @@ state={
 			6902 1 
 		}
 		buildings = {
+			woc_pp_nuclear = 2
 			infrastructure = 3
 			industrial_complex = 1
 

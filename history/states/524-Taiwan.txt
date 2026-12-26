@@ -16,6 +16,7 @@ state=
 		add_core_of = CHI
 		add_core_of = PRC
 		buildings = {
+			woc_pp_nuclear = 3
 			infrastructure = 3
 			arms_factory = 3
 			dockyard = 2

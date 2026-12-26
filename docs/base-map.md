@@ -34,7 +34,7 @@
 | `common/abilities` | 6 | 5 | 5 КБ | 1k |  |
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
 | `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
-| `history/states` | 1048 |  | 419 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
+| `history/states` | 1048 |  | 421 КБ | 123k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 622 | 1 | 12.0 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 16 |  | 1.0 МБ | 300k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |

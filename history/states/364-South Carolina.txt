@@ -9,6 +9,7 @@ state={
 	history={
 		owner = USA
 		buildings = {
+			woc_pp_nuclear = 4
 			infrastructure = 3 #was: 5
 			industrial_complex = 2
 			7202 = {

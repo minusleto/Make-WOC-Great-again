@@ -19,6 +19,7 @@ state={
 		victory_points = { 9503 5 }
 		victory_points = { 9559 10 }
 		buildings = {
+			woc_pp_nuclear = 2
 			infrastructure = 4
 			industrial_complex = 3
 			anti_air_building = 5

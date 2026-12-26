@@ -23,6 +23,7 @@ state={
 
 			
 		buildings = {
+			woc_pp_enrichment = 1
 			infrastructure = 2
 			industrial_complex = 2
 			air_base = 3

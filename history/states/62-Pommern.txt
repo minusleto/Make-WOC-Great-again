@@ -21,6 +21,7 @@ state = {
 		}
 		
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 3
 			fuel_silo = 1
 		}

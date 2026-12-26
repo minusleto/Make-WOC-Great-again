@@ -15,6 +15,7 @@ state = {
 			11332 3 #Carlisle
 		}
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 3 #was: 6
 		}
 	}

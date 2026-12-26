@@ -18,6 +18,7 @@ state={
 			6336 1 
 		}
 		buildings = {
+			woc_pp_enrichment = 1
 			infrastructure = 3
 			industrial_complex = 2
 			6336 = {

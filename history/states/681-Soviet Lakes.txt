@@ -9,6 +9,7 @@ state={
 	history={
 		owner = SAF
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 3
 			industrial_complex = 2
 			air_base = 1

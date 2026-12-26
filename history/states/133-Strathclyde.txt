@@ -21,6 +21,7 @@ state={
 			11218 1 #Dumfries
 		}
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 4 #was: 7
 			industrial_complex = 1
 			dockyard = 4

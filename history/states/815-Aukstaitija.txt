@@ -9,6 +9,7 @@ state={
 			6229 1 #Panevezys
 		}
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 2
 
 		}

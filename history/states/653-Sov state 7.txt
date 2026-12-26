@@ -12,6 +12,7 @@ state={
 			1821 5
 		}
 		buildings = {
+			woc_pp_enrichment = 1
 			infrastructure = 2
 			arms_factory = 2
 			industrial_complex = 1

@@ -24,6 +24,7 @@ state={
 			485 3
 		}
 		buildings = {
+			woc_pp_nuclear = 4
 			infrastructure = 4
 			industrial_complex = 2
 			air_base = 6

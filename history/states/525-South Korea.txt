@@ -12,6 +12,7 @@ victory_points = {
 			4126 1
 		}
 		buildings = {
+			woc_pp_nuclear = 4
 			infrastructure = 3
 			industrial_complex = 1
 		

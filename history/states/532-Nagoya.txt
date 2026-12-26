@@ -9,6 +9,7 @@ state={
 		owner = JAP
 		add_core_of = JAP
 		buildings = {
+			woc_pp_nuclear = 2
 			infrastructure = 4 #was: 7
 			arms_factory = 2
 			dockyard = 1

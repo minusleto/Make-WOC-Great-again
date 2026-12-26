@@ -22,6 +22,7 @@ state = {
 		}
 
 		buildings = {
+			woc_pp_nuclear = 1
 			infrastructure = 2 #TODO_Manu: Was 3
 			arms_factory = 2
 			industrial_complex = 1

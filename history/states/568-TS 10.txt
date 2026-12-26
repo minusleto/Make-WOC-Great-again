@@ -9,6 +9,7 @@ state={
 	history={
 		owner = SOV
 		buildings = {
+			woc_pp_enrichment = 1
 			infrastructure = 2
 		}
 		victory_points = {

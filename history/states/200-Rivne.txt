@@ -11,6 +11,7 @@ state={
 			11405 1
 		}
 		buildings = {
+			woc_pp_nuclear = 3
 			infrastructure = 3
 			air_base = 3
 			11405 = {

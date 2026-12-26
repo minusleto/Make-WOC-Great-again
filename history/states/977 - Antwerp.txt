@@ -23,6 +23,7 @@ state = {
 		}
 
 		buildings = {
+			woc_pp_nuclear = 2
 			infrastructure = 3
 			arms_factory = 2
 			industrial_complex = 3

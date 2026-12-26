@@ -19,6 +19,7 @@ state = {
 		}
 
 		buildings = {
+			woc_pp_enrichment = 1
 			radar_station = 1
 			infrastructure = 4
 			arms_factory = 3
