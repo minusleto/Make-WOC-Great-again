@@ -961,6 +961,8 @@ technologies = {
 
 		enable_subunits = {
 			motorized
+			mechanized
+			armored_infantry
 			mot_anti_tank_brigade
 			mot_artillery_brigade
 			mot_anti_air_brigade
@@ -970,6 +972,9 @@ technologies = {
 		}
 
 		enable_equipments = {
+			# БТР и БМП: временно здесь, до этапа технологий
+			mechanized_equipment_1
+			ifv_equipment_1
 			motorized_equipment_0
 		}
 
@@ -1030,6 +1035,9 @@ technologies = {
 	motorised_infantry1 = {
 
 		enable_equipments = {
+			# БТР и БМП: временно здесь, до этапа технологий
+			mechanized_equipment_2
+			ifv_equipment_2
 			motorized_equipment_1
 		}
 
@@ -1092,6 +1100,9 @@ technologies = {
 	motorised_infantry2 = {
 
 		enable_equipments = {
+			# БТР и БМП: временно здесь, до этапа технологий
+			mechanized_equipment_3
+			ifv_equipment_3
 			motorized_equipment_2
 		}
 
@@ -1149,6 +1160,9 @@ technologies = {
 	motorised_infantry3 = {
 
 		enable_equipments = {
+			# БТР и БМП: временно здесь, до этапа технологий
+			mechanized_equipment_4
+			ifv_equipment_4
 			motorized_equipment_3
 		}
 

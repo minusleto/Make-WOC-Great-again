@@ -408,7 +408,7 @@ sub_units = {
 
 	motorized = {
 		abbreviation = "MOT"
-		sprite = motorized
+		sprite = MD4_motorized
 		map_icon_category = infantry
 
 		priority = 599
@@ -480,12 +480,12 @@ sub_units = {
 
 	mechanized = {
 		abbreviation = "MEC"
-		sprite = mechanized
+		sprite = MD4_mechanized
 		map_icon_category = infantry
 
 		priority = 610
 		ai_priority = 200
-		active = yes
+		active = no
 
 		type = {
 			mechanized
