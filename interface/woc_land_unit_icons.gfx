@@ -1,0 +1,2475 @@
+# Иконки наземной техники и юнитов, отобраны из TDF (992b572), mdredux/interface. Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_AA_upgrade_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Second_Gen_Battery_Coolant_Unit.dds"
+	}
+	spriteType = {
+		name = "GFX_APC_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = "GFX_APC_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = "GFX_APC_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = "GFX_APC_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC4.dds"
+	}
+	SpriteType = {
+		name = "GFX_AT_upgrade_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/SACLOS.dds"
+	}
+	spriteType = {
+		name = "GFX_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT2.dds"
+	}
+	SpriteType = {
+		name = "GFX_Arty_upgrade_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/MRSI_1985.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_APC_1
+		texturefile = gfx/interface/technologies/CHI/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_APC_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_APC_2
+		texturefile = gfx/interface/technologies/CHI/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_APC_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_APC_3
+		texturefile = gfx/interface/technologies/CHI/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_APC_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_APC_4
+		texturefile = gfx/interface/technologies/CHI/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_APC_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_IFV_1
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_IFV_2
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_IFV_3
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_IFV_4
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_MBT_1
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_MBT_2
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_CHI_MBT_4
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_CHI_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR5.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D20.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/CAN/LAND/ART1.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/AH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/AH2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF3.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF4.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF1.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_CHI_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_CHI_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U4.dds"
+	}
+	spriteType = {
+	    name = "GFX_CZE_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/CZE/INF/INF2.dds"
+	}
+	spriteType = {
+	    name = "GFX_CZE_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/CZE/INF/INF3.dds"
+	}
+	spriteType = {
+	    name = "GFX_CZE_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/CZE/INF/INF4.dds"
+	}
+	spriteType = {
+	    name = "GFX_CZE_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/CZE/INF/INF1.dds"
+	}
+	spriteType = {
+		name = "GFX_CZE_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/CZE/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_CZE_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/CZE/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_CZE_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/CZE/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_CZE_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/CZE/LAND/U4.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_APC_1
+		texturefile = gfx/interface/technologies/ENG/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_APC_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_APC_2
+		texturefile = gfx/interface/technologies/ENG/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_APC_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_APC_3
+		texturefile = gfx/interface/technologies/ENG/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_APC_3_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_APC_4
+		texturefile = gfx/interface/technologies/ENG/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_APC_4_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/MILAN.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_IFV_1
+		texturefile = gfx/interface/technologies/ENG/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_IFV_2
+		texturefile = gfx/interface/technologies/ENG/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_IFV_3
+		texturefile = gfx/interface/technologies/ENG/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_IFV_4
+		texturefile = gfx/interface/technologies/ENG/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_MBT_1
+		texturefile = gfx/interface/technologies/ENG/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_MBT_2
+		texturefile = gfx/interface/technologies/ENG/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_MBT_3
+		texturefile = gfx/interface/technologies/ENG/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_ENG_MBT_4
+		texturefile = gfx/interface/technologies/ENG/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_ENG_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV7.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/IFV8.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/M119.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/ENG/AIR/AH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/ENG/AIR/AH2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/L1A1SUIT.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/L85A1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/L85A1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/L1A1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/M119.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/ENG/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ENG_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/ENG/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_ENG_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/ENG/LAND/U4.dds"
+	}
+	spriteType = {
+		name = "GFX_Early_APC_medium"
+		texturefile = "gfx/interface/technologies/Generic/MBT_Startup.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_APC_1
+		texturefile = gfx/interface/technologies/FRA/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_APC_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_APC_2
+		texturefile = gfx/interface/technologies/FRA/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_APC_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_APC_3
+		texturefile = gfx/interface/technologies/FRA/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_APC_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_APC_4
+		texturefile = gfx/interface/technologies/FRA/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_APC_4_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/MISTRAL.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/MILAN.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_IFV_1
+		texturefile = gfx/interface/technologies/FRA/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_IFV_2
+		texturefile = gfx/interface/technologies/FRA/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_IFV_3
+		texturefile = gfx/interface/technologies/FRA/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_IFV_4
+		texturefile = gfx/interface/technologies/FRA/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_MBT_1
+		texturefile = gfx/interface/technologies/FRA/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_MBT_2
+		texturefile = gfx/interface/technologies/FRA/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_MBT_3
+		texturefile = gfx/interface/technologies/FRA/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_FRA_MBT_4
+		texturefile = gfx/interface/technologies/FRA/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_FRA_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/FRA/AIR/AH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/FRA/AIR/AH2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/INF3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/INF4.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT2.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/INF/MISTRAL.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/FRA/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_FRA_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/FRA/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/U4.dds"
+	}
+	spriteType = {
+		name = GFX_GER_APC_1
+		texturefile = gfx/interface/technologies/GER/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_GER_APC_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_GER_APC_2
+		texturefile = gfx/interface/technologies/GER/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_GER_APC_2_medium"
+		texturefile = "gfx/interface/technologies/FRA/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_GER_APC_3
+		texturefile = gfx/interface/technologies/GER/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_GER_APC_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_GER_APC_4
+		texturefile = gfx/interface/technologies/GER/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_GER_APC_4_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM92E.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/GER/INF/PZ1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/GER/INF/PZ2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_GER_IFV_1
+		texturefile = gfx/interface/technologies/GER/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_GER_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_GER_IFV_2
+		texturefile = gfx/interface/technologies/GER/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_GER_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_GER_IFV_3
+		texturefile = gfx/interface/technologies/GER/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_GER_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_GER_IFV_4
+		texturefile = gfx/interface/technologies/GER/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_GER_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_GER_MBT_1
+		texturefile = gfx/interface/technologies/GER/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = "GFX_GER_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_GER_MBT_2
+		texturefile = gfx/interface/technologies/GER/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_GER_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = GFX_GER_MBT_3
+		texturefile = gfx/interface/technologies/GER/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_GER_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_GER_MBT_4
+		texturefile = gfx/interface/technologies/GER/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_GER_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/M101.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/GER/AIR/AH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/GER/AIR/AH2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/GER/INF/INF2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/GER/INF/G3A4.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/GER/INF/INF4.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM92E.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/M101.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/GER/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_GER_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/GER/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/munga.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/U0.dds"
+	}
+	spriteType = {
+		name = "GFX_GER_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/GER/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = "GFX_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = "GFX_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = "GFX_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = "GFX_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = "GFX_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = "GFX_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = GFX_POL_APC_1
+		texturefile = gfx/interface/technologies/POL/LAND/APC1.dds
+	}
+	spriteType = {
+		name = GFX_POL_APC_3
+		texturefile = gfx/interface/technologies/POL/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_POL_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/AT2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_POL_IFV_1
+		texturefile = gfx/interface/technologies/POL/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = GFX_POL_IFV_2
+		texturefile = gfx/interface/technologies/POL/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = GFX_POL_IFV_3
+		texturefile = gfx/interface/technologies/POL/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = GFX_POL_MBT_1
+		texturefile = gfx/interface/technologies/POL/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = GFX_POL_MBT_2
+		texturefile = gfx/interface/technologies/POL/LAND/MBT1_T55AM.dds
+	}
+	spriteType = {
+		name = GFX_POL_MBT_3
+		texturefile = gfx/interface/technologies/POL/LAND/MBT2_PT91.dds
+	}
+	spriteType = {
+		name = GFX_POL_MBT_4
+		texturefile = gfx/interface/technologies/POL/LAND/MBT2_PT91.dds
+	}
+	spriteType = {
+		name = "GFX_POL_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_body_armor_1980_medium"
+		texturefile = "gfx/interface/technologies/POL/body_armor/body_armor1.dds"
+	}
+	spriteType = {
+	    name = "GFX_POL_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/TANTAL.dds"
+	}
+	spriteType = {
+	    name = "GFX_POL_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/BERYLA.dds"
+	}
+	spriteType = {
+	    name = "GFX_POL_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/AKM.dds"
+	}
+	SpriteType = {
+		name = "GFX_POL_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/MBT2_PT91.dds"
+	}
+	SpriteType = {
+		name = "GFX_POL_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/MBT2_Leopard2PL.dds"
+	}
+	SpriteType = {
+		name = "GFX_POL_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/POL/INF/MANPADS2.dds"
+	}
+	SpriteType = {
+		name = "GFX_POL_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/POL/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/POL/LAND/U4.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_APC_1
+		texturefile = gfx/interface/technologies/SOV/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_APC_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_APC_2
+		texturefile = gfx/interface/technologies/SOV/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_APC_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_APC_3
+		texturefile = gfx/interface/technologies/SOV/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_APC_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_APC_4
+		texturefile = gfx/interface/technologies/SOV/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_APC_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_IFV_1
+		texturefile = gfx/interface/technologies/SOV/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_IFV_2
+		texturefile = gfx/interface/technologies/SOV/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_IFV_3
+		texturefile = gfx/interface/technologies/SOV/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_IFV_4
+		texturefile = gfx/interface/technologies/SOV/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_MBT_1
+		texturefile = gfx/interface/technologies/SOV/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_MBT_2
+		texturefile = gfx/interface/technologies/SOV/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_MBT_3
+		texturefile = gfx/interface/technologies/SOV/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_SOV_MBT_4
+		texturefile = gfx/interface/technologies/SOV/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_SOV_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR5.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D30.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/2A65.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/SOV/AIR/AH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/SOV/AIR/AH2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/INF2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/INF3.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/INF4.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/INF1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/T72A.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/T90MS.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/T55.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D30.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/2A65.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/SOV/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/SOV/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_SOV_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U4.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR4.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR5.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = GFX_USA_APC_1
+		texturefile = gfx/interface/technologies/USA/LAND/APC1.dds
+	}
+	spriteType = {
+		name = "GFX_USA_APC_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = GFX_USA_APC_2
+		texturefile = gfx/interface/technologies/USA/LAND/APC2.dds
+	}
+	spriteType = {
+		name = "GFX_USA_APC_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = GFX_USA_APC_3
+		texturefile = gfx/interface/technologies/USA/LAND/APC3.dds
+	}
+	spriteType = {
+		name = "GFX_USA_APC_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = GFX_USA_APC_4
+		texturefile = gfx/interface/technologies/USA/LAND/APC4.dds
+	}
+	spriteType = {
+		name = "GFX_USA_APC_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM92.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/M72.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/M47.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/HAT1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = GFX_USA_IFV_1
+		texturefile = gfx/interface/technologies/USA/LAND/IFV1.dds
+	}
+	spriteType = {
+		name = "GFX_USA_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = GFX_USA_IFV_2
+		texturefile = gfx/interface/technologies/USA/LAND/IFV2.dds
+	}
+	spriteType = {
+		name = "GFX_USA_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = GFX_USA_IFV_3
+		texturefile = gfx/interface/technologies/USA/LAND/IFV3.dds
+	}
+	spriteType = {
+		name = "GFX_USA_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = GFX_USA_IFV_4
+		texturefile = gfx/interface/technologies/USA/LAND/IFV4.dds
+	}
+	spriteType = {
+		name = "GFX_USA_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = GFX_USA_MBT_1
+		texturefile = gfx/interface/technologies/USA/LAND/MBT1.dds
+	}
+	spriteType = {
+		name = "GFX_USA_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = GFX_USA_MBT_2
+		texturefile = gfx/interface/technologies/USA/LAND/MBT2.dds
+	}
+	spriteType = {
+		name = "GFX_USA_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = GFX_USA_MBT_3
+		texturefile = gfx/interface/technologies/USA/LAND/MBT3.dds
+	}
+	spriteType = {
+		name = "GFX_USA_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT3.dds"
+	}
+	spriteType = {
+		name = GFX_USA_MBT_4
+		texturefile = gfx/interface/technologies/USA/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = "GFX_USA_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC4.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/REC6.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA4.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPR3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/SPG2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/AH1W.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/OH58D.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/INF3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/INF4.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT2.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_USA_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/UH2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_USA_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/U4.dds"
+	}
+	SpriteType = {
+		name = "GFX_armor_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armour/tech_tank_composite_armor_gen1.dds"
+	}
+	spriteType = {
+		name = "GFX_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D30.dds"
+	}
+	spriteType = {
+		name = "GFX_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/2A65.dds"
+	}
+	SpriteType = {
+		name = "GFX_assault_gun_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_assault_cannon_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_assault_gun_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_assault_cannon_gen1.dds"
+	}
+	SpriteType = {
+		name = "GFX_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/AH1W.dds"
+	}
+	SpriteType = {
+		name = "GFX_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/OH58D.dds"
+	}
+	SpriteType = {
+			name = "GFX_basic_computing_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/basic_computing.dds"
+		}
+	SpriteType = {
+		name = "GFX_big_autocannon_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_big_cannon_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_big_autocannon_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_big_cannon_gen1.dds"
+	}
+	spriteType = {
+		name = "GFX_body_armor_1980_medium"
+		texturefile = "gfx/interface/technologies/Generic/body_armor/body_armor1.dds"
+	}
+	spriteType = {
+		name = "GFX_camouflage2_medium"
+		texturefile = "gfx/interface/technologies/Generic/camouflage/camouflage2.dds"
+	}
+	spriteType = {
+		name = "GFX_camouflage_medium"
+		texturefile = "gfx/interface/technologies/Generic/camouflage/camouflage.dds"
+	}
+	SpriteType = {
+		name = "GFX_cold_war_ammo_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/ammo/tech_tank_ammo_2.dds"
+	}
+	spriteType = {
+		name = "GFX_combat_eng_equipment_medium"
+		textureFile = "gfx/interface/technologies/Generic/Engineer_Support_Equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_command_control_equipment1_medium"
+		textureFile = "gfx/interface/technologies/Generic/Command_Control/CC1985.dds"
+	}
+	spriteType = {
+		name = "GFX_command_control_equipment2_medium"
+		textureFile = "gfx/interface/technologies/Generic/Command_Control/CC1995.dds"
+	}
+	spriteType = {
+		name = "GFX_command_control_equipment_medium"
+		textureFile = "gfx/interface/technologies/Generic/Command_Control/CC1975.dds"
+	}
+	SpriteType = {
+			name = "GFX_computing1_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/computing1.dds"
+		}
+	SpriteType = {
+			name = "GFX_computing2_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/computing2.dds"
+		}
+	SpriteType = {
+			name = "GFX_computing3_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/computing3.dds"
+		}
+	spriteType = {
+		name = "GFX_cross_river_equipment_medium"
+		textureFile = "gfx/interface/technologies/Generic/Cross_River_Equipment.dds"
+	}
+	SpriteType = {
+			name = "GFX_data_mining_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/data_mining.dds"
+		}
+	SpriteType = {
+			name = "GFX_decryption1_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/decryption1.dds"
+		}
+	SpriteType = {
+			name = "GFX_decryption2_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/decryption2.dds"
+		}
+	SpriteType = {
+			name = "GFX_decryption3_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/decryption3.dds"
+		}
+	SpriteType = {
+		name = "GFX_defensive_systems_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_defensive_systems_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_defensive_systems_3_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_defensive_systems_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_defensive_systems_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_defensive_systems_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_diesel_engine_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_diesel_engine_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_diesel_engine_tech_3_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_diesel_engine_gen3.dds"
+	}
+	SpriteType = {
+		name = "GFX_diesel_engine_tech_4_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_diesel_engine_gen4.dds"
+	}
+	SpriteType = {
+		name = "GFX_diesel_engine_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_diesel_engine_gen1.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_cold_war_ammo_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/ammo/tech_tank_ammo_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_electric_engine_tech_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_electric_engine_gen1.dds"
+	}
+	SpriteType = {
+		name = "GFX_electric_engine_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_electric_engine_gen2.dds"
+	}
+	SpriteType = {
+			name = "GFX_encryption1_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/encryption1.dds"
+		}
+	SpriteType = {
+			name = "GFX_encryption2_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/encryption2.dds"
+		}
+	SpriteType = {
+			name = "GFX_encryption3_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/encryption3.dds"
+		}
+	SpriteType = {
+		name = "GFX_era_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armour/tech_reactive_armor_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_era_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armour/tech_reactive_armor_gen1.dds"
+	}
+	SpriteType = {
+			name = "GFX_gprs_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/gprs.dds"
+		}
+	SpriteType = {
+		name = "GFX_heavy_tank_amphibious_chassis"
+		texturefile = "gfx/interface/equipmentdesigner/tanks/role_icons/role_icon_16.dds"
+	}
+	SpriteType = {
+			name = "GFX_integrated_circuit_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/integrated_circuit.dds"
+		}
+	SpriteType = {
+			name = "GFX_internet1_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/internet1.dds"
+		}
+	SpriteType = {
+			name = "GFX_internet2_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/internet2.dds"
+		}
+	SpriteType = {
+		name = "GFX_land_Drone_equipment1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Infantry_Drones/UAV_1995_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_land_Drone_equipment_medium"
+		texturefile = "gfx/interface/technologies/Generic/Infantry_Drones/UAV_1985_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_large_gun_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armament/tech_tank_large_cannon.dds"
+	}
+	SpriteType = {
+			name = "GFX_machine_learning_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/machine_learning.dds"
+		}
+	SpriteType = {
+		name = "GFX_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/NSB_AFV/MBT2.dds"
+	}
+	SpriteType = {
+		name = "GFX_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/Generic/NSB_AFV/MBT4.dds"
+	}
+	SpriteType = {
+		name = "GFX_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/Generic/NSB_AFV/MBT1.dds"
+	}
+	SpriteType = {
+		name = "GFX_mbt_tech_ops_medium"
+		texturefile = "gfx/interface/technologies/Generic/mbt_tech_ops.dds"
+	}
+	SpriteType = {
+		name = "GFX_medium_gun_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armament/tech_tank_medium_cannon_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_medium_gun_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armament/tech_tank_medium_cannon.dds"
+	}
+	SpriteType = {
+			name = "GFX_microprocessors_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/microprocessors.dds"
+		}
+	SpriteType = {
+		name = "GFX_nera_armor_tech_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armour/tech_tank_nera_armor_gen1.dds"
+	}
+	SpriteType = {
+			name = "GFX_neural_networks_revival_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/neural_networks_revival.dds"
+		}
+	SpriteType = {
+		name = "GFX_night_vision_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Gen1.dds"
+	}
+	SpriteType = {
+		name = "GFX_night_vision_2_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_night_vision_3_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Gen3.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_AA_autocannon_0_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_AA_autocannon_0.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_AA_autocannon_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_AA_autocannon_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_AA_upgrade_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Second_Gen_Battery_Coolant_Unit.dds"
+	}
+	spriteType = {
+		name = "GFX_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM43.dds"
+	}
+	spriteType = {
+		name = "GFX_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/USA/INF/FIM92.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_Arty_upgrade_1_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/MRSI_1985.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_SHORAD_missile_0_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_SHORAD_missile_0.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_SHORAD_missile_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_SHORAD_missile_1.dds"
+	}
+	spriteType = {
+		name = "GFX_nsb_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D30.dds"
+	}
+	spriteType = {
+		name = "GFX_nsb_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/USA/LAND/ART2.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_artillery_ammo_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_artillery_ammo_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_artillery_ammo_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_artillery_ammo_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_barrel_conversions_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_early_barrel_conversions.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_dual_role_missile_0_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_dual_role_missile_0.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_dual_role_missile_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_dual_role_missile_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_fire_modes_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_firing_modes_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_gun_technology_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_gun_technology_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_gun_technology_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_gun_technology_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_special_ammo_0_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_special_ammo_0.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_special_ammo_1_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/tech_nsb_special_ammo_1.dds"
+	}
+	SpriteType = {
+			name = "GFX_radar_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/radar.dds"
+		}
+	SpriteType = {
+		name = "GFX_small_autocannon_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_small_cannon_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_small_autocannon_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/afv_builder/tech_small_cannon_gen1.dds"
+	}
+	SpriteType = {
+		name = "GFX_small_medium_gun_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armament/tech_tank_small_medium_cannon_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_small_medium_gun_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/armament/tech_tank_small_medium_cannon.dds"
+	}
+	spriteType = {
+		name = "GFX_special_forces2_medium"
+		texturefile = "gfx/interface/technologies/Generic/special_forces/special_forces2.dds"
+	}
+	spriteType = {
+		name = "GFX_special_forces3_medium"
+		texturefile = "gfx/interface/technologies/Generic/special_forces/special_forces3.dds"
+	}
+	spriteType = {
+		name = "GFX_special_forces4_medium"
+		texturefile = "gfx/interface/technologies/Generic/special_forces/special_forces4.dds"
+	}
+	spriteType = {
+		name = "GFX_special_forces_medium"
+		texturefile = "gfx/interface/technologies/Generic/special_forces/special_forces.dds"
+	}
+	spriteType = {
+		name = "GFX_squad_automatic_weapon_medium"
+		texturefile = "gfx/interface/technologies/Generic/Hvy_Inf_Weapons/squad_automatic_weapon.dds"
+	}
+	spriteType = {
+		name = "GFX_tandem_charge_warheads_medium"
+		texturefile = "gfx/interface/technologies/Generic/Hvy_Inf_Weapons/tandem_charge_warhead.dds"
+	}
+	SpriteType = {
+		name = "GFX_tank_components_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/battlestation/tech_tank_battlestation_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_tank_components_tech_3_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/battlestation/tech_tank_battlestation_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_tank_components_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/battlestation/tech_tank_battlestation_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/UH1.dds"
+	}
+	SpriteType = {
+		name = "GFX_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/USA/AIR/UH2.dds"
+	}
+	SpriteType = {
+		name = "GFX_turbine_engine_tech_2_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_gas_turbine_engine_gen2.dds"
+	}
+	SpriteType = {
+		name = "GFX_turbine_engine_tech_3_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_gas_turbine_engine_gen3.dds"
+	}
+	SpriteType = {
+		name = "GFX_turbine_engine_tech_medium"
+		texturefile = "gfx/interface/technologies/modules/tank_builder/engines/tech_tank_gas_turbine_engine_gen1.dds"
+	}
+	SpriteType = { name = "GFX_unit_Arm_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Air_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arm_air_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arm_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Marine_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arm_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/recon_armor.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arm_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arm_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arty_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Artillery.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arty_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arty_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arty_Battery_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Artillery.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Arty_Battery_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arty_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Arm_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Arm_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Arm_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_L_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_L_Air_assault_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/air_assault_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_L_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_L_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_L_arm_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/light_tank.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mech_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mech_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mech_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mot_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mot_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_Mot_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_HQ_armor_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/armor.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_H_Engi_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/heavy_eng.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_H_Engi_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_h_engi_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Air_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_air_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Air_assault_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/air_assault_arm.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Air_assault_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_air_assault_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Engi_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/eng.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Engi_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_engi_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Marine_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Marine_Cdo_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Marine_Cdo_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Ranger_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/ranger.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Ranger_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_ranger_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Ranger_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/ranger.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Ranger_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_ranger_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/recon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_arm_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/light_tank.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_L_arm_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_armor_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Air_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_air_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Marine_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/recon_mech.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mech_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Militia_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Mil.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Militia_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_milita_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Air_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Airborne_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Air_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_air_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Inf_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Inf_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Marine_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Marine_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Marine_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Militia_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Mil_Mot_fixed.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Militia_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_milita_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/recon_mot.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Mot_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_AA_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/AA.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_AA_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_sp_aa_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_AA_Battery_icon_medium" texturefile = "gfx/interface/counters/divisions_large/AA.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_AA_Battery_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_sp_aa_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_Arty_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/SP.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_Arty_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_sp_arty_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_Arty_Battery_icon_medium" texturefile = "gfx/interface/counters/divisions_large/SP.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_Arty_Battery_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_sp_arty_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_R_Arty_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/SP_rocket.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_SP_R_Arty_Battery_icon_medium" texturefile = "gfx/interface/counters/divisions_large/SP_rocket.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Special_Forces_icon_medium" texturefile = "gfx/interface/counters/divisions_large/SF.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_Special_Forces_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_special_forces_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_air_assault_Arty_Battery_icon_medium" texturefile = "gfx/interface/counters/divisions_large/Artillery.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_air_assault_Arty_Battery_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arty_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/armor.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_armor_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/armor.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_armor_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Recce_Comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/recon_tank.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_armor_Recce_Comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_armor_recce_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_attack_helo_bat_icon_medium" texturefile = "gfx/interface/counters/divisions_large/attack_helicopter.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_attack_helo_bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_attack_helicopter_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_attack_helo_comp_icon_medium" texturefile = "gfx/interface/counters/divisions_large/attack_helicopter.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_attack_helo_comp_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_attack_helicopter_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_combat_service_support_company_icon_medium" texturefile = "gfx/interface/counters/divisions_large/combat_support.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_combat_service_support_company_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_drone_tactical_company_icon_medium" texturefile = "gfx/interface/counters/divisions_large/drone_section.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_helicopter_combat_service_support_icon_medium" texturefile = "gfx/interface/counters/divisions_large/helicopter_combat_support.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_helicopter_combat_service_support_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_air_assault_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_hq_Arm_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_arm_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_hq_Mech_Air_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_air_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_hq_Mech_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_hq_Mech_Marine_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mech_marine_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_hq_Mot_Inf_Bat_icon_medium_white" texturefile = "gfx/interface/counters/divisions_small/onmap_unit_mot_inf_bat_icon.dds" noOfFrames = 2 }
+	SpriteType = { name = "GFX_unit_pontoon_bridges_support_company_icon_medium" texturefile = "gfx/interface/counters/divisions_large/pontoon.dds" noOfFrames = 2 }
+	spriteType = {
+		name = "GFX_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U1.dds"
+	}
+	spriteType = {
+		name = "GFX_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U3.dds"
+	}
+	spriteType = {
+		name = "GFX_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/U4.dds"
+	}
+}

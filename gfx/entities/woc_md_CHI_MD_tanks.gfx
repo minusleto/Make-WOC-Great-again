@@ -1,0 +1,12 @@
+﻿# Отобрано из TDF (992b572), файл gfx/entities/CHI_MD_tanks.gfx. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+objectTypes = {
+	pdxmesh = {
+		name = "CHI_ZTZ59_mesh"
+		file = "gfx/models/units/tanks/CHI/ZTZ59.mesh"
+
+		animation = { id = "idle"			type = "ztz59_idle_animation" }
+		animation = { id = "move"			type = "ztz59_moving_animation" }
+		animation = { id = "attack"			type = "ztz59_attack_animation" }
+	}
+
+}

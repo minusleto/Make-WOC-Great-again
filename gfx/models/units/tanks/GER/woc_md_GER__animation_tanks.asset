@@ -1,0 +1,45 @@
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/GER/GER__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+animation = {
+	name = "GER_medium_tank_Leopard_2A4_geomod_idle_animation"
+	file = "GER_medium_tank_Leopard_2A4_geomod_idle.anim"
+}
+
+animation = {
+	name = "GER_medium_tank_Leopard_2A4_geomod_moving_animation"
+	file = "GER_medium_tank_Leopard_2A4_geomod_moving.anim"
+}
+
+animation = {
+	name = "GER_medium_tank_Leopard_2A4_geomod_attack_animation"
+	file = "GER_medium_tank_Leopard_2A4_geomod_attack.anim"
+}
+
+animation = {
+	name = "GER_IFV_Marder_1A5_idle_animation"
+	file = "GER_IFV_Marder_1A5_idle.anim"
+}
+
+animation = {
+	name = "GER_IFV_Marder_1A5_moving_animation"
+	file = "GER_IFV_Marder_1A5_moving.anim"
+}
+
+animation = {
+	name = "GER_IFV_Marder_1A5_attack_animation"
+	file = "GER_IFV_Marder_1A5_attack.anim"
+}
+
+animation = {
+	name = "GER_APC_Fuchs_idle_animation"
+	file = "GER_APC_Fuchs_idle.anim"
+}
+
+animation = {
+	name = "GER_APC_Fuchs_moving_animation"
+	file = "GER_APC_Fuchs_moving.anim"
+}
+
+animation = {
+	name = "GER_APC_Fuchs_attack_animation"
+	file = "GER_APC_Fuchs_attack.anim"
+}

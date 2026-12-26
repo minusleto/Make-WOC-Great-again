@@ -1,0 +1,25 @@
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/CHI/CHI__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+animation = {
+	name = "ztz59_attack_animation"
+	file = "ztz59_attack.anim"
+}
+
+animation = {
+	name = "ztz59_idle_animation"
+	file = "ztz59_idle.anim"
+}
+
+animation = {
+	name = "ztz59_moving_animation"
+	file = "ztz59_moving.anim"
+}
+
+animation = {
+	name = "CHI_truck_SX2190_idle_animation"
+	file = "CHI_truck_SX2190_idle.anim"
+}
+
+animation = {
+	name = "CHI_truck_SX2190_moving_animation"
+	file = "CHI_truck_SX2190_moving.anim"
+}

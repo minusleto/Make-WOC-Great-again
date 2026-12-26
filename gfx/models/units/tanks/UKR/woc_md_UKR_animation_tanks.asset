@@ -1,0 +1,30 @@
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/UKR/UKR_animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+animation = {
+	name = "geo_t64_idle_animation"
+	file = "geo_t64_idle.anim"
+}
+
+animation = {
+	name = "geo_t64_move_animation"
+	file = "geo_t64_moving.anim"
+}
+
+animation = {
+	name = "geo_t64_attack_animation"
+	file = "geo_t64_attack.anim"
+}
+
+animation = {
+	name = "geo_t80_idle_animation"
+	file = "geo_t80_idle.anim"
+}
+
+animation = {
+	name = "geo_t80_move_animation"
+	file = "geo_t80_move.anim"
+}
+
+animation = {
+	name = "geo_t80_attack_animation"
+	file = "geo_t80_attack.anim"
+}
