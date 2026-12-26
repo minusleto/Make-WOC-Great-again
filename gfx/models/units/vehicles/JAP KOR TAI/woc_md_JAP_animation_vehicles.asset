@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/JAP KOR TAI/JAP_animation_vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0, см. CREDITS.md
+﻿# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/JAP KOR TAI/JAP_animation_vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "m113_attack_animation"
 	file = "m113_attack.anim"
