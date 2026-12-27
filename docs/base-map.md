@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 21838 файлов, 811.6 МБ, ≈ 243.2M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 22276 файлов, 1278.8 МБ, ≈ 383.1M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -10,19 +10,19 @@
 |---|---|---|---|---|---|
 | `common/units` | 290 | 2 | 2.7 МБ | 818k | подразделения, техника (equipment), имена дивизий и кораблей |
 | `common/ai_equipment` | 22 |  | 806 КБ | 235k | приоритеты техники для ИИ |
-| `common/defines` | 3 |  | 485 КБ | 142k | константы игры (defines), в том числе даты старта |
+| `common/defines` | 3 |  | 488 КБ | 142k | константы игры (defines), в том числе даты старта |
+| `common/portraits` | 3 |  | 448 КБ | 131k | наборы портретов |
 | `common/country_leader` | 3 |  | 379 КБ | 110k | черты лидеров стран |
-| `common/factions` | 24 |  | 374 КБ | 109k | фракции: цели, правила, шаблоны |
+| `common/factions` | 25 |  | 375 КБ | 109k | фракции: цели, правила, шаблоны |
 | `common/technologies` | 12 |  | 365 КБ | 106k | технологии |
 | `common/military_industrial_organization` | 12 |  | 274 КБ | 80k | военно-промышленные организации (MIO) |
-| `common/portraits` | 3 |  | 272 КБ | 79k | наборы портретов |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
 | `common/doctrines` | 27 | 1 | 183 КБ | 53k | доктрины |
 | `common/peace_conference` | 34 | 1 | 136 КБ | 39k | мирная конференция: веса ИИ и стоимости |
-| `common/operations` | 6 | 1 | 103 КБ | 30k | операции разведки |
+| `common/operations` | 6 | 1 | 102 КБ | 29k | операции разведки |
 | `common/unit_leader` | 12 |  | 95 КБ | 27k | черты и навыки командиров |
 | `common/ai_templates` | 14 |  | 90 КБ | 26k | шаблоны дивизий ИИ |
-| `common/ideas` | 5 |  | 71 КБ | 20k | идеи и национальные духи |
+| `common/ideas` | 11 |  | 85 КБ | 24k | идеи и национальные духи |
 | `common/scripted_triggers` | 7 |  | 57 КБ | 16k | скриптовые триггеры |
 | `common/ai_strategy` | 48 | 45 | 42 КБ | 12k | стратегии ИИ |
 | `common/special_projects` | 17 | 11 | 40 КБ | 11k | особые проекты |
@@ -32,18 +32,20 @@
 | `common` | 2 | 1 | 17 КБ | 5k | файлы прямо в папке: achievements.txt, script_enums.txt |
 | `common/abilities` | 6 | 5 | 5 КБ | 1k |  |
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
-| `history/countries` | 368 |  | 536 КБ | 156k | страны: политика, технологии, лидеры, исследования |
+| `history/countries` | 368 |  | 542 КБ | 158k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
-| `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 16 |  | 1.0 МБ | 301k | локализация, язык english |
+| `interface` | 624 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
+| `localisation/english` | 19 | 1 | 1.1 МБ | 342k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
-| `localisation/replace` | 2 |  | 22 КБ | 6k | локализация, язык replace |
-| `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
-| `gfx` | 19032 |  | 789.9 МБ | 236.7M |  |
+| `localisation/replace` | 2 |  | 20 КБ | 5k | локализация, язык replace |
+| `portraits` | 3 |  | 448 КБ | 131k | определения портретов |
+| `map` | 318 |  | 86.2 МБ | 25.8M |  |
+| `gfx` | 19071 |  | 791.4 МБ | 237.1M |  |
+| `music` | 69 |  | 379.0 МБ | 113.5M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
 | `descriptor.mod` | 1 |  | 1 КБ | 382 | описание мода и replace_path |
 
-Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
+Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, idea_tags, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
 
 ## Что вычищено и чего нет
 
@@ -64,14 +66,13 @@
 | `events` | нет файлов | каталога `events` нет в репозитории |
 | `history/general` | нет файлов |  |
 | `history/units` | нет файлов |  |
-| `map/strategicregions` | нет файлов | каталога `map` нет в репозитории |
 | `common/ai_strategy_plans` | 122 | все файлы пустые (0 байт) |
 | `common/ai_strategy` | 48 | из них пустых 45; указан 2 раза |
 | `common/autonomous_states` | 20 |  |
 | `common/defines` | 3 |  |
 | `common/doctrines` | 27 | из них пустых 1 |
 | `common/dynamic_modifiers` | 1 |  |
-| `common/ideas` | 5 |  |
+| `common/ideas` | 11 |  |
 | `common/military_industrial_organization/organizations` | 5 |  |
 | `common/national_focus` | 2 |  |
 | `common/peace_conference` | 34 | из них пустых 1 |
@@ -81,15 +82,16 @@
 | `gfx/interface/technologies` | 432 |  |
 | `history/countries` | 368 |  |
 | `history/states` | 1048 |  |
+| `map/strategicregions` | 279 |  |
 | `portraits` | 3 |  |
 
-Нет в репозитории (каталоги верхнего уровня): events, map, music, sound.
+Нет в репозитории (каталоги верхнего уровня): events, sound.
 
-Файлов-заглушек (0 байт) во всей базе: 191; больше всего: common/ai_strategy_plans 122, common/ai_strategy 45, common/special_projects 11, common/abilities 5, common/units 2, common 1, common/doctrines 1, common/equipment_graphic_database 1.
+Файлов-заглушек (0 байт) во всей базе: 192; больше всего: common/ai_strategy_plans 122, common/ai_strategy 45, common/special_projects 11, common/abilities 5, common/units 2, common 1, common/doctrines 1, common/equipment_graphic_database 1.
 
 ## Старт и закладки
 
-Даты в `common/defines`: `START_DATE` = 1988.1.1.12; `END_DATE` = 2008.1.1.1; `TENSION_TIME_SCALE_START_DATE` = 1936.1.1.12 (старше старта).
+Даты в `common/defines`: `START_DATE` = 1988.1.1.12; `END_DATE` = 2025.1.1.1; `TENSION_TIME_SCALE_START_DATE` = 1936.1.1.12 (старше старта).
 
 | Файл | name | date | default_country | picture | Стран в списке |
 |---|---|---|---|---|---|
@@ -100,7 +102,7 @@
 
 Счётчики того, что осталось от ванильного старта. Цель после переработки под 1988 — нули там, где это ошибка; пересобирайте карту после правок.
 
-- Строк с датами 1930–1949 в скриптах: 799 (больше всего: common/technologies 340, history/countries 337, common/ai_templates 57, common/factions 18, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
+- Строк с датами 1930–1949 в скриптах: 671 (больше всего: common/technologies 340, history/countries 211, common/ai_templates 57, common/factions 16, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
 - Технологии, `start_year`: всего 443: до 1946 — 388; 1947–1987 — 27; с 1988 — 28.
 - Техника, записи `year`: всего 339: до 1946 — 260; 1947–1987 — 59; с 1988 — 20.
 - OOB в `history/countries`: активных `set_*oob` — 0, закомментированных — 201.
@@ -116,32 +118,35 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 2857 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 19 из 19 (HOI4 требует его у всех yml), у txt 537 из 2142.
-- yml в `localisation/` без заголовка `l_<язык>:` первой строкой: нет.
+- Окончания строк: CRLF в 3 из 3165 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 21 из 22 (HOI4 требует его у всех yml), у txt 537 из 2441.
+- yml в `localisation/` без заголовка `l_<язык>:` первой строкой: localisation/english/laws_ideas_l_english.yml.
 
 ## Локализация
 
-Языки: english, replace. Файлов: 19, ключей: 19846.
+Языки: english, replace. Файлов: 22, ключей: 22608.
 
 | Файл | Ключей | Размер |
 |---|---|---|
 | `english/focus_l_english.yml` | 2203 | 267 КБ |
 | `equipment_l_english.yml` | 4275 | 234 КБ |
-| `english/countries_l_english.yml` | 5642 | 211 КБ |
+| `english/countries_l_english.yml` | 5638 | 210 КБ |
 | `english/wtt_events_l_english.yml` | 1103 | 159 КБ |
-| `english/factions_l_english.yml` | 1070 | 103 КБ |
+| `english/ideas_l_english.yml` | 2717 | 137 КБ |
+| `english/factions_l_english.yml` | 1071 | 103 КБ |
 | `english/wtt_focus_l_english.yml` | 735 | 90 КБ |
 | `english/parties_l_english.yml` | 993 | 48 КБ |
-| `english/victory_points_l_english.yml` | 1027 | 34 КБ |
+| `english/victory_points_l_english.yml` | 1030 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
-| `replace/woc_units_guns_l_english.yml` | 356 | 20 КБ |
+| `replace/woc_units_guns_l_english.yml` | 356 | 18 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
-| `english/research_l_english.yml` | 146 | 9 КБ |
+| `english/research_l_english.yml` | 144 | 9 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/woc_units_l_english.yml` | 130 | 5 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
 | `replace/woc_units_apc_l_english.yml` | 39 | 2 КБ |
+
+Ещё файлов: 2.
