@@ -1,0 +1,27 @@
+﻿# Отобрано из TDF (992b572), файл gfx/entities/GER_MD_tanks.gfx. Источник графики: Millennium Dawn, CC BY-SA 4.0
+objectTypes = {
+	pdxmesh = {
+		name = "GER_medium_tank_Leopard_2A4_mesh"
+		file = "gfx/models/units/tanks/GER/Leopard2A4.mesh"
+
+		animation = { id = "attack"			type = "GER_medium_tank_Leopard_2A4_geomod_attack_animation" }
+		animation = { id = "idle"			type = "GER_medium_tank_Leopard_2A4_geomod_idle_animation" }
+		animation = { id = "move"			type = "GER_medium_tank_Leopard_2A4_geomod_moving_animation" }
+
+		variant = { weight = 1.0 pdxmesh = "GER_medium_tank_Leopard_2A4alt_mesh" }
+		variant = { weight = 1.0 pdxmesh = "GER_medium_tank_Leopard_2A4alt2_mesh" }
+	}
+
+	pdxmesh = {
+		name = "GER_medium_tank_Leopard_2A5_mesh"
+		file = "gfx/models/units/tanks/GER/Leopard2A5.mesh"
+
+		animation = { id = "attack"			type = "GER_medium_tank_Leopard_2A4_geomod_attack_animation" }
+		animation = { id = "idle"			type = "GER_medium_tank_Leopard_2A4_geomod_idle_animation" }
+		animation = { id = "move"			type = "GER_medium_tank_Leopard_2A4_geomod_moving_animation" }
+
+		variant = { weight = 1.0 pdxmesh = "GER_medium_tank_Leopard_2A5alt_mesh" }
+		variant = { weight = 1.0 pdxmesh = "GER_medium_tank_Leopard_2A5alt2_mesh" }
+	}
+
+}

@@ -91,7 +91,14 @@ if = {
 	set_technology = {
 		}
 }
-add_ideas = {	
+add_ideas = {
+	#Laws
+	orthodox_christian
+	state_atheism
+	socialist_republic
+	single_party_system
+	federation
+	nomenclature
 }
 
 set_convoys = 50
@@ -118,86 +125,6 @@ create_country_leader = {
 	expire = "2100.5.11"
 	ideology = leninism
 	traits = {
-	}
-}
-if = {
-	limit = {
-		OR = {
-			has_dlc = "Together for Victory"
-			has_dlc = "Man the Guns"
-		}
-	}
-	set_autonomy = {
-		target = EST
-		autonomous_state = autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = LAT
-		autonomous_state = autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = LIT
-		autonomous_state = autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = BLR
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = UKR
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = MOL
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = GEO
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = ARM
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = AZR
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = KAZ
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = UZB
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = KYR
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = TAJ
-		autonomous_state =  autonomy_soviet_republic
-	}
-	set_autonomy = {
-		target = TMS
-		autonomous_state =  autonomy_soviet_republic
-	}
-	else = {
-		puppet = EST
-		puppet = LAT
-		puppet = LIT
-		puppet = BLR
-		puppet = UKR
-		puppet = MOL
-		puppet = GEO
-		puppet = ARM
-		puppet = AZR
-		puppet = KAZ
-		puppet = UZB
-		puppet = KYR
-		puppet = TAJ
-		puppet = TMS
 	}
 }
 

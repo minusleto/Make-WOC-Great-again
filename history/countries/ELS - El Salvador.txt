@@ -16,12 +16,17 @@ if = {
 set_war_support = 0.1
 set_convoys = 5
 set_politics = {
-	ruling_party = fascism
-	last_election = "1935.1.15"
-	election_frequency = 48
+	ruling_party = democratic_conservatism
+	last_election = "1984.5.6"
+	election_frequency = 60
 	elections_allowed = yes
 }
 set_popularities = {
-	fascism = 100
+	democratic_conservatism = 50
+	democratic = 15
+	democratic_liberalism = 12
+	left_auth = 10
+	fascism = 8
+	communism = 5
 }
 

@@ -10,16 +10,16 @@ set_convoys = 0
 
 add_ideas = {
 }
-set_popularities = { 
-	neutrality = 70
-	communism = 5
-	fascism = 5
-	democratic = 20		
+set_popularities = {
+	neutrality = 55
+	democratic_conservatism = 25
+	democratic_liberalism = 15
+	democratic = 5
 }
 
 set_politics = {
 	ruling_party = neutrality
-	last_election = "1935.1.1"
+	last_election = "1985.12.12"
 	election_frequency = 48
 	elections_allowed = yes
 }

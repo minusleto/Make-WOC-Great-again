@@ -7,17 +7,12 @@ if = {
 		}
 	}
 	set_autonomy = {
-		target = RCG
-		autonomous_state = autonomy_integrated_puppet
-	}
-	set_autonomy = {
 		target = TAH
 		autonomous_state = autonomy_dominion
 		freedom_level = 0.60
 	}
 	else = {
 		puppet = TAH
-		puppet = RCG
 	}
 }
 if = {

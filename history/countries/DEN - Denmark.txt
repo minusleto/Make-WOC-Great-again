@@ -64,17 +64,19 @@ if = {
 		has_dlc = "Arms Against Tyranny"
 	}
 	set_politics = {
-		ruling_party = democratic
-		last_election = "1935.10.22"
-		election_frequency = 42
-		elections_allowed = yes
-	}
+	ruling_party = democratic_conservatism
+	last_election = "1987.9.8"
+	election_frequency = 48
+	elections_allowed = yes
+}
 	set_popularities = {
-		democratic = 94
-		fascism = 1
-		communism = 2
-		neutrality = 3
-	}
+	democratic_conservatism = 30
+	democratic = 35
+	democratic_liberalism = 20
+	communism = 2
+	fascism = 1
+	neutrality = 12
+}
 }
 
 set_convoys = 55

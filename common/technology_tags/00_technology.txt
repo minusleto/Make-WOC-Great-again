@@ -143,9 +143,6 @@ technology_folders = {
 	infantry_folder = {
 		ledger = army
 	}
-	support_folder = {
-		ledger = army
-	}
 	armour_folder = {
 		ledger = army
 		available = {

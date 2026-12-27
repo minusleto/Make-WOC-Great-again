@@ -44,14 +44,19 @@ if = {
 }
 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1934.7.17"
-	election_frequency = 48
-	elections_allowed = no
+	ruling_party = democratic_liberalism
+	last_election = "1985.1.15"
+	election_frequency = 60
+	elections_allowed = yes
 }
 
 set_popularities = {
-	neutrality = 100
+	democratic_liberalism = 40
+	democratic = 22
+	democratic_conservatism = 20
+	neutrality = 10
+	left_auth = 5
+	communism = 3
 }
 
 

@@ -9,11 +9,15 @@ set_war_support = 0.1
 set_convoys = 10
 
 set_politics = {
-	ruling_party = democratic
-	last_election = "1932.6.5"
-	election_frequency = 48
-	elections_allowed = yes
+	ruling_party = autocracy
+	last_election = "1984.5.6"
+	election_frequency = 60
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 100
+	autocracy = 50
+	democratic_liberalism = 20
+	democratic = 15
+	democratic_conservatism = 10
+	left_auth = 5
 }

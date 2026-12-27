@@ -1,0 +1,98 @@
+ideas = {
+
+	party_system = {
+		law = yes
+		use_list_view = yes
+        single_party_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    OR = {
+                        has_government = democratic_liberalism
+                        has_government = democratic
+                        has_government = democratic_conservatism
+                    }
+                }
+            }
+			picture = single_party_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = 0.1
+				democratic_acceptance = -10
+			}
+			cancel_if_invalid = no
+        }
+        military_dictatorship_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    OR = {
+                        has_government = democratic_liberalism
+                        has_government = democratic
+                        has_government = democratic_conservatism
+                    }
+                }
+            }
+			picture =  military_dictatorship_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = -0.1
+				democratic_acceptance = -20
+			}
+			cancel_if_invalid = no
+        }
+        imitation_democracy_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    OR = {
+                        has_government = democratic_liberalism
+                        has_government = democratic
+                        has_government = democratic_conservatism
+                    }
+                }
+            }
+			picture = imitation_democracy_idea
+			modifier = {
+                political_power = 0.05
+                stability_factor = 0.05
+				democratic_acceptance = -15
+			}
+			cancel_if_invalid = no
+        }
+        two_party_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {
+            }
+			picture = two_party_idea
+			modifier = {
+                political_power = -0.05
+                stability_factor = 0.07
+				democratic_acceptance = 15
+			}
+			cancel_if_invalid = no
+        }
+        multi_party_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {
+            }
+			picture = multi_party_idea
+			modifier = {
+                political_power = -0.1
+                stability_factor = 0.12
+				democratic_acceptance = 20
+			}
+			cancel_if_invalid = no
+        }
+    }
+}

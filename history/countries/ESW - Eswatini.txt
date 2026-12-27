@@ -5,14 +5,13 @@ set_technology = {
 	}
 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1936.1.1"
+	ruling_party = autocracy
+	last_election = "1986.4.25"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 20
-	communism = 10
-	fascism = 10
-	neutrality = 60
+	autocracy = 85
+	neutrality = 10
+	democratic = 5
 }

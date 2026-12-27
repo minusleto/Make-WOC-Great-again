@@ -11,14 +11,13 @@ set_convoys = 5
 
 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1936.1.1"
+	ruling_party = autocracy
+	last_election = "1972.2.22"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 51
-	fascism = 1
-	communism = 1
-	democratic = 47
+	autocracy = 80
+	islamism = 15
+	neutrality = 5
 }

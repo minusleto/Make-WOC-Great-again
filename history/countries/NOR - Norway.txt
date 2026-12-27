@@ -40,14 +40,25 @@ if = {
 
 set_politics = {
 	ruling_party = democratic
-	last_election = "1933.10.16"
-	election_frequency = 36
+	last_election = "1985.9.9"
+	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 96
-	fascism = 2
-	communism = 2
+	democratic = 41
+	democratic_conservatism = 30
+	democratic_liberalism = 12
+	communism = 3
+	neutrality = 14
+}
+create_country_leader = {
+	name = "Gro Harlem Brundtland"
+	desc = ""
+	picture = "gfx/leaders/NOR/NOR_Gro_Harlem_Brundtland.dds"
+	expire = "2100.5.11"
+	ideology = socialism
+	traits = {
+	}
 }
 
 ### VARIANTS ###

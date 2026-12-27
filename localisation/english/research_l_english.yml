@@ -50,8 +50,6 @@
  RESEARCH_INSTANT_DESC: "Research is instant when changing the tree with more than one technology researched in the current tree."
  infantry_folder: "Infantry"
  infantry_folder_desc: "Equipment and weapons for Infantry forces."
- support_folder: "Support Companies"
- support_folder_desc: "Recon, Engineers, Field Hospitals & other support companies."
  armour_folder: "Armor"
  armour_folder_desc: "Tanks and their variants."
  nsb_armour_folder: "Armor"

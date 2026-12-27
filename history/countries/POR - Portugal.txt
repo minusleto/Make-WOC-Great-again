@@ -33,18 +33,27 @@ if = {
 }
 set_convoys = 50
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1933.3.5"
+	ruling_party = democratic_conservatism
+	last_election = "1987.7.19"
 	election_frequency = 48
-	elections_allowed = no
+	elections_allowed = yes
 }
 set_popularities = {
-	fascism = 10
-	communism = 10
-	neutrality = 60
-	democratic = 20
+	democratic_conservatism = 50
+	democratic = 22
+	democratic_liberalism = 10
+	communism = 12
+	neutrality = 6
 }
-
+create_country_leader = {
+	name = "Aníbal António Cavaco Silva"
+	desc = ""
+	picture = "gfx/leaders/POR/POR_Cavaco_Silva.dds"
+	expire = "2100.5.11"
+	ideology = center_rightism
+	traits = {
+	}
+}
 set_convoys = 100
 set_stability = 0.75
 

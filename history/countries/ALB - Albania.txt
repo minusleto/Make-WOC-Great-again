@@ -19,6 +19,15 @@ set_politics = {
 	election_frequency = 48
 	elections_allowed = no
 }
+create_country_leader = {
+	name = "Ramiz Alia"
+	desc = ""
+	picture = "gfx/leaders/ALB/ALB_Ramiz_Alia.dds"
+	expire = "2100.5.11"
+	ideology = leninism
+	traits = {
+	}
+}
 
 set_popularities = {
 	communism = 100

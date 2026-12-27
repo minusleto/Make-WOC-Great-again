@@ -1,0 +1,176 @@
+ideas = {
+
+	form_government = {
+		law = yes
+		use_list_view = yes
+        parliamentary_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    has_government = communism
+                }
+            }
+			picture = parliamentary_republic_idea
+			modifier = {
+                political_power = -0.1
+                stability_factor = 0.1
+				democratic_acceptance = 10
+			}
+			cancel_if_invalid = no
+		}
+		presidential_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    has_government = communism
+                }
+            }
+			picture = presidential_republic_idea
+			modifier = {
+                political_power = 0.05
+                stability_factor = 0.05
+				democratic_acceptance = 5
+			}
+			cancel_if_invalid = no
+		}
+		semipresidential_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    has_government = communism
+                }
+            }
+			default = yes
+			picture = semipresidential_republic_idea
+			modifier = {
+                political_power = -0.05
+                stability_factor = 0.07
+				democratic_acceptance = 5
+			}
+			cancel_if_invalid = no
+		}
+		superpresidential_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+                NOT = {
+                    has_government = communism
+                }
+            }
+			picture = superpresidential_republic_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		socialist_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				OR = {
+					has_government = left_auth
+                	has_government = communism
+				}
+            }
+			picture = socialist_republic_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = 0.05
+				communism_acceptance = 10
+				communism_drift = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		islamist_republic = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				has_government = islamism
+            }
+			picture = islamist_republic_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = 0.05
+				islamism_acceptance = 10
+				islamism_drift = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		absolute_monarchy = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				NOT = {
+                    has_government = communism
+                }
+            }
+			picture = absolute_monarchy_idea
+			modifier = {
+                political_power = 0.15
+                stability_factor = 0.15
+				neutrality_acceptance = 10
+			}
+			cancel_if_invalid = no
+		}
+		theocratic_monarchy = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				NOT = {
+                    has_government = communism
+                }
+            }
+			picture = theocratic_monarchy_idea
+			modifier = {
+                political_power = 0.15
+                stability_factor = 0.15
+			}
+			cancel_if_invalid = no
+		}
+		dualistic_monarchy = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				NOT = {
+                    has_government = communism
+                }
+            }
+			picture = dualistic_monarchy_idea
+			modifier = {
+                political_power = 0.1
+                stability_factor = 0.1
+			}
+			cancel_if_invalid = no
+		}
+		constitutional_monarchy = {
+			cost = 1000
+			removal_cost = -1
+			allowed_civil_war = { always = yes }
+			available = {
+				NOT = {
+                    has_government = communism
+                }
+            }
+			picture = constitutional_monarchy_idea
+			modifier = {
+                political_power = 0.05
+                stability_factor = 0.1
+				democratic_acceptance = 20
+			}
+			cancel_if_invalid = no
+		}
+    }
+}

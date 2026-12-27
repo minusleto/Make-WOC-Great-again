@@ -16,6 +16,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/factions/factions/russia/faction_icon_warsaw_pact_miniature.dds"
 	}
 	spriteType = {
+		name = "GFX_faction_icon_nato"
+		texturefile = "gfx/interface/factions/factions/usa/faction_icon_warsaw_pact.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_faction_icon_nato_miniature"
+		texturefile = "gfx/interface/factions/factions/usa/faction_logo_nato_miniature.dds"
+	}
+	spriteType = {
 		name = "GFX_faction_logo_generic_democratic"
 		texturefile = "gfx/interface/factions/faction_logos/faction_logo_generic_democratic.dds"
 		noOfFrames = 2

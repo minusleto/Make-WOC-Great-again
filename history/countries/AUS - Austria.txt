@@ -50,17 +50,28 @@ IF = {
 }
 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1936.1.1"
+	ruling_party = democratic
+	last_election = "1986.11.23"
 	election_frequency = 48
-	elections_allowed = no
+	elections_allowed = yes
 }
 
 set_popularities = {
-	neutrality = 48
-	fascism = 50
-	democratic = 1
+	democratic = 43
+	democratic_conservatism = 41
+	democratic_liberalism = 8
 	communism = 1
+	fascism = 5
+	neutrality = 2
+}
+create_country_leader = {
+	name = "Franz Vranitzky"
+	desc = ""
+	picture = "gfx/leaders/AUS/AUS_Franz_Vranitzky.dds"
+	expire = "2100.5.11"
+	ideology = socialism
+	traits = {
+	}
 }
 
 set_stability = 0.50

@@ -10,13 +10,13 @@ add_ideas = {
 
 set_politics = {
 	ruling_party = communism
-	last_election = "1936.1.1"
-
+	last_election = "1986.7.1"
+	election_frequency = 60
+	elections_allowed = no
 }
 set_popularities = {
-	communism = 60
-	fascism = 15
-	neutrality = 20
-	democratic = 5
+	communism = 85
+	democratic = 8
+	neutrality = 7
 }
 

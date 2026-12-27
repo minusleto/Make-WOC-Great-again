@@ -53,15 +53,27 @@ add_ideas = {
 }
 
 set_politics = {
-	ruling_party = democratic
-	last_election = "1933.4.26"
+	ruling_party = democratic_conservatism
+	last_election = "1986.5.21"
 	election_frequency = 48
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 93
-	fascism = 4
-	communism = 3
+	democratic_conservatism = 35
+	democratic = 33
+	democratic_liberalism = 20
+	communism = 2
+	fascism = 1
+	neutrality = 9
+}
+create_country_leader = {
+	name = "Ruud Lubbers"
+	desc = ""
+	picture = "gfx/leaders/HOL/HOL_Ruud_Lubbers.dds"
+	expire = "2100.5.11"
+	ideology = center_rightism
+	traits = {
+	}
 }
 
 set_convoys = 150

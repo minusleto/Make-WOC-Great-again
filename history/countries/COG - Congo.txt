@@ -16,12 +16,15 @@ set_convoys = 5
 
 # Setup 1936 politics 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1936.1.1"
-	election_frequency = 48
-	elections_allowed = no
+	ruling_party = autocracy
+	last_election = "1984.7.29"
+	election_frequency = 60
+	elections_allowed = yes
 }
 set_popularities = {
-	neutrality = 80
-	democratic = 20
+	autocracy = 70
+	neutrality = 15
+	left_auth = 8
+	democratic = 5
+	communism = 2
 }

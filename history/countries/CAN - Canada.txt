@@ -78,16 +78,17 @@ if = {
 	add_to_tech_sharing_group = commonwealth_research
 }
 set_politics = {
-	ruling_party = democratic
-	last_election = "1935.10.14"
+	ruling_party = democratic_conservatism
+	last_election = "1984.9.4"
 	election_frequency = 60
 	elections_allowed = yes
 }
 
 set_popularities = {
-	democratic = 98
-	fascism = 1
-	communism = 1
+	democratic_conservatism = 50
+	democratic_liberalism = 28
+	democratic = 18
+	neutrality = 4
 }
 
 set_convoys = 100

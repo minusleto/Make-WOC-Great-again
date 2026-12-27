@@ -9,15 +9,16 @@ set_technology = {
 set_convoys = 5
 
 set_politics = {
-	ruling_party = democratic
-	last_election = "1936.1.1"
-	election_frequency = 48
+	ruling_party = democratic_conservatism
+	last_election = "1982.10.20"
+	election_frequency = 72
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 75
-	fascism = 1
-	communism = 1
-	neutrality = 23
+	democratic_conservatism = 50
+	democratic = 35
+	communism = 5
+	left_auth = 5
+	neutrality = 5
 }
 

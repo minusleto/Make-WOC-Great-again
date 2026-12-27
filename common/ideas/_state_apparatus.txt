@@ -1,0 +1,52 @@
+ideas = {
+
+	state_apparatus = {
+		law = yes
+		use_list_view = yes
+        patrimonialism = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {}
+			picture = patrimonialism_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        nomenclature = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {}
+			picture = nomenclature_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        spoils_system = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {}
+            default = yes
+			picture = spoils_system_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        technocracy = {
+            cost = 1000
+			removal_cost = -1
+            allowed_civil_war = { always = yes }
+			available = {}
+			picture = technocracy_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+    }
+}

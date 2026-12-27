@@ -1,5 +1,6 @@
 ﻿l_english:
  warsaw_pact: "Warsaw Pact"
+ NATO_faction: "NATO"
 
  FACTION_LEADER:0 "Faction leader: §Y$COUNTRY$§!"
  FACTION_MEMBER:0 "Faction member: §Y$COUNTRY$§!"
