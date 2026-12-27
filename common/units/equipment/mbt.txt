@@ -1,0 +1,130 @@
+# Боёвка 1988: танки и разведывательные ББМ. Цифры стартовые (гипотеза), баланс не проверен в игре.
+equipments = {
+
+	mbt_equipment = {
+		year = 1965
+
+		is_archetype = yes
+		picture = archetype_mbt_equipment
+		is_buildable = no
+		type = armor
+		group_by = archetype
+		interface_category = interface_category_armor
+
+		upgrades = {
+			tank_reliability_upgrade
+			tank_engine_upgrade
+			tank_armor_upgrade
+			tank_gun_upgrade
+		}
+
+		reliability = 0.8
+		air_attack = 0
+		lend_lease_cost = 8
+		fuel_consumption = 5.5
+		maximum_speed = 9
+		defense = 10
+		breakthrough = 40
+		hardness = 0.9
+		armor_value = 80
+		soft_attack = 22
+		hard_attack = 30
+		ap_attack = 100
+		build_cost_ic = 18
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+	}
+
+	mbt_equipment_1 = {
+		year = 1965
+
+		archetype = mbt_equipment
+		priority = 40
+		visual_level = 0
+
+		maximum_speed = 9
+		defense = 10
+		breakthrough = 40
+		hardness = 0.9
+		armor_value = 80
+		soft_attack = 22
+		hard_attack = 30
+		ap_attack = 100
+		build_cost_ic = 18
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+	}
+
+	mbt_equipment_2 = {
+		year = 1975
+
+		archetype = mbt_equipment
+		parent = mbt_equipment_1
+		priority = 40
+		visual_level = 1
+
+		maximum_speed = 10
+		defense = 12
+		breakthrough = 50
+		hardness = 0.92
+		armor_value = 110
+		soft_attack = 26
+		hard_attack = 40
+		ap_attack = 135
+		build_cost_ic = 23
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+	}
+
+	mbt_equipment_3 = {
+		year = 1985
+
+		archetype = mbt_equipment
+		parent = mbt_equipment_2
+		priority = 40
+		visual_level = 2
+
+		maximum_speed = 11
+		defense = 15
+		breakthrough = 62
+		hardness = 0.94
+		armor_value = 150
+		soft_attack = 30
+		hard_attack = 52
+		ap_attack = 175
+		build_cost_ic = 30
+		resources = {
+			steel = 5
+			chromium = 2
+		}
+	}
+
+	mbt_equipment_4 = {
+		year = 1995
+
+		archetype = mbt_equipment
+		parent = mbt_equipment_3
+		priority = 40
+		visual_level = 3
+
+		maximum_speed = 11
+		defense = 18
+		breakthrough = 74
+		hardness = 0.95
+		armor_value = 190
+		soft_attack = 34
+		hard_attack = 64
+		ap_attack = 215
+		build_cost_ic = 38
+		resources = {
+			steel = 5
+			chromium = 2
+		}
+	}
+}

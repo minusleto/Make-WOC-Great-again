@@ -293,6 +293,16 @@ script_enum_equipment_bonus_type = {
 	ifv_equipment_2
 	ifv_equipment_3
 	ifv_equipment_4
+	mbt_equipment
+	mbt_equipment_1
+	mbt_equipment_2
+	mbt_equipment_3
+	mbt_equipment_4
+	afv_equipment
+	afv_equipment_1
+	afv_equipment_2
+	afv_equipment_3
+	afv_equipment_4
 	motorized_equipment
 	motorized_equipment_0
 	motorized_equipment_1

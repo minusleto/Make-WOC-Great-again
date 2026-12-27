@@ -972,9 +972,11 @@ technologies = {
 		}
 
 		enable_equipments = {
-			# БТР и БМП: временно здесь, до этапа технологий
+			# Бронетехника: временно здесь, до этапа технологий
 			mechanized_equipment_1
 			ifv_equipment_1
+			mbt_equipment_1
+			afv_equipment_1
 			motorized_equipment_0
 		}
 
@@ -1035,9 +1037,11 @@ technologies = {
 	motorised_infantry1 = {
 
 		enable_equipments = {
-			# БТР и БМП: временно здесь, до этапа технологий
+			# Бронетехника: временно здесь, до этапа технологий
 			mechanized_equipment_2
 			ifv_equipment_2
+			mbt_equipment_2
+			afv_equipment_2
 			motorized_equipment_1
 		}
 
@@ -1100,9 +1104,11 @@ technologies = {
 	motorised_infantry2 = {
 
 		enable_equipments = {
-			# БТР и БМП: временно здесь, до этапа технологий
+			# Бронетехника: временно здесь, до этапа технологий
 			mechanized_equipment_3
 			ifv_equipment_3
+			mbt_equipment_3
+			afv_equipment_3
 			motorized_equipment_2
 		}
 
@@ -1160,9 +1166,11 @@ technologies = {
 	motorised_infantry3 = {
 
 		enable_equipments = {
-			# БТР и БМП: временно здесь, до этапа технологий
+			# Бронетехника: временно здесь, до этапа технологий
 			mechanized_equipment_4
 			ifv_equipment_4
+			mbt_equipment_4
+			afv_equipment_4
 			motorized_equipment_3
 		}
 

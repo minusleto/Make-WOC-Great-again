@@ -1,4 +1,4 @@
-# Значки БТР, БМП и мотопехоты на БМП. Текстуры перенесены из TDF (Millennium Dawn, CC BY-SA 4.0).
+# Значки бронетехники и мотопехоты на БМП. Текстуры перенесены из TDF (Millennium Dawn, CC BY-SA 4.0).
 spriteTypes = {
 	spriteType = { name = "GFX_mechanized_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC1.dds" }
 	spriteType = { name = "GFX_mechanized_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC3.dds" }
@@ -76,4 +76,80 @@ spriteTypes = {
 	spriteType = { name = "GFX_CHI_ifv_equipment_4_medium" texturefile = "gfx/interface/technologies/CHI/LAND/IFV2.dds" }
 	spriteType = { name = "GFX_mechanized_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC1.dds" }
 	spriteType = { name = "GFX_ifv_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/IFV1.dds" }
+	spriteType = { name = "GFX_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds" }
+	spriteType = { name = "GFX_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_SOV_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_SOV_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_SOV_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_SOV_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_SOV_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds" }
+	spriteType = { name = "GFX_SOV_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_SOV_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_SOV_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_USA_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/USA/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_USA_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/USA/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_USA_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/USA/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_USA_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/USA/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_USA_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/USA/LAND/REC2.dds" }
+	spriteType = { name = "GFX_USA_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/USA/LAND/REC2.dds" }
+	spriteType = { name = "GFX_USA_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/USA/LAND/IFV2.dds" }
+	spriteType = { name = "GFX_USA_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/USA/LAND/IFV3.dds" }
+	spriteType = { name = "GFX_WGR_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_WGR_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_WGR_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_WGR_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_WGR_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/GER/LAND/REC2.dds" }
+	spriteType = { name = "GFX_WGR_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_WGR_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_WGR_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_GER_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_GER_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_GER_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_GER_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/GER/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_GER_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/GER/LAND/REC2.dds" }
+	spriteType = { name = "GFX_GER_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_GER_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_GER_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/GER/LAND/APC8.dds" }
+	spriteType = { name = "GFX_DDR_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_DDR_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_DDR_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_DDR_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_DDR_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds" }
+	spriteType = { name = "GFX_DDR_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_DDR_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_DDR_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC1.dds" }
+	spriteType = { name = "GFX_ENG_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/ENG/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_ENG_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/ENG/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_ENG_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/ENG/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_ENG_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/ENG/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_ENG_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/ENG/LAND/REC1.dds" }
+	spriteType = { name = "GFX_ENG_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/ENG/LAND/REC2.dds" }
+	spriteType = { name = "GFX_ENG_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/ENG/LAND/REC3.dds" }
+	spriteType = { name = "GFX_ENG_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/ENG/LAND/REC3.dds" }
+	spriteType = { name = "GFX_FRA_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/FRA/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_FRA_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/FRA/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_FRA_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/FRA/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_FRA_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/FRA/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_FRA_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/FRA/LAND/REC1.dds" }
+	spriteType = { name = "GFX_FRA_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/FRA/LAND/REC1.dds" }
+	spriteType = { name = "GFX_FRA_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/FRA/LAND/REC2.dds" }
+	spriteType = { name = "GFX_FRA_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/FRA/LAND/REC3.dds" }
+	spriteType = { name = "GFX_CHI_mbt_equipment_1_medium" texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_CHI_mbt_equipment_2_medium" texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds" }
+	spriteType = { name = "GFX_CHI_mbt_equipment_3_medium" texturefile = "gfx/interface/technologies/CHI/LAND/MBT3.dds" }
+	spriteType = { name = "GFX_CHI_mbt_equipment_4_medium" texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds" }
+	spriteType = { name = "GFX_CHI_afv_equipment_1_medium" texturefile = "gfx/interface/technologies/CHI/LAND/REC1.dds" }
+	spriteType = { name = "GFX_CHI_afv_equipment_2_medium" texturefile = "gfx/interface/technologies/CHI/LAND/REC2.dds" }
+	spriteType = { name = "GFX_CHI_afv_equipment_3_medium" texturefile = "gfx/interface/technologies/CHI/LAND/REC3.dds" }
+	spriteType = { name = "GFX_CHI_afv_equipment_4_medium" texturefile = "gfx/interface/technologies/CHI/LAND/REC4.dds" }
+	spriteType = { name = "GFX_mbt_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_archetype_mbt_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/MBT1.dds" }
+	spriteType = { name = "GFX_afv_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds" }
+	spriteType = { name = "GFX_archetype_afv_equipment_medium" texturefile = "gfx/interface/technologies/SOV/LAND/REC2.dds" }
 }
