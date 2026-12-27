@@ -28,6 +28,9 @@ technologies = {
 
 		enable_subunits = {
 			infantry
+			# временно до этапа технологий
+			militia
+			irregular_infantry
 		}
 
 		path = {
@@ -1770,6 +1773,9 @@ technologies = {
 
 		enable_subunits = {
 			paratrooper
+			# временно до этапа технологий
+			marine
+			mountaineers
 		}
 		enable_subunits = {
 			limit = { has_dlc = "Thunder at Our Gates"}

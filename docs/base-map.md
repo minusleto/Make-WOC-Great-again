@@ -13,7 +13,7 @@
 | `common/defines` | 3 |  | 485 КБ | 142k | константы игры (defines), в том числе даты старта |
 | `common/country_leader` | 3 |  | 379 КБ | 110k | черты лидеров стран |
 | `common/factions` | 24 |  | 374 КБ | 109k | фракции: цели, правила, шаблоны |
-| `common/technologies` | 12 |  | 364 КБ | 106k | технологии |
+| `common/technologies` | 12 |  | 365 КБ | 106k | технологии |
 | `common/military_industrial_organization` | 12 |  | 274 КБ | 80k | военно-промышленные организации (MIO) |
 | `common/portraits` | 3 |  | 272 КБ | 79k | наборы портретов |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
@@ -37,7 +37,7 @@
 | `interface` | 623 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 16 |  | 1.0 МБ | 301k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
-| `localisation/replace` | 1 |  | 2 КБ | 525 | локализация, язык replace |
+| `localisation/replace` | 1 |  | 2 КБ | 532 | локализация, язык replace |
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 19032 |  | 789.9 МБ | 236.7M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
