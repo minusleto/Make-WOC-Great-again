@@ -113,7 +113,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 1936
+		start_year = 1970
 
 		folder = {
 			name = artillery_folder
@@ -192,7 +192,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1939
+		start_year = 1975
 
 		folder = {
 			name = artillery_folder
@@ -253,7 +253,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1940
+		start_year = 1978
 
 		folder = {
 			name = artillery_folder
@@ -312,7 +312,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1941
+		start_year = 1982
 
 		folder = {
 			name = artillery_folder
@@ -362,7 +362,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 1942
+		start_year = 1985
 
 		folder = {
 			name = artillery_folder
@@ -421,7 +421,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1943
+		start_year = 1995
 
 		folder = {
 			name = artillery_folder
@@ -502,7 +502,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 1940
+		start_year = 1978
 
 		folder = {
 			name = artillery_folder
@@ -551,7 +551,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1941
+		start_year = 1982
 
 		folder = {
 			name = artillery_folder
@@ -593,7 +593,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1942
+		start_year = 1985
 
 		folder = {
 			name = artillery_folder
@@ -629,7 +629,7 @@ technologies = {
 		}
 		research_cost = 1
 
-		start_year = 1943
+		start_year = 1995
 
 		folder = {
 			name = artillery_folder
@@ -686,7 +686,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 1936
+		start_year = 1970
 
 		folder = {
 			name = artillery_folder
@@ -759,7 +759,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1939
+		start_year = 1975
 
 		folder = {
 			name = artillery_folder
@@ -820,7 +820,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1940
+		start_year = 1978
 
 		folder = {
 			name = artillery_folder
@@ -882,7 +882,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1941
+		start_year = 1982
 
 		folder = {
 			name = artillery_folder
@@ -944,7 +944,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1942
+		start_year = 1985
 
 		folder = {
 			name = artillery_folder
@@ -996,7 +996,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1943
+		start_year = 1995
 
 		folder = {
 			name = artillery_folder
@@ -1068,7 +1068,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 1936
+		start_year = 1970
 
 		folder = {
 			name = artillery_folder
@@ -1163,7 +1163,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1939
+		start_year = 1975
 
 		folder = {
 			name = artillery_folder
@@ -1235,7 +1235,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1940
+		start_year = 1978
 
 		folder = {
 			name = artillery_folder
@@ -1320,7 +1320,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1941
+		start_year = 1982
 
 		folder = {
 			name = artillery_folder
@@ -1406,7 +1406,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1942
+		start_year = 1985
 
 		folder = {
 			name = artillery_folder
@@ -1472,7 +1472,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 1943
+		start_year = 1995
 
 		folder = {
 			name = artillery_folder

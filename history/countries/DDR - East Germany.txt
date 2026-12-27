@@ -2,7 +2,36 @@ capital = 64
 
 # Starting tech
 set_technology = {
-	}
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	extended_magazine = 1
+	stamped_receivers = 1
+	muzzle_compensator = 1
+	low_impulse_cartridge = 1
+	chrome_plating = 1
+	optics_mount = 1
+	tech_support = 1
+	tech_support1 = 1
+	tech_support2 = 1
+	protection_1 = 1
+	protection_2 = 1
+	motorised_infantry = 1
+	motorised_infantry1 = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	rocket_artillery = 1
+	rocket_artillery2 = 1
+	interwar_antiair = 1
+	antiair1 = 1
+	antiair2 = 1
+	interwar_antitank = 1
+	antitank1 = 1
+	antitank2 = 1
+	antitank3 = 1
+	antitank4 = 1
+}
 
 set_grand_doctrine = new_mobile_warfare
 set_grand_doctrine = new_convoy_raiding
