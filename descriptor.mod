@@ -10,7 +10,7 @@ tags={
 	"Sound"
 	"Balance"
 }
-name="Wind of Change"
+name="Wind of Change TEST"
 supported_version="1.19.2.0"
 replace_path="history/states"
 replace_path="history/units"
