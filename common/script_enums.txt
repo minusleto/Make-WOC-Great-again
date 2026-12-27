@@ -293,6 +293,11 @@ script_enum_equipment_bonus_type = {
 	ifv_equipment_2
 	ifv_equipment_3
 	ifv_equipment_4
+	anti_tank_equipment_4
+	anti_air_equipment_4
+	rocket_artillery_equipment_4
+	rocket_artillery_equipment_3
+	artillery_equipment_4
 	mbt_equipment
 	mbt_equipment_1
 	mbt_equipment_2

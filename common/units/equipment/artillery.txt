@@ -1,7 +1,7 @@
 equipments = {
 
 	artillery_equipment = {
-		year = 1934
+		year = 1965
 
 		is_archetype = yes
 		picture = archetype_artillery_equipment		
@@ -40,7 +40,7 @@ equipments = {
 	}
 
 	artillery_equipment_1 = {
-		year = 1934
+		year = 1965
 
 		archetype = artillery_equipment
 		priority = 50
@@ -48,7 +48,7 @@ equipments = {
 	}
 	
 	artillery_equipment_2 = {
-		year = 1939
+		year = 1975
 
 		archetype = artillery_equipment
 		parent = artillery_equipment_1
@@ -67,7 +67,7 @@ equipments = {
 	}
 	
 	artillery_equipment_3 = {
-		year = 1942
+		year = 1985
 
 		archetype = artillery_equipment
 		parent = artillery_equipment_2
@@ -85,9 +85,28 @@ equipments = {
 		}
 	}
 
+	artillery_equipment_4 = {
+		year = 1995
+
+		archetype = artillery_equipment
+		parent = artillery_equipment_3
+		priority = 50
+		visual_level = 2
+		
+		defense = 21
+		breakthrough = 9
+		soft_attack = 38
+		
+		build_cost_ic = 5
+		resources = {
+			tungsten = 1
+			steel = 3
+		}
+	}
+
 	# Nebelwerfers!
 	rocket_artillery_equipment = {
-		year = 1940
+		year = 1965
 
 		is_archetype = yes
 		picture = archetype_rocket_artillery_equipment		
@@ -123,7 +142,7 @@ equipments = {
 	}
 	
 	rocket_artillery_equipment_1 = {
-		year = 1940
+		year = 1965
 
 		archetype = rocket_artillery_equipment
 		priority = 60
@@ -131,7 +150,7 @@ equipments = {
 	}
 	
 	rocket_artillery_equipment_2 = {
-		year = 1943
+		year = 1975
 
 		archetype = rocket_artillery_equipment
 		parent = rocket_artillery_equipment_1
@@ -143,6 +162,44 @@ equipments = {
 		soft_attack = 38
 		
 		build_cost_ic = 5
+		resources = {
+			tungsten = 2
+			steel = 1
+		}
+	}
+
+	rocket_artillery_equipment_3 = {
+		year = 1985
+
+		archetype = rocket_artillery_equipment
+		parent = rocket_artillery_equipment_2
+		priority = 60
+		visual_level = 1
+		
+		defense = 18
+		breakthrough = 15
+		soft_attack = 46
+		
+		build_cost_ic = 6
+		resources = {
+			tungsten = 2
+			steel = 1
+		}
+	}
+
+	rocket_artillery_equipment_4 = {
+		year = 1995
+
+		archetype = rocket_artillery_equipment
+		parent = rocket_artillery_equipment_3
+		priority = 60
+		visual_level = 1
+		
+		defense = 21
+		breakthrough = 18
+		soft_attack = 54
+		
+		build_cost_ic = 7
 		resources = {
 			tungsten = 2
 			steel = 1

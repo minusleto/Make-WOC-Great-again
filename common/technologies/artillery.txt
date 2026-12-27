@@ -397,6 +397,9 @@ technologies = {
 	}
 
 	artillery5 = {
+		enable_equipments = {
+			artillery_equipment_4
+		}
 
 		artillery = {
 			soft_attack = 0.05
@@ -529,6 +532,9 @@ technologies = {
 	}
 
 	rocket_artillery2 = {
+		enable_equipments = {
+			rocket_artillery_equipment_2
+		}
 
 		category_rocket_artillery = {
 			soft_attack = 0.15
@@ -569,6 +575,9 @@ technologies = {
 	}
 
 	rocket_artillery3 = {
+		enable_equipments = {
+			rocket_artillery_equipment_3
+		}
 
 		category_rocket_artillery = {
 			soft_attack = 0.15
@@ -608,10 +617,10 @@ technologies = {
 	}
 
 	rocket_artillery4 = {
-
 		enable_equipments = {
-			rocket_artillery_equipment_2
+			rocket_artillery_equipment_4
 		}
+
 		motorized_rocket_brigade = {
 			soft_attack = 0.3
 		}
@@ -906,6 +915,9 @@ technologies = {
 	}
 
 	antiair4 = {
+		enable_equipments = {
+			anti_air_equipment_3
+		}
 
 		anti_air = {
 			air_attack = 0.1
@@ -965,10 +977,10 @@ technologies = {
 	}
 
 	antiair5 = {
-
 		enable_equipments = {
-			anti_air_equipment_3
+			anti_air_equipment_4
 		}
+
 		armored_car = {
 			hard_attack = 0.1
 		}
@@ -1369,6 +1381,10 @@ technologies = {
 	}
 
 	antitank4 = {
+		enable_equipments = {
+			anti_tank_equipment_3
+		}
+
 		enable_equipment_modules = {
 			tank_high_velocity_cannon_2
 		}
@@ -1440,10 +1456,10 @@ technologies = {
 	}
 
 	antitank5 = {
-
 		enable_equipments = {
-			anti_tank_equipment_3
+			anti_tank_equipment_4
 		}
+
 		armored_car = {
 			ap_attack = 0.1
 		}	

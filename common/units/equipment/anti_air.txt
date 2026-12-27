@@ -1,7 +1,7 @@
 equipments = {
 
 	anti_air_equipment = {
-		year = 1934
+		year = 1965
 
 		is_archetype = yes
 		picture = archetype_anti_air_equipment		
@@ -40,7 +40,7 @@ equipments = {
 	}
 
 	anti_air_equipment_1 = {
-		year = 1936
+		year = 1965
 
 		archetype = anti_air_equipment
 		priority = 80
@@ -48,7 +48,7 @@ equipments = {
 	}
 	
 	anti_air_equipment_2 = {
-		year = 1940
+		year = 1975
 
 		archetype = anti_air_equipment
 		parent = anti_air_equipment_1
@@ -67,7 +67,7 @@ equipments = {
 	}
 	
 	anti_air_equipment_3 = {
-		year = 1943
+		year = 1985
 
 		archetype = anti_air_equipment
 		parent = anti_air_equipment_2
@@ -80,6 +80,25 @@ equipments = {
 		air_attack = 32
 
 		build_cost_ic = 6
+		resources = {
+			steel = 3
+		}
+	}
+
+	anti_air_equipment_4 = {
+		year = 1995
+
+		archetype = anti_air_equipment
+		parent = anti_air_equipment_3
+		priority = 80
+		visual_level = 2
+		
+		soft_attack = 4.5
+		hard_attack = 19
+		ap_attack = 116
+		air_attack = 39
+
+		build_cost_ic = 7
 		resources = {
 			steel = 3
 		}
