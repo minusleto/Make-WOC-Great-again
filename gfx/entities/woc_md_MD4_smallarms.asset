@@ -9,20 +9,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
@@ -50,20 +50,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 	
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 	
 	}
 	
 	state = { 
 	name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }	
 	}
@@ -91,20 +91,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AUG_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 	
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AUG_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 	
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = AUG_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }	
 	}
@@ -133,20 +133,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = M16A2_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
@@ -174,20 +174,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = G3_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = G3_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = G3_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
@@ -215,20 +215,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { 
 	name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
@@ -256,20 +256,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 		
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = AKM_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
@@ -297,20 +297,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}
 	
 	state = { 
 		name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }	
 	}
@@ -338,20 +338,20 @@ entity = {
 	state = { name = "move"	}
 	
 	state = { name = "attack"	animation = "attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }	
 	}
 	
 	state = { name = "defend"
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle"   light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }	
 	}
 	
 	state = { 
 	name = "support_attack"	animation = "support_attack" 
-		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = AK74_rifle } } 
 		event = { time = 0 node="muzzle" light = "mg_muzzle_flash" } 
 		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }		
 	}

@@ -10,7 +10,7 @@
 ## Чего не хватает до работы в игре
 - `motorized`, `mechanized`, `armored_infantry`, `medium_armor`, `light_armor` переведены на `MD4_*`; остальные юниты пока на ванильных спрайтах.
 - Копии моделей для `WGR` (из `GER`) и `DDR` (из `SOV`): `gfx/entities/woc_zz_tag_clones.asset` (имя должно сортироваться после `woc_md_*`: копия читается только после оригинала).
-- Из перенесённых `.asset` убраны ссылки на звуки и частицы, которых нет в репозитории (они из Millennium Dawn, в TDF их нет): модели стреляют и ездят без этих звуков.
+- Звуки и эффекты выстрелов перенесены из TDF (`ae16654`): `sound/woc_md_sound.asset`, `sound/woc_md/`, `gfx/entities/woc_md_particles.gfx`, `gfx/particles/vehicles/woc_md_*.asset`. В TDF нет `mechanized_units_mg_fire_02.wav`: пулемёт `t72m4cz_machinegun_fire` пока звучит как автомат.
 - Отдельных моделей артиллерии, РСЗО и ЗСУ в отобранных определениях нет.
 - Значки технологий привязаны к ID техники и технологий TDF: в WOC нужны те же ID или переименование.
 - Значки, чьи имена уже есть в `interface/` WOC, пропущены (остаются значки WOC).

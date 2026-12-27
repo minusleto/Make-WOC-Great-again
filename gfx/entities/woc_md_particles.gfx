@@ -1,0 +1,23 @@
+# From TDF (ae16654), MD_particles.gfx. Graphics: Millennium Dawn, CC BY-SA 4.0
+objectTypes = {
+	pdxparticle = {
+		name = "machinegun_fire_particle"
+		type = "machinegun_fire_file"
+		scale = 1
+	}
+	pdxparticle = {
+		name = "smoke_launcher_fire_particle"
+		type = "smoke_launcher_fire_file"
+		scale = 1
+	}
+	pdxparticle = {
+		name = "smoke_launcher_fire_retreat_particle"
+		type = "smoke_launcher_fire_retreat_file"
+		scale = 1
+	}
+	pdxparticle = {
+		name = "t72_propellant_charge_fire_particle"
+		type = "t72_propellant_charge_fire_file"
+		scale = 1
+	}
+}
