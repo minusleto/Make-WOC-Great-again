@@ -35,6 +35,82 @@ equipments = {
 			steel = 4
 			chromium = 1
 		}
+
+		module_slots = {
+			turret_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_turret }
+			}
+			main_armament_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_gun }
+			}
+			suspension_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_suspension }
+			}
+			armor_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_armor }
+			}
+			engine_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_engine }
+			}
+			special_type_slot_1 = {
+				required = no
+				allowed_module_categories = { woc_mbt_protection }
+			}
+			special_type_slot_2 = {
+				required = no
+				allowed_module_categories = { woc_mbt_support }
+			}
+			special_type_slot_3 = {
+				required = no
+				allowed_module_categories = { woc_mbt_support }
+			}
+			special_type_slot_4 = {
+				required = no
+				allowed_module_categories = { woc_mbt_fcs }
+			}
+			reload_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_loading }
+			}
+			ammunition_load_slot = {
+				required = yes
+				allowed_module_categories = { woc_mbt_ammo }
+			}
+		}
+		module_count_limit = {
+			module = woc_mbt_sup_smoke
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_mbt_sup_stowage
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_mbt_sup_mg
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_mbt_sup_rws
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_mbt_sup_atgm
+			count < 2
+		}
+		default_modules = {
+			turret_type_slot = woc_mbt_turret_1
+			main_armament_slot = empty
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_1
+			engine_type_slot = empty
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = empty
+		}
 	}
 
 	mbt_equipment_1 = {
@@ -122,6 +198,154 @@ equipments = {
 		hard_attack = 64
 		ap_attack = 215
 		build_cost_ic = 38
+		resources = {
+			steel = 5
+			chromium = 2
+		}
+	}
+
+	# Корпуса конструктора (нужен No Step Back). Без DLC остаются готовые mbt_equipment_N.
+	mbt_chassis_1 = {
+		year = 1965
+
+		archetype = mbt_equipment
+		priority = 41
+		visual_level = 0
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_fire_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 4
+		reliability = 0.8
+		defense = 8
+		breakthrough = 20
+		hardness = 0.9
+		armor_value = 30
+		soft_attack = 4
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 6
+		fuel_consumption = 5.5
+		lend_lease_cost = 8
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+	}
+
+	mbt_chassis_2 = {
+		year = 1975
+
+		archetype = mbt_equipment
+		parent = mbt_chassis_1
+		priority = 41
+		visual_level = 1
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_fire_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 4
+		reliability = 0.8
+		defense = 10
+		breakthrough = 26
+		hardness = 0.92
+		armor_value = 40
+		soft_attack = 4
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 7.5
+		fuel_consumption = 5.5
+		lend_lease_cost = 8
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+	}
+
+	mbt_chassis_3 = {
+		year = 1985
+
+		archetype = mbt_equipment
+		parent = mbt_chassis_2
+		priority = 41
+		visual_level = 2
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_fire_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 4
+		reliability = 0.8
+		defense = 13
+		breakthrough = 32
+		hardness = 0.94
+		armor_value = 55
+		soft_attack = 4
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 9
+		fuel_consumption = 5.5
+		lend_lease_cost = 8
+		resources = {
+			steel = 5
+			chromium = 2
+		}
+	}
+
+	mbt_chassis_4 = {
+		year = 1995
+
+		archetype = mbt_equipment
+		parent = mbt_chassis_3
+		priority = 41
+		visual_level = 3
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_fire_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 4
+		reliability = 0.8
+		defense = 16
+		breakthrough = 38
+		hardness = 0.95
+		armor_value = 70
+		soft_attack = 4
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 11
+		fuel_consumption = 5.5
+		lend_lease_cost = 8
 		resources = {
 			steel = 5
 			chromium = 2

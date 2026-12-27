@@ -303,6 +303,10 @@ script_enum_equipment_bonus_type = {
 	mbt_equipment_2
 	mbt_equipment_3
 	mbt_equipment_4
+	mbt_chassis_1
+	mbt_chassis_2
+	mbt_chassis_3
+	mbt_chassis_4
 	afv_equipment
 	afv_equipment_1
 	afv_equipment_2
