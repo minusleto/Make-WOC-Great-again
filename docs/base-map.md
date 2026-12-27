@@ -41,7 +41,7 @@
 | `portraits` | 3 |  | 272 КБ | 79k | определения портретов |
 | `gfx` | 19032 |  | 789.9 МБ | 236.7M |  |
 | `brief_1988_v0_1.txt` | 1 |  | 112 КБ | 32k |  |
-| `descriptor.mod` | 1 |  | 1 КБ | 381 | описание мода и replace_path |
+| `descriptor.mod` | 1 |  | 1 КБ | 382 | описание мода и replace_path |
 
 Мелкие папки `common/` (до 2 файлов): ai_faction_theaters, bookmarks, buildings, continuous_focus, country_tags, dynamic_modifiers, equipment_graphic_database, ideologies, intelligence_agencies, names, national_focus, occupation_laws, resistance_activity, resistance_compliance_modifiers, scientist_traits, technology_tags, unit_medals, unit_tags.
 
