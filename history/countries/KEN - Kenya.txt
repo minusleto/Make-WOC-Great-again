@@ -3,7 +3,15 @@
 #oob = "KEN_1936"
 # Starting tech
 set_technology = {
-	}
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antitank = 1
+}
 
 set_convoys = 5
 # A colony of Italy in 1939.  However, if independent it would have the same politics as in 1936

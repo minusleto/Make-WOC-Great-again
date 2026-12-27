@@ -6,7 +6,15 @@ set_research_slots = 2
 # Starting tech
 # clone of Holland
 set_technology = {
-	}
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antitank = 1
+}
 if = {
 	limit = {
 		NOT = { has_dlc = "By Blood Alone" }
