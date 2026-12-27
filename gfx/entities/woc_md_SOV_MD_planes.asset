@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD_planes.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD_planes.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "SOV_attack_helicopter1_entity"
 	pdxmesh = "SOV_Mi24_mesh"

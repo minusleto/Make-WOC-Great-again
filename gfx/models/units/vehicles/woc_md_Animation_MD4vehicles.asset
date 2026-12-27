@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/Animation_MD4vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/Animation_MD4vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "bmp2_idle_animation"
 	file = "bmp2_idle_v2.anim"

@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/CZE_SLO_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/CZE_SLO_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "CZE_MD4_medium_armor_1_entity"
 	pdxmesh = "CZE_tank_medium_02_mesh"

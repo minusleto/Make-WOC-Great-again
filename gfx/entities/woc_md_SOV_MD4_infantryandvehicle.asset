@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD4_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/SOV_MD4_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "SOV_mechinfantry1_entity"
 	pdxmesh = "SOV_MD4infantry1_mesh"

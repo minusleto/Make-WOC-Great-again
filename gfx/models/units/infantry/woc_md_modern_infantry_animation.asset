@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/infantry/modern_infantry_animation.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/models/units/infantry/modern_infantry_animation.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "modern_infantry_idle_animation"
 	file = "modern_infantry_idle.anim"

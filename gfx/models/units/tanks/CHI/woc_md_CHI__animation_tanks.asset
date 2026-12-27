@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/tanks/CHI/CHI__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/models/units/tanks/CHI/CHI__animation_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "ztz59_attack_animation"
 	file = "ztz59_attack.anim"

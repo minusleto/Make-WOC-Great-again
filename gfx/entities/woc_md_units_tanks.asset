@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/units_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/units_tanks.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "BMP1_MD4_light_armor_entity"
 	pdxmesh = "SOV_BMP1_mesh"

@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/CZE POL HUN/CZE_animation_vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/models/units/vehicles/CZE POL HUN/CZE_animation_vehicles.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 animation = {
 	name = "rosomak_m3_idle_animation"
 	file = "rosomak_m3_idle.anim"

@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/CHI_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/CHI_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "CHI_MD4_infantry_2_entity"
 	pdxmesh = "CHI_MDinfantry1_mesh"

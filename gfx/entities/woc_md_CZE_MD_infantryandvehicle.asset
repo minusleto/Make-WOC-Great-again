@@ -1,4 +1,4 @@
-﻿# Отобрано из TDF (992b572), файл gfx/entities/CZE_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
+# Отобрано из TDF (992b572), файл gfx/entities/CZE_MD_infantryandvehicle.asset. Источник графики: Millennium Dawn, CC BY-SA 4.0
 entity = {
 	name = "CZE_MD4_infantry_2_entity"
 	pdxmesh = "CZE_MDinfantry1_mesh"
