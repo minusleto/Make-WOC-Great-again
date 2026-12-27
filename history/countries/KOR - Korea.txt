@@ -31,17 +31,28 @@ if = {
 set_convoys = 25
 
 set_politics = {
-	ruling_party = democratic
-
-	elections_allowed = yes
+	ruling_party = autocracy
+	last_election = "1981.2.25"
+	election_frequency = 60
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 95
-	fascism = 2
-	communism = 2
-	neutrality = 1
+	autocracy = 40
+	democratic_conservatism = 25
+	democratic_liberalism = 15
+	democratic = 12
+	neutrality = 5
+	communism = 3
 }
-
+create_country_leader = {
+	name = "Chun Doo-hwan"
+	desc = ""
+	picture = "gfx/leaders/KOR/KOR_Chun_Doo_hwan.dds"
+	expire = "2100.5.11"
+	ideology = despotism
+	traits = {
+	}
+}
 if = {
 	limit = { has_dlc = "Man the Guns"}
 	### VARIANTS ###

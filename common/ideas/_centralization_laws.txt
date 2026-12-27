@@ -1,0 +1,54 @@
+ideas = {
+
+	centralization = {
+		law = yes
+		use_list_view = yes
+        unitary_state = {
+            allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = unitary_state_idea
+            default = yes
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        federation = {
+            allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = federation_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        confederation = {
+            allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = confederation_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        union = {
+            allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = union_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+        devolution = {
+            allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = devolution_idea
+			modifier = {
+                
+			}
+			cancel_if_invalid = no
+        }
+    }
+
+}

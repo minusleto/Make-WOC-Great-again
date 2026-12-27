@@ -23,14 +23,16 @@ if = {
 set_convoys = 5
 
 set_politics = {
-	ruling_party = democratic
-	last_election = "1936.1.1"
+	ruling_party = neutrality
+	last_election = "1984.4.30"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 50
-	fascism = 10
-	communism = 10
 	neutrality = 30
+	democratic_conservatism = 20
+	democratic_liberalism = 15
+	islamism = 15
+	left_auth = 12
+	fascism = 8
 }

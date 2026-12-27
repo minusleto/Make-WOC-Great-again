@@ -17,12 +17,16 @@ set_technology = {
 	}
 
 set_politics = {
-	ruling_party = communism
-	last_election = "1936.1.1"
-	election_frequency = 48
-	elections_allowed = yes
+	ruling_party = autocracy
+	last_election = "1983.2.6"
+	election_frequency = 60
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 25
-	communism = 75
+	autocracy = 60
+	democratic_conservatism = 15
+	democratic_liberalism = 10
+	democratic = 8
+	communism = 4
+	fascism = 3
 }

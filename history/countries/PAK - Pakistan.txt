@@ -16,14 +16,16 @@ set_convoys = 20
 add_ideas = {
 }
 set_politics = {
-	ruling_party = democratic
-	last_election = "1935.11.14"
-	election_frequency = 48
+	ruling_party = autocracy
+	last_election = "1985.2.25"
+	election_frequency = 60
 	elections_allowed = no
 }
 set_popularities = {
-	democratic = 80
-	neutrality = 17
-	communism = 1
-	fascism = 2
+	autocracy = 45
+	democratic_conservatism = 20
+	islamism = 15
+	democratic = 12
+	democratic_liberalism = 5
+	left_auth = 3
 }

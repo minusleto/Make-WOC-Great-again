@@ -1,0 +1,165 @@
+spriteTypes = {
+
+	## DO NOT REMOVE
+	spriteType={
+		name = "GFX_idea_traits_strip"
+		texturefile = "gfx/interface/ideas/idea_traits_strip.dds"
+		noOfFrames = 18
+	}
+	spriteType ={
+		name = "GFX_idea_anglicanism_idea"
+		texturefile = "gfx/interface/ideas/religion/anglicanism_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_armenian_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/armenian_christian_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_buddism_idea"
+		texturefile = "gfx/interface/ideas/religion/buddism_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/christian_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_hindu_idea"
+		texturefile = "gfx/interface/ideas/religion/hindu_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_judaism_idea"
+		texturefile = "gfx/interface/ideas/religion/judaism_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_orthodox_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/orthodox_christian_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_protestant_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/protestant_christian_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_shia_idea"
+		texturefile = "gfx/interface/ideas/religion/shia_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_shinto_idea"
+		texturefile = "gfx/interface/ideas/religion/shinto_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_sunni_idea"
+		texturefile = "gfx/interface/ideas/religion/sunni_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_absolute_monarchy_idea"
+		texturefile = "gfx/interface/ideas/laws/absolute_monarchy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_constitutional_monarchy_idea"
+		texturefile = "gfx/interface/ideas/laws/constitutional_monarchy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_dualistic_monarchy_idea"
+		texturefile = "gfx/interface/ideas/laws/dualistic_monarchy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_islamist_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/islamist_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_parliamentary_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/parliamentary_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_presidential_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/presidential_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_semipresidential_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/semipresidential_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_socialist_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/socialist_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_superpresidential_republic_idea"
+		texturefile = "gfx/interface/ideas/laws/superpresidential_republic_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_theocratic_monarchy_idea"
+		texturefile = "gfx/interface/ideas/laws/theocratic_monarchy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_freedom_of_conscience_idea"
+		texturefile = "gfx/interface/ideas/laws/freedom_of_conscience_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_state_atheism_idea"
+		texturefile = "gfx/interface/ideas/laws/state_atheism_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_state_religion_idea"
+		texturefile = "gfx/interface/ideas/laws/state_religion_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_theocracy_idea"
+		texturefile = "gfx/interface/ideas/laws/theocracy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_imitation_democracy_idea"
+		texturefile = "gfx/interface/ideas/laws/imitation_democracy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_military_dictatorship_idea"
+		texturefile = "gfx/interface/ideas/laws/military_dictatorship_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_multi_party_idea"
+		texturefile = "gfx/interface/ideas/laws/multi_party_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_single_party_idea"
+		texturefile = "gfx/interface/ideas/laws/single_party_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_two_party_idea"
+		texturefile = "gfx/interface/ideas/laws/two_party_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_confederation_idea"
+		texturefile = "gfx/interface/ideas/laws/confederation_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_devolution_idea"
+		texturefile = "gfx/interface/ideas/laws/devolution_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_federation_idea"
+		texturefile = "gfx/interface/ideas/laws/federation_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_nomenclature_idea"
+		texturefile = "gfx/interface/ideas/laws/nomenclature_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_patrimonialism_idea"
+		texturefile = "gfx/interface/ideas/laws/patrimonialism_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_spoils_system_idea"
+		texturefile = "gfx/interface/ideas/laws/spoils_system_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_technocracy_idea"
+		texturefile = "gfx/interface/ideas/laws/technocracy_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_union_idea"
+		texturefile = "gfx/interface/ideas/laws/union_idea.dds"
+	}
+	spriteType ={
+		name = "GFX_idea_unitary_state_idea"
+		texturefile = "gfx/interface/ideas/laws/unitary_state_idea.dds"
+	}
+}

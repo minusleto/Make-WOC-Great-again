@@ -55,15 +55,17 @@ set_war_support = 0.1
 
 set_politics = {
 	ruling_party = neutrality
-	last_election = "1934.7.1"
+	last_election = "1982.7.4"
 	election_frequency = 72
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 18
-	fascism = 20
-	communism = 9
-	neutrality = 53
+	neutrality = 55
+	democratic_liberalism = 20
+	democratic = 12
+	democratic_conservatism = 8
+	communism = 3
+	left_auth = 2
 }
 
 ### VARIANTS ###

@@ -1,0 +1,129 @@
+ideas = {
+
+	religion = {
+		law = yes
+		use_list_view = yes
+		sunni = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = sunni_idea
+			modifier = {
+				islamism_acceptance = 15
+			}
+			cancel_if_invalid = no
+		}
+
+		shia = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = shia_idea
+			modifier = {
+				democratic_acceptance = -10
+				islamism_acceptance = -10
+				islamism_drift = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		
+		catholic_christian = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = christian_idea
+
+			modifier = {
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		anglicanism_christian = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = anglicanism_idea
+
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		orthodox_christian = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = orthodox_christian_idea
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+				communism_drift = 0.02
+			}
+			cancel_if_invalid = no
+		}
+		armenian_christian = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = armenian_christian_idea
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+				communism_drift = 0.02
+			}
+			cancel_if_invalid = no
+		}
+		protestant_christian = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = protestant_christian_idea
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		buddism = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = buddism_idea
+
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		hindu = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = hindu_idea
+
+			modifier = {
+				islamism_acceptance = -10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		judaism = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = judaism_idea
+
+			modifier = {
+				islamism_acceptance = -10
+				democratic_acceptance = 10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+		shinto = {
+			allowed_civil_war = { always = yes }
+			available = { always = no }
+			picture = shinto_idea
+
+			modifier = {
+				islamism_acceptance = -10
+				democratic_acceptance = 10
+				islamism_drift = -0.05
+			}
+			cancel_if_invalid = no
+		}
+	}
+}

@@ -103,11 +103,13 @@ ideologies = {
 		ai_ideology_wanted_units_factor = 1.10 # multiplies threat impact on number of desired units by this value, defaults to 1.0. If at war, the larger of this value and NDefines::NAI::WANTED_UNITS_WAR_THREAT_FACTOR will be used instead
 		ai_give_core_state_control_threshold = 0 # Extra threshold value added to DIPLOMATIC_ACTION_PROPOSE_SCORE for this ideology to give back core state control to other country
 	}
-	democratic_conservatism = { #social-democratic
+	democratic_conservatism = { #Conservatism
 		types = {
 			conservatism = {
 			}
 			populism = {
+			}
+			center_rightism = {
 			}
 		}
 		dynamic_faction_names = {
@@ -168,6 +170,8 @@ ideologies = {
 			}
 			maoism = {
 			}
+			juche = {
+			}
 		}
 		dynamic_faction_names = {
 			"FACTION_NAME_COMMUNIST_1"
@@ -201,7 +205,7 @@ ideologies = {
 		}
 		ai_give_core_state_control_threshold = 10
 	}
-	left_auth = {
+	left_auth = { #Socialism
 		types = {
 			anarchism = {
 				can_be_randomly_selected = no # won't be assigned to randomly generated country leaders
@@ -247,7 +251,7 @@ ideologies = {
 		ai_give_core_state_control_threshold = 10
 	}
 
-	fascism = {
+	fascism = { #Nationalism
 		types = {
 			nationalism = {
 			}
@@ -303,7 +307,7 @@ ideologies = {
 		
 		ai_give_core_state_control_threshold = 10000
 	}
-	islamism = {
+	islamism = { #Islamism
 		types = {
 			ayatollism = {
 			}
@@ -351,7 +355,7 @@ ideologies = {
 		ai_give_core_state_control_threshold = 10000
 	}
 
-	autocracy = {
+	autocracy = { #Autocracy
 		types = {
 			despotism  = {
 			}
@@ -402,7 +406,7 @@ ideologies = {
 		ai_ideology_wanted_units_factor = 1.15
 		ai_give_core_state_control_threshold = 10000
 	}
-	neutrality = {
+	neutrality = { #Neutrality
 		types = {
 			oligarchism  = {
 			}

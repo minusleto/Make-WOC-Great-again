@@ -387,7 +387,6 @@ faction_goal_guardians_of_peace = {
 	category = medium_term
 	group = FOCUS_FILTER_CONSOLIDATION
 	visible = {
-		date < 1939.1.1
 		FROM = {
 			NOT = { has_government = fascism }
 			NOT = { has_government = communism }
@@ -403,7 +402,6 @@ faction_goal_guardians_of_peace = {
 		}
 	}
 	completed = {
-		date > 1938.12.31
 		NOT = { has_country_flag = guardians_of_peace_been_at_war_flag }
 		all_allied_country = {
 			NOT = { has_country_flag = guardians_of_peace_been_at_war_flag }

@@ -12,12 +12,14 @@ set_convoys = 10
 
 set_politics = {
 	ruling_party = democratic
-	last_election = "1932.2.14"
+	last_election = "1986.2.2"
 	election_frequency = 48
 	elections_allowed = yes
 }
 
 set_popularities = {
-	democratic = 98
-	fascism = 2
+	democratic = 52
+	democratic_conservatism = 45
+	neutrality = 2
+	communism = 1
 }

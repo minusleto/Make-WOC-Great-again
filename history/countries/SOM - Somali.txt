@@ -12,13 +12,17 @@ set_technology = {
 set_convoys = 5
 
 set_politics = {
-	ruling_party = neutrality
-	last_election = "1935.6.9"
-	election_frequency = 12
-	elections_allowed = no # none after offset 1
+	ruling_party = left_auth
+	last_election = "1986.12.23"
+	election_frequency = 60
+	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 100
+	left_auth = 50
+	autocracy = 20
+	islamism = 15
+	communism = 10
+	neutrality = 5
 }
 
 

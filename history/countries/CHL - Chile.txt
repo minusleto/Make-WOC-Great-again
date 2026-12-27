@@ -35,14 +35,18 @@ set_convoys = 20
 
 set_convoys = 5
 set_politics = {
-	ruling_party = democratic
-	last_election = "1932.10.30"
-	election_frequency = 72  #but 4 years after this one in 1938.
-	elections_allowed = yes
+	ruling_party = autocracy
+	last_election = "1980.9.11"
+	election_frequency = 48
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 98
-	communism = 2
+	autocracy = 45
+	democratic_conservatism = 20
+	democratic_liberalism = 15
+	democratic = 12
+	communism = 5
+	fascism = 3
 }
 
 
