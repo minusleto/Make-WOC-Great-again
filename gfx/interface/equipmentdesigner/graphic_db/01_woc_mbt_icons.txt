@@ -1,0 +1,384 @@
+default = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_mbt_chassis_1_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_mbt_chassis_2_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_mbt_chassis_3_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_mbt_chassis_4_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+CHI = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_CHI_mbt_chassis_1_medium
+			}
+			models = {
+				CHI_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_CHI_mbt_chassis_2_medium
+			}
+			models = {
+				CHI_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_CHI_mbt_chassis_3_medium
+			}
+			models = {
+				CHI_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_CHI_mbt_chassis_4_medium
+			}
+			models = {
+				CHI_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+CZE = {
+	mbt_chassis_1 = {
+		pool = {
+			models = {
+				CZE_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			models = {
+				CZE_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			models = {
+				CZE_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			models = {
+				CZE_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+DDR = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_DDR_mbt_chassis_1_medium
+			}
+			models = {
+				DDR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_DDR_mbt_chassis_2_medium
+			}
+			models = {
+				DDR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_DDR_mbt_chassis_3_medium
+			}
+			models = {
+				DDR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_DDR_mbt_chassis_4_medium
+			}
+			models = {
+				DDR_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+ENG = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_ENG_mbt_chassis_1_medium
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_ENG_mbt_chassis_2_medium
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_ENG_mbt_chassis_3_medium
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_ENG_mbt_chassis_4_medium
+			}
+		}
+	}
+}
+FRA = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_FRA_mbt_chassis_1_medium
+			}
+			models = {
+				FRA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_FRA_mbt_chassis_2_medium
+			}
+			models = {
+				FRA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_FRA_mbt_chassis_3_medium
+			}
+			models = {
+				FRA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_FRA_mbt_chassis_4_medium
+			}
+			models = {
+				FRA_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+POL = {
+	mbt_chassis_1 = {
+		pool = {
+			models = {
+				POL_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			models = {
+				POL_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			models = {
+				POL_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			models = {
+				POL_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+SOV = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_SOV_mbt_chassis_1_medium
+			}
+			models = {
+				SOV_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_SOV_mbt_chassis_2_medium
+			}
+			models = {
+				SOV_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_SOV_mbt_chassis_3_medium
+			}
+			models = {
+				SOV_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_SOV_mbt_chassis_4_medium
+			}
+			models = {
+				SOV_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+USA = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_USA_mbt_chassis_1_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_USA_mbt_chassis_2_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_USA_mbt_chassis_3_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_USA_mbt_chassis_4_medium
+			}
+			models = {
+				USA_MD4_medium_armor_entity
+			}
+		}
+	}
+}
+WGR = {
+	mbt_chassis_1 = {
+		pool = {
+			icons = {
+				GFX_WGR_mbt_chassis_1_medium
+			}
+			models = {
+				WGR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_2 = {
+		pool = {
+			icons = {
+				GFX_WGR_mbt_chassis_2_medium
+			}
+			models = {
+				WGR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_3 = {
+		pool = {
+			icons = {
+				GFX_WGR_mbt_chassis_3_medium
+			}
+			models = {
+				WGR_MD4_medium_armor_entity
+			}
+		}
+	}
+	mbt_chassis_4 = {
+		pool = {
+			icons = {
+				GFX_WGR_mbt_chassis_4_medium
+			}
+			models = {
+				WGR_MD4_medium_armor_entity
+			}
+		}
+	}
+}

@@ -114,6 +114,10 @@ equipments = {
 	}
 
 	mbt_equipment_1 = {
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_1).
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1965
 
 		archetype = mbt_equipment
@@ -136,6 +140,10 @@ equipments = {
 	}
 
 	mbt_equipment_2 = {
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_2).
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1975
 
 		archetype = mbt_equipment
@@ -159,6 +167,10 @@ equipments = {
 	}
 
 	mbt_equipment_3 = {
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_3).
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1985
 
 		archetype = mbt_equipment
@@ -182,6 +194,10 @@ equipments = {
 	}
 
 	mbt_equipment_4 = {
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_4).
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1995
 
 		archetype = mbt_equipment
@@ -218,7 +234,6 @@ equipments = {
 
 		upgrades = {
 			tank_nsb_armor_upgrade
-			tank_nsb_fire_upgrade
 			tank_nsb_engine_upgrade
 		}
 
@@ -255,7 +270,6 @@ equipments = {
 
 		upgrades = {
 			tank_nsb_armor_upgrade
-			tank_nsb_fire_upgrade
 			tank_nsb_engine_upgrade
 		}
 
@@ -292,7 +306,6 @@ equipments = {
 
 		upgrades = {
 			tank_nsb_armor_upgrade
-			tank_nsb_fire_upgrade
 			tank_nsb_engine_upgrade
 		}
 
@@ -329,7 +342,6 @@ equipments = {
 
 		upgrades = {
 			tank_nsb_armor_upgrade
-			tank_nsb_fire_upgrade
 			tank_nsb_engine_upgrade
 		}
 

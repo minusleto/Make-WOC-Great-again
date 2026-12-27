@@ -991,6 +991,7 @@ technologies = {
 			woc_mbt_armor_1
 			woc_mbt_diesel_1
 			woc_mbt_load_manual
+			woc_mbt_load_auto
 			woc_mbt_ammo_1
 			woc_mbt_ammo_he
 			woc_mbt_prot_spaced
@@ -1001,6 +1002,7 @@ technologies = {
 		}
 
 		on_research_complete = {
+			woc_mbt_design_1 = yes
 			hidden_effect = {
 				load_oob = "unlock_motorized"
 			}
@@ -1069,7 +1071,6 @@ technologies = {
 			woc_mbt_armor_2
 			woc_mbt_diesel_2
 			woc_mbt_turbine_1
-			woc_mbt_load_auto
 			woc_mbt_ammo_2
 			woc_mbt_prot_era_1
 			woc_mbt_sup_stowage
@@ -1130,6 +1131,10 @@ technologies = {
 				is_major = no
 				factor = 0.5
 			}
+		}
+
+		on_research_complete = {
+			woc_mbt_design_2 = yes
 		}
 	}
 	motorised_infantry2 = {
@@ -1203,6 +1208,10 @@ technologies = {
 				is_major = no
 				factor = 0.5
 			}
+		}
+
+		on_research_complete = {
+			woc_mbt_design_3 = yes
 		}
 	}
 	motorised_infantry3 = {
@@ -1278,6 +1287,10 @@ technologies = {
 				is_major = no
 				factor = 0.5
 			}
+		}
+
+		on_research_complete = {
+			woc_mbt_design_4 = yes
 		}
 	}
 	motorised_infantry4 = {

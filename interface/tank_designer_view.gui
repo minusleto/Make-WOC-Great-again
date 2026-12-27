@@ -197,7 +197,7 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "equipment_upgrade_0"
-				position = { x = 220 y = 297 }
+				position = { x = 100 y = 248 }
 				size = { width = 130 height = 50 } 
 			
 				buttonType = {
@@ -240,7 +240,7 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "equipment_upgrade_1"
-				position = { x = 380 y = 297 }
+				position = { x = 250 y = 248 }
 				size = { width = 130 height = 50 } 
 
 				buttonType = {
