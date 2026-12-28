@@ -39,7 +39,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 1936
+		start_year = 1965
 		folder = {
 			name = electronics_folder
 			position = { x = -1 y = 0 }
@@ -84,9 +84,10 @@ technologies = {
 		
 		research_cost = 2
 		
+		start_year = 1965
 		folder = {
 			name = electronics_folder
-			position = { x = @radio y = 2 }
+			position = { x = @radio y = 0 }
 		}
 		
 		enable_equipment_modules = { 
@@ -131,10 +132,10 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 1938
+		start_year = 1975
 		folder = {
 			name = electronics_folder
-			position = { x = @radio y = 6 }
+			position = { x = @radio y = 4 }
 		}
 		
 		enable_equipment_modules = { 
@@ -168,18 +169,22 @@ technologies = {
 	}
 
 	advanced_radio = {
+		path = {
+			leads_to_tech = woc_radio_4
+			research_cost_coeff = 1
+		}
 
 		# units with radios can more efficiently join combats when there is room
 		land_reinforce_rate = 0.01
 		coordination_bonus = 0.02
 		
-		start_year = 1941
+		start_year = 1985
 		
 		research_cost = 2
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @radio y = 12 }
+			position = { x = @radio y = 8 }
 		}
 		
 		enable_equipment_modules = { 
@@ -262,7 +267,7 @@ technologies = {
 		
 		coordination_bonus = 0.01
 		research_cost = 1.25
-		start_year = 1938
+		start_year = 1965
 		enable_equipment_modules = { 
 			ship_radar_2
 			
@@ -270,7 +275,7 @@ technologies = {
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @radar y = 6 }
+			position = { x = @radar y = 1 }
 		}
 
 		special_project_specialization = { specialization_air specialization_nuclear }
@@ -394,11 +399,11 @@ technologies = {
 		}
 		
 		research_cost = 1.25
-		start_year = 1940
+		start_year = 1975
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @radar y = 10 }
+			position = { x = @radar y = 4 }
 		}
 		
 		ai_will_do = {
@@ -450,11 +455,11 @@ technologies = {
 		}
 		
 		research_cost = 1.25
-		start_year = 1941
+		start_year = 1985
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @radar y = 12 }
+			position = { x = @radar y = 8 }
 		}
 		
 		ai_will_do = {
@@ -501,11 +506,11 @@ technologies = {
 		static_anti_air_hit_chance_factor = 0.2
 		
 		research_cost = 1.25
-		start_year = 1942
+		start_year = 1995
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @radar y = 14 }
+			position = { x = @radar y = 12 }
 		}
 		
 		ai_will_do = {
@@ -545,9 +550,10 @@ technologies = {
 		
 		research_cost = 2.5
 		
+		start_year = 1965
 		folder = {
 			name = electronics_folder
-			position = { x = 3 y = 2 }
+			position = { x = 3 y = 0 }
 		}
 		
 		ai_will_do = {
@@ -584,11 +590,11 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 2.5
-		start_year = 1938
+		start_year = 1970
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @computing y = 6 }
+			position = { x = @computing y = 2 }
 		}
 		
 		ai_will_do = {
@@ -641,11 +647,11 @@ technologies = {
 		}
 		
 		research_cost = 2.5
-		start_year = 1940
+		start_year = 1975
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @computing y = 10 }
+			position = { x = @computing y = 4 }
 		}
 		
 		ai_will_do = {
@@ -691,11 +697,11 @@ technologies = {
 		}
 		
 		research_cost = 2.5
-		start_year = 1942
+		start_year = 1985
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @computing y = 14 }
+			position = { x = @computing y = 8 }
 		}
 		
 		ai_will_do = {
@@ -727,13 +733,13 @@ technologies = {
 		encryption = 1
 		
 		research_cost = 1
-		start_year = 1938
+		start_year = 1970
 		allow_branch = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		folder = {
 			name = electronics_folder
-			position = { x = @encryption_x y = 6 }
+			position = { x = @encryption_x y = 2 }
 		}
 		
 		ai_will_do = {
@@ -772,11 +778,11 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1
-		start_year = 1940
+		start_year = 1975
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @encryption_x y = 10 }
+			position = { x = @encryption_x y = 4 }
 		}
 		
 		ai_will_do = {
@@ -815,11 +821,11 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1
-		start_year = 1942
+		start_year = 1985
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @encryption_x y = 14 }
+			position = { x = @encryption_x y = 8 }
 		}
 		
 		ai_will_do = {
@@ -858,11 +864,11 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 1938
+		start_year = 1970
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @decryption_x y = 6 }
+			position = { x = @decryption_x y = 2 }
 		}
 		
 		ai_will_do = {
@@ -897,11 +903,11 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 1940
+		start_year = 1975
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @decryption_x y = 10 }
+			position = { x = @decryption_x y = 4 }
 		}
 		
 		ai_will_do = {
@@ -936,11 +942,11 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 1942
+		start_year = 1985
 		
 		folder = {
 			name = electronics_folder
-			position = { x = @decryption_x y = 14 }
+			position = { x = @decryption_x y = 8 }
 		}
 		
 		ai_will_do = {
@@ -1121,10 +1127,10 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 1936
+		start_year = 1965
 		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 0 }
+			name = infantry_folder
+			position = { x = 0 y = 24 }
 		}
 		
 		ai_will_do = {
@@ -1152,10 +1158,10 @@ technologies = {
 		bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
-		start_year = 1938
+		start_year = 1975
 		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 6 }
+			name = infantry_folder
+			position = { x = 4 y = 22 }
 		}
 		
 		ai_will_do = {
@@ -1174,10 +1180,10 @@ technologies = {
 		bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
-		start_year = 1940
+		start_year = 1985
 		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 10 }
+			name = infantry_folder
+			position = { x = 8 y = 22 }
 		}
 		
 		ai_will_do = {
@@ -1203,10 +1209,10 @@ technologies = {
 		coastal_bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
-		start_year = 1936
+		start_year = 1965
 		folder = {
-			name = electronics_folder
-			position = { x = 2 y = 2 }
+			name = infantry_folder
+			position = { x = 2 y = 26 }
 		}
 		
 		ai_will_do = {
@@ -1225,10 +1231,10 @@ technologies = {
 		coastal_bunker_max_level_terrain_limit = 2
 		
 		research_cost = 1.5
-		start_year = 1940
+		start_year = 1975
 		folder = {
-			name = electronics_folder
-			position = { x = 2 y = 10 }
+			name = infantry_folder
+			position = { x = 4 y = 26 }
 		}
 		
 		ai_will_do = {
@@ -1952,4 +1958,21 @@ technologies = {
 		}
 	}
 
+
+	woc_radio_4 = {
+		land_reinforce_rate = 0.01
+		coordination_bonus = 0.02
+		research_cost = 1.5
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = @radio y = 12 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

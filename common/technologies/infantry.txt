@@ -1,18 +1,12 @@
 technologies = {
-
-	@1960 = 0
-	@1962 = 1
-	@1975 = 2
-	@1978 = 4
-	@1982 = 6
-	@1986 = 8
-	@1989 = 10
+	@1965 = 0
+	@1970 = 2
+	@1975 = 4
+	@1980 = 6
+	@1985 = 8
+	@1990 = 10
 	@1995 = 12
-	@2001 = 14
-	@2005 = 16
-	@2008 = 18
-	@2012 = 20
-	@2017 = 22
+
 
 	infantry_weapons = {
 
@@ -47,10 +41,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1960
+		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = @1960 y = 2 }
+			position = { x = @1965 y = 2 }
 		}
 
 		categories = {
@@ -73,7 +67,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1965
+		start_year = 1970
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = 2 }
@@ -105,7 +99,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1962
+		start_year = 1965
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = 0 }
@@ -136,7 +130,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1962
+		start_year = 1965
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = 4 }
@@ -182,10 +176,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1978
+		start_year = 1975
 		folder = {
 			name = infantry_folder
-			position = { x = @1978 y = 2 }
+			position = { x = @1975 y = 2 }
 		}
 
 		categories = {
@@ -219,7 +213,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1980
+		start_year = 1975
 		folder = {
 			name = infantry_folder
 			position = { x = 6 y = 2 }
@@ -251,7 +245,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1978
+		start_year = 1980
 		folder = {
 			name = infantry_folder
 			position = { x = 6 y = 0 }
@@ -283,7 +277,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1978
+		start_year = 1980
 		folder = {
 			name = infantry_folder
 			position = { x = 6 y = 4 }
@@ -330,10 +324,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1986
+		start_year = 1985
 		folder = {
 			name = infantry_folder
-			position = { x = @1986 y = 2 }
+			position = { x = @1985 y = 2 }
 		}
 
 		categories = {
@@ -439,7 +433,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1988
+		start_year = 1990
 		folder = {
 			name = infantry_folder
 			position = { x = 10 y = 4 }
@@ -469,19 +463,6 @@ technologies = {
 
 		enable_equipments = {
 			infantry_equipment_3
-		}
-
-		path = {
-			leads_to_tech = modular_design
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = polymer_buttstock
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = collimator_sights
-			research_cost_coeff = 1
 		}
 
 		research_cost = 2
@@ -519,446 +500,9 @@ technologies = {
 			}
 		}
 	}
-	modular_design = {
-		category_all_infantry = {
-			maximum_speed = 0.05
-			max_organisation = 5
-		}
 
-		path = {
-			leads_to_tech = infantry_weapons4
-			research_cost_coeff = 1
-		}
 
-		research_cost = 1.5
-		start_year = 2000
-		folder = {
-			name = infantry_folder
-			position = { x = 14 y = 2 }
-		}
 
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2001.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2001.1.1"
-			}
-		}
-	}
-	polymer_buttstock = {
-		category_all_infantry = {
-			maximum_speed = 0.5
-			default_morale = 0.03
-		}
-
-		research_cost = 1.5
-		start_year = 1998
-		folder = {
-			name = infantry_folder
-			position = { x = 14 y = 0 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "1999.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "1999.1.1"
-			}
-		}
-	}
-	collimator_sights = {
-		category_all_infantry = {
-			initiative = 0.1
-		}
-		infantry = {
-			urban = {
-				attack = 0.05
-			}
-			forest = {
-				attack = 0.05
-			}
-		}
-
-		research_cost = 1.5
-		start_year = 1998
-		folder = {
-			name = infantry_folder
-			position = { x = 14 y = 4 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "1999.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "1999.1.1"
-			}
-		}
-	}
-
-	infantry_weapons4 = {
-
-		enable_equipments = {
-			infantry_equipment_4
-		}
-
-		path = {
-			leads_to_tech = improved_magazines
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = standard_picatinny_rails
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = laser_and_tactical_flashlight
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2005
-		folder = {
-			name = infantry_folder
-			position = { x = @2005 y = 2 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 1
-
-			modifier = {
-				factor = 2
-				date > "2006.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2007.1.1"
-			}
-
-			modifier = {
-				num_of_military_factories > 150
-				factor = 2.5
-			}
-
-			modifier = {
-				num_of_military_factories < 50
-				factor = 0.5
-			}
-		}
-	}
-	improved_magazines = {
-		category_all_infantry = {
-			breakthrough = 0.05
-			supply_consumption = -0.05
-		}
-
-		path = {
-			leads_to_tech = infantry_weapons5
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2010
-		folder = {
-			name = infantry_folder
-			position = { x = 18 y = 2 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2011.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2011.1.1"
-			}
-		}
-	}
-	standard_picatinny_rails = {
-		category_all_infantry = {
-			maximum_speed = 0.05
-			default_morale = 0.03
-		}
-
-		research_cost = 1.5
-		start_year = 2007
-		folder = {
-			name = infantry_folder
-			position = { x = 18 y = 0 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "1999.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "1999.1.1"
-			}
-		}
-	}
-	laser_and_tactical_flashlight = {
-
-		land_night_attack = 0.1
-		category_all_infantry = {
-			recon = 0.05
-		}
-
-		research_cost = 1.5
-		start_year = 2007
-		folder = {
-			name = infantry_folder
-			position = { x = 18 y = 4 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2008.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2008.1.1"
-			}
-		}
-	}
-
-	infantry_weapons5 = {
-
-		enable_equipments = {
-			infantry_equipment_5
-		}
-
-		path = {
-			leads_to_tech = advanced_sight
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = tactical_silencer
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = ergonomics_both_hands
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2012
-		folder = {
-			name = infantry_folder
-			position = { x = @2012 y = 2 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 1
-
-			modifier = {
-				factor = 2
-				date > "2013.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				num_of_military_factories > 150
-				factor = 2.5
-			}
-
-			modifier = {
-				num_of_military_factories < 50
-				factor = 0.5
-			}
-		}
-	}
-
-	advanced_sight = {
-		category_all_infantry = {
-			recon = 0.1
-			plains = {
-				attack = 0.15
-			}
-		}
-
-		research_cost = 1.5
-		start_year = 2015
-		folder = {
-			name = infantry_folder
-			position = { x = 22 y = 2 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2016.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2016.1.1"
-			}
-		}
-	}
-	ergonomics_both_hands = {
-		category_all_infantry = {
-			default_morale = 5
-		}
-		infantry = {
-			snow = {
-				movement = 0.1
-			}
-			forest = {
-				movement = 0.05
-			}
-			hills = {
-				movement = 0.05
-			}
-			mountain = {
-				movement = 0.05
-			}
-			marsh = {
-				movement = 0.05
-			}
-			plains = {
-				movement = 0.05
-			}
-			river = {
-				movement = 0.05
-			}
-		}
-
-		research_cost = 1.5
-		start_year = 2015
-		folder = {
-			name = infantry_folder
-			position = { x = 22 y = 0 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2016.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2016.1.1"
-			}
-		}
-	}
-	tactical_silencer = {
-		category_all_infantry = {
-			defense = 0.05
-		}
-
-		research_cost = 1.5
-		start_year = 2015
-		folder = {
-			name = infantry_folder
-			position = { x = 22 y = 4 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2016.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2016.1.1"
-			}
-		}
-	}
 
 	motorised_infantry = {
 
@@ -1015,10 +559,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1962
+		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = @1962 y = 7 }
+			position = { x = @1965 y = 7 }
 		}
 
 		categories = {
@@ -1097,10 +641,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1976
+		start_year = 1975
 		folder = {
 			name = infantry_folder
-			position = { x = 3 y = 7 }
+			position = { x = @1975 y = 7 }
 		}
 
 		categories = {
@@ -1174,10 +718,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1989
+		start_year = 1985
 		folder = {
 			name = infantry_folder
-			position = { x = @1989 y = 7 }
+			position = { x = @1985 y = 7 }
 		}
 
 		categories = {
@@ -1244,19 +788,14 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = motorised_infantry4
-			research_cost_coeff = 1
-		}
-
-		path = {
 
 		}
 
 		research_cost = 2
-		start_year = 2001
+		start_year = 1995
 		folder = {
 			name = infantry_folder
-			position = { x = @2001 y = 7 }
+			position = { x = @1995 y = 7 }
 		}
 
 		categories = {
@@ -1293,56 +832,6 @@ technologies = {
 			woc_mbt_design_4 = yes
 		}
 	}
-	motorised_infantry4 = {
-
-		enable_equipments = {
-			motorized_equipment_4
-		}
-
-		mot_fire_support = {
-			maximum_speed = 0.12
-			breakthrough = 0.1
-			supply_consumption = -0.1
-			max_organisation = 5
-		}
-
-		research_cost = 2
-		start_year = 2011
-		folder = {
-			name = infantry_folder
-			position = { x = @2012 y = 7 }
-		}
-
-		categories = {
-			motorized_equipment
-			mio_cat_tech_all_motorized_mechanized
-			infantry_tech
-		}
-		special_project_specialization = { specialization_land }
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				date > "2012.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2013.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2014.1.1"
-			}
-			modifier = {
-				is_major = no
-				factor = 0.5
-			}
-		}
-	}
 
 	protection_1 = {
 		category_all_infantry = {
@@ -1359,7 +848,7 @@ technologies = {
 		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = 2 y = 10 }
+			position = { x = @1965 y = 10 }
 		}
 
 		categories = {
@@ -1393,10 +882,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1980
+		start_year = 1975
 		folder = {
 			name = infantry_folder
-			position = { x = 6 y = 10 }
+			position = { x = @1975 y = 10 }
 		}
 
 		categories = {
@@ -1430,10 +919,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1990
+		start_year = 1985
 		folder = {
 			name = infantry_folder
-			position = { x = 10 y = 10 }
+			position = { x = @1985 y = 10 }
 		}
 
 		categories = {
@@ -1461,85 +950,11 @@ technologies = {
 			max_strength = 0.2
 		}
 
-		path = {
-			leads_to_tech = protection_5
-			research_cost_coeff = 1
-		}
-
 		research_cost = 1.5
-		start_year = 2000
+		start_year = 1995
 		folder = {
 			name = infantry_folder
-			position = { x = 14 y = 10 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2001.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2002.1.1"
-			}
-		}
-	}
-	protection_5 = {
-		category_all_infantry = {
-			defense = 0.15
-			max_strength = 0.2
-		}
-
-		path = {
-			leads_to_tech = protection_6
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2010
-		folder = {
-			name = infantry_folder
-			position = { x = 18 y = 10 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				is_major = yes
-				date > "2011.1.1"
-			}
-
-			modifier = {
-				factor = 5
-				date > "2012.1.1"
-			}
-		}
-	}
-	protection_6 = {
-		category_all_infantry = {
-			defense = 0.2
-			max_strength = 0.2
-		}
-
-		research_cost = 1.5
-		start_year = 2015
-		folder = {
-			name = infantry_folder
-			position = { x = 22 y = 10 }
+			position = { x = @1995 y = 10 }
 		}
 
 		categories = {
@@ -1563,6 +978,10 @@ technologies = {
 	}
 
 	tech_support = {
+		path = {
+			leads_to_tech = woc_engineers_1
+			research_cost_coeff = 1
+		}
 
 		enable_equipments = {
 			support_equipment_0
@@ -1602,10 +1021,10 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 1.0
-		start_year = 1962
+		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = @1962 y = 14 }
+			position = { x = @1965 y = 14 }
 		}
 
 		categories = {
@@ -1646,7 +1065,7 @@ technologies = {
 		start_year = 1975
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = 14 }
+			position = { x = @1975 y = 14 }
 		}
 
 		categories = {
@@ -1684,10 +1103,10 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 1.0
-		start_year = 1987
+		start_year = 1985
 		folder = {
 			name = infantry_folder
-			position = { x = @1986 y = 14 }
+			position = { x = @1985 y = 14 }
 		}
 
 		categories = {
@@ -1720,15 +1139,11 @@ technologies = {
 			support_equipment_3
 		}
 
-		path = {
-			leads_to_tech = tech_support4
-			research_cost_coeff = 1
-		}
 		research_cost = 1.0
-		start_year = 1999
+		start_year = 1995
 		folder = {
 			name = infantry_folder
-			position = { x = @2001 y = 14 }
+			position = { x = @1995 y = 14 }
 		}
 
 		categories = {
@@ -1755,83 +1170,7 @@ technologies = {
 		}
 	}
 
-	tech_support4 = {
 
-		enable_equipments = {
-			support_equipment_4
-		}
-
-		path = {
-			leads_to_tech = tech_support5
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 2008
-		folder = {
-			name = infantry_folder
-			position = { x = @2008 y = 14 }
-		}
-
-		categories = {
-			support_tech
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 4
-				date > "2009.1.1"
-			}
-
-			modifier = {
-				factor = 4
-				date > "2010.1.1"
-			}
-
-			modifier = {
-				factor = 4
-				date > "2011.1.1"
-			}
-		}
-	}
-
-	tech_support5 = {
-
-		enable_equipments = {
-			support_equipment_5
-		}
-
-		research_cost = 1.0
-		start_year = 2017
-		folder = {
-			name = infantry_folder
-			position = { x = @2017 y = 14 }
-		}
-
-		categories = {
-			support_tech
-		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 4
-				date > "2017.1.1"
-			}
-
-			modifier = {
-				factor = 4
-				date > "2018.1.1"
-			}
-
-			modifier = {
-				factor = 4
-				date > "2019.1.1"
-			}
-		}
-	}
 
 	paratroopers = {
 
@@ -1852,10 +1191,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1960
+		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = @1960 y = 19 }
+			position = { x = @1965 y = 19 }
 		}
 
 		on_research_complete_limit = {
@@ -1940,10 +1279,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1965
+		start_year = 1970
 		folder = {
 			name = infantry_folder
-			position = { x = 2 y = 19 }
+			position = { x = @1970 y = 19 }
 		}
 
 		categories = {
@@ -1986,7 +1325,7 @@ technologies = {
 		start_year = 1980
 		folder = {
 			name = infantry_folder
-			position = { x = 5 y = 20 }
+			position = { x = @1980 y = 20 }
 		}
 
 		path = {
@@ -2032,7 +1371,7 @@ technologies = {
 		start_year = 1980
 		folder = {
 			name = infantry_folder
-			position = { x = 5 y = 18 }
+			position = { x = @1980 y = 18 }
 		}
 
 		categories = {
@@ -2066,10 +1405,10 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 1986
+		start_year = 1985
 		folder = {
 			name = infantry_folder
-			position = { x = @1986 y = 19 }
+			position = { x = @1985 y = 19 }
 		}
 		path = {
 			leads_to_tech = paratroopers6
@@ -2112,113 +1451,235 @@ technologies = {
 			name = infantry_folder
 			position = { x = @1995 y = 19 }
 		}
+
+		categories = {
+			para_tech
+			cat_special_forces_generic
+		}
+
+		ai_will_do = {
+			factor = 0.5
+
+			modifier = {
+				factor = 2
+				tag = USA
+			}
+
+			modifier = {
+				factor = 2
+				tag = GER
+			}
+
+			modifier = {
+				factor = 2
+				tag = ENG
+			}
+		}
+	}
+
+
+
+	woc_engineers_1 = {
+		engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		hq_engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
 		path = {
-			leads_to_tech = paratroopers7
+			leads_to_tech = woc_engineers_2
 			research_cost_coeff = 1
 		}
-
-		categories = {
-			para_tech
-			cat_special_forces_generic
-		}
-
-		ai_will_do = {
-			factor = 0.5
-
-			modifier = {
-				factor = 2
-				tag = USA
-			}
-
-			modifier = {
-				factor = 2
-				tag = GER
-			}
-
-			modifier = {
-				factor = 2
-				tag = ENG
-			}
-		}
-	}
-	paratroopers7 = {
-
-		paratrooper = {
-			max_organisation = 5
-		}
-
-		research_cost = 2.0
-		start_year = 2005
+		research_cost = 1.5
+		start_year = 1965
 		folder = {
 			name = infantry_folder
-			position = { x = @2005 y = 19 }
+			position = { x = @1965 y = 16 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	woc_engineers_2 = {
+		engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		hq_engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
 		}
 		path = {
-			leads_to_tech = paratroopers8
+			leads_to_tech = woc_engineers_3
 			research_cost_coeff = 1
 		}
-
-		categories = {
-			para_tech
-			cat_special_forces_generic
-		}
-
-		ai_will_do = {
-			factor = 0.5
-
-			modifier = {
-				factor = 2
-				tag = USA
-			}
-
-			modifier = {
-				factor = 2
-				tag = GER
-			}
-
-			modifier = {
-				factor = 2
-				tag = ENG
-			}
-		}
-	}
-	paratroopers8 = {
-
-		paratrooper = {
-			max_organisation = 5
-		}
-
-		research_cost = 2.0
-		start_year = 2012
+		research_cost = 1.5
+		start_year = 1975
 		folder = {
 			name = infantry_folder
-			position = { x = @2012 y = 19 }
+			position = { x = @1975 y = 16 }
 		}
-
 		categories = {
-			para_tech
-			cat_special_forces_generic
+			support_tech
 		}
-
 		ai_will_do = {
-			factor = 0.5
-
-			modifier = {
-				factor = 2
-				tag = USA
-			}
-
-			modifier = {
-				factor = 2
-				tag = GER
-			}
-
-			modifier = {
-				factor = 2
-				tag = ENG
-			}
+			factor = 1
 		}
 	}
 
+	woc_engineers_3 = {
+		engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		hq_engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		path = {
+			leads_to_tech = woc_engineers_4
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1985
+		folder = {
+			name = infantry_folder
+			position = { x = @1985 y = 16 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 
+	woc_engineers_4 = {
+		engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		hq_engineer = {
+			entrenchment = 0.5
+			river = {
+				attack = 0.05
+				movement = 0.05
+			}
+		}
+		research_cost = 1.5
+		start_year = 1995
+		folder = {
+			name = infantry_folder
+			position = { x = @1995 y = 16 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	woc_night_vision_1 = {
+		land_night_attack = 0.05
+		path = {
+			leads_to_tech = woc_night_vision_2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1965
+		folder = {
+			name = infantry_folder
+			position = { x = @1965 y = 12 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	woc_night_vision_2 = {
+		land_night_attack = 0.05
+		path = {
+			leads_to_tech = woc_night_vision_3
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1975
+		folder = {
+			name = infantry_folder
+			position = { x = @1975 y = 12 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	woc_night_vision_3 = {
+		land_night_attack = 0.05
+		path = {
+			leads_to_tech = woc_night_vision_4
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1985
+		folder = {
+			name = infantry_folder
+			position = { x = @1985 y = 12 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	woc_night_vision_4 = {
+		land_night_attack = 0.05
+		research_cost = 1.5
+		start_year = 1995
+		folder = {
+			name = infantry_folder
+			position = { x = @1995 y = 12 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

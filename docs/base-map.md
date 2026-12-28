@@ -14,7 +14,7 @@
 | `common/portraits` | 3 |  | 448 КБ | 131k | наборы портретов |
 | `common/country_leader` | 3 |  | 379 КБ | 110k | черты лидеров стран |
 | `common/factions` | 24 |  | 374 КБ | 109k | фракции: цели, правила, шаблоны |
-| `common/technologies` | 12 |  | 366 КБ | 107k | технологии |
+| `common/technologies` | 12 |  | 352 КБ | 103k | технологии |
 | `common/military_industrial_organization` | 12 |  | 274 КБ | 80k | военно-промышленные организации (MIO) |
 | `common/raids` | 8 |  | 186 КБ | 54k | рейды |
 | `common/doctrines` | 27 | 1 | 183 КБ | 53k | доктрины |
@@ -104,8 +104,8 @@
 
 Счётчики того, что осталось от ванильного старта. Цель после переработки под 1988 — нули там, где это ошибка; пересобирайте карту после правок.
 
-- Строк с датами 1930–1949 в скриптах: 671 (больше всего: common/technologies 340, history/countries 211, common/ai_templates 57, common/factions 16, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
-- Технологии, `start_year`: всего 443: до 1946 — 366; 1947–1987 — 45; с 1988 — 32.
+- Строк с датами 1930–1949 в скриптах: 669 (больше всего: common/technologies 338, history/countries 211, common/ai_templates 57, common/factions 16, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
+- Технологии, `start_year`: всего 430: до 1946 — 338; 1947–1987 — 76; с 1988 — 16.
 - Техника, записи `year`: всего 343: до 1946 — 260; 1947–1987 — 62; с 1988 — 21.
 - OOB в `history/countries`: активных `set_*oob` — 0, закомментированных — 201.
 - Закладки с ванильными ключами или картинками 1936/1939: 2 из 2.
