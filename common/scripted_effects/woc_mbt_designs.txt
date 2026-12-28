@@ -1,4 +1,5 @@
-# Боёвка 1988: стартовые проекты танков для конструктора (нужен No Step Back).
+# Боёвка 1988: проекты танков для конструктора (нужен No Step Back).
+# Стартовые танки крупных стран лежат в history/countries. Здесь — остальные страны и новые поколения.
 # Названия из localisation/english/woc_units_l_english.yml.
 
 woc_mbt_design_1 = {
@@ -8,231 +9,18 @@ woc_mbt_design_1 = {
 			NOT = { has_country_flag = woc_mbt_design_1 }
 		}
 		set_country_flag = woc_mbt_design_1
-		if = {
-			limit = { original_tag = PRC }
-			create_equipment_variant = {
-				name = "Type 59"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_PRC_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = CZE }
-			create_equipment_variant = {
-				name = "T-55"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = PRE }
-			create_equipment_variant = {
-				name = "T-55"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_PRE_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = ENG }
-			create_equipment_variant = {
-				name = "Chieftain Mk 2"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_ENG_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = FRA }
-			create_equipment_variant = {
-				name = "AMX-30B"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_FRA_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = POL }
-			create_equipment_variant = {
-				name = "T-55"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = SOV }
-			create_equipment_variant = {
-				name = "T-64"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_SOV_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = USA }
-			create_equipment_variant = {
-				name = "M60A1"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_USA_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = GER }
-			create_equipment_variant = {
-				name = "Leopard 1"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-				icon = "GFX_GER_mbt_chassis_1_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = IRQ }
-			create_equipment_variant = {
-				name = "T-55"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = PER }
-			create_equipment_variant = {
-				name = "Chieftain"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = YUG }
-			create_equipment_variant = {
-				name = "T-55"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
-			}
-		}
-		else = {
-			create_equipment_variant = {
-				name = "MBT 1960s"
-				type = mbt_chassis_1
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_1
-					main_armament_slot = woc_mbt_gun_1
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_1
-					engine_type_slot = woc_mbt_diesel_1
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_1
-				}
+		create_equipment_variant = {
+			name = "MBT 1960s"
+			type = mbt_chassis_1
+			parent_version = 0
+			modules = {
+				turret_type_slot = woc_mbt_turret_1
+				main_armament_slot = woc_mbt_gun_1
+				suspension_type_slot = woc_mbt_susp_torsion
+				armor_type_slot = woc_mbt_armor_1
+				engine_type_slot = woc_mbt_diesel_1
+				reload_type_slot = woc_mbt_load_manual
+				ammunition_load_slot = woc_mbt_ammo_1
 			}
 		}
 	}
@@ -245,180 +33,18 @@ woc_mbt_design_2 = {
 			NOT = { has_country_flag = woc_mbt_design_2 }
 		}
 		set_country_flag = woc_mbt_design_2
-		if = {
-			limit = { original_tag = PRC }
-			create_equipment_variant = {
-				name = "Type 69"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_PRC_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = CZE }
-			create_equipment_variant = {
-				name = "T-72"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = PRE }
-			create_equipment_variant = {
-				name = "T-72"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_PRE_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = ENG }
-			create_equipment_variant = {
-				name = "Chieftain Mk 5"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_ENG_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = FRA }
-			create_equipment_variant = {
-				name = "AMX-30B (20 mm)"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_FRA_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = POL }
-			create_equipment_variant = {
-				name = "T-72"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = SOV }
-			create_equipment_variant = {
-				name = "T-72"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_SOV_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = USA }
-			create_equipment_variant = {
-				name = "M60A3"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_USA_mbt_chassis_2_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = GER }
-			create_equipment_variant = {
-				name = "Leopard 2"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
-				icon = "GFX_GER_mbt_chassis_2_medium"
-			}
-		}
-		else = {
-			create_equipment_variant = {
-				name = "MBT 1970s"
-				type = mbt_chassis_2
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_2
-					main_armament_slot = woc_mbt_gun_2
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_2
-					engine_type_slot = woc_mbt_diesel_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_2
-				}
+		create_equipment_variant = {
+			name = "MBT 1970s"
+			type = mbt_chassis_2
+			parent_version = 0
+			modules = {
+				turret_type_slot = woc_mbt_turret_2
+				main_armament_slot = woc_mbt_gun_2
+				suspension_type_slot = woc_mbt_susp_torsion
+				armor_type_slot = woc_mbt_armor_2
+				engine_type_slot = woc_mbt_diesel_2
+				reload_type_slot = woc_mbt_load_manual
+				ammunition_load_slot = woc_mbt_ammo_2
 			}
 		}
 	}
@@ -485,24 +111,6 @@ woc_mbt_design_3 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = ENG }
-			create_equipment_variant = {
-				name = "Challenger 1"
-				type = mbt_chassis_3
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_3
-					main_armament_slot = woc_mbt_gun_3
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_3
-					engine_type_slot = woc_mbt_diesel_3
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_3
-				}
-				icon = "GFX_ENG_mbt_chassis_3_medium"
-			}
-		}
-		else_if = {
 			limit = { original_tag = FRA }
 			create_equipment_variant = {
 				name = "AMX-30B2"
@@ -535,60 +143,6 @@ woc_mbt_design_3 = {
 					reload_type_slot = woc_mbt_load_auto
 					ammunition_load_slot = woc_mbt_ammo_3
 				}
-			}
-		}
-		else_if = {
-			limit = { original_tag = SOV }
-			create_equipment_variant = {
-				name = "T-80U"
-				type = mbt_chassis_3
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_3
-					main_armament_slot = woc_mbt_gun_3
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_3
-					engine_type_slot = woc_mbt_turbine_2
-					reload_type_slot = woc_mbt_load_auto
-					ammunition_load_slot = woc_mbt_ammo_3
-				}
-				icon = "GFX_SOV_mbt_chassis_3_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = USA }
-			create_equipment_variant = {
-				name = "M1A1 Abrams"
-				type = mbt_chassis_3
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_3
-					main_armament_slot = woc_mbt_gun_3
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_3
-					engine_type_slot = woc_mbt_turbine_2
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_3
-				}
-				icon = "GFX_USA_mbt_chassis_3_medium"
-			}
-		}
-		else_if = {
-			limit = { original_tag = GER }
-			create_equipment_variant = {
-				name = "Leopard 2A4"
-				type = mbt_chassis_3
-				parent_version = 0
-				modules = {
-					turret_type_slot = woc_mbt_turret_3
-					main_armament_slot = woc_mbt_gun_3
-					suspension_type_slot = woc_mbt_susp_torsion
-					armor_type_slot = woc_mbt_armor_3
-					engine_type_slot = woc_mbt_diesel_3
-					reload_type_slot = woc_mbt_load_manual
-					ammunition_load_slot = woc_mbt_ammo_3
-				}
-				icon = "GFX_GER_mbt_chassis_3_medium"
 			}
 		}
 		else = {

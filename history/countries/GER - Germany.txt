@@ -651,8 +651,57 @@ if = {
 }
 
 # Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
-woc_mbt_design_1 = yes
-woc_mbt_design_2 = yes
-woc_mbt_design_3 = yes
+# Стартовые танки для конструктора (No Step Back). Флаги не дают общему скрипту выдать их повторно.
+if = {
+	limit = { has_dlc = "No Step Back" }
+	create_equipment_variant = {
+		name = "Leopard 1"
+		type = mbt_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = woc_mbt_turret_1
+			main_armament_slot = woc_mbt_gun_1
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_1
+			engine_type_slot = woc_mbt_diesel_1
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = woc_mbt_ammo_1
+		}
+		icon = "GFX_GER_mbt_chassis_1_medium"
+	}
+	set_country_flag = woc_mbt_design_1
+	create_equipment_variant = {
+		name = "Leopard 2"
+		type = mbt_chassis_2
+		parent_version = 0
+		modules = {
+			turret_type_slot = woc_mbt_turret_2
+			main_armament_slot = woc_mbt_gun_2
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_2
+			engine_type_slot = woc_mbt_diesel_2
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = woc_mbt_ammo_2
+		}
+		icon = "GFX_GER_mbt_chassis_2_medium"
+	}
+	set_country_flag = woc_mbt_design_2
+	create_equipment_variant = {
+		name = "Leopard 2A4"
+		type = mbt_chassis_3
+		parent_version = 0
+		modules = {
+			turret_type_slot = woc_mbt_turret_3
+			main_armament_slot = woc_mbt_gun_3
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_3
+			engine_type_slot = woc_mbt_diesel_3
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = woc_mbt_ammo_3
+		}
+		icon = "GFX_GER_mbt_chassis_3_medium"
+	}
+	set_country_flag = woc_mbt_design_3
+}
 add_manpower = 109700
 oob = "GER_1988"
