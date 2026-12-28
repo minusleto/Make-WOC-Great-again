@@ -32,12 +32,12 @@
 | `common` | 2 | 1 | 18 КБ | 5k | файлы прямо в папке: achievements.txt, script_enums.txt |
 | `common/abilities` | 6 | 5 | 5 КБ | 1k |  |
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
-| `history/countries` | 368 |  | 607 КБ | 177k | страны: политика, технологии, лидеры, исследования |
+| `history/countries` | 368 |  | 609 КБ | 178k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `interface` | 626 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 20 | 1 | 1.1 МБ | 343k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
-| `localisation/replace` | 2 |  | 20 КБ | 5k | локализация, язык replace |
+| `localisation/replace` | 2 |  | 21 КБ | 6k | локализация, язык replace |
 | `portraits` | 3 |  | 448 КБ | 131k | определения портретов |
 | `map` | 318 |  | 86.2 МБ | 25.8M |  |
 | `gfx` | 19118 |  | 792.0 МБ | 237.3M |  |
@@ -125,7 +125,7 @@
 
 ## Локализация
 
-Языки: english, replace. Файлов: 23, ключей: 22709.
+Языки: english, replace. Файлов: 23, ключей: 22773.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -140,14 +140,14 @@
 | `english/victory_points_l_english.yml` | 1030 | 34 КБ |
 | `english/state_names_l_english.yml` | 1245 | 32 КБ |
 | `english/bookmarks_l_english.yml` | 66 | 30 КБ |
-| `replace/woc_units_guns_l_english.yml` | 356 | 18 КБ |
+| `replace/woc_units_guns_l_english.yml` | 388 | 19 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
 | `english/research_l_english.yml` | 144 | 9 КБ |
+| `english/woc_units_l_english.yml` | 154 | 6 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/woc_mbt_designer_l_english.yml` | 101 | 5 КБ |
-| `english/woc_units_l_english.yml` | 130 | 5 КБ |
 | `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
 
 Ещё файлов: 3.

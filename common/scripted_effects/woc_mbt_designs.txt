@@ -9,7 +9,7 @@ woc_mbt_design_1 = {
 		}
 		set_country_flag = woc_mbt_design_1
 		if = {
-			limit = { original_tag = CHI }
+			limit = { original_tag = PRC }
 			create_equipment_variant = {
 				name = "Type 59"
 				type = mbt_chassis_1
@@ -23,7 +23,7 @@ woc_mbt_design_1 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_1
 				}
-				icon = "GFX_CHI_mbt_chassis_1_medium"
+				icon = "GFX_PRC_mbt_chassis_1_medium"
 			}
 		}
 		else_if = {
@@ -44,7 +44,7 @@ woc_mbt_design_1 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = DDR }
+			limit = { original_tag = PRE }
 			create_equipment_variant = {
 				name = "T-55"
 				type = mbt_chassis_1
@@ -58,7 +58,7 @@ woc_mbt_design_1 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_1
 				}
-				icon = "GFX_DDR_mbt_chassis_1_medium"
+				icon = "GFX_PRE_mbt_chassis_1_medium"
 			}
 		}
 		else_if = {
@@ -151,7 +151,7 @@ woc_mbt_design_1 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = WGR }
+			limit = { original_tag = GER }
 			create_equipment_variant = {
 				name = "Leopard 1"
 				type = mbt_chassis_1
@@ -165,7 +165,7 @@ woc_mbt_design_1 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_1
 				}
-				icon = "GFX_WGR_mbt_chassis_1_medium"
+				icon = "GFX_GER_mbt_chassis_1_medium"
 			}
 		}
 		else = {
@@ -195,7 +195,7 @@ woc_mbt_design_2 = {
 		}
 		set_country_flag = woc_mbt_design_2
 		if = {
-			limit = { original_tag = CHI }
+			limit = { original_tag = PRC }
 			create_equipment_variant = {
 				name = "Type 69"
 				type = mbt_chassis_2
@@ -209,7 +209,7 @@ woc_mbt_design_2 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_2
 				}
-				icon = "GFX_CHI_mbt_chassis_2_medium"
+				icon = "GFX_PRC_mbt_chassis_2_medium"
 			}
 		}
 		else_if = {
@@ -230,7 +230,7 @@ woc_mbt_design_2 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = DDR }
+			limit = { original_tag = PRE }
 			create_equipment_variant = {
 				name = "T-72"
 				type = mbt_chassis_2
@@ -244,7 +244,7 @@ woc_mbt_design_2 = {
 					reload_type_slot = woc_mbt_load_auto
 					ammunition_load_slot = woc_mbt_ammo_2
 				}
-				icon = "GFX_DDR_mbt_chassis_2_medium"
+				icon = "GFX_PRE_mbt_chassis_2_medium"
 			}
 		}
 		else_if = {
@@ -337,7 +337,7 @@ woc_mbt_design_2 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = WGR }
+			limit = { original_tag = GER }
 			create_equipment_variant = {
 				name = "Leopard 2"
 				type = mbt_chassis_2
@@ -351,7 +351,7 @@ woc_mbt_design_2 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_2
 				}
-				icon = "GFX_WGR_mbt_chassis_2_medium"
+				icon = "GFX_GER_mbt_chassis_2_medium"
 			}
 		}
 		else = {
@@ -381,7 +381,7 @@ woc_mbt_design_3 = {
 		}
 		set_country_flag = woc_mbt_design_3
 		if = {
-			limit = { original_tag = CHI }
+			limit = { original_tag = PRC }
 			create_equipment_variant = {
 				name = "Type 88"
 				type = mbt_chassis_3
@@ -395,7 +395,7 @@ woc_mbt_design_3 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_3
 				}
-				icon = "GFX_CHI_mbt_chassis_3_medium"
+				icon = "GFX_PRC_mbt_chassis_3_medium"
 			}
 		}
 		else_if = {
@@ -416,7 +416,7 @@ woc_mbt_design_3 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = DDR }
+			limit = { original_tag = PRE }
 			create_equipment_variant = {
 				name = "T-72M1"
 				type = mbt_chassis_3
@@ -430,7 +430,7 @@ woc_mbt_design_3 = {
 					reload_type_slot = woc_mbt_load_auto
 					ammunition_load_slot = woc_mbt_ammo_3
 				}
-				icon = "GFX_DDR_mbt_chassis_3_medium"
+				icon = "GFX_PRE_mbt_chassis_3_medium"
 			}
 		}
 		else_if = {
@@ -523,7 +523,7 @@ woc_mbt_design_3 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = WGR }
+			limit = { original_tag = GER }
 			create_equipment_variant = {
 				name = "Leopard 2A4"
 				type = mbt_chassis_3
@@ -537,7 +537,7 @@ woc_mbt_design_3 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_3
 				}
-				icon = "GFX_WGR_mbt_chassis_3_medium"
+				icon = "GFX_GER_mbt_chassis_3_medium"
 			}
 		}
 		else = {
@@ -567,7 +567,7 @@ woc_mbt_design_4 = {
 		}
 		set_country_flag = woc_mbt_design_4
 		if = {
-			limit = { original_tag = CHI }
+			limit = { original_tag = PRC }
 			create_equipment_variant = {
 				name = "Type 96"
 				type = mbt_chassis_4
@@ -581,7 +581,7 @@ woc_mbt_design_4 = {
 					reload_type_slot = woc_mbt_load_auto
 					ammunition_load_slot = woc_mbt_ammo_4
 				}
-				icon = "GFX_CHI_mbt_chassis_4_medium"
+				icon = "GFX_PRC_mbt_chassis_4_medium"
 			}
 		}
 		else_if = {
@@ -602,7 +602,7 @@ woc_mbt_design_4 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = DDR }
+			limit = { original_tag = PRE }
 			create_equipment_variant = {
 				name = "T-72M1 (mod.)"
 				type = mbt_chassis_4
@@ -616,7 +616,7 @@ woc_mbt_design_4 = {
 					reload_type_slot = woc_mbt_load_auto
 					ammunition_load_slot = woc_mbt_ammo_4
 				}
-				icon = "GFX_DDR_mbt_chassis_4_medium"
+				icon = "GFX_PRE_mbt_chassis_4_medium"
 			}
 		}
 		else_if = {
@@ -709,7 +709,7 @@ woc_mbt_design_4 = {
 			}
 		}
 		else_if = {
-			limit = { original_tag = WGR }
+			limit = { original_tag = GER }
 			create_equipment_variant = {
 				name = "Leopard 2A5"
 				type = mbt_chassis_4
@@ -723,7 +723,7 @@ woc_mbt_design_4 = {
 					reload_type_slot = woc_mbt_load_manual
 					ammunition_load_slot = woc_mbt_ammo_4
 				}
-				icon = "GFX_WGR_mbt_chassis_4_medium"
+				icon = "GFX_GER_mbt_chassis_4_medium"
 			}
 		}
 		else = {

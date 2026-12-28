@@ -152,19 +152,19 @@ spriteTypes = {
 		textureFile = "gfx/interface/technologies/modules/tank_builder/battlestation/tank_battlestation_3.dds"
 	}
 	spriteType = {
-		name = "GFX_CHI_mbt_chassis_1_medium"
+		name = "GFX_PRC_mbt_chassis_1_medium"
 		textureFile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
 	}
 	spriteType = {
-		name = "GFX_CHI_mbt_chassis_2_medium"
+		name = "GFX_PRC_mbt_chassis_2_medium"
 		textureFile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
 	}
 	spriteType = {
-		name = "GFX_CHI_mbt_chassis_3_medium"
+		name = "GFX_PRC_mbt_chassis_3_medium"
 		textureFile = "gfx/interface/technologies/CHI/LAND/MBT3.dds"
 	}
 	spriteType = {
-		name = "GFX_CHI_mbt_chassis_4_medium"
+		name = "GFX_PRC_mbt_chassis_4_medium"
 		textureFile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
 	}
 	spriteType = {
@@ -172,7 +172,15 @@ spriteTypes = {
 		textureFile = "gfx/interface/technologies/SOV/LAND/MBT1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRE_mbt_chassis_1_medium"
+		textureFile = "gfx/interface/technologies/SOV/LAND/MBT1.dds"
+	}
+	spriteType = {
 		name = "GFX_DDR_mbt_chassis_2_medium"
+		textureFile = "gfx/interface/technologies/SOV/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRE_mbt_chassis_2_medium"
 		textureFile = "gfx/interface/technologies/SOV/LAND/MBT2.dds"
 	}
 	spriteType = {
@@ -180,7 +188,15 @@ spriteTypes = {
 		textureFile = "gfx/interface/technologies/SOV/LAND/MBT3.dds"
 	}
 	spriteType = {
+		name = "GFX_PRE_mbt_chassis_3_medium"
+		textureFile = "gfx/interface/technologies/SOV/LAND/MBT3.dds"
+	}
+	spriteType = {
 		name = "GFX_DDR_mbt_chassis_4_medium"
+		textureFile = "gfx/interface/technologies/SOV/LAND/MBT4.dds"
+	}
+	spriteType = {
+		name = "GFX_PRE_mbt_chassis_4_medium"
 		textureFile = "gfx/interface/technologies/SOV/LAND/MBT4.dds"
 	}
 	spriteType = {

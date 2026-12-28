@@ -40,44 +40,44 @@ default = {
 		}
 	}
 }
-CHI = {
+PRC = {
 	mbt_chassis_1 = {
 		pool = {
 			icons = {
-				GFX_CHI_mbt_chassis_1_medium
+				GFX_PRC_mbt_chassis_1_medium
 			}
 			models = {
-				CHI_MD4_medium_armor_entity
+				PRC_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_2 = {
 		pool = {
 			icons = {
-				GFX_CHI_mbt_chassis_2_medium
+				GFX_PRC_mbt_chassis_2_medium
 			}
 			models = {
-				CHI_MD4_medium_armor_entity
+				PRC_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_3 = {
 		pool = {
 			icons = {
-				GFX_CHI_mbt_chassis_3_medium
+				GFX_PRC_mbt_chassis_3_medium
 			}
 			models = {
-				CHI_MD4_medium_armor_entity
+				PRC_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_4 = {
 		pool = {
 			icons = {
-				GFX_CHI_mbt_chassis_4_medium
+				GFX_PRC_mbt_chassis_4_medium
 			}
 			models = {
-				CHI_MD4_medium_armor_entity
+				PRC_MD4_medium_armor_entity
 			}
 		}
 	}
@@ -112,44 +112,44 @@ CZE = {
 		}
 	}
 }
-DDR = {
+PRE = {
 	mbt_chassis_1 = {
 		pool = {
 			icons = {
-				GFX_DDR_mbt_chassis_1_medium
+				GFX_PRE_mbt_chassis_1_medium
 			}
 			models = {
-				DDR_MD4_medium_armor_entity
+				PRE_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_2 = {
 		pool = {
 			icons = {
-				GFX_DDR_mbt_chassis_2_medium
+				GFX_PRE_mbt_chassis_2_medium
 			}
 			models = {
-				DDR_MD4_medium_armor_entity
+				PRE_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_3 = {
 		pool = {
 			icons = {
-				GFX_DDR_mbt_chassis_3_medium
+				GFX_PRE_mbt_chassis_3_medium
 			}
 			models = {
-				DDR_MD4_medium_armor_entity
+				PRE_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_4 = {
 		pool = {
 			icons = {
-				GFX_DDR_mbt_chassis_4_medium
+				GFX_PRE_mbt_chassis_4_medium
 			}
 			models = {
-				DDR_MD4_medium_armor_entity
+				PRE_MD4_medium_armor_entity
 			}
 		}
 	}
@@ -340,44 +340,44 @@ USA = {
 		}
 	}
 }
-WGR = {
+GER = {
 	mbt_chassis_1 = {
 		pool = {
 			icons = {
-				GFX_WGR_mbt_chassis_1_medium
+				GFX_GER_mbt_chassis_1_medium
 			}
 			models = {
-				WGR_MD4_medium_armor_entity
+				GER_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_2 = {
 		pool = {
 			icons = {
-				GFX_WGR_mbt_chassis_2_medium
+				GFX_GER_mbt_chassis_2_medium
 			}
 			models = {
-				WGR_MD4_medium_armor_entity
+				GER_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_3 = {
 		pool = {
 			icons = {
-				GFX_WGR_mbt_chassis_3_medium
+				GFX_GER_mbt_chassis_3_medium
 			}
 			models = {
-				WGR_MD4_medium_armor_entity
+				GER_MD4_medium_armor_entity
 			}
 		}
 	}
 	mbt_chassis_4 = {
 		pool = {
 			icons = {
-				GFX_WGR_mbt_chassis_4_medium
+				GFX_GER_mbt_chassis_4_medium
 			}
 			models = {
-				WGR_MD4_medium_armor_entity
+				GER_MD4_medium_armor_entity
 			}
 		}
 	}

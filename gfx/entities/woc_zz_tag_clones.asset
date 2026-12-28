@@ -35,3 +35,38 @@ entity = {
 	clone = "SOV_MD4_medium_armor_entity"
 	name = "DDR_MD4_medium_armor_entity"
 }
+
+entity = {
+	clone = "SOV_MD4_light_armor_entity"
+	name = "PRE_MD4_light_armor_entity"
+}
+
+entity = {
+	clone = "SOV_MD4_mechanized_entity"
+	name = "PRE_MD4_mechanized_entity"
+}
+
+entity = {
+	clone = "SOV_MD4_medium_armor_entity"
+	name = "PRE_MD4_medium_armor_entity"
+}
+
+entity = {
+	clone = "CHI_MD4_medium_armor_entity"
+	name = "PRC_MD4_medium_armor_entity"
+}
+
+entity = {
+	clone = "CHI_MD4_infantry_2_entity"
+	name = "PRC_MD4_infantry_2_entity"
+}
+
+entity = {
+	clone = "CHI_MDmechinfantry1_entity"
+	name = "PRC_MDmechinfantry1_entity"
+}
+
+entity = {
+	clone = "CHI_MD4_motorized_entity"
+	name = "PRC_MD4_motorized_entity"
+}

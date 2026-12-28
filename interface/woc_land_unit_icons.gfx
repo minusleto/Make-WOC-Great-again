@@ -49,7 +49,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/APC1.dds
 	}
 	spriteType = {
+		name = GFX_PRC_APC_1
+		texturefile = gfx/interface/technologies/CHI/LAND/APC1.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_APC_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_APC_1_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/APC1.dds"
 	}
 	spriteType = {
@@ -57,7 +65,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/APC2.dds
 	}
 	spriteType = {
+		name = GFX_PRC_APC_2
+		texturefile = gfx/interface/technologies/CHI/LAND/APC2.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_APC_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_APC_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/APC2.dds"
 	}
 	spriteType = {
@@ -65,7 +81,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/APC3.dds
 	}
 	spriteType = {
+		name = GFX_PRC_APC_3
+		texturefile = gfx/interface/technologies/CHI/LAND/APC3.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_APC_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC3.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_APC_3_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/APC3.dds"
 	}
 	spriteType = {
@@ -73,7 +97,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/APC4.dds
 	}
 	spriteType = {
+		name = GFX_PRC_APC_4
+		texturefile = gfx/interface/technologies/CHI/LAND/APC4.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_APC_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/APC4.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_APC_4_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/APC4.dds"
 	}
 	spriteType = {
@@ -81,7 +113,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Anti_Air_1_medium"
 		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
 	}
 	spriteType = {
@@ -89,7 +129,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/INF/AT1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/AT2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Anti_tank_1_medium"
 		texturefile = "gfx/interface/technologies/SOV/INF/AT2.dds"
 	}
 	spriteType = {
@@ -97,7 +145,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/HAT1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Heavy_Anti_tank_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/HAT1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Heavy_Anti_tank_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/HAT2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Heavy_Anti_tank_1_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/HAT2.dds"
 	}
 	spriteType = {
@@ -105,7 +161,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/IFV1.dds
 	}
 	spriteType = {
+		name = GFX_PRC_IFV_1
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV1.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_IFV_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_IFV_1_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/IFV1.dds"
 	}
 	spriteType = {
@@ -113,7 +177,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/IFV2.dds
 	}
 	spriteType = {
+		name = GFX_PRC_IFV_2
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV2.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_IFV_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_IFV_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/IFV2.dds"
 	}
 	spriteType = {
@@ -121,7 +193,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/IFV3.dds
 	}
 	spriteType = {
+		name = GFX_PRC_IFV_3
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV3.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_IFV_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV3.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_IFV_3_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/IFV3.dds"
 	}
 	spriteType = {
@@ -129,7 +209,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/IFV4.dds
 	}
 	spriteType = {
+		name = GFX_PRC_IFV_4
+		texturefile = gfx/interface/technologies/CHI/LAND/IFV4.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_IFV_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/IFV4.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_IFV_4_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/IFV4.dds"
 	}
 	spriteType = {
@@ -137,7 +225,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/MBT2.dds
 	}
 	spriteType = {
+		name = GFX_PRC_MBT_1
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT2.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_MBT_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_MBT_1_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
 	}
 	spriteType = {
@@ -145,7 +241,15 @@ spriteTypes = {
 		texturefile = gfx/interface/technologies/CHI/LAND/MBT3.dds
 	}
 	spriteType = {
+		name = GFX_PRC_MBT_2
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT3.dds
+	}
+	spriteType = {
 		name = "GFX_CHI_MBT_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_MBT_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
 	}
 	spriteType = {
@@ -153,7 +257,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT3.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_MBT_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT3.dds"
+	}
+	spriteType = {
 		name = GFX_CHI_MBT_4
+		texturefile = gfx/interface/technologies/CHI/LAND/MBT4.dds
+	}
+	spriteType = {
+		name = GFX_PRC_MBT_4
 		texturefile = gfx/interface/technologies/CHI/LAND/MBT4.dds
 	}
 	spriteType = {
@@ -161,7 +273,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_MBT_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Rec_tank_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Rec_tank_0_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC1.dds"
 	}
 	spriteType = {
@@ -169,7 +289,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC2.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Rec_tank_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC2.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Rec_tank_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC3.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Rec_tank_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC3.dds"
 	}
 	spriteType = {
@@ -177,7 +305,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC4.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Rec_tank_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC4.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_Rec_tank_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC5.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_Rec_tank_4_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC5.dds"
 	}
 	spriteType = {
@@ -185,7 +321,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/REC6.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_Rec_tank_5_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/REC6.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPA1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_Anti_Air_0_medium"
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPA1.dds"
 	}
 	spriteType = {
@@ -193,7 +337,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/SPA2.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA2.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_Anti_Air_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA3.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_Anti_Air_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/SPA3.dds"
 	}
 	spriteType = {
@@ -201,7 +353,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/SPA4.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_Anti_Air_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA4.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_Anti_Air_4_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPA5.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_Anti_Air_4_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/SPA5.dds"
 	}
 	spriteType = {
@@ -209,7 +369,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPR1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_R_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_R_arty_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_R_arty_1_medium"
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPR2.dds"
 	}
 	spriteType = {
@@ -217,7 +385,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPR3.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_R_arty_2_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR3.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_R_arty_3_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR4.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_R_arty_3_medium"
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPR4.dds"
 	}
 	spriteType = {
@@ -225,7 +401,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPR5.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_R_arty_4_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPR5.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_SP_arty_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/SPG1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_SP_arty_0_medium"
 		texturefile = "gfx/interface/technologies/SOV/LAND/SPG1.dds"
 	}
 	spriteType = {
@@ -233,11 +417,23 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/SPG2.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_SP_arty_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/SPG2.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_artillery_0_medium"
 		texturefile = "gfx/interface/technologies/SOV/LAND/D20.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_artillery_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/LAND/D20.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_artillery_1_medium"
+		texturefile = "gfx/interface/technologies/CAN/LAND/ART1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_artillery_1_medium"
 		texturefile = "gfx/interface/technologies/CAN/LAND/ART1.dds"
 	}
 	SpriteType = {
@@ -245,7 +441,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/AIR/AH1.dds"
 	}
 	SpriteType = {
+		name = "GFX_PRC_attack_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/AH1.dds"
+	}
+	SpriteType = {
 		name = "GFX_CHI_attack_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/AH2.dds"
+	}
+	SpriteType = {
+		name = "GFX_PRC_attack_helicopter2_medium"
 		texturefile = "gfx/interface/technologies/CHI/AIR/AH2.dds"
 	}
 	spriteType = {
@@ -253,7 +457,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/INF/INF2.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF2.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF3.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_infantry_weapons2_medium"
 		texturefile = "gfx/interface/technologies/CHI/INF/INF3.dds"
 	}
 	spriteType = {
@@ -261,7 +473,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/INF/INF4.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF4.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/CHI/INF/INF1.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_infantry_weapons_medium"
 		texturefile = "gfx/interface/technologies/CHI/INF/INF1.dds"
 	}
 	SpriteType = {
@@ -269,11 +489,23 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
 	}
 	SpriteType = {
+		name = "GFX_PRC_mbt_tech_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT2.dds"
+	}
+	SpriteType = {
 		name = "GFX_CHI_mbt_tech_2_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
 	}
 	SpriteType = {
+		name = "GFX_PRC_mbt_tech_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT4.dds"
+	}
+	SpriteType = {
 		name = "GFX_CHI_mbt_tech_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
+	}
+	SpriteType = {
+		name = "GFX_PRC_mbt_tech_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/MBT1.dds"
 	}
 	spriteType = {
@@ -281,7 +513,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_nsb_Anti_Air_0_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_nsb_Anti_Air_1_medium"
+		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_nsb_Anti_Air_1_medium"
 		texturefile = "gfx/interface/technologies/SOV/INF/MANPADS2.dds"
 	}
 	SpriteType = {
@@ -289,7 +529,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/AIR/UH1.dds"
 	}
 	SpriteType = {
+		name = "GFX_PRC_transport_helicopter1_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/UH1.dds"
+	}
+	SpriteType = {
 		name = "GFX_CHI_transport_helicopter2_medium"
+		texturefile = "gfx/interface/technologies/CHI/AIR/UH2.dds"
+	}
+	SpriteType = {
+		name = "GFX_PRC_transport_helicopter2_medium"
 		texturefile = "gfx/interface/technologies/CHI/AIR/UH2.dds"
 	}
 	spriteType = {
@@ -297,7 +545,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/U1.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_util_vehicle_0_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U1.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_util_vehicle_1_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U2.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_util_vehicle_1_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/U2.dds"
 	}
 	spriteType = {
@@ -305,7 +561,15 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/CHI/LAND/U3.dds"
 	}
 	spriteType = {
+		name = "GFX_PRC_util_vehicle_2_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U3.dds"
+	}
+	spriteType = {
 		name = "GFX_CHI_util_vehicle_3_medium"
+		texturefile = "gfx/interface/technologies/CHI/LAND/U4.dds"
+	}
+	spriteType = {
+		name = "GFX_PRC_util_vehicle_3_medium"
 		texturefile = "gfx/interface/technologies/CHI/LAND/U4.dds"
 	}
 	spriteType = {
