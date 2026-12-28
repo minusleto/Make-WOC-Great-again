@@ -1,4 +1,4 @@
-﻿# Как устроен старт СССР/России в Millennium Dawn
+# Как устроен старт СССР/России в Millennium Dawn
 
 Разбор шести файлов, присланных владельцем 28 декабря 2026: `SOV - Russia.txt` (страна), `SOV_2000_nsb.txt`, `SOV_2000_nonnsb.txt` (сухопутные войска), `SOV_2000_bba.txt`, `SOV_2000_nonbba.txt` (авиация), `SOV_2000_naval_mtg.txt` (флот).
 
