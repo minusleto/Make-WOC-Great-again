@@ -153,3 +153,6 @@
  afv_equipment_2_desc:0 "Second generation reconnaissance vehicle."
  afv_equipment_3_desc:0 "Third generation reconnaissance vehicle."
  afv_equipment_4_desc:0 "Fourth generation reconnaissance vehicle."
+ IRQ_mbt_equipment_1:0 "T-55"
+ PER_mbt_equipment_1:0 "Chieftain"
+ YUG_mbt_equipment_1:0 "T-55"

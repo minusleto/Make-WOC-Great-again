@@ -61,3 +61,8 @@ set_technology = {
 	artillery1 = 1
 	interwar_antitank = 1
 }
+
+# Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
+woc_mbt_design_1 = yes
+add_manpower = 215900
+oob = "PER_1988"

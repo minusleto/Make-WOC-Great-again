@@ -1,0 +1,277 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Tank Brigade"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Mechanised Brigade"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Mountain Brigade"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Infantry Division YU"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+		anti_tank_brigade = { x = 3 y = 0 }
+	}
+	support = {
+	}
+}
+
+units = {
+	division = {
+		name = "1st Tank Brigade"
+		location = 11586
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "2nd Tank Brigade"
+		location = 619
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "3rd Tank Brigade"
+		location = 11581
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "4th Tank Brigade"
+		location = 13306
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "5th Tank Brigade"
+		location = 13308
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "6th Tank Brigade"
+		location = 3882
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "7th Tank Brigade"
+		location = 11586
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "8th Tank Brigade"
+		location = 619
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "9th Tank Brigade"
+		location = 11581
+		division_template = "Tank Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "1st Mechanised Brigade"
+		location = 11586
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "2nd Mechanised Brigade"
+		location = 11581
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "3rd Mechanised Brigade"
+		location = 9627
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "4th Mechanised Brigade"
+		location = 11899
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "5th Mechanised Brigade"
+		location = 6647
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "6th Mechanised Brigade"
+		location = 13305
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "7th Mechanised Brigade"
+		location = 3956
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "8th Mechanised Brigade"
+		location = 11586
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "9th Mechanised Brigade"
+		location = 11581
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "10th Mechanised Brigade"
+		location = 9627
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "11th Mechanised Brigade"
+		location = 11899
+		division_template = "Mechanised Brigade"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "1st Mountain Brigade"
+		location = 9627
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "2nd Mountain Brigade"
+		location = 11899
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "3rd Mountain Brigade"
+		location = 9894
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "4th Mountain Brigade"
+		location = 13379
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "5th Mountain Brigade"
+		location = 9849
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "6th Mountain Brigade"
+		location = 867
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "7th Mountain Brigade"
+		location = 3592
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "8th Mountain Brigade"
+		location = 9627
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "9th Mountain Brigade"
+		location = 11899
+		division_template = "Mountain Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "1st Proletarian Infantry Division"
+		location = 6940
+		division_template = "Infantry Division YU"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "2nd Proletarian Infantry Division"
+		location = 3882
+		division_template = "Infantry Division YU"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.7
+	}
+}

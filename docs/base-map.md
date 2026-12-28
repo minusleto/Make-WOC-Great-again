@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 23345 файлов, 2139.0 МБ, ≈ 640.8M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 23348 файлов, 2139.0 МБ, ≈ 640.8M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -32,9 +32,9 @@
 | `common` | 2 | 1 | 18 КБ | 5k | файлы прямо в папке: achievements.txt, script_enums.txt |
 | `common/abilities` | 6 | 5 | 5 КБ | 1k |  |
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
-| `history/countries` | 368 |  | 611 КБ | 178k | страны: политика, технологии, лидеры, исследования |
+| `history/countries` | 368 |  | 612 КБ | 178k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
-| `history/units` | 9 |  | 99 КБ | 29k | расстановка войск (OOB) |
+| `history/units` | 12 |  | 125 КБ | 36k | расстановка войск (OOB) |
 | `interface` | 626 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 20 | 1 | 1.1 МБ | 343k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
@@ -83,7 +83,7 @@
 | `gfx/interface/technologies` | 470 |  |
 | `history/countries` | 368 |  |
 | `history/states` | 1048 |  |
-| `history/units` | 9 |  |
+| `history/units` | 12 |  |
 | `map/strategicregions` | 279 |  |
 | `portraits` | 3 |  |
 
@@ -120,13 +120,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 3196 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 22 из 23 (HOI4 требует его у всех yml), у txt 546 из 2453.
+- Окончания строк: CRLF в 3 из 3199 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 22 из 23 (HOI4 требует его у всех yml), у txt 549 из 2456.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: localisation/english/laws_ideas_l_english.yml.
 
 ## Локализация
 
-Языки: english, replace. Файлов: 23, ключей: 22773.
+Языки: english, replace. Файлов: 23, ключей: 22776.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -145,7 +145,7 @@
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
 | `english/research_l_english.yml` | 144 | 9 КБ |
-| `english/woc_units_l_english.yml` | 154 | 6 КБ |
+| `english/woc_units_l_english.yml` | 157 | 6 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/woc_mbt_designer_l_english.yml` | 101 | 5 КБ |
