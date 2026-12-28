@@ -86,6 +86,19 @@ set_technology = {
 	interwar_antitank = 1
 	antitank1 = 1
 	antitank2 = 1
+	paratroopers = 1
+	paratroopers2 = 1
+	woc_night_vision_1 = 1
+	woc_engineers_1 = 1
+	woc_engineers_2 = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	improved_radio = 1
+	mechanical_computing = 1
+	computing_machine = 1
+	improved_computing_machine = 1
+	basic_fortification_tech = 1
+	land_fort_tech_1 = 1
 }
 
 if = {
