@@ -1,0 +1,216 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Division Blindee"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		motorized = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Division d'Infanterie"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		light_armor = { x = 1 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Parachute Division"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 0 y = 3 }
+		paratrooper = { x = 0 y = 4 }
+		paratrooper = { x = 1 y = 0 }
+		anti_tank_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Mountain Division"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		mountaineers = { x = 0 y = 4 }
+		mountaineers = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Motorized Infantry Division"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 0 y = 3 }
+		motorized = { x = 0 y = 4 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Division Legere Blindee"
+	regiments = {
+		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
+		light_armor = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Division Aeromobile"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		anti_tank_brigade = { x = 1 y = 0 }
+		anti_tank_brigade = { x = 1 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1re Division Blindee"
+		location = 9575
+		division_template = "Division Blindee"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "3e Division Blindee"
+		location = 11531
+		division_template = "Division Blindee"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "5e Division Blindee"
+		location = 6712
+		division_template = "Division Blindee"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "2e Division Blindee"
+		location = 9559
+		division_template = "Division Blindee"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "7e Division Blindee"
+		location = 11516
+		division_template = "Division Blindee"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "10e Division Blindee"
+		location = 9642
+		division_template = "Division Blindee"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "8e Division d'Infanterie"
+		location = 11420
+		division_template = "Division d'Infanterie"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "15e Division d'Infanterie"
+		location = 620
+		division_template = "Division d'Infanterie"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "11e Division Parachutiste"
+		location = 6766
+		division_template = "Parachute Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "27e Division Alpine"
+		location = 6613
+		division_template = "Mountain Division"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "9e Division d'Infanterie de Marine"
+		location = 11465
+		division_template = "Motorized Infantry Division"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "6e Division Legere Blindee"
+		location = 11834
+		division_template = "Division Legere Blindee"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "4e Division Aeromobile"
+		location = 11516
+		division_template = "Division Aeromobile"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+}

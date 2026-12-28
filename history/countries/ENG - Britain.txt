@@ -925,3 +925,10 @@ if = {
 			icon = "GFX_ENG_heavy_fighter1_medium"
 		}
 	}
+
+# Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
+woc_mbt_design_1 = yes
+woc_mbt_design_2 = yes
+woc_mbt_design_3 = yes
+add_manpower = 42500
+oob = "ENG_1988"

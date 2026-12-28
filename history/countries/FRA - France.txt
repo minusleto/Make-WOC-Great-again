@@ -129,3 +129,9 @@ if = {
 		nationalities = { FRA }
 	}
 }
+
+# Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
+woc_mbt_design_1 = yes
+woc_mbt_design_2 = yes
+add_manpower = 89150
+oob = "FRA_1988"

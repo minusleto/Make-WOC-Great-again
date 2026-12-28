@@ -153,3 +153,9 @@ create_country_leader = {
 
 add_ideas = {
 }
+
+# Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
+woc_mbt_design_1 = yes
+woc_mbt_design_2 = yes
+add_manpower = 63800
+oob = "PRE_1988"
