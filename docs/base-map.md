@@ -37,7 +37,7 @@
 | `history/units` | 24 |  | 337 КБ | 98k | расстановка войск (OOB) |
 | `interface` | 627 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 21 | 1 | 1.2 МБ | 346k | локализация, язык english |
-| `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
+| `localisation` | 1 |  | 241 КБ | 70k | файлы прямо в папке: equipment_l_english.yml |
 | `localisation/replace` | 2 |  | 21 КБ | 6k | локализация, язык replace |
 | `portraits` | 3 |  | 448 КБ | 131k | определения портретов |
 | `map` | 318 |  | 86.2 МБ | 25.8M |  |
@@ -126,12 +126,12 @@
 
 ## Локализация
 
-Языки: english, replace. Файлов: 24, ключей: 22963.
+Языки: english, replace. Файлов: 24, ключей: 23140.
 
 | Файл | Ключей | Размер |
 |---|---|---|
 | `english/focus_l_english.yml` | 2203 | 267 КБ |
-| `equipment_l_english.yml` | 4275 | 234 КБ |
+| `equipment_l_english.yml` | 4440 | 241 КБ |
 | `english/countries_l_english.yml` | 5638 | 210 КБ |
 | `english/wtt_events_l_english.yml` | 1103 | 159 КБ |
 | `english/ideas_l_english.yml` | 2717 | 137 КБ |
@@ -144,7 +144,7 @@
 | `replace/woc_units_guns_l_english.yml` | 388 | 19 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
-| `english/woc_tech_tree_l_english.yml` | 187 | 10 КБ |
+| `english/woc_tech_tree_l_english.yml` | 199 | 10 КБ |
 | `english/research_l_english.yml` | 144 | 9 КБ |
 | `english/woc_units_l_english.yml` | 157 | 6 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
