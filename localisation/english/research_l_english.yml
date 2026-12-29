@@ -135,10 +135,10 @@
  polymer_buttstock: "Polymer Buttstock"
  underbarrel_grenade_launcher: "Underbarrel Grenade Launcher"
 
- tech_support: "Radio Communications"
- tech_support1: "Automated Control Systems"
- tech_support2: "Digital Battlefield"
- tech_support3: "Network-Centric Warfare"
+ tech_support: "Field Support Equipment"
+ tech_support1: "Mechanised Logistics"
+ tech_support2: "Automated Command and Supply"
+ tech_support3: "Digital Staff Systems"
  tech_support4: "Integrated ISR"
  tech_support5: "Combat Cloud"
 

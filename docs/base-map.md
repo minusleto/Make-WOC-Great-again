@@ -2,7 +2,7 @@
 
 Сгенерировано `tools/base_map.py`, руками не править: `python3 -I tools/base_map.py --write`. Это статический разбор текста, а не проверка в игре. Номера строк не хранятся: ищите по ID через `grep -rn`.
 
-В базе (без служебных файлов репозитория): 23360 файлов, 2139.2 МБ, ≈ 640.9M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
+В базе (без служебных файлов репозитория): 23362 файлов, 2139.3 МБ, ≈ 640.9M токенов (байты / 3.5, грубо). Целиком читать нельзя: открывайте нужную папку.
 
 ## Что где лежит
 
@@ -35,8 +35,8 @@
 | `history/countries` | 368 |  | 630 КБ | 184k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
 | `history/units` | 24 |  | 334 КБ | 97k | расстановка войск (OOB) |
-| `interface` | 626 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
-| `localisation/english` | 20 | 1 | 1.1 МБ | 343k | локализация, язык english |
+| `interface` | 627 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
+| `localisation/english` | 21 | 1 | 1.2 МБ | 346k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
 | `localisation/replace` | 2 |  | 21 КБ | 6k | локализация, язык replace |
 | `portraits` | 3 |  | 448 КБ | 131k | определения портретов |
@@ -120,13 +120,13 @@
 
 ## Формат файлов
 
-- Окончания строк: CRLF в 3 из 3211 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
-- UTF-8 BOM: у yml 22 из 23 (HOI4 требует его у всех yml), у txt 561 из 2468.
+- Окончания строк: CRLF в 3 из 3213 текстовых файлов, остальные LF. Правя файл, сохраняйте его окончания.
+- UTF-8 BOM: у yml 23 из 24 (HOI4 требует его у всех yml), у txt 561 из 2468.
 - yml в `localisation/` без заголовка `l_<язык>:` первой строкой: localisation/english/laws_ideas_l_english.yml.
 
 ## Локализация
 
-Языки: english, replace. Файлов: 23, ключей: 22776.
+Языки: english, replace. Файлов: 24, ключей: 22963.
 
 | Файл | Ключей | Размер |
 |---|---|---|
@@ -144,11 +144,11 @@
 | `replace/woc_units_guns_l_english.yml` | 388 | 19 КБ |
 | `english/tmodern_l_english.yml` | 267 | 18 КБ |
 | `english/WOC_countries_l_english.yml` | 301 | 11 КБ |
+| `english/woc_tech_tree_l_english.yml` | 187 | 10 КБ |
 | `english/research_l_english.yml` | 144 | 9 КБ |
 | `english/woc_units_l_english.yml` | 157 | 6 КБ |
 | `english/countries_cosmetic_l_english.yml` | 146 | 6 КБ |
 | `english/autonomy_l_english.yml` | 77 | 6 КБ |
 | `english/woc_mbt_designer_l_english.yml` | 101 | 5 КБ |
-| `english/tmodern_events_l_english.yml` | 25 | 5 КБ |
 
-Ещё файлов: 3.
+Ещё файлов: 4.
