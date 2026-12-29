@@ -55,6 +55,18 @@ division_template = {
 	}
 }
 
+division_template = {
+	name = "Allied Berlin Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
 units = {
 	division = {
 		name = "1st Armoured Division"
@@ -94,12 +106,19 @@ units = {
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
 	}
+	division = {
+		name = "Berlin Infantry Brigade"
+		location = 13395
+		division_template = "Allied Berlin Brigade"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
 }
 
 instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
 	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 30 producer = ENG }
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 260 producer = ENG }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 300 producer = ENG }
 	add_equipment_to_stockpile = { type = mbt_equipment_2 amount = 60 producer = ENG }
 	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 50 producer = ENG }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 producer = ENG }

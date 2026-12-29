@@ -121,6 +121,18 @@ division_template = {
 	}
 }
 
+division_template = {
+	name = "Allied Berlin Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
 units = {
 	division = {
 		name = "1re Division Blindee"
@@ -219,6 +231,13 @@ units = {
 		start_experience_factor = 0.45
 		start_equipment_factor = 1
 	}
+	division = {
+		name = "Forces Francaises a Berlin"
+		location = 13395
+		division_template = "Allied Berlin Brigade"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+	}
 }
 
 instant_effect = {
@@ -227,10 +246,10 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = FRA }
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = FRA }
 	add_equipment_to_stockpile = { type = ifv_equipment_2 amount = 50 producer = FRA }
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 610 producer = FRA }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 640 producer = FRA }
 	add_equipment_to_stockpile = { type = mbt_chassis_2 variant_name = "AMX-30B (20 mm)" amount = 90 producer = FRA }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 160 producer = FRA }
-	add_equipment_to_stockpile = { type = support_equipment_2 amount = 50 producer = FRA }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 60 producer = FRA }
 
 	# Линии на старте.
 	add_equipment_production = {

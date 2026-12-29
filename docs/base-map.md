@@ -34,7 +34,7 @@
 | `common/ai_strategy_plans` | 122 | 122 | 0 | 0 | планы ИИ |
 | `history/countries` | 368 |  | 630 КБ | 184k | страны: политика, технологии, лидеры, исследования |
 | `history/states` | 1048 |  | 418 КБ | 122k | штаты: владелец, ядра, здания, ресурсы |
-| `history/units` | 24 |  | 334 КБ | 97k | расстановка войск (OOB) |
+| `history/units` | 24 |  | 337 КБ | 98k | расстановка войск (OOB) |
 | `interface` | 627 | 1 | 12.1 МБ | 3.6M | GUI и спрайты (.gui, .gfx) |
 | `localisation/english` | 21 | 1 | 1.2 МБ | 346k | локализация, язык english |
 | `localisation` | 1 |  | 234 КБ | 68k | файлы прямо в папке: equipment_l_english.yml |
