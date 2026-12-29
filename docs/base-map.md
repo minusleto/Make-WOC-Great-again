@@ -106,7 +106,7 @@
 
 - Строк с датами 1930–1949 в скриптах: 669 (больше всего: common/technologies 338, history/countries 211, common/ai_templates 57, common/factions 16, common/ai_strategy 14, common/raids 9, common/ideas 8, common/scripted_triggers 4).
 - Технологии, `start_year`: всего 430: до 1946 — 338; 1947–1987 — 76; с 1988 — 16.
-- Техника, записи `year`: всего 343: до 1946 — 260; 1947–1987 — 62; с 1988 — 21.
+- Техника, записи `year`: всего 343: до 1946 — 260; 1947–1987 — 63; с 1988 — 20.
 - OOB в `history/countries`: активных `set_*oob` — 12, закомментированных — 201.
 - Закладки с ванильными ключами или картинками 1936/1939: 2 из 2.
 

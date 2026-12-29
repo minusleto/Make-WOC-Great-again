@@ -40,7 +40,7 @@ equipments = {
 	}
 
 	infantry_equipment_0 = {
-		year = 1960
+		year = 1965
 		archetype = infantry_equipment
 
 		#priority = 5
@@ -72,7 +72,7 @@ equipments = {
 
 	# Regular infantry  1936
 	infantry_equipment_1 = {
-		year = 1978
+		year = 1975
 
 		archetype = infantry_equipment
 		parent = infantry_equipment_0
@@ -104,7 +104,7 @@ equipments = {
 
 	# Improved weapons  ~1985
 	infantry_equipment_2 = {
-		year = 1986
+		year = 1985
 
 		archetype = infantry_equipment
 		parent = infantry_equipment_1

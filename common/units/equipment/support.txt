@@ -29,7 +29,7 @@ equipments = {
 	}
 
 	support_equipment_0 = {
-		year = 1962
+		year = 1965
 
 		archetype = support_equipment
 		active = no
@@ -74,7 +74,7 @@ equipments = {
 		}
 	}
 	support_equipment_2 = {
-		year = 1987
+		year = 1985
 
 		archetype = support_equipment
 		parent = support_equipment_1
@@ -97,7 +97,7 @@ equipments = {
 		}
 	}
 	support_equipment_3 = {
-		year = 1999
+		year = 1995
 
 		archetype = support_equipment
 		parent = support_equipment_2
