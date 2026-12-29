@@ -1,0 +1,15 @@
+# WOC economy skeleton hooks.
+# on_startup seeds variables. on_monthly runs the budget once per month per country.
+# Not on_daily / on_weekly: see docs/economy-skeleton.md (cost model).
+on_actions = {
+	on_startup = {
+		effect = {
+			woc_econ_init = yes
+		}
+	}
+	on_monthly = {
+		effect = {
+			woc_econ_monthly = yes
+		}
+	}
+}
