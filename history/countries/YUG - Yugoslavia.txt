@@ -36,6 +36,7 @@ set_technology = {
 	interwar_artillery = 1
 	artillery1 = 1
 	interwar_antitank = 1
+	paratroopers = 1
 }
 if = {
 	limit = {

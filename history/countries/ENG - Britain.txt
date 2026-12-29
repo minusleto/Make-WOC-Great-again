@@ -58,6 +58,7 @@ set_technology = {
 	paratroopers2 = 1
 	woc_night_vision_1 = 1
 	woc_night_vision_2 = 1
+	woc_night_vision_3 = 1
 	woc_engineers_1 = 1
 	woc_engineers_2 = 1
 	woc_engineers_3 = 1

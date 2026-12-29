@@ -60,6 +60,7 @@ set_technology = {
 	interwar_artillery = 1
 	artillery1 = 1
 	interwar_antitank = 1
+	paratroopers = 1
 }
 
 # Боёвка 1988: стартовые войска. Людей дивизий добавляем сверху, чтобы резерв не менялся.
