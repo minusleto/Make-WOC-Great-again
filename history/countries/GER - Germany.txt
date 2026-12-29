@@ -722,3 +722,7 @@ if = {
 }
 add_manpower = 109700
 oob = "GER_1988"
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_oob = "GER_1988_nsb"
+}

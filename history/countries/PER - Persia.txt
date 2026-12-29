@@ -84,3 +84,7 @@ if = {
 }
 add_manpower = 215900
 oob = "PER_1988"
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_oob = "PER_1988_nsb"
+}

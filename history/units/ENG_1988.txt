@@ -62,6 +62,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "ENG" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -69,6 +70,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "ENG" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -76,6 +78,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "ENG" } }
 	}
 	division = {
 		name = "2nd Infantry Division"
@@ -90,5 +93,42 @@ units = {
 		division_template = "Parachute Brigade"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 30 producer = ENG }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 260 producer = ENG }
+	add_equipment_to_stockpile = { type = mbt_equipment_2 amount = 60 producer = ENG }
+	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 50 producer = ENG }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 producer = ENG }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 20 producer = ENG }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "ENG" }
+		requested_factories = 3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_3 creator = "ENG" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "ENG" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_3 creator = "ENG" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_3 creator = "ENG" }
+		requested_factories = 3
+		efficiency = 50
 	}
 }

@@ -151,6 +151,7 @@ units = {
 		division_template = "Armored Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "3rd Armored Division"
@@ -158,6 +159,7 @@ units = {
 		division_template = "Armored Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "3rd Infantry Division"
@@ -165,6 +167,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "8th Infantry Division"
@@ -172,6 +175,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "2nd Armored Division"
@@ -179,6 +183,7 @@ units = {
 		division_template = "Armored Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "1st Cavalry Division"
@@ -186,6 +191,7 @@ units = {
 		division_template = "Armored Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -193,6 +199,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "USA" } }
 	}
 	division = {
 		name = "4th Infantry Division"
@@ -200,6 +207,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "USA" } }
 	}
 	division = {
 		name = "5th Infantry Division"
@@ -207,6 +215,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "USA" } }
 	}
 	division = {
 		name = "24th Infantry Division"
@@ -214,6 +223,7 @@ units = {
 		division_template = "Mechanized Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "USA" } }
 	}
 	division = {
 		name = "2nd Infantry Division"
@@ -277,6 +287,7 @@ units = {
 		division_template = "Marine Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "USA" } }
 	}
 	division = {
 		name = "2nd Marine Division"
@@ -284,6 +295,7 @@ units = {
 		division_template = "Marine Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "USA" } }
 	}
 	division = {
 		name = "3rd Marine Division"
@@ -291,5 +303,52 @@ units = {
 		division_template = "Marine Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "USA" } }
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = afv_equipment_3 amount = 10 producer = USA }
+	add_equipment_to_stockpile = { type = anti_air_equipment_3 amount = 40 producer = USA }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = USA }
+	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 120 producer = USA }
+	add_equipment_to_stockpile = { type = ifv_equipment_3 amount = 100 producer = USA }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1350 producer = USA }
+	add_equipment_to_stockpile = { type = mbt_equipment_3 amount = 180 producer = USA }
+	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 50 producer = USA }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 350 producer = USA }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 80 producer = USA }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "USA" }
+		requested_factories = 3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_3 creator = "USA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "USA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "USA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = ifv_equipment_3 creator = "USA" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_3 creator = "USA" }
+		requested_factories = 3
+		efficiency = 50
 	}
 }

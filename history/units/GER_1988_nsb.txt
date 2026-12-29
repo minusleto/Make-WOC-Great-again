@@ -1,0 +1,228 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Panzer Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		medium_armor = { x = 0 y = 4 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		armored_infantry = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+		mot_artillery_brigade = { x = 2 y = 2 }
+		mot_anti_air_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Panzergrenadier Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		armored_infantry = { x = 1 y = 2 }
+		armored_infantry = { x = 1 y = 3 }
+		mechanized = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
+		mot_artillery_brigade = { x = 3 y = 2 }
+		mot_anti_air_brigade = { x = 4 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Mountain Division"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		mountaineers = { x = 0 y = 4 }
+		mountaineers = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Parachute Division"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 0 y = 3 }
+		paratrooper = { x = 0 y = 4 }
+		paratrooper = { x = 1 y = 0 }
+		anti_tank_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Panzerdivision"
+		location = 6377
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+	}
+	division = {
+		name = "3. Panzerdivision"
+		location = 11388
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+	}
+	division = {
+		name = "5. Panzerdivision"
+		location = 3423
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+	}
+	division = {
+		name = "12. Panzerdivision"
+		location = 9515
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+	}
+	division = {
+		name = "10. Panzerdivision"
+		location = 11499
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+	}
+	division = {
+		name = "7. Panzerdivision"
+		location = 9509
+		division_template = "Panzer Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+	}
+	division = {
+		name = "2. Panzergrenadierdivision"
+		location = 6298
+		division_template = "Panzergrenadier Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+	}
+	division = {
+		name = "4. Panzergrenadierdivision"
+		location = 708
+		division_template = "Panzergrenadier Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+	}
+	division = {
+		name = "6. Panzergrenadierdivision"
+		location = 6389
+		division_template = "Panzergrenadier Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+	}
+	division = {
+		name = "11. Panzergrenadierdivision"
+		location = 564
+		division_template = "Panzergrenadier Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+	}
+	division = {
+		name = "1. Gebirgsdivision"
+		location = 692
+		division_template = "Mountain Division"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "1. Luftlandedivision"
+		location = 9517
+		division_template = "Parachute Division"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 40 producer = GER }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = GER }
+	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 80 producer = GER }
+	add_equipment_to_stockpile = { type = ifv_equipment_3 amount = 140 producer = GER }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 600 producer = GER }
+	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Leopard 1" amount = 210 producer = GER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 20 producer = GER }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 160 producer = GER }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 50 producer = GER }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "GER" }
+		requested_factories = 5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_3 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = anti_air_equipment_2 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = ifv_equipment_3 creator = "GER" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_chassis_3 creator = "GER" version_name = "Leopard 2A4" }
+		requested_factories = 4
+		efficiency = 50
+	}
+}

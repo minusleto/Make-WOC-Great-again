@@ -222,3 +222,7 @@ if = {
 }
 add_manpower = 105800
 oob = "CZE_1988"
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_oob = "CZE_1988_nsb"
+}

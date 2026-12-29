@@ -84,6 +84,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "PRC" } }
 	}
 	division = {
 		name = "2nd Tank Division"
@@ -91,6 +92,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "PRC" } }
 	}
 	division = {
 		name = "3rd Tank Division"
@@ -98,6 +100,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "PRC" } }
 	}
 	division = {
 		name = "4th Tank Division"
@@ -105,6 +108,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "5th Tank Division"
@@ -112,6 +116,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "6th Tank Division"
@@ -119,6 +124,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "7th Tank Division"
@@ -126,6 +132,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "8th Tank Division"
@@ -133,6 +140,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "9th Tank Division"
@@ -140,6 +148,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "10th Tank Division"
@@ -147,6 +156,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "11th Tank Division"
@@ -154,6 +164,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "12th Tank Division"
@@ -161,6 +172,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "13th Tank Division"
@@ -168,6 +180,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -1260,5 +1273,54 @@ units = {
 		division_template = "Airborne Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 290 producer = PRC }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = PRC }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 630 producer = PRC }
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12630 producer = PRC }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 390 producer = PRC }
+	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 100 producer = PRC }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = PRC }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 600 producer = PRC }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_1 creator = "PRC" }
+		requested_factories = 5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_2 creator = "PRC" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = anti_air_equipment_2 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_2 creator = "PRC" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_2 creator = "PRC" }
+		requested_factories = 4
+		efficiency = 50
 	}
 }

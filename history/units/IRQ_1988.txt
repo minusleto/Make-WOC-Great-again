@@ -93,6 +93,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "2nd Armoured Division"
@@ -100,13 +101,15 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
-		location = 6826
+		location = 2089
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -114,13 +117,15 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "5th Armoured Division"
-		location = 12726
+		location = 2097
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "1st Mechanised Division"
@@ -128,6 +133,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "2nd Mechanised Division"
@@ -135,6 +141,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "3rd Mechanised Division"
@@ -142,6 +149,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -152,14 +160,14 @@ units = {
 	}
 	division = {
 		name = "2nd Infantry Division"
-		location = 12726
+		location = 12879
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
 	}
 	division = {
 		name = "3rd Infantry Division"
-		location = 12879
+		location = 2089
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
@@ -173,28 +181,28 @@ units = {
 	}
 	division = {
 		name = "5th Infantry Division"
-		location = 2089
-		division_template = "Infantry Division IQ"
-		start_experience_factor = 0.35
-		start_equipment_factor = 0.8
-	}
-	division = {
-		name = "6th Infantry Division"
-		location = 12726
-		division_template = "Infantry Division IQ"
-		start_experience_factor = 0.35
-		start_equipment_factor = 0.8
-	}
-	division = {
-		name = "7th Infantry Division"
 		location = 12879
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
 	}
 	division = {
-		name = "8th Infantry Division"
+		name = "6th Infantry Division"
 		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "7th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "8th Infantry Division"
+		location = 12879
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
@@ -208,7 +216,7 @@ units = {
 	}
 	division = {
 		name = "10th Infantry Division"
-		location = 12726
+		location = 2089
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
@@ -236,7 +244,7 @@ units = {
 	}
 	division = {
 		name = "14th Infantry Division"
-		location = 12726
+		location = 12879
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.8
@@ -299,56 +307,56 @@ units = {
 	}
 	division = {
 		name = "23rd Infantry Division"
-		location = 6826
+		location = 3916
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
 	}
 	division = {
 		name = "24th Infantry Division"
-		location = 3916
+		location = 10106
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
 	}
 	division = {
 		name = "25th Infantry Division"
-		location = 10106
+		location = 10811
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
 	}
 	division = {
 		name = "26th Infantry Division"
-		location = 10811
-		division_template = "Infantry Division IQ"
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.7
-	}
-	division = {
-		name = "27th Infantry Division"
-		location = 6826
-		division_template = "Infantry Division IQ"
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.7
-	}
-	division = {
-		name = "28th Infantry Division"
 		location = 3916
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
 	}
 	division = {
-		name = "29th Infantry Division"
+		name = "27th Infantry Division"
 		location = 10106
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
 	}
 	division = {
-		name = "30th Infantry Division"
+		name = "28th Infantry Division"
 		location = 10811
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "29th Infantry Division"
+		location = 3916
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "30th Infantry Division"
+		location = 10106
 		division_template = "Infantry Division IQ"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.7
@@ -359,6 +367,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "2nd Republican Guard Division"
@@ -366,6 +375,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "3rd Republican Guard Division"
@@ -373,6 +383,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "4th Republican Guard Division"
@@ -380,6 +391,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "5th Republican Guard Division"
@@ -387,6 +399,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "6th Republican Guard Division"
@@ -394,6 +407,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "7th Republican Guard Division"
@@ -401,6 +415,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "8th Republican Guard Division"
@@ -408,6 +423,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "IRQ" } }
 	}
 	division = {
 		name = "1st Special Forces Brigade"
@@ -425,30 +441,48 @@ units = {
 	}
 	division = {
 		name = "3rd Special Forces Brigade"
-		location = 6826
-		division_template = "Special Forces Brigade"
-		start_experience_factor = 0.55
-		start_equipment_factor = 1
-	}
-	division = {
-		name = "4th Special Forces Brigade"
 		location = 2097
 		division_template = "Special Forces Brigade"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
 	}
 	division = {
-		name = "5th Special Forces Brigade"
+		name = "4th Special Forces Brigade"
 		location = 2089
 		division_template = "Special Forces Brigade"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
 	}
 	division = {
-		name = "6th Special Forces Brigade"
-		location = 6826
+		name = "5th Special Forces Brigade"
+		location = 2097
 		division_template = "Special Forces Brigade"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
+	}
+	division = {
+		name = "6th Special Forces Brigade"
+		location = 2089
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 110 producer = IRQ }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 240 producer = IRQ }
+	add_equipment_to_stockpile = { type = ifv_equipment_1 amount = 190 producer = IRQ }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3200 producer = IRQ }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 330 producer = IRQ }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 60 producer = IRQ }
+	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 140 producer = IRQ }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "IRQ" }
+		requested_factories = 2
+		efficiency = 50
 	}
 }

@@ -674,6 +674,38 @@ if = {
 if = {
 	limit = { has_dlc = "No Step Back" }
 	create_equipment_variant = {
+		name = "T-55A"
+		type = mbt_chassis_1
+		parent_version = 0
+		obsolete = yes
+		modules = {
+			turret_type_slot = woc_mbt_turret_1
+			main_armament_slot = woc_mbt_gun_1
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_1
+			engine_type_slot = woc_mbt_diesel_1
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = woc_mbt_ammo_1
+		}
+		icon = "GFX_SOV_mbt_chassis_1_medium"
+	}
+	create_equipment_variant = {
+		name = "T-62"
+		type = mbt_chassis_1
+		parent_version = 0
+		obsolete = yes
+		modules = {
+			turret_type_slot = woc_mbt_turret_1
+			main_armament_slot = woc_mbt_gun_1
+			suspension_type_slot = woc_mbt_susp_torsion
+			armor_type_slot = woc_mbt_armor_1
+			engine_type_slot = woc_mbt_diesel_1
+			reload_type_slot = woc_mbt_load_manual
+			ammunition_load_slot = woc_mbt_ammo_2
+		}
+		icon = "GFX_SOV_mbt_chassis_1_medium"
+	}
+	create_equipment_variant = {
 		name = "T-64"
 		type = mbt_chassis_1
 		parent_version = 0
@@ -724,3 +756,7 @@ if = {
 }
 add_manpower = 2255000
 oob = "SOV_1988"
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_oob = "SOV_1988_nsb"
+}

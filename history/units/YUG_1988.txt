@@ -63,6 +63,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "2nd Tank Brigade"
@@ -70,6 +71,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "3rd Tank Brigade"
@@ -77,6 +79,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "4th Tank Brigade"
@@ -84,6 +87,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "5th Tank Brigade"
@@ -91,6 +95,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "6th Tank Brigade"
@@ -98,6 +103,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "7th Tank Brigade"
@@ -105,6 +111,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "8th Tank Brigade"
@@ -112,6 +119,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "9th Tank Brigade"
@@ -119,6 +127,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "1st Mechanised Brigade"
@@ -126,6 +135,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "2nd Mechanised Brigade"
@@ -133,6 +143,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "3rd Mechanised Brigade"
@@ -140,6 +151,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "4th Mechanised Brigade"
@@ -147,6 +159,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "5th Mechanised Brigade"
@@ -154,6 +167,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "6th Mechanised Brigade"
@@ -161,6 +175,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "7th Mechanised Brigade"
@@ -168,6 +183,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "8th Mechanised Brigade"
@@ -175,6 +191,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "9th Mechanised Brigade"
@@ -182,6 +199,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "10th Mechanised Brigade"
@@ -189,6 +207,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "11th Mechanised Brigade"
@@ -196,6 +215,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
+		force_equipment_variants = { mbt_equipment_1 = { owner = "YUG" } }
 	}
 	division = {
 		name = "1st Mountain Brigade"
@@ -273,5 +293,37 @@ units = {
 		division_template = "Infantry Division YU"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.7
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 10 producer = YUG }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 80 producer = YUG }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 940 producer = YUG }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 140 producer = YUG }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 170 producer = YUG }
+	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 70 producer = YUG }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "YUG" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_2 creator = "YUG" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_1 creator = "YUG" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_1 creator = "YUG" }
+		requested_factories = 2
+		efficiency = 50
 	}
 }

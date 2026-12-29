@@ -1,0 +1,137 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Tank Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		medium_armor = { x = 0 y = 4 }
+		medium_armor = { x = 1 y = 0 }
+		armored_infantry = { x = 2 y = 0 }
+		armored_infantry = { x = 2 y = 1 }
+		armored_infantry = { x = 2 y = 2 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
+		mot_anti_air_brigade = { x = 4 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Motor Rifle Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		mechanized = { x = 2 y = 3 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
+		mot_anti_air_brigade = { x = 4 y = 0 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Panzerdivision"
+		location = 3258
+		division_template = "Tank Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRE" version_name = "T-72" } }
+	}
+	division = {
+		name = "2nd Panzerdivision"
+		location = 514
+		division_template = "Tank Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRE" version_name = "T-55" } }
+	}
+	division = {
+		name = "1st Motorised Rifle Division"
+		location = 3561
+		division_template = "Motor Rifle Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRE" version_name = "T-55" } }
+	}
+	division = {
+		name = "2nd Motorised Rifle Division"
+		location = 3535
+		division_template = "Motor Rifle Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRE" version_name = "T-55" } }
+	}
+	division = {
+		name = "3rd Motorised Rifle Division"
+		location = 9388
+		division_template = "Motor Rifle Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRE" version_name = "T-55" } }
+	}
+	division = {
+		name = "4th Motorised Rifle Division"
+		location = 3522
+		division_template = "Motor Rifle Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRE" version_name = "T-55" } }
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 20 producer = PRE }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 30 producer = PRE }
+	add_equipment_to_stockpile = { type = ifv_equipment_2 amount = 60 producer = PRE }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 330 producer = PRE }
+	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55" amount = 140 producer = PRE }
+	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 60 producer = PRE }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 producer = PRE }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 20 producer = PRE }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "PRE" }
+		requested_factories = 3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_2 creator = "PRE" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "PRE" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "PRE" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = ifv_equipment_2 creator = "PRE" }
+		requested_factories = 1
+		efficiency = 50
+	}
+}

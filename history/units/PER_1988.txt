@@ -70,6 +70,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "2nd Armoured Division"
@@ -77,6 +78,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -84,6 +86,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -91,6 +94,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -315,5 +319,21 @@ units = {
 		division_template = "Airborne Brigade IR"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = PER }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2540 producer = PER }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 100 producer = PER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 50 producer = PER }
+	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 30 producer = PER }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "PER" }
+		requested_factories = 1
+		efficiency = 50
 	}
 }

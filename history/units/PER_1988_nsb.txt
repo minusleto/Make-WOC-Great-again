@@ -1,0 +1,339 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Armoured Division IR"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		medium_armor = { x = 0 y = 4 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Infantry Division IR"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Sepah Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Airborne Brigade IR"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+	}
+	support = {
+	}
+}
+
+units = {
+	division = {
+		name = "1st Armoured Division"
+		location = 7953
+		division_template = "Armoured Division IR"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+	}
+	division = {
+		name = "2nd Armoured Division"
+		location = 5098
+		division_template = "Armoured Division IR"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+	}
+	division = {
+		name = "3rd Armoured Division"
+		location = 7953
+		division_template = "Armoured Division IR"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+	}
+	division = {
+		name = "4th Armoured Division"
+		location = 10837
+		division_template = "Armoured Division IR"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.6
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+	}
+	division = {
+		name = "1st Infantry Division"
+		location = 7953
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "2nd Infantry Division"
+		location = 5098
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "3rd Infantry Division"
+		location = 4943
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "4th Infantry Division"
+		location = 7953
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "5th Infantry Division"
+		location = 7604
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "6th Infantry Division"
+		location = 7953
+		division_template = "Infantry Division IR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "1st Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "2nd Guard Corps Division"
+		location = 5098
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "3rd Guard Corps Division"
+		location = 4943
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "4th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "5th Guard Corps Division"
+		location = 7604
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "6th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "7th Guard Corps Division"
+		location = 5098
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "8th Guard Corps Division"
+		location = 4943
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "9th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "10th Guard Corps Division"
+		location = 7604
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "11th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "12th Guard Corps Division"
+		location = 5098
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "13th Guard Corps Division"
+		location = 4943
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "14th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "15th Guard Corps Division"
+		location = 7604
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "16th Guard Corps Division"
+		location = 7953
+		division_template = "Sepah Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "17th Guard Corps Division"
+		location = 10837
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "18th Guard Corps Division"
+		location = 2026
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "19th Guard Corps Division"
+		location = 1896
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "20th Guard Corps Division"
+		location = 5029
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "21st Guard Corps Division"
+		location = 8117
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "22nd Guard Corps Division"
+		location = 10837
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "23rd Guard Corps Division"
+		location = 2026
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "24th Guard Corps Division"
+		location = 1896
+		division_template = "Sepah Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "55th Airborne Brigade"
+		location = 8117
+		division_template = "Airborne Brigade IR"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "23rd Special Forces Brigade"
+		location = 10837
+		division_template = "Airborne Brigade IR"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = PER }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2540 producer = PER }
+	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Chieftain" amount = 100 producer = PER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 50 producer = PER }
+	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 30 producer = PER }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "PER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+}

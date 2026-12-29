@@ -82,3 +82,7 @@ if = {
 }
 add_manpower = 365900
 oob = "IRQ_1988"
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_oob = "IRQ_1988_nsb"
+}

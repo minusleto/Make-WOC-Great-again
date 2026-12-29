@@ -87,6 +87,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "GER" } }
 	}
 	division = {
 		name = "3. Panzerdivision"
@@ -94,6 +95,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "GER" } }
 	}
 	division = {
 		name = "5. Panzerdivision"
@@ -101,6 +103,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_3 = { owner = "GER" } }
 	}
 	division = {
 		name = "12. Panzerdivision"
@@ -108,6 +111,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "GER" } }
 	}
 	division = {
 		name = "10. Panzerdivision"
@@ -115,6 +119,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "GER" } }
 	}
 	division = {
 		name = "7. Panzerdivision"
@@ -122,6 +127,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_2 = { owner = "GER" } }
 	}
 	division = {
 		name = "2. Panzergrenadierdivision"
@@ -129,6 +135,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "GER" } }
 	}
 	division = {
 		name = "4. Panzergrenadierdivision"
@@ -136,6 +143,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "GER" } }
 	}
 	division = {
 		name = "6. Panzergrenadierdivision"
@@ -143,6 +151,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "GER" } }
 	}
 	division = {
 		name = "11. Panzergrenadierdivision"
@@ -150,6 +159,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
+		force_equipment_variants = { mbt_equipment_1 = { owner = "GER" } }
 	}
 	division = {
 		name = "1. Gebirgsdivision"
@@ -164,5 +174,55 @@ units = {
 		division_template = "Parachute Division"
 		start_experience_factor = 0.45
 		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 40 producer = GER }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = GER }
+	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 80 producer = GER }
+	add_equipment_to_stockpile = { type = ifv_equipment_3 amount = 140 producer = GER }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 600 producer = GER }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 210 producer = GER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 20 producer = GER }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 160 producer = GER }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 50 producer = GER }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "GER" }
+		requested_factories = 5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_3 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = anti_air_equipment_2 creator = "GER" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = ifv_equipment_3 creator = "GER" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_3 creator = "GER" }
+		requested_factories = 4
+		efficiency = 50
 	}
 }

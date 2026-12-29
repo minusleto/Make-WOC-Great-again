@@ -1,0 +1,1326 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Army Tank Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		medium_armor = { x = 0 y = 4 }
+		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
+	}
+	support = {
+		mot_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Army Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 1 y = 3 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+		anti_air_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Regional Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Airborne Division"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 0 y = 3 }
+		paratrooper = { x = 0 y = 4 }
+		paratrooper = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+		anti_tank_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Tank Division"
+		location = 9843
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+	}
+	division = {
+		name = "2nd Tank Division"
+		location = 10856
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+	}
+	division = {
+		name = "3rd Tank Division"
+		location = 7101
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+	}
+	division = {
+		name = "4th Tank Division"
+		location = 7097
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "5th Tank Division"
+		location = 4925
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "6th Tank Division"
+		location = 6999
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "7th Tank Division"
+		location = 7965
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "8th Tank Division"
+		location = 1150
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "9th Tank Division"
+		location = 4196
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "10th Tank Division"
+		location = 7940
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "11th Tank Division"
+		location = 1047
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "12th Tank Division"
+		location = 10404
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "13th Tank Division"
+		location = 4504
+		division_template = "Army Tank Division"
+		start_experience_factor = 0.25
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+	}
+	division = {
+		name = "1st Infantry Division"
+		location = 9843
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "2nd Infantry Division"
+		location = 10856
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "3rd Infantry Division"
+		location = 7101
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "4th Infantry Division"
+		location = 7097
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "5th Infantry Division"
+		location = 4925
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "6th Infantry Division"
+		location = 6999
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "7th Infantry Division"
+		location = 7965
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "8th Infantry Division"
+		location = 1150
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "9th Infantry Division"
+		location = 4196
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "10th Infantry Division"
+		location = 7940
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "11th Infantry Division"
+		location = 1047
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "12th Infantry Division"
+		location = 10404
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "13th Infantry Division"
+		location = 4504
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "14th Infantry Division"
+		location = 1070
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "15th Infantry Division"
+		location = 7191
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "16th Infantry Division"
+		location = 10433
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "17th Infantry Division"
+		location = 7222
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "18th Infantry Division"
+		location = 4572
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "19th Infantry Division"
+		location = 12019
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "20th Infantry Division"
+		location = 1069
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "21st Infantry Division"
+		location = 4999
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "22nd Infantry Division"
+		location = 2015
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "23rd Infantry Division"
+		location = 1319
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "24th Infantry Division"
+		location = 12732
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "25th Infantry Division"
+		location = 5033
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "26th Infantry Division"
+		location = 7294
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "27th Infantry Division"
+		location = 11771
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "28th Infantry Division"
+		location = 3992
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "29th Infantry Division"
+		location = 11913
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "30th Infantry Division"
+		location = 7137
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "31st Infantry Division"
+		location = 9974
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "32nd Infantry Division"
+		location = 10000
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "33rd Infantry Division"
+		location = 7014
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "34th Infantry Division"
+		location = 10076
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "35th Infantry Division"
+		location = 1519
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "36th Infantry Division"
+		location = 10068
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "37th Infantry Division"
+		location = 2045
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "38th Infantry Division"
+		location = 4709
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "39th Infantry Division"
+		location = 4619
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "40th Infantry Division"
+		location = 7418
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "41st Infantry Division"
+		location = 7071
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "42nd Infantry Division"
+		location = 12141
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "43rd Infantry Division"
+		location = 8049
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "44th Infantry Division"
+		location = 11752
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "45th Infantry Division"
+		location = 9958
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "46th Infantry Division"
+		location = 1010
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "47th Infantry Division"
+		location = 9843
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "48th Infantry Division"
+		location = 10856
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "49th Infantry Division"
+		location = 7101
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "50th Infantry Division"
+		location = 7097
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "51st Infantry Division"
+		location = 4925
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "52nd Infantry Division"
+		location = 6999
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "53rd Infantry Division"
+		location = 7965
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "54th Infantry Division"
+		location = 1150
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "55th Infantry Division"
+		location = 4196
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "56th Infantry Division"
+		location = 7940
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "57th Infantry Division"
+		location = 1047
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "58th Infantry Division"
+		location = 10404
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "59th Infantry Division"
+		location = 4504
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "60th Infantry Division"
+		location = 1070
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "61st Infantry Division"
+		location = 7191
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "62nd Infantry Division"
+		location = 10433
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "63rd Infantry Division"
+		location = 7222
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "64th Infantry Division"
+		location = 4572
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "65th Infantry Division"
+		location = 12019
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "66th Infantry Division"
+		location = 1069
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "67th Infantry Division"
+		location = 4999
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "68th Infantry Division"
+		location = 2015
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "69th Infantry Division"
+		location = 1319
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "70th Infantry Division"
+		location = 12732
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "71st Infantry Division"
+		location = 5033
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "72nd Infantry Division"
+		location = 7294
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "73rd Infantry Division"
+		location = 11771
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "74th Infantry Division"
+		location = 3992
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "75th Infantry Division"
+		location = 11913
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "76th Infantry Division"
+		location = 7137
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "77th Infantry Division"
+		location = 9974
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "78th Infantry Division"
+		location = 10000
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "79th Infantry Division"
+		location = 7014
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "80th Infantry Division"
+		location = 10076
+		division_template = "Army Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "1st Garrison Division"
+		location = 9843
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "2nd Garrison Division"
+		location = 10856
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "3rd Garrison Division"
+		location = 7101
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "4th Garrison Division"
+		location = 7097
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "5th Garrison Division"
+		location = 4925
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "6th Garrison Division"
+		location = 6999
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "7th Garrison Division"
+		location = 7965
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "8th Garrison Division"
+		location = 1150
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "9th Garrison Division"
+		location = 4196
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "10th Garrison Division"
+		location = 7940
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "11th Garrison Division"
+		location = 1047
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "12th Garrison Division"
+		location = 10404
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "13th Garrison Division"
+		location = 4504
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "14th Garrison Division"
+		location = 1070
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "15th Garrison Division"
+		location = 7191
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "16th Garrison Division"
+		location = 10433
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "17th Garrison Division"
+		location = 7222
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "18th Garrison Division"
+		location = 4572
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "19th Garrison Division"
+		location = 12019
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "20th Garrison Division"
+		location = 1069
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "21st Garrison Division"
+		location = 4999
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "22nd Garrison Division"
+		location = 2015
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "23rd Garrison Division"
+		location = 1319
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "24th Garrison Division"
+		location = 12732
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "25th Garrison Division"
+		location = 5033
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "26th Garrison Division"
+		location = 7294
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "27th Garrison Division"
+		location = 11771
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "28th Garrison Division"
+		location = 3992
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "29th Garrison Division"
+		location = 11913
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "30th Garrison Division"
+		location = 7137
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "31st Garrison Division"
+		location = 9974
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "32nd Garrison Division"
+		location = 10000
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "33rd Garrison Division"
+		location = 7014
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "34th Garrison Division"
+		location = 10076
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "35th Garrison Division"
+		location = 1519
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "36th Garrison Division"
+		location = 10068
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "37th Garrison Division"
+		location = 2045
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "38th Garrison Division"
+		location = 4709
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "39th Garrison Division"
+		location = 4619
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "40th Garrison Division"
+		location = 7418
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "41st Garrison Division"
+		location = 7071
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "42nd Garrison Division"
+		location = 12141
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "43rd Garrison Division"
+		location = 8049
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "44th Garrison Division"
+		location = 11752
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "45th Garrison Division"
+		location = 9958
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "46th Garrison Division"
+		location = 1010
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "47th Garrison Division"
+		location = 9843
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "48th Garrison Division"
+		location = 10856
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "49th Garrison Division"
+		location = 7101
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "50th Garrison Division"
+		location = 7097
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "51st Garrison Division"
+		location = 4925
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "52nd Garrison Division"
+		location = 6999
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "53rd Garrison Division"
+		location = 7965
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "54th Garrison Division"
+		location = 1150
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "55th Garrison Division"
+		location = 4196
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "56th Garrison Division"
+		location = 7940
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "57th Garrison Division"
+		location = 1047
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "58th Garrison Division"
+		location = 10404
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "59th Garrison Division"
+		location = 4504
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "60th Garrison Division"
+		location = 1070
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "61st Garrison Division"
+		location = 7191
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "62nd Garrison Division"
+		location = 10433
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "63rd Garrison Division"
+		location = 7222
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "64th Garrison Division"
+		location = 4572
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "65th Garrison Division"
+		location = 12019
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "66th Garrison Division"
+		location = 1069
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "67th Garrison Division"
+		location = 4999
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "68th Garrison Division"
+		location = 2015
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "69th Garrison Division"
+		location = 1319
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "70th Garrison Division"
+		location = 12732
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "71st Garrison Division"
+		location = 5033
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "72nd Garrison Division"
+		location = 7294
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "73rd Garrison Division"
+		location = 11771
+		division_template = "Regional Division"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.6
+	}
+	division = {
+		name = "1st Airborne Division"
+		location = 9843
+		division_template = "Airborne Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "2nd Airborne Division"
+		location = 10856
+		division_template = "Airborne Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "3rd Airborne Division"
+		location = 7101
+		division_template = "Airborne Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 290 producer = PRC }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = PRC }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 630 producer = PRC }
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12630 producer = PRC }
+	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Type 59" amount = 390 producer = PRC }
+	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 100 producer = PRC }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = PRC }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 600 producer = PRC }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_1 creator = "PRC" }
+		requested_factories = 5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_2 creator = "PRC" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = anti_air_equipment_2 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_2 creator = "PRC" }
+		requested_factories = 2
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_chassis_2 creator = "PRC" version_name = "Type 69" }
+		requested_factories = 4
+		efficiency = 50
+	}
+}

@@ -1,0 +1,488 @@
+﻿# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.
+# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.
+
+division_template = {
+	name = "Armoured Division IQ"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		medium_armor = { x = 0 y = 4 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		armored_infantry = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Mechanised Division IQ"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+		mechanized = { x = 1 y = 3 }
+		mechanized = { x = 1 y = 4 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Infantry Division IQ"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 0 y = 4 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+		anti_tank_brigade = { x = 3 y = 0 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Republican Guard Division"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 0 y = 3 }
+		armored_infantry = { x = 1 y = 0 }
+		armored_infantry = { x = 1 y = 1 }
+		armored_infantry = { x = 1 y = 2 }
+		armored_infantry = { x = 1 y = 3 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+		mot_artillery_brigade = { x = 2 y = 2 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Special Forces Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+	}
+}
+
+units = {
+	division = {
+		name = "1st Armoured Division"
+		location = 2089
+		division_template = "Armoured Division IQ"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "2nd Armoured Division"
+		location = 2097
+		division_template = "Armoured Division IQ"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "3rd Armoured Division"
+		location = 2089
+		division_template = "Armoured Division IQ"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "4th Armoured Division"
+		location = 2089
+		division_template = "Armoured Division IQ"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "5th Armoured Division"
+		location = 2097
+		division_template = "Armoured Division IQ"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "1st Mechanised Division"
+		location = 2089
+		division_template = "Mechanised Division IQ"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "2nd Mechanised Division"
+		location = 2097
+		division_template = "Mechanised Division IQ"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "3rd Mechanised Division"
+		location = 3916
+		division_template = "Mechanised Division IQ"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "1st Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "2nd Infantry Division"
+		location = 12879
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "3rd Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "4th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "5th Infantry Division"
+		location = 12879
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "6th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "7th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "8th Infantry Division"
+		location = 12879
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "9th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "10th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "11th Infantry Division"
+		location = 12879
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "12th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "13th Infantry Division"
+		location = 2089
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "14th Infantry Division"
+		location = 12879
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "15th Infantry Division"
+		location = 2097
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "16th Infantry Division"
+		location = 3795
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "17th Infantry Division"
+		location = 7994
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "18th Infantry Division"
+		location = 8001
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "19th Infantry Division"
+		location = 2097
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "20th Infantry Division"
+		location = 3795
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "21st Infantry Division"
+		location = 7994
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "22nd Infantry Division"
+		location = 8001
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "23rd Infantry Division"
+		location = 3916
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "24th Infantry Division"
+		location = 10106
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "25th Infantry Division"
+		location = 10811
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "26th Infantry Division"
+		location = 3916
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "27th Infantry Division"
+		location = 10106
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "28th Infantry Division"
+		location = 10811
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "29th Infantry Division"
+		location = 3916
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "30th Infantry Division"
+		location = 10106
+		division_template = "Infantry Division IQ"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "1st Republican Guard Division"
+		location = 2097
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "2nd Republican Guard Division"
+		location = 2089
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "3rd Republican Guard Division"
+		location = 2097
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "4th Republican Guard Division"
+		location = 2089
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "5th Republican Guard Division"
+		location = 2097
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "6th Republican Guard Division"
+		location = 2089
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "7th Republican Guard Division"
+		location = 2097
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "8th Republican Guard Division"
+		location = 2089
+		division_template = "Republican Guard Division"
+		start_experience_factor = 0.6
+		start_equipment_factor = 1
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+	}
+	division = {
+		name = "1st Special Forces Brigade"
+		location = 2097
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "2nd Special Forces Brigade"
+		location = 2089
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "3rd Special Forces Brigade"
+		location = 2097
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "4th Special Forces Brigade"
+		location = 2089
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "5th Special Forces Brigade"
+		location = 2097
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "6th Special Forces Brigade"
+		location = 2089
+		division_template = "Special Forces Brigade"
+		start_experience_factor = 0.55
+		start_equipment_factor = 1
+	}
+}
+
+instant_effect = {
+	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 110 producer = IRQ }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 240 producer = IRQ }
+	add_equipment_to_stockpile = { type = ifv_equipment_1 amount = 190 producer = IRQ }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3200 producer = IRQ }
+	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55" amount = 330 producer = IRQ }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 60 producer = IRQ }
+	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 140 producer = IRQ }
+
+	# Линии на старте.
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "IRQ" }
+		requested_factories = 2
+		efficiency = 50
+	}
+}
