@@ -129,59 +129,59 @@
 
 ### 3.7. Внешнее сравнение: реализация TDF (External, не механика WOC)
 
-**Снимок источников TDF:** репозиторий \`minusleto/Make-TDF-Great-Again\`, ветка \`main\`, HEAD \`ae166542c08f58237e6416c8ec6fe364155d3991\`. В TDF каталог исходников исторически называется \`mdredux/\`; сам репозиторий описывает его как самостоятельный мод TDF/MDC. Совпадение имени каталога не означает принадлежности к Millennium Dawn. Следующий разбор — только сравнение архитектурного решения TDF. Он не подтверждает, что аналогичный код или модификаторы работают в WOC.
+**Снимок источников TDF:** репозиторий `minusleto/Make-TDF-Great-Again`, ветка `main`, HEAD `ae166542c08f58237e6416c8ec6fe364155d3991`. В TDF каталог исходников исторически называется `mdredux/`; сам репозиторий описывает его как самостоятельный мод TDF/MDC. Совпадение имени каталога не означает принадлежности к Millennium Dawn. Следующий разбор — только сравнение архитектурного решения TDF. Он не подтверждает, что аналогичный код или модификаторы работают в WOC.
 
 #### Конструктор и слоты
 
-TDF не объявляет для вертолётов полностью отдельный простой equipment archetype. В \`mdredux/common/units/equipment/MD_tank_chassis.txt\` вертолётная конфигурация встроена в архетип \`heavy_tank_chassis\` (\`type = armor\`, \`is_archetype = yes\`, \`is_buildable = no\`). В нём есть обязательный слот \`helicopter_body_layout\`, слот \`chassis_type_slot\` с категорией \`helicopter_chassis_type\`, слоты двигателя и сенсоров/авионики, а также крепления вооружения на корпусе и крыльях. В комментарии к \`helicopter_body_layout\` прямо сказано, что выбор задаёт, что вертолёт может нести и считается ли он транспортом/грузовым вариантом.
+TDF не объявляет для вертолётов полностью отдельный простой equipment archetype. В `mdredux/common/units/equipment/MD_tank_chassis.txt` вертолётная конфигурация встроена в архетип `heavy_tank_chassis` (`type = armor`, `is_archetype = yes`, `is_buildable = no`). В нём есть обязательный слот `helicopter_body_layout`, слот `chassis_type_slot` с категорией `helicopter_chassis_type`, слоты двигателя и сенсоров/авионики, а также крепления вооружения на корпусе и крыльях. В комментарии к `helicopter_body_layout` прямо сказано, что выбор задаёт, что вертолёт может нести и считается ли он транспортом/грузовым вариантом.
 
-Файл \`MD_helicopter_modules.txt\` раскрывает набор конфигураций:
+Файл `MD_helicopter_modules.txt` раскрывает набор конфигураций:
 
 | Элемент конструктора | Что разрешает |
 |---|---|
-| \`helicopter_light_chassis\` | лёгкий вертолёт; лёгкая gunship-компоновка, простые двигатели, лёгкая броня, камера |
-| \`helicopter_medium_chassis\` | лёгкую/среднюю/тяжёлую пушечную, gunship, gunship-transport и transport компоновки; более широкий набор двигателей и датчиков |
-| \`helicopter_heavy_chassis\` | транспортную и тяжёлую транспортную компоновку, несколько типов двигателей и брони |
-| \`unarmed_transport_layout\`, \`armed_transport_layout\` | транспортный корпус без вооружения или с оборонительными пулемётами |
-| \`heavy_unarmed_transport_layout\`, \`heavy_armed_transport_layout\` | тяжёлые транспортные варианты |
-| \`gunship_layout\`, \`light_gunship_layout\`, \`gunship_transport_layout\` | ударные варианты; крепления под ПТУР, ракеты, пушечные контейнеры и часть специальных модулей |
+| `helicopter_light_chassis` | лёгкий вертолёт; лёгкая gunship-компоновка, простые двигатели, лёгкая броня, камера |
+| `helicopter_medium_chassis` | лёгкую/среднюю/тяжёлую пушечную, gunship, gunship-transport и transport компоновки; более широкий набор двигателей и датчиков |
+| `helicopter_heavy_chassis` | транспортную и тяжёлую транспортную компоновку, несколько типов двигателей и брони |
+| `unarmed_transport_layout`, `armed_transport_layout` | транспортный корпус без вооружения или с оборонительными пулемётами |
+| `heavy_unarmed_transport_layout`, `heavy_armed_transport_layout` | тяжёлые транспортные варианты |
+| `gunship_layout`, `light_gunship_layout`, `gunship_transport_layout` | ударные варианты; крепления под ПТУР, ракеты, пушечные контейнеры и часть специальных модулей |
 
 Дополнительные категории модулей охватывают поршневые/турбинные/соосные/двухдвигательные схемы, броню, носовые пушки, ПТУР, ракетные блоки, пулемётные контейнеры, камеры, радары и защитные системы. Это гораздо более трудоёмкая модель, чем несколько фиксированных типов вертолётного оборудования. Сам файл не доказывает, что каждая разрешённая комбинация корректно балансируется или используется ИИ.
 
 #### Подтипы подразделений и неоднозначность «air assault»
 
-В \`MD_land_units.txt\` есть несколько раздельных подтипов:
+В `MD_land_units.txt` есть несколько раздельных подтипов:
 
 | Подтип TDF | Игровая роль по скрипту | Что важно для сравнения |
 |---|---|---|
-| \`L_Air_Inf_Bat\` | линейная лёгкая воздушно-десантная пехота | имеет категорию \`category_inf_airborne\`, требует пехотное и командное оборудование; это не вертолётный батальон |
-| \`L_Air_assault_Bat\` | линейная лёгкая аэромобильная пехота | категория \`category_air_aslt\`, ширина 3; \`can_be_parachuted = yes\`; потребность включает \`heavy_tank_amphibious_chassis = 30\`, и этот же ID указан в \`transport\` |
-| \`attack_helo_bat\` | линейное ударно-вертолётное подразделение в группе \`armor\` | категория \`category_atk_helo\`; требует \`heavy_tank_chassis\` и командное оборудование; \`active = no\`; также помечено \`can_be_parachuted = yes\` |
-| \`attack_helo_comp\` | отдельная рота поддержки ударных вертолётов | \`group = support\`, ширина 0, \`active = no\`; использует \`heavy_tank_chassis\`, а не самостоятельный самолётный тип |
-| \`helicopter_combat_service_support\` | рота поддержки вертолётных сил | отдельный support subunit; \`active = no\`, \`ai_priority = 0\` в текущем определении |
+| `L_Air_Inf_Bat` | линейная лёгкая воздушно-десантная пехота | имеет категорию `category_inf_airborne`, требует пехотное и командное оборудование; это не вертолётный батальон |
+| `L_Air_assault_Bat` | линейная лёгкая аэромобильная пехота | категория `category_air_aslt`, ширина 3; `can_be_parachuted = yes`; потребность включает `heavy_tank_amphibious_chassis = 30`, и этот же ID указан в `transport` |
+| `attack_helo_bat` | линейное ударно-вертолётное подразделение в группе `armor` | категория `category_atk_helo`; требует `heavy_tank_chassis` и командное оборудование; `active = no`; также помечено `can_be_parachuted = yes` |
+| `attack_helo_comp` | отдельная рота поддержки ударных вертолётов | `group = support`, ширина 0, `active = no`; использует `heavy_tank_chassis`, а не самостоятельный самолётный тип |
+| `helicopter_combat_service_support` | рота поддержки вертолётных сил | отдельный support subunit; `active = no`, `ai_priority = 0` в текущем определении |
 
-**Ключевое ограничение примера:** в \`L_Air_assault_Bat\` потребность и параметр \`transport\` ссылаются на \`heavy_tank_amphibious_chassis\`, а в ударных вертолётных батальоне/роте — на \`heavy_tank_chassis\`. Это не ID вертолётного самолётного крыла и не доказательство, что игра выполняет реальную воздушную переброску таких батальонов. TDF одновременно задаёт парашютную доступность для этих подтипов. Следовательно, нельзя переносить из TDF вывод «air assault» = исключительно вертолётная высадка.
+**Ключевое ограничение примера:** в `L_Air_assault_Bat` потребность и параметр `transport` ссылаются на `heavy_tank_amphibious_chassis`, а в ударных вертолётных батальоне/роте — на `heavy_tank_chassis`. Это не ID вертолётного самолётного крыла и не доказательство, что игра выполняет реальную воздушную переброску таких батальонов. TDF одновременно задаёт парашютную доступность для этих подтипов. Следовательно, нельзя переносить из TDF вывод «air assault» = исключительно вертолётная высадка.
 
 #### Технологии, проект и DLC
 
-В \`air_techs.txt\` TDF содержит две ветки ударных вертолётов:
+В `air_techs.txt` TDF содержит две ветки ударных вертолётов:
 
-- Вариант под No Step Back: \`nsb_attack_helicopter_tech_1\` и последующие уровни. Условия ветки связаны с \`sp_helicopter_project\`; годы начала уровней включают 1965 и 1985, последующие относятся уже к более поздним периодам.
-- Ветка без No Step Back: \`attack_helicopter1\` с \`allow_branch = { NOT = { has_dlc = "No Step Back" } }\`. Она требует завершённый \`sp_helicopter_project\`, открывает \`attack_helo_bat\` и \`attack_helo_comp\`; следующий узел \`attack_helicopter2\` датирован 1985 годом и открывает следующий комплект техники.
+- Вариант под No Step Back: `nsb_attack_helicopter_tech_1` и последующие уровни. Условия ветки связаны с `sp_helicopter_project`; годы начала уровней включают 1965 и 1985, последующие относятся уже к более поздним периодам.
+- Ветка без No Step Back: `attack_helicopter1` с `allow_branch = { NOT = { has_dlc = "No Step Back" } }`. Она требует завершённый `sp_helicopter_project`, открывает `attack_helo_bat` и `attack_helo_comp`; следующий узел `attack_helicopter2` датирован 1985 годом и открывает следующий комплект техники.
 
-В первом узле non-NSB-ветки строка \`enable_equipments = { attack_helicopter1 #not created }\` сама помечена комментарием \`not created\`; аналогичная пометка есть у более позднего \`attack_helicopter3\`. Это важное предупреждение: наличие технологического ID и unlock-строки не доказывает наличие законченного equipment-комплекта.
+В первом узле non-NSB-ветки строка `enable_equipments = { attack_helicopter1 #not created }` сама помечена комментарием `not created`; аналогичная пометка есть у более позднего `attack_helicopter3`. Это важное предупреждение: наличие технологического ID и unlock-строки не доказывает наличие законченного equipment-комплекта.
 
-Отдельно присутствуют \`transport_helicopter1\` и \`nsb_transport_helicopter1\`; транспортная ветка не сводится к одной технологии ударных вертолётов. \`sp_helicopter_project\` объявлен в \`air_projects.txt\` и использует воздушную специализацию, стоимость прорыва и ресурсы алюминий/вольфрам. Это отдельный исследовательский шлюз, а не само по себе разрешение на реальную перевозку дивизии.
+Отдельно присутствуют `transport_helicopter1` и `nsb_transport_helicopter1`; транспортная ветка не сводится к одной технологии ударных вертолётов. `sp_helicopter_project` объявлен в `air_projects.txt` и использует воздушную специализацию, стоимость прорыва и ресурсы алюминий/вольфрам. Это отдельный исследовательский шлюз, а не само по себе разрешение на реальную перевозку дивизии.
 
 #### AI и интерфейс/модели
 
-В \`MD_generic.txt\` существует отдельный шаблон \`Air_heli_generic\` / \`Arm_Air_assault_brigade\`. Он включается при наличии более 20 военных заводов, имеет \`target_min_match = 0.6\` и задаёт шаблон из 8 \`L_Air_assault_Bat\`, 3 \`attack_helo_bat\` и одной \`helicopter_combat_service_support\`. Это конкретная настройка AI TDF, а не подтверждение, что ИИ действительно строит такую дивизию в каждой кампании.
+В `MD_generic.txt` существует отдельный шаблон `Air_heli_generic` / `Arm_Air_assault_brigade`. Он включается при наличии более 20 военных заводов, имеет `target_min_match = 0.6` и задаёт шаблон из 8 `L_Air_assault_Bat`, 3 `attack_helo_bat` и одной `helicopter_combat_service_support`. Это конкретная настройка AI TDF, а не подтверждение, что ИИ действительно строит такую дивизию в каждой кампании.
 
-В \`countrytechtreeview.gui\` есть отдельные корни для NSB-ударной ветки, non-NSB \`attack_helicopter1_tree\` и \`transport_helicopter1_tree\`. В \`tank_modules_icons.gfx\` объявлены спрайты модулей камеры, радара, брони и лёгкого вертолётного chassis; \`00_helicopter_icons.txt\` сопоставляет поколения танковых chassis-ID и национальные иконки AH/UH с пулами моделей. Для транспортного \`heavy_tank_amphibious_chassis\` в общем пуле есть комментарий TODO о моделях, которых ещё нет: наличие картинок не гарантирует завершённую 3D-модель.
+В `countrytechtreeview.gui` есть отдельные корни для NSB-ударной ветки, non-NSB `attack_helicopter1_tree` и `transport_helicopter1_tree`. В `tank_modules_icons.gfx` объявлены спрайты модулей камеры, радара, брони и лёгкого вертолётного chassis; `00_helicopter_icons.txt` сопоставляет поколения танковых chassis-ID и национальные иконки AH/UH с пулами моделей. Для транспортного `heavy_tank_amphibious_chassis` в общем пуле есть комментарий TODO о моделях, которых ещё нет: наличие картинок не гарантирует завершённую 3D-модель.
 
-При этом у TDF есть реальные графические определения: \`USA_AH_64D_mesh\` ссылается на \`AH64D.mesh\`, \`USA_UH60_mesh\` — на \`UH60.mesh\`; в asset-файле имеются активные сущности \`USA_attack_helo_bat_entity\` и \`USA_UH60_entity\`. Бинарные \`.mesh\` проверены только по наличию и ссылкам, их содержимое текстовым чтением не анализировалось.
+При этом у TDF есть реальные графические определения: `USA_AH_64D_mesh` ссылается на `AH64D.mesh`, `USA_UH60_mesh` — на `UH60.mesh`; в asset-файле имеются активные сущности `USA_attack_helo_bat_entity` и `USA_UH60_entity`. Бинарные `.mesh` проверены только по наличию и ссылкам, их содержимое текстовым чтением не анализировалось.
 
-**Вывод по TDF:** это полезный внешний пример того, как связать модульный конструктор, разные наземные подтипы, отдельные технологические ветки, AI-шаблон, иконки и модели. Но пример неоднороден: транспортное оборудование наземного батальона связано с chassis-ID, некоторые subunits выключены, часть unlock equipment в технологии помечена как не созданная, а наличие \`can_be_parachuted\` не отделяет вертолётную доставку от парашютной. Для WOC это архитектурный ориентир/антипример для вопросов, которые надо проверить, а не готовая реализация и не источник значений скриптов.
+**Вывод по TDF:** это полезный внешний пример того, как связать модульный конструктор, разные наземные подтипы, отдельные технологические ветки, AI-шаблон, иконки и модели. Но пример неоднороден: транспортное оборудование наземного батальона связано с chassis-ID, некоторые subunits выключены, часть unlock equipment в технологии помечена как не созданная, а наличие `can_be_parachuted` не отделяет вертолётную доставку от парашютной. Для WOC это архитектурный ориентир/антипример для вопросов, которые надо проверить, а не готовая реализация и не источник значений скриптов.
 
 ## 4. Что уже есть в WOC
 
@@ -248,18 +248,18 @@ TDF не объявляет для вертолётов полностью от�
 
 ### 6.1. Вариант A — фиксированные типы вертолётной техники
 
-**Суть:** создать отдельные заранее определённые варианты транспортных и ударных вертолётов (поколения/модели), без переноса полного модульного конструктора. Подразделения получают явные требования к соответствующему оборудованию через \`need\`; технологиями задаются доступность и год, а не произвольная сборка машины.
+**Суть:** создать отдельные заранее определённые варианты транспортных и ударных вертолётов (поколения/модели), без переноса полного модульного конструктора. Подразделения получают явные требования к соответствующему оборудованию через `need`; технологиями задаются доступность и год, а не произвольная сборка машины.
 
 **Предварительный перечень затрагиваемых файлов WOC (после отдельного разрешения на реализацию):**
 
 | Область | Вероятные файлы/каталоги | Работа |
 |---|---|---|
-| Equipment | \`common/units/equipment/helicopter.txt\` и/или отдельные файлы оборудования в этом каталоге | Разделить транспортное и ударное оборудование, задать фиксированные поколения/модели, стоимость, ресурсы, скорость, надёжность, вес и buildable-настройки |
-| Subunits | \`common/units/helicopter_brigade.txt\`, \`common/units/infantry.txt\` или отдельный файл подтипа | Решить, где нужен линейный \`air_assault\`, где ударный батальон, а где support company; не использовать одну роту вместо полка/бригады |
-| Технологии | соответствующие файлы \`common/technologies/\` | Отдельные цепочки транспорта и ударных машин, датировки, unlocks, условия доступности; не выдавать технику, появившуюся после 1.01.1988 |
-| История / OOB | \`history/countries/*.txt\`, \`history/units/*_1988*.txt\` | Только после исторической сверки: стартовая техника, части, гарнизоны и доступность по стране |
-| AI | \`common/ai_templates/\`, при необходимости \`common/ai_equipment/\` | Шаблоны и приоритеты для подразделений, выпуск оборудования и ограничения по промышленности |
-| Графика | существующие \`interface/\`, \`gfx/entities/\`, \`gfx/models/\` | Отдельные значки и модели для транспорта/ударных машин; проверить все ссылки и fallback |
+| Equipment | `common/units/equipment/helicopter.txt` и/или отдельные файлы оборудования в этом каталоге | Разделить транспортное и ударное оборудование, задать фиксированные поколения/модели, стоимость, ресурсы, скорость, надёжность, вес и buildable-настройки |
+| Subunits | `common/units/helicopter_brigade.txt`, `common/units/infantry.txt` или отдельный файл подтипа | Решить, где нужен линейный `air_assault`, где ударный батальон, а где support company; не использовать одну роту вместо полка/бригады |
+| Технологии | соответствующие файлы `common/technologies/` | Отдельные цепочки транспорта и ударных машин, датировки, unlocks, условия доступности; не выдавать технику, появившуюся после 1.01.1988 |
+| История / OOB | `history/countries/*.txt`, `history/units/*_1988*.txt` | Только после исторической сверки: стартовая техника, части, гарнизоны и доступность по стране |
+| AI | `common/ai_templates/`, при необходимости `common/ai_equipment/` | Шаблоны и приоритеты для подразделений, выпуск оборудования и ограничения по промышленности |
+| Графика | существующие `interface/`, `gfx/entities/`, `gfx/models/` | Отдельные значки и модели для транспорта/ударных машин; проверить все ссылки и fallback |
 
 **DLC:** фиксированное land equipment не должно по замыслу требовать tank designer No Step Back. Но это пока проектное условие, а не подтверждённая совместимость: точный vanilla 1.19.2 и доступность всех используемых полей/эффектов не проверены. Если какой-либо конкретный путь требует DLC, его нужно либо исключить, либо дать отдельную альтернативу и тест.
 
@@ -275,13 +275,13 @@ TDF не объявляет для вертолётов полностью от�
 
 | Область | Вероятные файлы/каталоги | Работа |
 |---|---|---|
-| Chassis/equipment | \`common/units/equipment/\` | определить архетип и buildable-поколения; не копировать автоматически TDF-решение с \`heavy_tank_chassis\` |
-| Модули и компоновки | \`common/units/equipment/modules/\` и файлы upgrades, если формат целевой версии их требует | создать категории слотов, допустимые модули, конфликты, лимиты и изменение характеристик |
-| Подтипы | \`common/units/\` | описать транспортные, ударные и аэромобильные штатные потребности; не привязывать транспортный батальон к chassis только ради визуального эффекта |
-| Технологии | \`common/technologies/\` | отдельно открыть chassis, двигатели, датчики, транспортные и ударные модули; проверить технологические зависимости и DLC-ветви |
-| AI | \`common/ai_templates/\`, \`common/ai_equipment/\` | определить роли, сочетания модулей, минимальные совпадения шаблонов, заводские пороги и производственные приоритеты |
-| UI / GFX | \`interface/\`, \`gfx/interface/equipmentdesigner/\`, \`gfx/entities/\`, \`gfx/models/\` | иконки модулей, пул национальных вариантов, модели и анимации, fallback для отсутствующих моделей |
-| История / OOB | \`history/countries/\`, \`history/units/\` | стартовые готовые варианты и национальная доступность на 1.01.1988 |
+| Chassis/equipment | `common/units/equipment/` | определить архетип и buildable-поколения; не копировать автоматически TDF-решение с `heavy_tank_chassis` |
+| Модули и компоновки | `common/units/equipment/modules/` и файлы upgrades, если формат целевой версии их требует | создать категории слотов, допустимые модули, конфликты, лимиты и изменение характеристик |
+| Подтипы | `common/units/` | описать транспортные, ударные и аэромобильные штатные потребности; не привязывать транспортный батальон к chassis только ради визуального эффекта |
+| Технологии | `common/technologies/` | отдельно открыть chassis, двигатели, датчики, транспортные и ударные модули; проверить технологические зависимости и DLC-ветви |
+| AI | `common/ai_templates/`, `common/ai_equipment/` | определить роли, сочетания модулей, минимальные совпадения шаблонов, заводские пороги и производственные приоритеты |
+| UI / GFX | `interface/`, `gfx/interface/equipmentdesigner/`, `gfx/entities/`, `gfx/models/` | иконки модулей, пул национальных вариантов, модели и анимации, fallback для отсутствующих моделей |
+| История / OOB | `history/countries/`, `history/units/` | стартовые готовые варианты и национальная доступность на 1.01.1988 |
 
 **DLC:** если конструктор строится на танковом designer/module framework, это следует считать потенциальной обязательной зависимостью No Step Back до проверки ванильных файлов целевой версии. Внешняя TDF-реализация действительно различает NSB и non-NSB технологические ветки, однако сама по себе не доказывает, что весь конструктор доступен без NSB. Для WOC нужно заранее выбрать: обязательный DLC, полноценный fallback без него или отказ от конструктора.
 
@@ -302,7 +302,7 @@ TDF не объявляет для вертолётов полностью от�
 
 **Рабочая рекомендация для следующего этапа:** сначала реализовать минимальный проверяемый вариант A для двух ролей — транспорт и удар; отдельно выбрать линейный air-assault батальон и вертолётную авиационную часть/поддержку. Только если игровой тест покажет, что фиксированных типов недостаточно и целевая сборка стабильно поддерживает нужный designer без неприемлемой DLC-зависимости, рассматривать B. Это рекомендация по последовательности разработки, не изменение принятого дизайна и не разрешение на правку игровых файлов.
 
-**В обоих вариантах обязательные проверки:** загрузка game files без ошибок; наличие equipment на дату старта; доступность производства и корректный \`need\`; соответствие \`history/units\` и \`history/countries\`; доступность шаблонов AI; отсутствие недопустимых моделей/иконок; проверка, что десантная роль не получает парашютный приказ по ошибке. Настоящая переброска по воздуху тестируется отдельно.
+**В обоих вариантах обязательные проверки:** загрузка game files без ошибок; наличие equipment на дату старта; доступность производства и корректный `need`; соответствие `history/units` и `history/countries`; доступность шаблонов AI; отсутствие недопустимых моделей/иконок; проверка, что десантная роль не получает парашютный приказ по ошибке. Настоящая переброска по воздуху тестируется отдельно.
 
 ## 7. Что осталось неизвестным
 
@@ -372,20 +372,20 @@ TDF не объявляет для вертолётов полностью от�
 
 ### TDF — только внешнее сравнение (External)
 
-Ссылки закреплены за снимком TDF \`ae166542c08f58237e6416c8ec6fe364155d3991\`. Они подтверждают только то, что записано в исходниках TDF:
+Ссылки закреплены за снимком TDF `ae166542c08f58237e6416c8ec6fe364155d3991`. Они подтверждают только то, что записано в исходниках TDF:
 
-26. [TDF \`AGENTS.md\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/AGENTS.md) — TDF/MDC описан как самостоятельный мод; \`mdredux/\` — историческое имя каталога, не признак Millennium Dawn.
-27. [\`MD_tank_chassis.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/equipment/MD_tank_chassis.txt#L2-L125) — вертолётные слоты внутри chassis-архетипа.
-28. [\`MD_helicopter_modules.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/equipment/modules/MD_helicopter_modules.txt#L3-L190) — категории шасси, транспортные/gunship layouts и модули.
-29. [\`MD_land_units.txt\`, airborne infantry](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L816-L860) и [air assault / attack helicopter battalions](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L1828-L2120) — роли и потребности линейных подтипов.
-30. [\`MD_land_units.txt\`, helicopter support units](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L3846-L3975) — support subunits и потребности.
-31. [\`air_techs.txt\`, NSB branch](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L36-L182), [non-NSB branch](https://github.com/minusleto/Make-TDF-Great-again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L315-L510) и [transport branch](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L917-L1000) — технологические ветки и условия.
-32. [\`air_projects.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/special_projects/projects/air_projects.txt#L57-L105) — \`sp_helicopter_project\`.
-33. [\`MD_generic.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/ai_templates/MD_generic.txt#L616-L645) — AI-шаблон \`Air_heli_generic\`.
-34. [\`countrytechtreeview.gui\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/interface/countrytechtreeview.gui#L2019-L2038) и [\`tank_modules_icons.gfx\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/interface/tank_modules_icons.gfx#L1109-L1140) — корни технологического UI и спрайты модулей.
-35. [\`00_helicopter_icons.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/interface/equipmentdesigner/graphic_db/00_helicopter_icons.txt#L3-L132) — пулы национальных иконок и моделей по chassis-ID.
-36. [\`USA_MD4_infantryandvehicle.gfx\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/entities/USA_MD4_infantryandvehicle.gfx#L2015-L2038) и [\`USA_MD4_infantryandvehicle.asset\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/entities/USA_MD4_infantryandvehicle.asset#L5203-L5255) — определения AH-64D и UH-60 entities; соответствующие [AH64D.mesh](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/models/units/vehicles/USA/AH64D.mesh) и [UH60.mesh](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/models/units/vehicles/USA/UH60.mesh) доступны в каталоге моделей.
-37. [\`land_equipment.txt\`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/doctrines/subdoctrines/land/land_equipment.txt#L1275-L1395) — doctrinal tracks для ударных и транспортных вертолётов.
+26. [TDF `AGENTS.md`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/AGENTS.md) — TDF/MDC описан как самостоятельный мод; `mdredux/` — историческое имя каталога, не признак Millennium Dawn.
+27. [`MD_tank_chassis.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/equipment/MD_tank_chassis.txt#L2-L125) — вертолётные слоты внутри chassis-архетипа.
+28. [`MD_helicopter_modules.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/equipment/modules/MD_helicopter_modules.txt#L3-L190) — категории шасси, транспортные/gunship layouts и модули.
+29. [`MD_land_units.txt`, airborne infantry](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L816-L860) и [air assault / attack helicopter battalions](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L1828-L2120) — роли и потребности линейных подтипов.
+30. [`MD_land_units.txt`, helicopter support units](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/units/MD_land_units.txt#L3846-L3975) — support subunits и потребности.
+31. [`air_techs.txt`, NSB branch](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L36-L182), [non-NSB branch](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L315-L510) и [transport branch](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/technologies/air_techs.txt#L917-L1000) — технологические ветки и условия.
+32. [`air_projects.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/special_projects/projects/air_projects.txt#L57-L105) — `sp_helicopter_project`.
+33. [`MD_generic.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/ai_templates/MD_generic.txt#L616-L645) — AI-шаблон `Air_heli_generic`.
+34. [`countrytechtreeview.gui`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/interface/countrytechtreeview.gui#L2019-L2038) и [`tank_modules_icons.gfx`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/interface/tank_modules_icons.gfx#L1109-L1140) — корни технологического UI и спрайты модулей.
+35. [`00_helicopter_icons.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/interface/equipmentdesigner/graphic_db/00_helicopter_icons.txt#L3-L132) — пулы национальных иконок и моделей по chassis-ID.
+36. [`USA_MD4_infantryandvehicle.gfx`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/entities/USA_MD4_infantryandvehicle.gfx#L2015-L2038) и [`USA_MD4_infantryandvehicle.asset`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/entities/USA_MD4_infantryandvehicle.asset#L5203-L5255) — определения AH-64D и UH-60 entities; соответствующие [AH64D.mesh](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/models/units/vehicles/USA/AH64D.mesh) и [UH60.mesh](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/gfx/models/units/vehicles/USA/UH60.mesh) доступны в каталоге моделей.
+37. [`land_equipment.txt`](https://github.com/minusleto/Make-TDF-Great-Again/blob/ae166542c08f58237e6416c8ec6fe364155d3991/mdredux/common/doctrines/subdoctrines/land/land_equipment.txt#L1275-L1395) — doctrinal tracks для ударных и транспортных вертолётов.
 
 ## 9. Статус проверки
 
