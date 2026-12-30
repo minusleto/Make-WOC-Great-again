@@ -879,6 +879,8 @@ AUC также каталогизирует The Military Balance 1988–1989. Д
 
 25. **U.S. Government Accountability Office**, *Defense Budget: Potential Reductions to Missile Procurement Budgets*, NSIAD-87-206BR, 10 September 1987, printed p.11. Records the Army’s FY88 request of $424.4 million for MLRS and $22.7 million in advance procurement for long-lead materials; budget appropriations are not launcher counts. [GAO PDF](<https://www.gao.gov/assets/nsiad-87-206br.pdf#page=13>).
 
+26. **Army Guide**, *M102, Towed Howitzer*, equipment reference page. Reports 526 howitzers in the U.S. Army inventory in 1985; secondary source used only to document a conflict with the IISS MB87 transcription (800), not to establish the January 1988 inventory. [Reference page](<https://www.army-guide.com/eng/product.php?printmode=1&prodID=1194>).
+
 ## 12. Итоговый статус
 
 - **360/360** исходных позиций включены в реестр; охват и порядок строк сохранены.
