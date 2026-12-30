@@ -166,9 +166,9 @@ Luftlandartillerieregiment 9 также не следует превращать
 
 | Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
 |---|---|---|---|---|---|---|
-| ГДР | Luftsturmregiment 40 (LStR-40), полк имени Вилли Зенгера | Воздушно-десантный / воздушно-штурмовой, сухопутные войска ННА | Отдельный полк; сформирован преобразованием FJB-40 1 декабря 1986 года | Lehnin | [Bund Deutscher Fallschirmjäger, история NVA Fallschirmjäger](https://www.fschjgbund.de/fallschirmtruppe/historisches); [Museum in der Runden Ecke, Inventar-Nr. 15546/1](https://www.runde-ecke-leipzig.de/sammlung/druck.php?inv=15546/1) | «1981-82 verlegte das FJB-40 nach Lehnin»; «Umstrukturierung zum Luftsturmregiment-40» |
+| ГДР | Luftsturmregiment 40 (LStR-40), полк имени Вилли Зенгера | Воздушно-десантный / воздушно-штурмовой, сухопутные войска ННА | Отдельный полк; сформирован преобразованием FJB-40 в 1986 году | Lehnin | [Bund Deutscher Fallschirmjäger, история NVA Fallschirmjäger](https://www.fschjgbund.de/fallschirmtruppe/historisches); [Museum in der Runden Ecke, Inventar-Nr. 15546/1](https://www.runde-ecke-leipzig.de/sammlung/druck.php?inv=15546/1) | «1981-82 verlegte das FJB-40 nach Lehnin»; «Umstrukturierung zum Luftsturmregiment-40» |
 
-FJB-40 был преобразован в Luftsturmregiment-40 в 1986 году. Для даты старта игры это уже полк, а не Fallschirmjägerbataillon. История ветеранов подтверждает переезд в Lehnin в 1981–1982 годах; каталог Bundesarchiv отдельно указывает Standort Luftsturmregiment 40 — Lehnin. Включать полк как отдельную десантную часть можно, но не превращать его в дивизию или бригаду.
+FJB-40 был преобразован в Luftsturmregiment-40 в 1986 году. Для даты старта игры это уже полк, а не Fallschirmjägerbataillon. История ветеранов и музейная карточка подтверждают переезд в Lehnin в 1981–1982 годах; карточка музея также фиксирует преобразование в Luftsturmregiment 40 в 1986 году. Включать полк как отдельную десантную часть можно, но не превращать его в дивизию или бригаду.
 
 ### 7.2. Горные формирования
 
