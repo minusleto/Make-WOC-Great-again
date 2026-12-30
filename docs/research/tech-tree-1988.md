@@ -8,217 +8,218 @@ WOC: ветка `combat/1988`, коммит `ea0b31c2`, пути от корня
 
 ## 1. Что сейчас в WOC
 
-`common/technologies` заменён целиком (`descriptor.mod`, `replace_path="common/technologies"`). Всего 467 технологий:
+**Срез репозитория:** ветка \`combat/1988\`, HEAD \`5aa2ef8c1aa05dacc9aebaf91697274ea138defd\` (30 декабря 2026). Старый аудит был привязан к \`ea0b31c2\`; сравнение Git показывает **51 коммит вперёд**. Ниже приведено текущее состояние файлов, а не первоначальный замысел дерева.
 
-| Файл | Технологий | Годы | Папка |
-|---|---|---|---|
-| `MTG_naval.txt` | 54 | 1922–1944 | mtgnavalfolder |
-| `MTG_naval_Support.txt` | 43 | 1922–1944 | mtgnavalsupportfolder |
-| `NSB_armor.txt` | 29 | 1918–1945 | nsb_armour_folder |
-| `air_techs.txt` | 42 | 1933–1950 | air_techs_folder |
-| `armor.txt` | 50 | 1918–1945 | armour_folder |
-| `artillery.txt` | 33 | 1936–1995 | artillery_folder |
-| `bba_air_techs.txt` | 43 | 1922–1950 | bba_air_techs_folder |
-| `electronic_mechanical_engineering.txt` | 42 | 1936–1946 | electronics_folder |
-| `industry.txt` | 43 | 1936–1943 | industry_folder |
-| `infantry.txt` | 49 | 1960–2017 | infantry_folder |
-| `naval.txt` | 33 | 1922–1944 | naval_folder |
-| `special_projects_tech.txt` | 6 | 1936–1950 | — |
+**Граница проверки:** изучены три целевых технологических файла, стартовые \`set_technology\` в 12 целевых историях стран, внешние ссылки на затронутые ID, корни GUI, спрайты и локализация. Это статический анализ текстов репозитория WOC. Базовые файлы HOI4 и запуск игры не проверялись.
 
-Танковые, авиационные и морские ветки здесь не разбираются.
+\`common/technologies\` в WOC заменяется целиком через \`replace_path\`. В каталоге 12 технологических файлов; в сравнении с прежним снимком изменились три боевые ветки. Числа для остальных девяти файлов сохранены из старого аудита, поскольку Git не показывает их изменений между \`ea0b31c2\` и текущим HEAD.
 
-### 1.1. Пехота (`common/technologies/infantry.txt`)
+| Файл | Технологий | Годы по \`start_year\` | Папка |
+|---|---:|---|---|
+| \`MTG_naval.txt\` | 54 | 1922–1944 | \`mtgnavalfolder\` |
+| \`MTG_naval_Support.txt\` | 43 | 1922–1944 | \`mtgnavalsupportfolder\` |
+| \`NSB_armor.txt\` | 29 | 1918–1945 | \`nsb_armour_folder\` |
+| \`air_techs.txt\` | 42 | 1933–1950 | \`air_techs_folder\` |
+| \`armor.txt\` | 50 | 1918–1945 | \`armour_folder\` |
+| \`artillery.txt\` | **23** | **1965–1995** | \`artillery_folder\` |
+| \`bba_air_techs.txt\` | 43 | 1922–1950 | \`bba_air_techs_folder\` |
+| \`electronic_mechanical_engineering.txt\` | **43** | **1940–1995**; у 4 узлов год не задан | \`electronics_folder\` |
+| \`industry.txt\` | 43 | 1936–1943 | \`industry_folder\` |
+| \`infantry.txt\` | **39** | **1965–1995** | \`infantry_folder\` |
+| \`naval.txt\` | 33 | 1922–1944 | \`naval_folder\` |
+| \`special_projects_tech.txt\` | 6 | 1936–1950 | — |
+| **Всего** | **448** | | |
 
-Пять цепочек: стрелковое оружие, мотопехота, защита, поддержка, десант. Уже «современные» годы, но часть уходит за 1995.
+Таким образом, старое число 467 больше не актуально: в трёх изменённых файлах сейчас 105 узлов (39 + 23 + 43), а не 124.
 
-| ID | Строка | Год | Открывает | Ведёт к |
-|---|---|---|---|---|
-| `infantry_weapons` | 17 | 1960 | infantry_equipment_0; подразделения: infantry, militia, irregular_infantry; модулей: 3 | extended_magazine, stamped_receivers, muzzle_compensator |
-| `extended_magazine` | 65 | 1965 | модификаторы | infantry_weapons1 |
-| `stamped_receivers` | 101 | 1962 | модификаторы | — |
-| `muzzle_compensator` | 133 | 1962 | модификаторы | — |
-| `infantry_weapons1` | 165 | 1978 | infantry_equipment_1 | low_impulse_cartridge, chrome_plating, optics_mount |
-| `low_impulse_cartridge` | 210 | 1980 | модификаторы | infantry_weapons2 |
-| `chrome_plating` | 247 | 1978 | модификаторы | — |
-| `optics_mount` | 279 | 1978 | модификаторы | — |
-| `infantry_weapons2` | 313 | 1986 | infantry_equipment_2 | adjustable_diopters, underbarrel_grenade_launcher, muzzle_brake_compensator |
-| `adjustable_diopters` | 368 | 1990 | модификаторы | infantry_weapons3 |
-| `underbarrel_grenade_launcher` | 405 | 1988 | модификаторы | — |
-| `muzzle_brake_compensator` | 436 | 1988 | модификаторы | — |
-| `infantry_weapons3` | 468 | 1995 | infantry_equipment_3 | modular_design, polymer_buttstock, collimator_sights |
-| `modular_design` | 522 | 2000 | модификаторы | infantry_weapons4 |
-| `polymer_buttstock` | 559 | 1998 | модификаторы | — |
-| `collimator_sights` | 591 | 1998 | модификаторы | — |
-| `infantry_weapons4` | 631 | 2005 | infantry_equipment_4 | improved_magazines, standard_picatinny_rails, laser_and_tactical_flashlight |
-| `improved_magazines` | 685 | 2010 | модификаторы | infantry_weapons5 |
-| `standard_picatinny_rails` | 722 | 2007 | модификаторы | — |
-| `laser_and_tactical_flashlight` | 754 | 2007 | модификаторы | — |
-| `infantry_weapons5` | 788 | 2012 | infantry_equipment_5 | advanced_sight, tactical_silencer, ergonomics_both_hands |
-| `advanced_sight` | 843 | 2015 | модификаторы | — |
-| `ergonomics_both_hands` | 877 | 2015 | модификаторы | — |
-| `tactical_silencer` | 931 | 2015 | модификаторы | — |
-| `motorised_infantry` | 963 | 1962 | mechanized_equipment_1, ifv_equipment_1, mbt_equipment_1, mbt_chassis_1, afv_equipment_1 +1; подразделения: motorized, mechanized, armored_infantry, mot_anti_tank_brigade +3; модулей: 14 | motorised_infantry1 |
-| `motorised_infantry1` | 1055 | 1976 | mechanized_equipment_2, ifv_equipment_2, mbt_equipment_2, mbt_chassis_2, afv_equipment_2 +1; модулей: 10 | motorised_infantry2 |
-| `motorised_infantry2` | 1140 | 1989 | mechanized_equipment_3, ifv_equipment_3, mbt_equipment_3, mbt_chassis_3, afv_equipment_3 +1; модулей: 7 | motorised_infantry3 |
-| `motorised_infantry3` | 1217 | 2001 | mechanized_equipment_4, ifv_equipment_4, mbt_equipment_4, mbt_chassis_4, afv_equipment_4 +1; модулей: 8 | motorised_infantry4 |
-| `motorised_infantry4` | 1296 | 2011 | motorized_equipment_4 | — |
-| `protection_1` | 1347 | 1965 | модификаторы | protection_2 |
-| `protection_2` | 1384 | 1980 | модификаторы | protection_3 |
-| `protection_3` | 1421 | 1990 | модификаторы | protection_4 |
-| `protection_4` | 1458 | 2000 | модификаторы | protection_5 |
-| `protection_5` | 1495 | 2010 | модификаторы | protection_6 |
-| `protection_6` | 1532 | 2015 | модификаторы | — |
-| `tech_support` | 1565 | 1962 | support_equipment_0; подразделения: engineer, recon, mot_recon, armored_car_recon +13 | tech_support1 |
-| `tech_support1` | 1635 | 1975 | support_equipment_1 | tech_support2 |
-| `tech_support2` | 1676 | 1987 | support_equipment_2 | tech_support3 |
-| `tech_support3` | 1717 | 1999 | support_equipment_3 | tech_support4 |
-| `tech_support4` | 1758 | 2008 | support_equipment_4 | tech_support5 |
-| `tech_support5` | 1799 | 2017 | support_equipment_5 | — |
-| `paratroopers` | 1836 | 1960 | подразделения: paratrooper, marine, mountaineers, hq_paratrooper | paratroopers2 |
-| `paratroopers2` | 1926 | 1965 | модификаторы | paratroopers3, paratroopers4 |
-| `paratroopers3` | 1979 | 1980 | модификаторы | paratroopers5 |
-| `paratroopers4` | 2021 | 1980 | модификаторы | paratroopers5 |
-| `paratroopers5` | 2062 | 1986 | модификаторы | paratroopers6 |
-| `paratroopers6` | 2103 | 1995 | модификаторы | paratroopers7 |
-| `paratroopers7` | 2144 | 2005 | модификаторы | paratroopers8 |
-| `paratroopers8` | 2185 | 2012 | модификаторы | — |
+### 1.1. Пехота (\`common/technologies/infantry.txt\`)
 
-- `motorised_infantry…3` открывают сразу БТР, БМП, танки, ББМ и грузовики (963–1217) — временное решение (`docs/combat-1988.md:75`). С поколения 1 по 4 они же выдают проекты танков (`woc_mbt_design_*`).
-- `tech_support` (1565) открывает разом все роты поддержки, включая `engineer`; отдельной инженерной ветки нет.
+В файле 39 технологий. Основные последовательности идут по годам 1965, 1975, 1985 и 1995; отдельные промежуточные улучшения имеют 1970, 1980, 1988 и 1990 годы.
 
-### 1.2. Артиллерия, РСЗО, ПВО, ПТРК (`common/technologies/artillery.txt`)
+| ID | Строка | Год | Открывает / назначение | Следующая связь |
+|---|---:|---:|---|---|
+| \`infantry_weapons\` | 11 | 1965 | \`infantry_equipment_0\`; \`infantry\`, \`militia\`, \`irregular_infantry\`; 3 пулемётных модуля | \`extended_magazine\`, \`stamped_receivers\`, \`muzzle_compensator\` |
+| \`extended_magazine\` | 59 | 1970 | модификатор | \`infantry_weapons1\` |
+| \`stamped_receivers\` | 95 | 1965 | модификатор | — |
+| \`muzzle_compensator\` | 127 | 1965 | модификатор | — |
+| \`infantry_weapons1\` | 159 | 1975 | \`infantry_equipment_1\` | \`low_impulse_cartridge\`, \`chrome_plating\`, \`optics_mount\` |
+| \`low_impulse_cartridge\` | 204 | 1975 | модификатор | \`infantry_weapons2\` |
+| \`chrome_plating\` | 241 | 1980 | модификатор | — |
+| \`optics_mount\` | 273 | 1980 | модификатор | — |
+| \`infantry_weapons2\` | 307 | 1985 | \`infantry_equipment_2\` | \`adjustable_diopters\`, \`underbarrel_grenade_launcher\`, \`muzzle_brake_compensator\` |
+| \`adjustable_diopters\` | 362 | 1990 | модификатор | \`infantry_weapons3\` |
+| \`underbarrel_grenade_launcher\` | 399 | 1988 | модификатор | — |
+| \`muzzle_brake_compensator\` | 430 | 1990 | модификатор | — |
+| \`infantry_weapons3\` | 462 | 1995 | \`infantry_equipment_3\` | — |
+| \`motorised_infantry\` | 507 | 1965 | поколения 1 БТР/БМП/ББМ/танковых chassis и грузовиков; шесть типов линейных батальонов; 14 модулей конструктора; \`load_oob = "unlock_motorized"\` после исследования | \`motorised_infantry1\` |
+| \`motorised_infantry1\` | 599 | 1975 | поколение 2 mechanized/IFV/MBT/AFV и грузовиков; 10 модулей конструктора | \`motorised_infantry2\` |
+| \`motorised_infantry2\` | 684 | 1985 | поколение 3 mechanized/IFV/MBT/AFV и грузовиков; 7 модулей конструктора | \`motorised_infantry3\` |
+| \`motorised_infantry3\` | 761 | 1995 | поколение 4 mechanized/IFV/MBT/AFV и грузовиков; 8 модулей конструктора | — |
+| \`protection_1\` | 836 | 1965 | модификатор защиты | \`protection_2\` |
+| \`protection_2\` | 873 | 1975 | модификатор защиты | \`protection_3\` |
+| \`protection_3\` | 910 | 1985 | модификатор защиты | \`protection_4\` |
+| \`protection_4\` | 947 | 1995 | модификатор защиты | — |
+| \`tech_support\` | 980 | 1965 | \`support_equipment_0\`; инженерная, разведывательная, медицинская, логистическая, военная полиция, связь и ремонт; 10 типов рот | \`woc_engineers_1\`, \`tech_support1\` |
+| \`tech_support1\` | 1054 | 1975 | \`support_equipment_1\` | \`tech_support2\` |
+| \`tech_support2\` | 1095 | 1985 | \`support_equipment_2\` | \`tech_support3\` |
+| \`tech_support3\` | 1136 | 1995 | \`support_equipment_3\` | — |
+| \`paratroopers\` | 1175 | 1965 | \`paratrooper\`, \`marine\`, \`mountaineers\`; \`load_oob = "unlock_paratroopers"\` после исследования | \`paratroopers2\` |
+| \`paratroopers2\` | 1265 | 1970 | улучшение десантной ветки | \`paratroopers3\`, \`paratroopers4\` |
+| \`paratroopers3\` | 1318 | 1980 | улучшение десантной ветки | \`paratroopers5\` |
+| \`paratroopers4\` | 1360 | 1980 | альтернативная ветвь улучшения | \`paratroopers5\` |
+| \`paratroopers5\` | 1401 | 1985 | улучшение десантной ветки | \`paratroopers6\` |
+| \`paratroopers6\` | 1442 | 1995 | последнее узловое улучшение | — |
+| \`woc_engineers_1\` | 1482 | 1965 | отдельная цепочка инженерного оснащения; категория \`support_tech\` | \`woc_engineers_2\` |
+| \`woc_engineers_2\` | 1515 | 1975 | улучшение инженерного оснащения | \`woc_engineers_3\` |
+| \`woc_engineers_3\` | 1548 | 1985 | улучшение инженерного оснащения | \`woc_engineers_4\` |
+| \`woc_engineers_4\` | 1581 | 1995 | последнее узловое улучшение | — |
+| \`woc_night_vision_1\` | 1610 | 1965 | отдельная цепочка ночных приборов; категория \`infantry_weapons\` | \`woc_night_vision_2\` |
+| \`woc_night_vision_2\` | 1630 | 1975 | улучшение ночных приборов | \`woc_night_vision_3\` |
+| \`woc_night_vision_3\` | 1650 | 1985 | улучшение ночных приборов | \`woc_night_vision_4\` |
+| \`woc_night_vision_4\` | 1670 | 1995 | последнее узловое улучшение | — |
 
-| ID | Строка | Год | Открывает | Ведёт к |
-|---|---|---|---|---|
-| `gw_artillery` | 6 | — | artillery_equipment_1; подразделения: field_guns; модулей: 3 | interwar_artillery, interwar_antitank, interwar_antiair |
-| `interwar_artillery` | 88 | 1970 | модулей: 2 | artillery1 |
-| `artillery1` | 161 | 1975 | artillery_equipment_2; модулей: 4 | artillery2, sp_artillery_rocket_assisted_projectiles_tech, sp_artillery_purpose_built_gun_motor_carriages_tech |
-| `artillery2` | 229 | 1978 | модификаторы | artillery3, rocket_artillery |
-| `artillery3` | 290 | 1982 | модулей: 1 | artillery4 |
-| `artillery4` | 344 | 1985 | artillery_equipment_3; модулей: 1 | artillery5 |
-| `artillery5` | 399 | 1995 | artillery_equipment_4; модулей: 2 | — |
-| `mountain_gun` | 458 | — | модификаторы | — |
-| `rocket_artillery` | 482 | 1978 | rocket_artillery_equipment_1; модулей: 3 | rocket_artillery2 |
-| `rocket_artillery2` | 534 | 1982 | rocket_artillery_equipment_2 | rocket_artillery3 |
-| `rocket_artillery3` | 577 | 1985 | rocket_artillery_equipment_3 | rocket_artillery4 |
-| `rocket_artillery4` | 619 | 1995 | rocket_artillery_equipment_4; модулей: 1 | — |
-| `interwar_antiair` | 655 | 1970 | anti_air_equipment_1; подразделения: anti_air_battery; постройки: anti_air_building; модулей: 5 | antiair1 |
-| `antiair1` | 736 | 1975 | модификаторы | antiair2 |
-| `antiair2` | 794 | 1978 | anti_air_equipment_2; модулей: 4 | antiair3, sp_shock_hardening_techniques |
-| `antiair3` | 855 | 1982 | модулей: 1 | antiair4 |
-| `antiair4` | 917 | 1985 | anti_air_equipment_3 | antiair5 |
-| `antiair5` | 979 | 1995 | anti_air_equipment_4; модулей: 5 | — |
-| `interwar_antitank` | 1031 | 1970 | anti_tank_equipment_1; подразделения: anti_tank_battery; модулей: 4 | antitank1 |
-| `antitank1` | 1143 | 1975 | модулей: 2 | antitank2 |
-| `antitank2` | 1215 | 1978 | anti_tank_equipment_2; модулей: 2 | antitank3 |
-| `antitank3` | 1296 | 1982 | модулей: 1 | antitank4, sp_advance_sabot_shells |
-| `antitank4` | 1383 | 1985 | anti_tank_equipment_3; модулей: 1 | antitank5 |
-| `antitank5` | 1458 | 1995 | anti_tank_equipment_4; модулей: 4 | — |
-| `SWE_bofors_antitank_gun` | 1529 | — | модификаторы | — |
-| `sp_artillery_rocket_assisted_projectiles_tech` | 1581 | 1940 | модификаторы | — |
-| `sp_artillery_purpose_built_gun_motor_carriages_tech` | 1634 | 1940 | модификаторы | — |
-| `sp_shock_hardening_techniques` | 1687 | 1941 | модификаторы | sp_variable_time_fuze_shells |
-| `sp_variable_time_fuze_shells` | 1725 | 1942 | модификаторы | — |
-| `the_thunder_at_our_gates_artillery` | 1769 | — | модификаторы | — |
-| `sp_land_large_caliber_kinetic_energy_sabot_gd_tech` | 1781 | 1936 | модификаторы | — |
-| `sp_land_large_caliber_kinetic_energy_sabot_no_gd_tech` | 1836 | 1936 | модификаторы | — |
-| `sp_advance_sabot_shells` | 1878 | 1942 | модификаторы | — |
+**Что изменилось относительно старого снимка:**
 
-Годы техники (`common/units/equipment/{artillery,anti_air,anti_tank}.txt`, поле `year`) не везде совпадают с годами технологий:
+- Стрелковая ветка теперь заканчивается на \`infantry_weapons3\` (1995); узлов 4–5 и поздних обвесов больше нет в активном дереве.
+- Мотопехотная ветка теперь заканчивается на \`motorised_infantry3\` (1995), а не продолжается до \`motorised_infantry4\` (2011).
+- Защита заканчивается на \`protection_4\`; поддержка — на \`tech_support3\`; десант — на \`paratroopers6\`.
+- Инженерное оснащение и ночные приборы вынесены в отдельные цепочки. Раньше исследование ошибочно описывало инженеров только как один из типов рот, сразу выдаваемых через \`tech_support\`.
+- Дата 1988 у \`underbarrel_grenade_launcher\` — это год узла в файле, а не доказательство массового наличия соответствующего оружия у всех стран на 1.01.1988.
 
-| Техника | Год техники | Технология и её год |
-|---|---|---|
-| `rocket_artillery_equipment_1` (`artillery.txt:144`) | 1965 | `rocket_artillery`, 1978 |
-| `rocket_artillery_equipment_2` (152) | 1975 | `rocket_artillery2`, 1982 |
-| `anti_air_equipment_2` (`anti_air.txt:50`) | 1975 | `antiair2`, 1978 |
-| `anti_tank_equipment_2` (`anti_tank.txt:279`) | 1975 | `antitank2`, 1978 |
-| `*_equipment_1` артиллерии, ПВО, ПТРК (42, 42, 248) | 1965 | `gw_artillery` без года; `interwar_antiair`, `interwar_antitank` — 1970 |
+### 1.2. Артиллерия, РСЗО, ПВО, ПТРК (\`common/technologies/artillery.txt\`)
 
-`anti_tank.txt:43–176` содержит `Anti_tank_0…4`, которые ни одна технология не открывает.
+Сейчас 23 технологии. Все четыре семейства наземных систем имеют цепочки до 1995 года; артиллерийский ствол включает промежуточный узел 1982 года.
 
-### 1.3. Электроника (`common/technologies/electronic_mechanical_engineering.txt`)
+| ID | Строка | Год | Открывает / назначение | Следующая связь |
+|---|---:|---:|---|---|
+| \`gw_artillery\` | 6 | 1965 | \`artillery_equipment_1\`, \`field_guns\`, базовые орудийные модули | \`rocket_artillery\`, \`interwar_artillery\`, \`interwar_antitank\`, \`interwar_antiair\` |
+| \`interwar_artillery\` | 93 | 1970 | модули малокалиберной пушки и орудия непосредственной поддержки | \`artillery1\` |
+| \`artillery1\` | 166 | 1975 | \`artillery_equipment_2\`, модули средних танковых орудий/гаубиц | \`artillery2\` |
+| \`artillery2\` | 224 | 1980 | модификаторы артиллерии | \`artillery3\` |
+| \`artillery3\` | 280 | 1982 | модификатор и модуль гаубицы | \`artillery4\` |
+| \`artillery4\` | 334 | 1985 | \`artillery_equipment_3\`, модуль танковой пушки | \`artillery5\` |
+| \`artillery5\` | 389 | 1995 | \`artillery_equipment_4\`, авто-заполнение и тяжёлая гаубица | — |
+| \`rocket_artillery\` | 449 | 1965 | \`rocket_artillery_equipment_1\`, \`tank_rocket_launcher\`, \`rocket_rails\` | \`rocket_artillery2\` |
+| \`rocket_artillery2\` | 501 | 1975 | \`rocket_artillery_equipment_2\` | \`rocket_artillery3\` |
+| \`rocket_artillery3\` | 544 | 1985 | \`rocket_artillery_equipment_3\` | \`rocket_artillery4\` |
+| \`rocket_artillery4\` | 586 | 1995 | \`rocket_artillery_equipment_4\`, модуль \`tank_rocket_launcher_2\` | — |
+| \`interwar_antiair\` | 622 | 1965 | \`anti_air_equipment_1\`, \`anti_air_battery\`, несколько танковых/корабельных модулей | \`antiair1\` |
+| \`antiair1\` | 703 | 1970 | модификатор ПВО | \`antiair2\` |
+| \`antiair2\` | 761 | 1975 | \`anti_air_equipment_2\`, модули ПВО | \`antiair3\` |
+| \`antiair3\` | 817 | 1980 | модификаторы и тяжёлый танковый модуль | \`antiair4\` |
+| \`antiair4\` | 879 | 1985 | \`anti_air_equipment_3\` | \`antiair5\` |
+| \`antiair5\` | 941 | 1995 | \`anti_air_equipment_4\`, поздние танковые/корабельные модули | — |
+| \`interwar_antitank\` | 993 | 1965 | \`anti_tank_equipment_1\`, \`anti_tank_battery\`, базовые противотанковые модули | \`antitank1\` |
+| \`antitank1\` | 1105 | 1970 | модификатор и модули танковых пушек | \`antitank2\` |
+| \`antitank2\` | 1177 | 1975 | \`anti_tank_equipment_2\`, противотанковые танковые модули | \`antitank3\` |
+| \`antitank3\` | 1258 | 1980 | модификатор/модуль средней танковой пушки | \`antitank4\` |
+| \`antitank4\` | 1340 | 1985 | \`anti_tank_equipment_3\`, улучшенная скорострельная пушка | \`antitank5\` |
+| \`antitank5\` | 1415 | 1995 | \`anti_tank_equipment_4\`, поздние танковые модули | — |
 
-Годы 1936–1946. В этой же папке лежат форты, ракеты, реактивные двигатели и атомная ветка.
+Старое исследование считало 33 технологии. Из активного дерева удалены десять прежних артиллерийских/специально-проектных узлов (список в разделе 4.1); одновременно в текущей ветке присутствуют отдельные конечные узлы \`rocket_artillery4\`, \`antiair5\` и \`antitank5\`. Поэтому прежняя таблица оборудования и её нумерация не должны использоваться как описание текущей ветки.
 
-| ID | Строка | Год | Открывает | Ведёт к |
-|---|---|---|---|---|
-| `electronic_mechanical_engineering` | 16 | 1936 | модулей: 1 | radio, mechanical_computing, cavity_magnatron |
-| `radio` | 74 | — | модулей: 3 | improved_radio |
-| `improved_radio` | 122 | 1938 | модулей: 3 | advanced_radio |
-| `advanced_radio` | 170 | 1941 | модулей: 2 | — |
-| `radio_detection` | 214 | — | постройки: radar_station | cavity_magnatron |
-| `cavity_magnatron` | 252 | 1938 | постройки: radar_station; модулей: 1 | centimetric_radar |
-| `centimetric_radar` | 369 | 1940 | постройки: radar_station; модулей: 2 | phased_array |
-| `phased_array` | 425 | 1941 | постройки: radar_station; модулей: 2 | monopulse_radar |
-| `monopulse_radar` | 481 | 1942 | постройки: radar_station; модулей: 2 | — |
-| `mechanical_computing` | 528 | — | модулей: 1 | computing_machine, basic_fire_control_system |
-| `computing_machine` | 565 | 1938 | модификаторы | improved_computing_machine, basic_encryption, basic_decryption, improved_fire_control_system |
-| `improved_computing_machine` | 617 | 1940 | модулей: 2 | advanced_computing_machine, improved_encryption, improved_decryption, advanced_fire_control_system |
-| `advanced_computing_machine` | 679 | 1942 | модификаторы | advanced_encryption, advanced_decryption |
-| `basic_encryption` | 724 | 1938 | модификаторы | — |
-| `improved_encryption` | 767 | 1940 | модификаторы | — |
-| `advanced_encryption` | 810 | 1942 | модификаторы | — |
-| `basic_decryption` | 853 | 1938 | модификаторы | — |
-| `improved_decryption` | 892 | 1940 | модификаторы | — |
-| `advanced_decryption` | 931 | 1942 | модификаторы | — |
-| `basic_fire_control_system` | 970 | — | модулей: 1 | — |
-| `improved_fire_control_system` | 1013 | — | модулей: 1 | — |
-| `advanced_fire_control_system` | 1054 | — | модулей: 1 | — |
-| `basic_fortification_tech` | 1097 | 1936 | модификаторы | coastal_fort_tech_1, land_fort_tech_1 |
-| `land_fort_tech_1` | 1141 | 1938 | модулей: 1 | land_fort_tech_2 |
-| `land_fort_tech_2` | 1172 | 1940 | модификаторы | — |
-| `coastal_fort_tech_1` | 1195 | 1936 | модификаторы | coastal_fort_tech_2 |
-| `coastal_fort_tech_2` | 1223 | 1940 | модификаторы | — |
-| `experimental_rockets` | 1257 | 1942 | постройки: rocket_site | sp_rockets_improved_guidance, sp_rockets_rocket_bomber, sp_rockets_dual_chamber_rocket_engine_1 |
-| `rocket_engines` | 1320 | 1944 | rocket_interceptor_equipment_1; модулей: 1 | — |
-| `sp_rockets_improved_guidance` | 1379 | 1943 | модулей: 1 | — |
-| `sp_rockets_rocket_bomber` | 1435 | 1944 | модулей: 1 | sp_rockets_improved_rocket_bomber |
-| `sp_rockets_improved_rocket_bomber` | 1475 | 1945 | модулей: 1 | — |
-| `improved_rocket_engines` | 1507 | 1945 | rocket_interceptor_equipment_2; модулей: 1 | — |
-| `advanced_rocket_engines` | 1562 | 1946 | rocket_interceptor_equipment_3; модулей: 2 | — |
-| `jet_engines` | 1610 | 1944 | модулей: 6 | — |
-| `atomic_research` | 1653 | 1940 | модификаторы | — |
-| `nuclear_reactor` | 1752 | 1943 | постройки: nuclear_reactor | — |
-| `nuclear_reactor_heavy_water` | 1789 | 1943 | постройки: nuclear_reactor_heavy_water | — |
-| `nukes` | 1822 | 1945 | модификаторы | — |
-| `lar_decryption_bonus_tech` | 1845 | 1944 | модификаторы | — |
-| `sp_rockets_dual_chamber_rocket_engine_1` | 1871 | 1944 | rocket_interceptor_equipment_2; модулей: 1 | sp_rockets_dual_chamber_rocket_engine_2 |
-| `sp_rockets_dual_chamber_rocket_engine_2` | 1916 | 1946 | rocket_interceptor_equipment_3; модулей: 1 | — |
+### 1.3. Электроника (\`common/technologies/electronic_mechanical_engineering.txt\`)
 
-Важные условия:
+В файле 43 технологии. Это не только послевоенное дерево: в нём сохранены ядерные, ракетные и реактивные узлы 1940-х годов, а также новые ветки связи, вычислителей, РЛС, шифрования и укреплений.
 
-- радары (`radio_detection`:214, `cavity_magnatron`:252) открываются только через особый проект `sp:sp_air_radar`;
-- шифрование и дешифровка (724, 853 и далее) доступны только **без** La Resistance;
-- управление огнём (970) — только с Man the Guns;
-- радио, вычислители, реактивные двигатели открывают модули самолётов, кораблей и старых танков.
+| ID | Строка | Год | Назначение / открывает | Следующая связь |
+|---|---:|---:|---|---|
+| \`electronic_mechanical_engineering\` | 16 | 1965 | корень электроники; корабельная система управления огнём 0 | \`radio\`, \`mechanical_computing\`, \`cavity_magnatron\` |
+| \`radio\` | 74 | 1965 | радио и танковая радиостанция 1 | \`improved_radio\` |
+| \`improved_radio\` | 123 | 1975 | радио/навигационные модули 2-го поколения | \`advanced_radio\` |
+| \`advanced_radio\` | 171 | 1985 | танковая радиостанция 3 | \`woc_radio_4\` |
+| \`radio_detection\` | 219 | — | узел обнаружения; разрешение связано с проектом \`sp_air_radar\` | \`cavity_magnatron\` |
+| \`cavity_magnatron\` | 257 | 1965 | корабельный радар 2 | \`centimetric_radar\` |
+| \`centimetric_radar\` | 374 | 1975 | воздушные радары 1 | \`phased_array\` |
+| \`phased_array\` | 430 | 1985 | воздушный радар 2 и корабельный радар 3 | \`monopulse_radar\` |
+| \`monopulse_radar\` | 486 | 1995 | корабельный радар 4 и воздушный радар 2 | — |
+| \`mechanical_computing\` | 533 | 1965 | прицеливание/бомбовый прицел 1 | \`computing_machine\`, \`basic_fire_control_system\` |
+| \`computing_machine\` | 571 | 1970 | следующий вычислитель, базовые шифрование/дешифрование, улучшенное управление огнём | \`improved_computing_machine\`, \`basic_encryption\`, \`basic_decryption\`, \`improved_fire_control_system\` |
+| \`improved_computing_machine\` | 623 | 1975 | вычислитель 3-го поколения, шифрование/дешифрование 2, продвинутое управление огнём; стабилизатор | \`advanced_computing_machine\`, \`improved_encryption\`, \`improved_decryption\`, \`advanced_fire_control_system\` |
+| \`advanced_computing_machine\` | 685 | 1985 | шифрование/дешифрование 3 | \`advanced_encryption\`, \`advanced_decryption\` |
+| \`basic_encryption\` | 730 | 1970 | базовое шифрование | — |
+| \`improved_encryption\` | 773 | 1975 | улучшенное шифрование | — |
+| \`advanced_encryption\` | 816 | 1985 | продвинутое шифрование | — |
+| \`basic_decryption\` | 859 | 1970 | базовая дешифровка | — |
+| \`improved_decryption\` | 898 | 1975 | улучшенная дешифровка | — |
+| \`advanced_decryption\` | 937 | 1985 | продвинутая дешифровка | — |
+| \`basic_fire_control_system\` | 976 | — | корабельная система управления огнём 1 | — |
+| \`improved_fire_control_system\` | 1019 | — | корабельная система управления огнём 2 | — |
+| \`advanced_fire_control_system\` | 1060 | — | корабельная система управления огнём 3 | — |
+| \`basic_fortification_tech\` | 1103 | 1965 | начало веток береговых и сухопутных укреплений | \`coastal_fort_tech_1\`, \`land_fort_tech_1\` |
+| \`land_fort_tech_1\` | 1147 | 1975 | улучшение сухопутных укреплений | \`land_fort_tech_2\` |
+| \`land_fort_tech_2\` | 1178 | 1985 | следующее улучшение сухопутных укреплений | — |
+| \`coastal_fort_tech_1\` | 1201 | 1965 | улучшение береговых укреплений | \`coastal_fort_tech_2\` |
+| \`coastal_fort_tech_2\` | 1229 | 1975 | следующее улучшение береговых укреплений | — |
+| \`experimental_rockets\` | 1263 | 1942 | специальные ракетные проекты | \`sp_rockets_improved_guidance\`, \`sp_rockets_rocket_bomber\`, \`sp_rockets_dual_chamber_rocket_engine_1\` |
+| \`rocket_engines\` | 1326 | 1944 | ракетный двигатель 1 | \`improved_rocket_engines\`, \`jet_engines\` |
+| \`sp_rockets_improved_guidance\` | 1385 | 1943 | улучшенное наведение ракет | — |
+| \`sp_rockets_rocket_bomber\` | 1441 | 1944 | ракетный бомбардировщик | \`sp_rockets_improved_rocket_bomber\` |
+| \`sp_rockets_improved_rocket_bomber\` | 1481 | 1945 | улучшенный ракетный бомбардировщик | — |
+| \`improved_rocket_engines\` | 1513 | 1945 | улучшенный ракетный двигатель | \`advanced_rocket_engines\` |
+| \`advanced_rocket_engines\` | 1568 | 1946 | продвинутый ракетный двигатель | — |
+| \`jet_engines\` | 1616 | 1944 | реактивные двигатели, включая танковую газовую турбину | — |
+| \`atomic_research\` | 1659 | 1940 | ядерные исследования | \`nuclear_reactor\` |
+| \`nuclear_reactor\` | 1758 | 1943 | ядерный реактор | \`nukes\` |
+| \`nuclear_reactor_heavy_water\` | 1795 | 1943 | тяжеловодный реактор | \`nukes\` |
+| \`nukes\` | 1828 | 1945 | ядерное оружие | — |
+| \`lar_decryption_bonus_tech\` | 1851 | 1944 | бонус дешифровки La Résistance | — |
+| \`sp_rockets_dual_chamber_rocket_engine_1\` | 1877 | 1944 | двухкамерный ракетный двигатель 1 | \`sp_rockets_dual_chamber_rocket_engine_2\` |
+| \`sp_rockets_dual_chamber_rocket_engine_2\` | 1922 | 1946 | двухкамерный ракетный двигатель 2 | — |
+| \`woc_radio_4\` | 1962 | 1995 | дополнительный узел радиосвязи WOC | — |
 
-### 1.4. Что страны получают на старте
+Четыре технологии не имеют \`start_year\`: \`radio_detection\` и три технологии управления огнём. Это не нулевой год и не доказательство отсутствия технологии; год в скрипте не задан.
 
-Технологии выдаются только в `history/countries`, без условий по DLC. Из 368 файлов 356 получают одинаковый набор из 8: `artillery1`, `gw_artillery`, `infantry_weapons`, `infantry_weapons1`, `infantry_weapons2`, `interwar_antitank`, `interwar_artillery`, `motorised_infantry`.
+**Условия DLC и особых проектов по текущему файлу:**
 
-Прежние наборы остались и у `WGR`, `DDR`, `CHI` (33, 29 и 29 технологий), хотя девяткой теперь считаются `GER`, `PRE`, `PRC`.
+- РЛС-ветка связана с завершением особого проекта \`sp_air_radar\`; это условие видно в \`allow\` у \`radio_detection\` и в соответствующих радарных узлах.
+- Ветка шифрования/дешифрования имеет \`allow_branch = { NOT = { has_dlc = "La Resistance" } }\`.
+- Три узла управления огнём связаны с \`has_dlc = "Man the Guns"\`.
+- Условия выше — статическое чтение скрипта WOC. Реальное отображение и доступность в конкретной сборке игры не проверялись.
 
-Девять стран (ячейка — старшая технология цепочки и строка в файле страны; предыдущие тоже выданы):
+### 1.4. Стартовые технологии в 12 целевых странах
 
-| Линия | СССР | США | ФРГ | ГДР | Брит. | Фр. | Пол. | ЧССР | Кит. |
+Ниже — фактические ID из основного стартового блока \`set_technology\` в текущих файлах \`history/countries\`. Номер строки указывает начало блока; число — количество строк-ID внутри него. Отдельные условные блоки по DLC не суммировались. Это **состояние скриптов WOC**, а не историческая ведомость физического оснащения.
+
+| Страна / тег | Файл, строка блока | ID в основном блоке | Стрелковое оружие | Мотопехота | Артиллерия | РСЗО | ПВО | ПТРК |
+|---|---|---:|---|---|---|---|---|---|
+| СССР \`SOV\` | \`SOV - Soviet union.txt:43\` | 52 | \`infantry_weapons2\` | \`motorised_infantry2\` | \`artillery4\` | \`rocket_artillery2\` | \`antiair4\` | \`antitank4\` |
+| США \`USA\` | \`USA - USA.txt:29\` | 54 | \`infantry_weapons2\` | \`motorised_infantry2\` | \`artillery4\` | \`rocket_artillery3\` | \`antiair4\` | \`antitank4\` |
+| ФРГ \`GER\` | \`GER - Germany.txt:36\` | 50 | \`infantry_weapons2\` | \`motorised_infantry2\` | \`artillery4\` | \`rocket_artillery2\` | \`antiair2\` | \`antitank4\` |
+| ГДР \`PRE\` | \`PRE - Prussia.txt:56\` | 44 | \`infantry_weapons2\` | \`motorised_infantry1\` | \`artillery1\` | \`rocket_artillery2\` | \`antiair2\` | \`antitank4\` |
+| Великобритания \`ENG\` | \`ENG - Britain.txt:23\` | 51 | \`infantry_weapons2\` | \`motorised_infantry2\` | \`artillery4\` | — | \`antiair4\` | \`antitank4\` |
+| Франция \`FRA\` | \`FRA - France.txt:37\` | 42 | \`infantry_weapons2\` | \`motorised_infantry1\` | \`artillery1\` | — | \`interwar_antiair\` | \`antitank4\` |
+| Польша \`POL\` | \`POL - Poland.txt:61\` | 40 | \`infantry_weapons2\` | \`motorised_infantry1\` | \`artillery1\` | \`rocket_artillery2\` | \`antiair2\` | \`antitank2\` |
+| ЧССР \`CZE\` | \`CZE - Czechoslovakia.txt:29\` | 42 | \`infantry_weapons2\` | \`motorised_infantry1\` | \`artillery1\` | \`rocket_artillery2\` | \`antiair2\` | \`antitank4\` |
+| КНР \`PRC\` | \`PRC - ComChina.txt:22\` | 36 | \`infantry_weapons1\` | \`motorised_infantry1\` | \`artillery1\` | \`rocket_artillery2\` | \`antiair2\` | \`antitank4\` |
+| Ирак \`IRQ\` | \`IRQ - Iraq.txt:20\` | 8 | \`infantry_weapons2\` | \`motorised_infantry\` | \`artillery1\` | — | — | \`interwar_antitank\` |
+| Иран \`PER\` | \`PER - Persia.txt:54\` | 9 | \`infantry_weapons2\` | \`motorised_infantry\` | \`artillery1\` | — | — | \`interwar_antitank\` |
+| Югославия \`YUG\` | \`YUG - Yugoslavia.txt:30\` | 9 | \`infantry_weapons2\` | \`motorised_infantry\` | \`artillery1\` | — | — | \`interwar_antitank\` |
+
+Дополнительные стартовые цепочки:
+
+| Страна | Защита | Роты поддержки | Десант | Инженеры WOC | Ночное видение WOC | Электроника | Радио | Вычислители | Сухопутные форты |
 |---|---|---|---|---|---|---|---|---|---|
-| Стрелковое | `infantry_weapons2`:46 | `infantry_weapons2`:32 | `infantry_weapons2`:39 | `infantry_weapons2`:59 | `infantry_weapons2`:26 | `infantry_weapons2`:40 | `infantry_weapons2`:64 | `infantry_weapons2`:32 | `infantry_weapons2`:25 |
-| Защита | `protection_2`:59 | `protection_2`:43 | `protection_2`:50 | `protection_2`:70 | `protection_2`:37 | `protection_2`:51 | `protection_2`:75 | `protection_2`:43 | `protection_2`:36 |
-| Мотопехота | `motorised_infantry2`:60 | `motorised_infantry2`:46 | `motorised_infantry2`:53 | `motorised_infantry1`:72 | `motorised_infantry2`:40 | `motorised_infantry1`:53 | `motorised_infantry1`:77 | `motorised_infantry1`:45 | `motorised_infantry1`:38 |
-| Поддержка | `tech_support2`:57 | `tech_support2`:41 | `tech_support2`:48 | `tech_support2`:68 | `tech_support2`:35 | `tech_support2`:49 | `tech_support2`:73 | `tech_support2`:41 | `tech_support2`:34 |
-| Десант | — | — | — | — | — | — | — | — | — |
-| Артиллерия | `artillery4`:66 | `artillery4`:52 | `artillery4`:59 | `artillery1`:75 | `artillery4`:46 | `artillery1`:56 | `artillery1`:80 | `artillery1`:48 | `artillery1`:41 |
-| РСЗО | `rocket_artillery2`:68 | `rocket_artillery3`:55 | `rocket_artillery2`:61 | `rocket_artillery2`:77 | — | — | `rocket_artillery2`:82 | `rocket_artillery2`:50 | `rocket_artillery2`:43 |
-| ПВО | `antiair2`:71 | `antiair4`:60 | `antiair2`:64 | `antiair2`:80 | `antiair4`:51 | `interwar_antiair`:57 | `antiair2`:85 | `antiair2`:53 | `antiair2`:46 |
-| ПТРК | `antitank4`:76 | `antitank4`:65 | `antitank4`:69 | `antitank4`:85 | `antitank4`:56 | `antitank4`:62 | `antitank2`:88 | `antitank4`:58 | `antitank4`:51 |
-| Электроника | — | — | — | — | — | — | — | — | — |
+| SOV | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_2\` | есть | \`advanced_radio\` | \`improved_computing_machine\` | \`land_fort_tech_2\` |
+| USA | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_3\` | есть | \`advanced_radio\` | \`advanced_computing_machine\` | \`land_fort_tech_1\` |
+| GER | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_2\` | есть | \`advanced_radio\` | \`advanced_computing_machine\` | \`land_fort_tech_1\` |
+| PRE | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_2\` | есть | \`improved_radio\` | \`improved_computing_machine\` | \`land_fort_tech_1\` |
+| ENG | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_3\` | есть | \`advanced_radio\` | \`advanced_computing_machine\` | \`land_fort_tech_1\` |
+| FRA | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_3\` | \`woc_night_vision_2\` | есть | \`advanced_radio\` | \`advanced_computing_machine\` | \`land_fort_tech_1\` |
+| POL | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_2\` | \`woc_night_vision_1\` | есть | \`improved_radio\` | \`improved_computing_machine\` | \`land_fort_tech_1\` |
+| CZE | \`protection_2\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_2\` | \`woc_night_vision_1\` | есть | \`improved_radio\` | \`improved_computing_machine\` | \`land_fort_tech_1\` |
+| PRC | \`protection_1\` | \`tech_support2\` | \`paratroopers2\` | \`woc_engineers_2\` | \`woc_night_vision_1\` | есть | \`radio\` | \`computing_machine\` | \`land_fort_tech_2\` |
+| IRQ | — | — | — | — | — | — | — | — | — |
+| PER | — | — | \`paratroopers\` | — | — | — | — | — | — |
+| YUG | — | — | \`paratroopers\` | — | — | — | — | — | — |
 
-Файлы: SOV — `history/countries/SOV - Soviet union.txt`; USA — `history/countries/USA - USA.txt`; GER — `history/countries/GER - Germany.txt`; PRE — `history/countries/PRE - Prussia.txt`; ENG — `history/countries/ENG - Britain.txt`; FRA — `history/countries/FRA - France.txt`; POL — `history/countries/POL - Poland.txt`; CZE — `history/countries/CZE - Czechoslovakia.txt`; PRC — `history/countries/PRC - ComChina.txt`.
+Итог по стартовой выдаче: девять стран SOV/USA/GER/PRE/ENG/FRA/POL/CZE/PRC получают электронику, укрепления, цепочку поддержки до \`tech_support2\` и десант до \`paratroopers2\`. У Ирана и Югославии есть только базовая \`paratroopers\`; Ирак не получает десантную технологию. У трёх стран IRQ/PER/YUG нет электроники, поддержки, инженерной и NV-цепочек. Старое утверждение «ни одна страна не получает электронику, форты и paratroopers» неверно для текущего HEAD.
 
-- Ни одна страна не получает электронику, форты и `paratroopers`. При этом на карте есть 14 построек `anti_air_building` и 5 `radar_station` (`history/states`).
-- Наборы совпадают с таблицей поколений `docs/combat-1988.md:40–50`.
+**Важно:** стартовая технология в history-файле не доказывает, что в реальных вооружённых силах страны в 1988 году имелось соответствующее оборудование или подразделение. Историческая распространённость рассматривается в отдельных исследованиях; таблица выше описывает только WOC.
 
 ## 2. Как это устроено в TDF
+
+> Сравнение ниже оставлено как внешний исторический материал исходного исследования. Его колонка WOC не заменяет актуальный снимок: текущее состояние WOC приведено в §1; TDF используется только как внешний пример, не как источник механик WOC.
 
 | Тема | TDF | WOC |
 |---|---|---|
@@ -333,6 +334,8 @@ WOC: ветка `combat/1988`, коммит `ea0b31c2`, пути от корня
 
 ### 3.7. Что знает каждая страна на 1 января 1988
 
+> Это первоначальная проектная оценка для предлагаемого дерева, а не текущая выдача технологий. Фактические WOC-блоки `set_technology` после обновлений перечислены в §1.4; гипотезы в таблице ниже нельзя считать историческими фактами.
+
 Ячейка — старшая технология; всё ниже по цепочке тоже выдано.
 
 Основания:
@@ -373,142 +376,67 @@ WOC: ветка `combat/1988`, коммит `ea0b31c2`, пути от корня
 | `woc_sam_` (`equipment-1988.md:197–232`) | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | — |
 | `woc_sp_atgm_` (326–361) | 3 | 2 | 3 | 3 | 2 | 3 | 3 | 2 | 3 (гип.) |
 
-## 4. Что сломается при удалении старых технологий
+## 4. Актуальные зависимости и остатки прежнего дерева
 
-### 4.1. Предлагаемые к удалению
+Этот раздел заменяет старый аудит зависимостей, основанный на \`ea0b31c2\`. В текущем HEAD проверены три изменённых технологических файла и ссылки в затронутых системах WOC. Ссылки ниже — статические; запуск игры не выполнялся.
 
-В `history`, `ai_strategy`, `common/ideas`, MIO и доктринах **ссылок по ID на эти технологии нет**. Правки нужны только в самих деревьях, значках и локализации.
+### 4.1. Узлы, удалённые из активного дерева
 
-Пехотная ветка:
+Следующие ID из предыдущего снимка больше не являются активными узлами в текущем дереве пехоты:
 
-| Технология | Файл:строка | Убрать связь у (ID:строка) | `Technologies.gfx` | `research_l_english.yml` | Что пропадёт |
-|---|---|---|---|---|---|
-| `infantry_weapons4` | infantry:631 | modular_design:522 | 52 | 116 | infantry_equipment_4 |
-| `infantry_weapons5` | infantry:788 | improved_magazines:685 | 56 | 117 | infantry_equipment_5 |
-| `modular_design` | infantry:522 | infantry_weapons3:468 | 228,229 | 127 | модификаторы |
-| `polymer_buttstock` | infantry:559 | infantry_weapons3:468 | 244,245 | 135 | модификаторы |
-| `collimator_sights` | infantry:591 | infantry_weapons3:468 | 204,205 | 128 | модификаторы |
-| `improved_magazines` | infantry:685 | infantry_weapons4:631 | 216,217 | 129 | модификаторы |
-| `standard_picatinny_rails` | infantry:722 | infantry_weapons4:631 | 252,253 | 130 | модификаторы |
-| `laser_and_tactical_flashlight` | infantry:754 | infantry_weapons4:631 | 220,221 | 131 | модификаторы |
-| `advanced_sight` | infantry:843 | infantry_weapons5:788 | 196,197 | 132 | модификаторы |
-| `ergonomics_both_hands` | infantry:877 | infantry_weapons5:788 | 208,209 | 133 | модификаторы |
-| `tactical_silencer` | infantry:931 | infantry_weapons5:788 | 256,257 | 134 | модификаторы |
-| `protection_5` | infantry:1495 | protection_4:1458 | 183,184 | 149 | модификаторы |
-| `protection_6` | infantry:1532 | protection_5:1495 | 187,188 | 150 | модификаторы |
-| `motorised_infantry4` | infantry:1296 | motorised_infantry3:1217 | 79 | — | motorized_equipment_4 |
-| `tech_support4` | infantry:1758 | tech_support3:1717 | 127 | 142 | support_equipment_4 |
-| `tech_support5` | infantry:1799 | tech_support4:1758 | 131 | 143 | support_equipment_5 |
-| `paratroopers7` | infantry:2144 | paratroopers6:2103 | — | — | модификаторы |
-| `paratroopers8` | infantry:2185 | paratroopers7:2144 | — | — | модификаторы |
-
-Техника, которую станет нечем открыть, и где она ещё названа:
-
-| Техника | Где |
+| Удалённый ID | Прежнее назначение |
 |---|---|
-| `infantry_equipment_4`, `_5` | `common/units/equipment/infantry.txt:167, 194, 198`; `common/script_enums.txt:284–285` |
-| `motorized_equipment_4` | `common/units/equipment/motorized.txt:178`; `script_enums.txt:320`; `Technologies.gfx:80, 105` |
-| `support_equipment_4`, `_5` | `common/units/equipment/support.txt:122, 144, 148`; `script_enums.txt:440–441`; `Technologies.gfx:128, 132, 157, 161` |
+| \`infantry_weapons4\`, \`infantry_weapons5\` | поколения стрелкового оружия после \`infantry_weapons3\` |
+| \`modular_design\`, \`polymer_buttstock\`, \`collimator_sights\` | поздние модификаторы стрелкового оружия |
+| \`improved_magazines\`, \`standard_picatinny_rails\`, \`laser_and_tactical_flashlight\` | поздние аксессуары/модификаторы |
+| \`advanced_sight\`, \`ergonomics_both_hands\`, \`tactical_silencer\` | поздние модификаторы |
+| \`protection_5\`, \`protection_6\` | поколения защиты после \`protection_4\` |
+| \`motorised_infantry4\` | поколение техники после нынешнего \`motorised_infantry3\` |
+| \`tech_support4\`, \`tech_support5\` | уровни снабжения после нынешнего \`tech_support3\` |
+| \`paratroopers7\`, \`paratroopers8\` | поздние узлы десантной ветки |
 
-Технику можно оставить в файлах: без технологии она просто недоступна (гипотеза).
+Удалённые артиллерийские и проектные узлы из старого дерева, которых в текущем \`artillery.txt\` больше нет: \`mountain_gun\`, \`SWE_bofors_antitank_gun\`, \`sp_artillery_rocket_assisted_projectiles_tech\`, \`sp_artillery_purpose_built_gun_motor_carriages_tech\`, \`sp_shock_hardening_techniques\`, \`sp_variable_time_fuze_shells\`, \`the_thunder_at_our_gates_artillery\`, \`sp_land_large_caliber_kinetic_energy_sabot_gd_tech\`, \`sp_land_large_caliber_kinetic_energy_sabot_no_gd_tech\`, \`sp_advance_sabot_shells\`. Поиск этих ID в текущем \`artillery.txt\` не обнаружил даже оставшихся упоминаний.
 
-Артиллерийская ветка (особые проекты и заглушки; `SWE_bofors_antitank_gun` ещё назван в `localisation/equipment_l_english.yml:2818`):
+**Остаточные спрайты:** в \`interface/Technologies.gfx\` всё ещё объявлены спрайты для части уже удалённых пехотных ID: \`infantry_weapons4/5\`, \`motorised_infantry4\`, \`tech_support4/5\`, \`protection_5/6\`, а также для удалённых аксессуаров из таблицы выше. Это остаточные определения графики, а не доказательство активной технологии или ошибки загрузки. Удалять их в рамках исследовательской задачи нельзя.
 
-| Технология | Файл:строка | Убрать связь у (ID:строка) | `Technologies.gfx` | `research_l_english.yml` | Что пропадёт |
-|---|---|---|---|---|---|
-| `mountain_gun` | artillery:458 | — | — | — | модификаторы |
-| `SWE_bofors_antitank_gun` | artillery:1529 | — | — | — | модификаторы |
-| `sp_artillery_rocket_assisted_projectiles_tech` | artillery:1581 | artillery1:161 | 7767 | — | модификаторы |
-| `sp_artillery_purpose_built_gun_motor_carriages_tech` | artillery:1634 | artillery1:161 | 7763 | — | модификаторы |
-| `sp_shock_hardening_techniques` | artillery:1687 | antiair2:794 | 8358 | — | модификаторы |
-| `sp_variable_time_fuze_shells` | artillery:1725 | sp_shock_hardening_techniques:1687 | 8363 | — | модификаторы |
-| `the_thunder_at_our_gates_artillery` | artillery:1769 | — | — | — | модификаторы |
-| `sp_land_large_caliber_kinetic_energy_sabot_gd_tech` | artillery:1781 | — | — | — | модификаторы |
-| `sp_land_large_caliber_kinetic_energy_sabot_no_gd_tech` | artillery:1836 | — | — | — | модификаторы |
-| `sp_advance_sabot_shells` | artillery:1878 | antitank3:1296 | 8378 | — | модификаторы |
+В текущем дереве, напротив, присутствуют конечные узлы \`rocket_artillery4\`, \`antiair5\` и \`antitank5\` (все 1995 года). Их нельзя путать с удалёнными узлами предыдущего снимка.
 
-Окно исследований: подписи лет в пехотной папке — 1960, 1978, 1986, 1995, 2005, 2012 (`interface/countrytechtreeview.gui:117–178`), в артиллерийской есть 2005 и 2010 (986–1214), в электронной 1936–1946 (3091–3359). Их менять вместе с годами. Позиции узлов после переноса `rocket_artillery` проверить в игре.
+### 4.2. Прямые ссылки на технологические ID вне самих деревьев
 
-### 4.2. Если переименовать или удалить сохраняемые ID
-
-Число файлов `history/countries`, где технология выдана (строки — в приложении):
-
-| ID | Файлов history | Что открывает (пропадёт) |
+| Где | Текущие ссылки | Зачем нужны / замечание |
 |---|---|---|
-| `infantry_weapons` | 368 | infantry_equipment_0, infantry, militia, irregular_infantry |
-| `extended_magazine` | 12 | модификаторы |
-| `stamped_receivers` | 12 | модификаторы |
-| `muzzle_compensator` | 12 | модификаторы |
-| `infantry_weapons1` | 368 | infantry_equipment_1 |
-| `low_impulse_cartridge` | 12 | модификаторы |
-| `chrome_plating` | 12 | модификаторы |
-| `optics_mount` | 12 | модификаторы |
-| `infantry_weapons2` | 368 | infantry_equipment_2 |
-| `motorised_infantry` | 368 | mechanized_equipment_1, ifv_equipment_1, mbt_equipment_1, mbt_chassis_1, afv_equipment_1, motorized_equipment_0 |
-| `motorised_infantry1` | 12 | mechanized_equipment_2, ifv_equipment_2, mbt_equipment_2, mbt_chassis_2, afv_equipment_2, motorized_equipment_1 |
-| `motorised_infantry2` | 5 | mechanized_equipment_3, ifv_equipment_3, mbt_equipment_3, mbt_chassis_3, afv_equipment_3, motorized_equipment_2 |
-| `protection_1` | 12 | модификаторы |
-| `protection_2` | 12 | модификаторы |
-| `tech_support` | 12 | support_equipment_0, engineer, recon, mot_recon, armored_car_recon, light_tank_recon |
-| `tech_support1` | 12 | support_equipment_1 |
-| `tech_support2` | 12 | support_equipment_2 |
-| `gw_artillery` | 368 | artillery_equipment_1, field_guns |
-| `interwar_artillery` | 368 | модули: 2 |
-| `artillery1` | 368 | artillery_equipment_2 |
-| `artillery2` | 5 | модификаторы |
-| `artillery3` | 5 | модули: 1 |
-| `artillery4` | 5 | artillery_equipment_3 |
-| `rocket_artillery` | 10 | rocket_artillery_equipment_1 |
-| `rocket_artillery2` | 10 | rocket_artillery_equipment_2 |
-| `rocket_artillery3` | 1 | rocket_artillery_equipment_3 |
-| `interwar_antiair` | 12 | anti_air_equipment_1, anti_air_battery |
-| `antiair1` | 11 | модификаторы |
-| `antiair2` | 11 | anti_air_equipment_2 |
-| `antiair3` | 2 | модули: 1 |
-| `antiair4` | 2 | anti_air_equipment_3 |
-| `interwar_antitank` | 368 | anti_tank_equipment_1, anti_tank_battery |
-| `antitank1` | 12 | модули: 2 |
-| `antitank2` | 12 | anti_tank_equipment_2 |
-| `antitank3` | 11 | модули: 1 |
-| `antitank4` | 11 | anti_tank_equipment_3 |
+| \`history/countries/*.txt\` | \`set_technology\` в 12 целевых странах; основной блоки и значения приведены в §1.4 | Стартовая выдача. Не смешивать с отдельными условными блоками DLC. |
+| \`common/national_focus/generic.txt:104\` | \`technology = motorised_infantry\` | Технологический бонус фокуса привязан непосредственно к первому уровню мотопехоты. |
+| \`common/on_actions/woc_combat_on_actions.txt:7,11,15,19\` | \`has_tech = motorised_infantry\`, \`motorised_infantry1\`, \`motorised_infantry2\`, \`motorised_infantry3\` | При запуске выдаёт соответствующие проекты конструктора \`woc_mbt_design_1…4\`. |
+| \`common/technologies/NSB_armor.txt:82,89,180,187,566,573,1014,1021\` | \`has_tech = motorised_infantry\` | Проверки доступности в танковой ветке NSB. |
+| \`common/technologies/armor.txt:22,29,108,115,1600,1607\` | \`has_tech = motorised_infantry\` | Проверки доступности в обычной танковой ветке. |
+| \`common/technologies/infantry.txt:551,1207\` | \`load_oob = "unlock_motorized"\`, \`load_oob = "unlock_paratroopers"\` | Скрытые эффекты при завершении исследований мотопехоты и десанта; фактическая загрузка шаблонов не проверена в игре. |
+| \`interface/countrytechtreeview.gui\` | корни дерева: строки 167, 183, 190, 197, 203, 210, 217, 225, 232, 239, 246, 253, 1169, 3327 | Соответственно поддержка, защита, стрелковое оружие, мотопехота, роты поддержки, ночное видение, укрепления, специальные войска, артиллерия и электроника. Инженеры и \`woc_radio_4\` находятся в связанных цепочках, а не имеют отдельного корневого контейнера. |
+| \`interface/Technologies.gfx\` | спрайты \`GFX_<ID>_medium\` для актуальных технологических узлов и остаточные спрайты удалённых ID | Наличие спрайта не подтверждает наличие технологии в активном дереве. |
+| \`localisation/english/research_l_english.yml\` | названия/описания пехотных узлов, поддержки, защиты и модификаторов | Часть основной локализации. |
+| \`localisation/english/woc_tech_tree_l_english.yml\` | мотопехота, десант, инженеры, ночное видение, артиллерия, ПВО, ПТРК, радио, вычислители и форты | Основная локализация добавленных WOC-узлов. |
 
-Остальные ссылки по ID вне самих деревьев:
+**Проверка ложных совпадений:** в проверенных \`common/ai_strategy/default.txt\`, \`common/ideas/zzz_generic.txt\`, MIO и сухопутных доктринах не обнаружены новые прямые ссылки на перечисленные технологические ID. Найденные слова \`paratroopers\`, \`infantry_weapons\` и \`rocket_artillery\` там обозначают соответственно роль/шаблон ИИ, категорию исследований или тип техники. Не считать их ссылками на одноимённую технологию без проверки контекста.
 
-| Где | Что |
+Файлы \`common/units/equipment/infantry.txt\`, \`motorized.txt\` и \`support.txt\`, а также \`common/scripted_effects/woc_mbt_designs.txt\` не содержат прямых вхождений ID этих трёх технологических деревьев в текущем HEAD. Это не исключает связи через категории, модули, эффекты или ванильные определения.
+
+### 4.3. Категории исследований и бонусы
+
+Категория — не то же самое, что ID технологии. Найденные связи категорий в текущих технологических узлах:
+
+| Текущие узлы | Категории |
 |---|---|
-| `common/national_focus/generic.txt:104` | `add_tech_bonus … technology = motorised_infantry` |
-| `common/technologies/NSB_armor.txt:82, 89, 180, 187, 566, 573, 1014, 1021` | `has_tech = motorised_infantry` |
-| `common/technologies/armor.txt:22, 29, 108, 115, 1600, 1607` | то же |
-| `common/on_actions/woc_combat_on_actions.txt:7, 11, 15, 19` | `has_tech = motorised_infantry…3`: выдача проектов танков на старте |
-| `electronic_mechanical_engineering.txt:1000, 1041` | `has_tech` на управление огнём |
-| `artillery.txt:1590` | `has_tech = experimental_rockets` |
-| `interface/countrytechtreeview.gui:205, 212, 219, 225, 246, 1224, 3417, 3433, 3442, 3450, 3458, 3474` | контейнеры корней `<ID>_tree` |
-| `interface/Technologies.gfx`, `localisation/english/research_l_english.yml` | значки `GFX_<ID>_medium` и названия |
+| \`infantry_weapons\` | \`infantry_weapons\` |
+| \`motorised_infantry\` | \`motorized_equipment\`, \`mio_cat_tech_all_motorized_mechanized\`, \`infantry_tech\` |
+| \`tech_support\`, \`woc_engineers_1\` | \`support_tech\` |
+| \`woc_night_vision_1\` | \`infantry_weapons\` |
+| \`gw_artillery\`, \`artillery1\` | \`artillery\`, \`mio_cat_all_artillery_equipment\` |
+| \`rocket_artillery\` | \`rocketry\`, \`mio_cat_all_artillery_equipment\` |
+| \`interwar_antiair\` | \`artillery\`, \`cat_anti_air\`, \`mio_cat_all_artillery_equipment\` |
+| \`interwar_antitank\` | \`artillery\`, \`cat_anti_tank\`, \`mio_cat_all_artillery_equipment\` |
+| \`electronic_mechanical_engineering\`, \`radio\`, \`woc_radio_4\` | \`electronics\` |
 
-`ai_strategy`, идеи, MIO и доктрины по ID технологий **не ссылаются**. Совпадения слов там — это другое: роль ИИ `paratroopers` (`common/ai_strategy/default.txt:26`), категория `infantry_weapons`.
-
-Косвенные поломки:
-
-- **Подразделения.** Без `infantry_weapons`, `tech_support`, `paratroopers`, `gw_artillery`, `interwar_antiair`, `interwar_antitank`, `motorised_infantry` пропадут их батальоны и роты.
-- **Модули электроники** (если убрать ветку): корабельный модуль из корня `electronic_mechanical_engineering` использован в вариантах `history/countries`, `common/ai_equipment` и `common/units/equipment`; модули реактивных двигателей и вычислителей — в `ai_equipment`.
-- **Постройки.** `anti_air_building` открывает `interwar_antiair`, `radar_station` — радарная цепочка, `rocket_site` — `experimental_rockets`, реакторы — атомная ветка.
-- **`load_oob`** в `infantry.txt:1007, 1868`, `armor.txt:25, 32, 111, 118, 1603, 1610`, `NSB_armor.txt:85, 92, 183, 190, 569, 576, 1017, 1024` зовёт файлы из `history/units`, которого в репозитории нет (гипотеза: ошибки в `error.log`).
-
-### 4.3. Бонусы по категориям
-
-Категории объявлены в `common/technology_tags`, поэтому бонус не даст ошибки, но перестанет что-то давать, если в категории не останется технологий. При предложенном удалении такого не происходит (гипотеза по составу веток).
-
-| Где | Категория: строки |
-|---|---|
-| `common/national_focus/generic.txt` | `infantry_weapons`: 79, 157, 243, 2467; `artillery`: 80, 158, 244, 2468; `motorized_equipment`: 182; `electronics`: 2455; `rocketry`: 571; `jet_technology`: 572; `nuclear`: 1798 |
-| `common/ideas/zzz_generic.txt` | `infantry_weapons`: 2192; `artillery`: 2259; `electronics`: 2071; `motorized_equipment`: 2134; `nuclear`: 1034, 1060; `naval_equipment`: 1593 |
-| `military_industrial_organization/organizations/00_generic_organization.txt` | `infantry_weapons`: 7358, 7642; `support_tech`: 7642; `mio_cat_all_artillery_equipment`: 632 |
-| `military_industrial_organization/organizations/mio.txt` | `infantry_weapons`: 4, 250; `naval_equipment`: 224 |
-| `common/ai_strategy/default.txt`, `doctrines.txt` | `artillery`: 142, 1038 и 144; `motorized_equipment`: 1787 |
-| `common/doctrines/subdoctrines/land/combat_support_subdoctrines.txt` | `rocketry`: 198 |
-| `common/factions/goals/` | `para_tech`: medium_term 989; `naval_equipment`: medium_term 195, 1161, 1250; long_term 749 |
-
-Новым технологиям `woc_*` дать те же категории, чтобы бонусы на них действовали.
+Бонусы в фокусах, идеях, MIO, AI и доктринах используют категории \`infantry_weapons\`, \`artillery\`, \`motorized_equipment\`, \`electronics\`, \`rocketry\`, \`support_tech\` и другие. Это широкие группы исследований, поэтому они могут действовать сразу на несколько технологий и не обязаны ссылаться на каждый ID отдельно. Прежде чем переименовывать категорию или убирать её из узла, нужно повторно проверить все потребители категории.
 
 ## 5. Порядок работ (предложение)
 
@@ -519,8 +447,11 @@ WOC: ветка `combat/1988`, коммит `ea0b31c2`, пути от корня
 
 Не проверено: как окно исследований отрисует переставленные узлы; ванильные файлы игры (их нет в репозитории); баланс.
 
-## Приложение. Блоки `set_technology` в `history/countries`
+## Приложение. Объём текущей проверки стартовых наборов
 
-Тег и строки первой–последней выданной технологии, 368 файлов:
+Сверены 12 целевых файлов: \`SOV\`, \`USA\`, \`GER\`, \`PRE\`, \`ENG\`, \`FRA\`, \`POL\`, \`CZE\`, \`PRC\`, \`IRQ\`, \`PER\`, \`YUG\`. Тег ГДР в этой ветке — \`PRE\`, а тег КНР — \`PRC\`; \`CHI\` не является тегом КНР.
 
-ABK 10–17, ADO 6–13, ADU 7–14, AFA 7–14, AFG 4–11, ALB 14–21, ALG 8–15, ALT 9–16, ANG 5–12, ANU 5–12, AOI 14–21, ARG 26–33, ARM 10–17, AST 8–15, ASY 5–12, AUS 33–40, AZR 15–22, BAH 7–14, BAN 7–14, BAR 5–12, BAS 7–14, BAY 5–12, BEG 5–12, BEL 8–15, BHR 7–14, BHU 7–14, BIA 7–14, BLC 6–13, BLR 28–35, BLZ 7–14, BOL 16–23, BOS 9–16, BOT 7–14, BRA 16–23, BRD 5–12, BRI 8–15, BRM 7–14, BRN 5–12, BSK 9–16, BUK 9–16, BUL 14–21, BYA 9–16, CAM 10–17, CAN 40–47, CAR 5–12, CAT 7–14, CAY 7–14, CBV 8–15, CHA 5–12, CHI 16–44, CHL 23–30, CHM 5–12, CHR 17–24, CHU 9–16, CIN 10–17, CIP 7–14, CKK 9–16, CMR 5–12, COG 7–14, COL 24–31, COR 8–15, COS 7–14, CRC 7–14, CRI 9–16, CRO 11–18, CRT 12–19, CSA 10–17, CUB 7–14, CYP 7–14, CZE 30–58, DAG 9–16, DAH 5–12, DDR 5–33, DEN 48–55, DIP 6–13, DJI 5–12, DNZ 7–14, DOM 7–14, DON 7–14, ECU 7–14, EGY 16–23, ELS 7–14, ENG 24–56, EQG 5–12, ERI 10–17, EST 31–38, ESW 5–12, ETH 5–12, EVE 9–16, EZO 5–12, FER 9–16, FIJ 7–14, FIN 16–23, FOR 5–12, FRA 38–62, FSA 7–14, FSM 7–14, GAB 5–12, GAM 5–12, GAR 17–24, GBA 5–12, GDC 22–29, GDL 7–14, GEN 8–15, GEO 17–24, GER 37–69, GHA 5–12, GIB 10–17, GLC 7–14, GNA 5–12, GNB 5–12, GRE 26–33, GRN 8–15, GSM 10–17, GUA 7–14, GUM 7–14, GXC 18–25, GYA 7–14, HAI 8–15, HAN 5–12, HAR 5–12, HAW 7–14, HBC  10–17, HES 5–12, HOL 29–36, HON 8–15, HRZ 8–15, HUN 57–64, HYD 7–14, IAS 17–24, ICE 8–15, IMO 5–12, INC 17–24, INS 9–16, INU 17–24, IRE 8–15, IRQ 21–28, ISR 55–62, ITA 28–35, ITZ 17–24, IVO 5–12, JAM 7–14, JAN 5–12, JAP 13–20, JOR 6–13, KAL 9–16, KAR 9–16, KAS 8–15, KAT 7–14, KAZ 9–16, KBK 9–16, KEN 6–13, KHA 9–16, KHI 8–15, KHL 6–13, KHM 10–17, KKP 9–16, KLT -Kalat 7–14, KOL 7–14, KOM 9–16, KOR 13–20, KOS 6–13, KPA 16–23, KSH 8–15, KUB 7–14, KUM 6–13, KUR 8–15, KUW 10–17, KYR 7–14, LAO 10–17, LAT 27–34, LBA 5–12, LBV 12–19, LEB 6–13, LES 5–12, LIB 8–15, LIE 10–17, LIT 18–25, LUX 7–14, MAC 10–17, MAD 7–14, MAL 10–17, MAN 6–13, MAY 17–24, MEK 5–12, MEL 9–16, MEN 6–13, MEX 26–33, MIS 17–24, MLD 7–14, MLI 5–12, MLT 9–16, MLW 5–12, MNC 7–14, MNT 8–15, MOL 10–17, MON 7–14, MOR 6–13, MPU 6–13, MRT 5–12, MYS 7–14, MZB 6–13, NAH 17–24, NAV 7–14, NCY 5–12, NEN 9–16, NEP 10–17, NGA 5–12, NGR 6–13, NIC 7–14, NIR 6–13, NMB 5–12, NOA 9–16, NOR 28–35, NWF 7–14, NXM 10–17, NZL 21–28, OCC 8–15, OKN 5–12, OMA 7–14, ORO 5–12, OSY 19–26, OVO 9–16, PAK 7–14, PAL 7–14, PAN 6–13, PAP 11–18, PAR 17–24, PER 55–62, PHI 36–43, PLU 5–12, PNG 7–14, POL 62–88, PON 10–17, POR 23–30, PRC 23–51, PRE 57–85, PRU 23–30, PSH 5–12, PSR 8–15, PUE 7–14, QAT 8–15, QEM 5–12, QUE 23–30, RAA 8–15, RAJ 33–40, RAN 8–15, RAP 8–15, RAR 8–15, RAS 7–14, RCG 5–12, RCO 8–15, RGB 8–15, RHD 8–15, RHI 5–12, RIF 6–13, RIG 17–24, RJP 7–14, RKA 8–15, RKB 8–15, RKC 8–15, RKG 8–15, RKH 8–15, RKI 8–15, RKK 8–15, RKL 8–15, RKM 8–15, RKN 8–15, RKO 8–15, RKT 8–15, RKU 8–15, RKV 8–15, RNA 8–15, RNG 7–14, ROA 8–15, ROM 42–49, RUS 8–15, RWA 5–12, SAB 5–12, SAF 18–25, SAM 7–14, SAR 5–12, SAU 5–12, SAX 5–12, SCO 7–14, SEN 5–12, SER 10–17, SHL 5–12, SHX 9–16, SIA 23–30, SIC 10–17, SID 5–12, SIE 5–12, SIK 6–13, SIL 8–15, SIN 6–13, SKK 7–14, SLO 4–11, SLV 32–39, SMI 7–14, SML 9–16, SND 9–16, SNG 9–16, SNM 9–16, SOK 5–12, SOL 7–14, SOM 10–17, SOM 5–12, SOO 10–17, SOV 44–76, SPM 12–19, SPR 27–34, SRL 7–14, SSD 12–19, SUD 7–14, SUR 7–14, SWE 32–39, SWI 18–25, SYR 20–27, TAH 7–14, TAJ 7–14, TAN 7–14, TAT 9–16, TAY 9–16, THU 5–12, TIB 17–24, TIG 5–12, TML 5–12, TMS 6–13, TOG 5–12, TOS 11–18, TRA 8–15, TRI 7–14, TTS 11–18, TUN 6–13, TUR 17–24, TZN 5–12, UAE 10–17, UBD 5–12, UDM 9–16, UGA 5–12, UKR 77–84, URG 15–22, USA 30–65, USB 10–17, UZB 9–16, VEN 8–15, VGE 9–16, VIN 10–17, VLA 9–16, VOL 5–12, WES 5–12, WGR 5–37, WIS 8–15, WLA 7–14, WLS 7–14, WPG 5–12, WUR 5–12, XIC 10–17, XSM 15–22, YAK 9–16, YAM 9–16, YEM 7–14, YUC 17–24, YUG 31–38, YUN 13–20, ZAM 5–12, ZIM 6–13
+Число ID основного блока и строка его начала приведены в §1.4. В проверку не включены все 368 историй стран: этот документ ограничен 12 странами исследования боёвки 1988 года. Условные блоки с DLC не объединялись с основным стартовым блоком.
+
+**Не проверено:** фактическое состояние технологий при старте игры после всех on-action и событий; наличие соответствующих ванильных OOB и DLC-функций; корректность визуального положения всех узлов в окне исследований; влияние удалённых узлов на сохранения; баланс и работоспособность при запуске игры. Для этого нужны локальные файлы целевой версии HOI4 и игровой тест.
+
