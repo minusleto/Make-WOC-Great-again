@@ -232,3 +232,106 @@ SA-7 «Стрела-2» и SA-14 — переносные ПЗРК, поэтом
 - RWD NVA, Bestände; the site explains that the underlying inventory summaries were drawn up in 1990: https://www.rwd-mb3.de/bestand/best.htm
 - RWD NVA, history of troop air defence: https://www.rwd-mb3.de/tla-zeittafel/nva/1957.html
 - GeneralStaff, *Armored Vehicles of East Germany 1950–1990*, a secondary compilation whose stated main source is *Die Landstreitkräfte der NVA* (Kopenhagen, 2003): https://www.generalstaff.org/WW3/DDR_AFV/DDR_AFV_1950-1990.htm
+
+
+---
+
+# G1 — Великобритания и Франция
+
+**Дата базового среза:** IISS *The Military Balance 1987* указывает данные «as at 1 July 1987». Это ближайший систематический открытый инвентарный срез к 1.01.1988, но не фотография парка ровно на эту дату. Количества ниже не интерполируются. В таблицах различаю парк техники, количество пусковых/систем, поставки по контракту и ракеты как боеприпасы.
+
+## Великобритания
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Великобритания | САУ, 105 мм | FV433 Abbot | 1965–1967: в 1965 правительство сообщало о начале замены в конце того года и завершении к 1967; фактический парк подтверждён поздним IISS | **120** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Hansard, Guns, 2 June 1965](https://hansard.parliament.uk/Commons/1965-06-02/debates/cd3513fe-2f66-475c-b666-d2ff3171f023/Guns) | IISS: “120 FV 433 Abbot SP”; Hansard: “Replacement by the Abbot is planned to start towards the end of this year and be completed in 1967” |
+| Великобритания | САУ, 175 мм | M107 | Конец 1965 года — планируемое вступление в строй, подтверждённое заявлением министра обороны в 1965 году | **36** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Hansard, Guns, 2 June 1965](https://hansard.parliament.uk/Commons/1965-06-02/debates/cd3513fe-2f66-475c-b666-d2ff3171f023/Guns) | IISS: “175mm: 36 M-107 SP”; Hansard: “the M107 will come into service towards the end of this year” |
+| Великобритания | САУ, 155 мм | M109 / M109A2 / M109A3 | M109 — к концу 1966 года по плану поставок; M109A2 уже поступала в части к декабрю 1981 — январю 1982. IISS не разбивает 101 машину по модификациям | **101** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Hansard, Guns, 2 June 1965](https://hansard.parliament.uk/Commons/1965-06-02/debates/cd3513fe-2f66-475c-b666-d2ff3171f023/Guns); [SOLDIER, 14 Dec 1981–10 Jan 1982](https://soldier.army.mod.uk/media/u2ibkhdy/december-14-january-10-1981-vol-37-no15.pdf#page=13) | IISS: “101 M-109/A2/A3 SP”; Hansard: “the M109 by the end of 1966”; SOLDIER: “The first unit in Rhine Army to become fully equipped with the American made M109 A2 self propelled howitzer has just taken delivery.” |
+| Великобритания | САУ, 203 мм | M110 | **Не найдено**: подтверждена служба в британском Королевском полку артиллерии в 1980-х, но открытый источник не уточняет первый год поступления | **16** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Royal Artillery Museum — M110](https://www.royalartillerymuseum.com/our-collection/self-propelled-howitzer-m110) | IISS: “203mm: 16 M-110 SP”; Royal Artillery Museum: “served with 39 Regiment Royal Artillery during the 1980s” |
+
+IISS объединяет M109, M109A2 и M109A3 в одну строку: разбивать 101 машину по вариантам без отдельного количественного источника нельзя. Также 4 британские MLRS M270 в IISS названы как “4 MLRS 227mm (trials)”: это испытательные установки, а не подтверждённое штатное вооружение на 1.01.1988, поэтому в таблицу САУ не включены.
+
+### Зенитные самоходные установки
+
+В открытой записи IISS 1987 по британской армии не обнаружена отдельная серийная самоходная пушечная ЗСУ. Указаны переносные Blowpipe/Javelin и мобильный ракетный Rapier. Это означает **«тип и количество не подтверждены»**, а не доказанный абсолютный ноль для всех подразделений и складов. В исходном equipment-1988.md вывод об отсутствии штатной британской пушечной ЗСУ в целом согласуется с просмотренной записью IISS.
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Великобритания | Самоходный ЗРК, гусеничный | Tracked Rapier | **1983 — первая поставка и приёмка армией**; сначала предназначался для 1-го британского корпуса в Германии | **Около 48 самоходных установок** из **120 Rapier всех вариантов** (включая буксируемые). IISS использует “some”, поэтому не выдаю 48 за точный серийный пересчёт | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [SOLDIER, 7–20 Feb 1983](https://soldier.army.mod.uk/media/keqdsbqr/february-7-20-1983-vol-39-no3.pdf#page=6) | IISS: “120 Rapier (some 48 SP)”; SOLDIER: “THE FIRST of the new tracked version of the Rapier surface-to-air, low-level air defence missile system has been delivered to the Army.” |
+
+**Не включать 120 Rapier целиком в парк самоходных ЗРК:** это общий британский парк буксируемых и самоходных комплексов. Для самоходной части IISS прямо указывает лишь “some 48 SP”. Буксируемый Rapier также стоял на вооружении, но не является самоходной машиной.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Великобритания | Самоходный ПТРК, гусеничный | FV102 Striker (Swingfire) | 1976 | **Не найдено**: IISS подтверждает тип носителя, но не даёт отдельного числа машин | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Army Guide — FV102 Striker](https://www.army-guide.com/eng/product1414.html) | IISS: “Swingfire (FV 102 Striker SP)”; Army Guide: “Striker entered service in 1976 with the Royal Artillery of the BAOR” |
+| Великобритания | Самоходный ПТРК, гусеничный БТР-носитель | FV103 Spartan с Milan | **Не найдено** для конкретной противотанковой переделки и комплектации | **Не найдено**. IISS даёт 500 FV103 Spartan всего, но не выделяет число Spartan с Milan; 500 нельзя считать числом ПТРК-носителей | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | “500 FV 103 Spartan”; “Milan (incl FV 103 Spartan SP)” |
+
+В открытой строке IISS отдельный носитель Swingfire прямо назван как FV102 Striker. FV438 в количестве британского парка эта строка не подтверждает; подменять им FV102 или прибавлять к ним предполагаемое число FV438 нельзя.
+
+## Франция
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Франция | САУ, 155 мм | AMX-13 155 mm F3 / AMF3 | 1969 — первые артиллерийские полки получили машины; это дата поступления в части, а не начала производства | **214** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [1er RAMa — Canon automouvant 155 AMF3](https://www.1er-rama.org/le-regiment/les-canons/canon-automouvant-155-amf3/) | IISS: “214 F-3 SP”; 1er RAMa: “Les premiers régiments sont équipés en 1969”; “222 exemplaires sont construits pour équiper l’armée française” |
+| Франция | САУ, 155 мм | AU-F1 / AuF1 на шасси AMX-30 | 1982 — первый серийный образец в сентябре; точная дата первой боевой части в открытом источнике не отделена | **120** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Сенат Франции, rapport 1982–1983, p.42](https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=42) | IISS: “155mm: 120 AU-F-1 SP”; Сенат: “Premier de série septembre 1982” |
+
+У F3 222 экземпляра — суммарное производство для французской армии, тогда как 214 — оценка IISS по наличию в инвентаре на 1.07.1987. Это разные показатели; использовать 222 как стартовый парк нельзя. Для AU-F1 в программе закупок Сената также указаны 51 поставка до 1984 года и 146 плановых поставок в 1984–1988 годах; эти плановые числа нельзя складывать с инвентарной оценкой IISS в 120 машин.
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Франция | ЗСУ, спаренная пушка 30 мм | AMX-13 DCA bitube 30 mm | 1969–1970 — поставки французской армии в этой конфигурации | **57** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [IRSEM / COMHART, La DCA, p.45](https://www.irsem.fr/storage/file_manager_files/2025/03/8-3-launet-dca.pdf#page=45) | IISS: “57 AMX-13 DCA twin SP”; IRSEM: “véhicules AMX 13 bitube de 30, livrés à l’armée française en 1969-70” |
+
+**Важное уточнение по французской ЗСУ:** AMX-30 DCA на базе шасси AMX-30 изучался и предлагался на экспорт, но французская армия его не приняла. Не добавлять его в парк Франции. В IISS также перечислены буксируемые 20-мм/30-мм установки; их нельзя смешивать с 57 самоходными AMX-13 DCA.
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Франция | Самоходный ЗРК, гусеничный | Roland I / Roland II на шасси AMX-30 | **Не найдено как точная дата первой поставки в войска.** Программа началась в 1970 году; к 1.07.1987 система уже числится в инвентаре | **160 комплексов Roland I/II** по IISS. Это количество систем, а не ракет; одна машина несёт 10 ракет | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Сенат Франции, rapport 1982–1983, p.44–45](https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=45) | IISS: “160 Roland I/II”; Сенат: “Le système d’armes Roland se compose d’une tourelle montée sur un châssis AMX 30”; “Date de départ: 1970”; “L’ensemble transporte 10 missiles” |
+
+69 HAWK в той же строке IISS — отдельный ЗРК на буксируемых/раздельных пусковых установках, а не гусеничная самоходная машина; его нельзя прибавлять к 160 Roland как к самоходным системам. Сенат показывает 116 поставок Roland до 1984 года и ещё 69 как план поставок на 1984–1988 годы. Это программный план и не замена инвентарной цифре IISS.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Франция | Самоходный ПТРК, гусеничный | AMX-13 с SS.11 | 1964 — программа перевооружения части AMX-13 ракетами SS.11 | **113 машин** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Chars français — 1964 AMX 13 SS11](https://www.chars-francais.net/index.php/engins-blindes/chars?catid=13&id=1852%3A1964-amx-13-ss11&view=article) | IISS: “113 AMX-13/SS-11”; Chars français: “En 1964, le retrait des M 47 impose de trouver une solution”; “Une autre solution a été la mise en place de 4 missiles SS 11” |
+| Франция | Самоходный ПТРК, колёсный | VAB HOT (вариант с установкой HOT; позднее ассоциируется с Mephisto) | **Не найдено для первой поставки конкретно VAB HOT.** Французская программа HOT началась в 1979 году; источник подтверждает предназначение комплекса для VAB, но не дату первой части | **60 VAB (HOT)** в инвентарной строке IISS | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Сенат Франции, rapport 1982–1983, p.41](https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=41) | IISS: “60 VAB (HOT)”; Сенат: “le système HOT est prévu pour équiper les hélicoptères antichars SA 342 et les véhicules de l’avant-blindé des unités antichars”; “Date de départ: 1979” |
+
+**Не смешивать ракеты и носители:** IISS отдельно указывает 1 400 MILAN и 850 HOT (VAB и Gazelle) в списке ракет/заказов. 1 400 MILAN — не 1 400 машин; 850 HOT — не количество VAB HOT. В инвентарной строке машин прямо указаны 113 AMX-13/SS-11 и 60 VAB(HOT). Для 865 AMX-10P/PC/Milan IISS не выделяет количество машин с установленным ПТРК, поэтому их нельзя добавить как отдельное число самоходных ПТРК-носителей.
+
+## Что уточнить в исходном equipment-1988.md после этой пары
+
+1. **Великобритания, САУ:** добавить пропущенные 36 M107 и 16 M110; уточнить, что 120 FV433 Abbot и 101 M109/A2/A3 — оценки инвентаря IISS на 1.07.1987. Не дробить 101 M109/A2/A3 по версиям без источника. По M109A2 уже к зиме 1981–1982 первое подразделение BAOR приняло 51 машину.
+2. **Великобритания, ЗСУ:** отсутствие отдельной серийной пушечной ЗСУ в записи IISS подтверждается; не приписывать Rapier к пушечным ЗСУ.
+3. **Великобритания, Rapier:** 120 — общий парк, из них только около 48 самоходных. Фактическая передача Tracked Rapier армии подтверждена публикацией SOLDIER в феврале 1983 года; прежнее «к 1984» можно уточнить до 1983.
+4. **Великобритания, ПТРК:** год FV102 Striker — 1976. Число машин не найдено. Не считать все 500 FV103 Spartan машинами с Milan: IISS указывает только, что часть Spartan имела этот ПТРК.
+5. **Франция, F3:** дата фактического оснащения первых артиллерийских полков — 1969; 214 по IISS — инвентарный парк, а 222 — построенные для Франции машины.
+6. **Франция, AUF1:** первый серийный образец — сентябрь 1982; IISS приводит 120 действующих самоходных орудий на срезе 1987 года. Плановые поставки Сената на период 1984–1988 не следует складывать с этой цифрой.
+7. **Франция, AMX-13 DCA:** наиболее прямой источник по поставкам спаренной 30-мм установки в армию указывает 1969–1970. Старые даты 1963/1966 в исходной таблице следует пометить как ранние этапы/варианты и не выдавать за дату поставки окончательно описанной конфигурации.
+8. **Франция, Roland:** добавить 160 комплексов IISS; 69 HAWK не включать в число самоходных систем. Первая дата программы Roland — 1970, но точный год поступления первой установки в части в проверенных открытых источниках не установлен.
+9. **Франция, ПТРК:** добавить 113 AMX-13/SS.11 и 60 VAB(HOT). 1 400 MILAN и 850 HOT не являются количеством машин; это значения по ракетам/заказам. Дата ввода VAB HOT именно как носителя остаётся неустановленной.
+
+## Источники и оговорки по Великобритании и Франции
+
+- IISS, *The Military Balance 1987*, открытая текстовая транскрипция: https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml. В пользовательской копии указано, что данные выпуска относятся к 1 July 1987.
+- UK Parliament, Hansard, “Guns”, 2 June 1965: https://hansard.parliament.uk/Commons/1965-06-02/debates/cd3513fe-2f66-475c-b666-d2ff3171f023/Guns
+- UK Ministry of Defence, *SOLDIER*, 14 Dec 1981–10 Jan 1982, note on the first BAOR regiment equipped with M109A2: https://soldier.army.mod.uk/media/u2ibkhdy/december-14-january-10-1981-vol-37-no15.pdf#page=13
+- UK Ministry of Defence, *SOLDIER*, 7–20 February 1983, first delivery of tracked Rapier to the Army: https://soldier.army.mod.uk/media/keqdsbqr/february-7-20-1983-vol-39-no3.pdf#page=6
+- Army Guide, FV102 Striker service history: https://www.army-guide.com/eng/product1414.html
+- 1er RAMa, AMF3: https://www.1er-rama.org/le-regiment/les-canons/canon-automouvant-155-amf3/
+- IRSEM / COMHART, *La DCA*, p.45: https://www.irsem.fr/storage/file_manager_files/2025/03/8-3-launet-dca.pdf#page=45
+- Sénat, rapport 1982–1983, programme AUF1, p.42: https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=42
+- Sénat, rapport 1982–1983, HOT, p.41: https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=41
+- Sénat, rapport 1982–1983, Roland, pp.44–45: https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=45
+- Chars français, AMX-13 SS.11: https://www.chars-francais.net/index.php/engins-blindes/chars?catid=13&id=1852%3A1964-amx-13-ss11&view=article
