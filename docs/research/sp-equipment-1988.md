@@ -335,3 +335,113 @@ IISS объединяет M109, M109A2 и M109A3 в одну строку: ра�
 - Sénat, rapport 1982–1983, HOT, p.41: https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=41
 - Sénat, rapport 1982–1983, Roland, pp.44–45: https://www.senat.fr/rap/1982-1983/i1982_1983_0382.pdf#page=45
 - Chars français, AMX-13 SS.11: https://www.chars-francais.net/index.php/engins-blindes/chars?catid=13&id=1852%3A1964-amx-13-ss11&view=article
+
+
+---
+
+# G1 — Польша и Чехословакия
+
+**Дата базового среза:** IISS, The Military Balance 1987 — данные на 1 July 1987. Это ближайший систематический срез перед датой старта, но не инвентарная ведомость ровно на 1.01.1988. Поздние ретроспективные числа и поставки за многолетний период указаны отдельно и не выдаются за парк на 1 января.
+
+## Польша
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Польша | САУ, 122 мм | 2S1 Goździk | 1974 — первые машины куплены в СССР; лицензионное производство началось в 1984 году | **Точное количество на 1.01.1988 не найдено.** IISS перечисляет M-1974 (2S1) SP, но не приводит отдельного числа. BBN сообщает о 533 машинах, введённых в войска в период 1984–1994 годов; это суммарный итог за десять лет, не количество на дату старта | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Biuro Bezpieczeństwa Narodowego — 2S1 Goździk, p.144](https://www.bbn.gov.pl/download/1/24342/PROBLEMYMODERNIZACJITECHNICZNEJWOJSKLADOWYCHSZRP-gotowa.pdf#page=144) | IISS: “M-1974 (2S1) SP”; BBN: “Pierwsze jej egzemplarze zakupione zostały w Związku Radzieckim w 1974 r.”; “w latach 1984–1994 ... 533 działa tego typu” |
+| Польша | САУ, 152 мм, колёсная | wz.77 DANA | 1983 — введена в вооружение Войска Польского | **Точное количество на 1.01.1988 не найдено.** BBN сообщает о закупке 111 орудий за весь период 1983–1988 годов; источник не разбивает их по датам поставки до 1 января. В доступной записи IISS 1987 DANA отдельно не перечислена | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Biuro Bezpieczeństwa Narodowego — DANA, p.147](https://www.bbn.gov.pl/download/1/24342/PROBLEMYMODERNIZACJITECHNICZNEJWOJSKLADOWYCHSZRP-gotowa.pdf#page=147) | BBN: “W 1983 r. do uzbrojenia Wojska Polskiego wprowadzona została 152 mm samobieżna armatohaubica wz. 77 Dana”; “W latach 1983–1988 Polska zakupiła 111 dział tego typu” |
+
+**Оговорка по DANA:** цифра 111 относится ко всему периоду закупки 1983–1988, в который попадают месяцы после стартовой даты. Её нельзя записывать как парк на 1.01.1988.
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Польша | ЗСУ, 23 мм | ZSU-23-4 Szyłka | 1968 | **150 машин** по IISS | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Fundacja Ad Arma, Tabele PST, tabela 55, p.164](https://adarma.pl/wp-content/uploads/2022/01/2022-01-01-Tabele-PST.pdf#page=164) | IISS: “150 ZSU-23-4 SP”; Ad Arma: “Od 1968 r. w SZ PRL ... wykorzystywany był również ... ZSU-23-4 Szyłka” |
+
+IISS также перечисляет буксируемые ZU-23 и S-60; их нельзя складывать с 150 самоходными ZSU-23-4.
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Польша | Войсковой ЗРК, гусеничный | 2K12 Kub (SA-6) | 1974 — первые комплексы поступили в Польшу | В индивидуальной разбивке не найдено. IISS даёт **250 пусковых/систем совокупно для SA-4/SA-6/SA-8/SA-9** | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Forsal, 27 Sep 2024](https://forsal.pl/kraj/bezpieczenstwo/artykuly/9619896,wojsko-na-poligonie-te-wyrzutnie-rakiet-sa-starsze-od-wiekszosci-pola.html) | IISS: “250 SA-4/-6/-8/-9”; Forsal: “Do Polski pierwsze zestawy trafiły w 1974 roku” |
+| Польша | Войсковой ЗРК, колёсный | 9K33 Osa-AK/AKM (SA-8) | 1980 — принятие на вооружение; поставки семейства продолжались в 1980-х | Входит в совокупные **250 SA-4/SA-6/SA-8/SA-9** по IISS; отдельное количество Osa не выделено | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [UAM, Nasze Historie 20, p.144](https://historia.amu.edu.pl/__data/assets/pdf_file/0031/381667/Nasze_Historie_20.pdf#page=144) | IISS: “250 SA-4/-6/-8/-9”; UAM: “został wprowadzony do uzbrojenia Wojska Polskiego w 1980 roku” |
+| Польша | Войсковой ЗРК, гусеничный | 2K11 Krug (SA-4) | **Не найдено на полностью открытой странице.** Индексированный фрагмент истории 61-й бригады указывает 1976 год, но страница не открылась для прямой проверки | Входит в совокупные **250 SA-4/SA-6/SA-8/SA-9** по IISS; отдельное количество Krug не выделено | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [история 61-й бригады Krug](https://pl-kasyn-internetowe.infowsparcie.net/wria/o_autorze/pzr_krug.html) | IISS: “250 SA-4/-6/-8/-9”; индексированный фрагмент: “w 1976 r. ... otrzymuje na wyposażenie nowy zestaw rakietowy 2K–11M1 ‘Krug’” |
+| Польша | Войсковой ЗРК, колёсный | 9K31 Strela-1M (SA-9) | Точный год в проверенной открытой записи IISS не указан | Входит в совокупные **250 SA-4/SA-6/SA-8/SA-9**; индивидуальная цифра не найдена | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | “250 SA-4/-6/-8/-9” |
+
+**Итог по польским ЗРК:** 250 — совокупная оценка для четырёх мобильных войсковых систем, а не 250 единиц каждого типа. IISS не раскрывает распределение по Krug, Kub, Osa и Strela-1. Переносной SA-7 в эту сумму не включён в строке IISS и в самоходные ЗРК не добавляется.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Польша | Самоходный ПТРК на БРДМ-2 | 9P133 Malutka-P (AT-3 Sagger) | 1974–1981 — период ввода в польские вооружённые силы по ответу Министерства обороны | **Не найдено.** IISS подтверждает самоходные BRDM-2 с AT-3, но количество таких носителей не выделяет | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [ответ Министерства обороны на запрос в Сейме](https://orka2.sejm.gov.pl/INT7.nsf/main/54F14FD5) | IISS: “AT-3 Sagger (incl BRDM-2 SP)”; ответ МО: “przedmiotowe uzbrojenie wprowadzono do sił zbrojnych w latach 1974-1981” |
+
+**9P148 Konkurs:** в прежнем equipment-1988.md он отмечен как вероятный польский образец, но строка IISS за 1987 год перечисляет AT-1 Snapper, AT-3 Sagger (включая BRDM-2 SP) и AT-4 Spigot, не AT-5 Spandrel. Поэтому наличие польского 9P148 именно на 1.01.1988 в этой таблице не подтверждаю. 800 FUG/BRDM-2 в IISS — общий парк разведывательных машин, а не число противотанковых носителей.
+
+## Чехословакия
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Чехословакия | САУ, 122 мм | 2S1 Gvozdika / M-1974 | 1976 — начало последовательного введения 2S1 в ЧСНА | **148 машин — общее число, указанное в ретроспективе чешской армии; точный остаток на 1.01.1988 не выделен.** В HTML-транскрипции IISS рядом с типом 2S1 видна неоднозначная запись “690”, поэтому не выдаю её за проверенную модельную численность | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Armáda České republiky, A-report 10/2011, p.14](https://www.army.cz/assets/multimedia-a-knihovna/casopisy/a-report/a_report_10_2011.pdf#page=14) | IISS: “M-1974 (2S1) SP”; A-report: “od roku 1976 ... 148 sovětských pásových samohybných houfnic 2S1” |
+| Чехословакия | САУ, 152 мм, колёсная | DANA vz.77 / M-77 | 1981 — первые серийные машины переданы артиллерийскому батальону | **175** по инвентарной оценке IISS на срезе 1987 года | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Army Guide — M77 Dana](https://www.army-guide.com/eng/product1224.html) | IISS: “175 DANA (M-77) (Tatra 813 truck-mounted) SP”; Army Guide: “first production models were issued to the Kiev Artillery Battalion ... in 1981” |
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Чехословакия | Самоходная ЗСУ, спаренная пушка 30 мм | PLdvK vz. 53/59 Praga (“Ještěrka”) | 1959 — принятие на вооружение ЧСЛА | **Отдельное количество M53/59 не найдено.** IISS перечисляет 30-мм M-53/59 SP и 57-мм S-60 в общей строке зенитных орудий с итогом 575; разбивки 575 по моделям нет | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Vojenský historický ústav Praha — PLdvK vz.53/59](https://www.vhu.cz/exhibit/30mm-protiletadlovy-dvojkanon-vz-5359/) | IISS: “AD: guns: 575: 30mm: M-53/59 SP. 57mm: S-60”; VHÚ: “Do výzbroje armády byl tento protiletadlový prostředek zařazen v roce 1959” |
+
+**Не считать 575 числом M53/59:** в записи IISS это агрегат артиллерийских средств ПВО, в той же строке упомянуты и M53/59, и S-60. Отдельного количества Praga в доступной разбивке нет.
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Чехословакия | Войсковой ЗРК, гусеничный | 2K11 Krug (SA-4) | Подразделение с Krug — с 1974 года; 82-я бригада ЗРК сформирована в 1976 году | Входит в агрегат **175 SAM** IISS вместе с другими типами, но собственная цифра не дана | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Vojenský historický ústav Praha — развитие войсковой ПВО ЗВО](https://www.vhu.cz/zdokonaleni-prostredku-vojskove-protivzdusne-obrany-zapadniho-vojenskeho-okruhu-v-prvni-polovine-80-let/) | IISS: “SAM: 175: SA-4/-6/-7/-8/-9/-13”; VHÚ: “6. radiotechnický pluk Jihlava 1974”; “82. protiletadlová raketová brigáda ... 1976” |
+| Чехословакия | Войсковой ЗРК, гусеничный | 2K12 Kub (SA-6) | 1975 — первые зенитные ракетные полки Западного военного округа | Входит в агрегат **175 SAM** IISS; отдельное количество Kub не выделено | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Vojenský historický ústav Praha — развитие войсковой ПВО ЗВО](https://www.vhu.cz/zdokonaleni-prostredku-vojskove-protivzdusne-obrany-zapadniho-vojenskeho-okruhu-v-prvni-polovine-80-let/) | IISS: “SAM: 175: SA-4/-6/-7/-8/-9/-13”; VHÚ: “171. protiletadlový raketový pluk ... 1975”; “172. protiletadlový raketový pluk ... 1975” |
+| Чехословакия | Войсковой ЗРК, колёсный | 9K33 Osa-AK/AKM (SA-8) | 1984 — подтверждено перевооружение 5-го зенитного ракетного полка | Входит в агрегат **175 SAM** IISS; отдельное количество Osa не выделено | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Vojenský historický ústav Praha — развитие войсковой ПВО ЗВО](https://www.vhu.cz/zdokonaleni-prostredku-vojskove-protivzdusne-obrany-zapadniho-vojenskeho-okruhu-v-prvni-polovine-80-let/) | IISS: “SAM: 175: SA-4/-6/-7/-8/-9/-13”; VHÚ: “5. protiletadlový raketový pluk ... 9K33 OSA-AKM”; “v roce 1984” |
+| Чехословакия | Войсковой ЗРК, колёсный | 9K31 Strela-1 (SA-9) | Точный год поступления в ЧСЛА в открытых и проверенных источниках не найден | IISS включает SA-9 в общую строку 175 SAM, но не даёт отдельного числа | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | “SAM: 175: SA-4/-6/-7/-8/-9/-13” |
+| Чехословакия | Войсковой ЗРК, гусеничный | 9K35 Strela-10 (SA-13) | Точный год поступления в ЧСЛА в открытых и проверенных источниках не найден | IISS включает SA-13 в общую строку 175 SAM, но не даёт отдельного числа | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | “SAM: 175: SA-4/-6/-7/-8/-9/-13” |
+
+**Оговорка по агрегату ЧССР:** 175 — общий инвентарный показатель по смешанному набору SA-4/6/7/8/9/13. SA-7 — переносной ПЗРК, поэтому он не входит в самоходные ЗРК. Из доступной цифры нельзя достоверно вычислить количество самоходных пусковых Krug, Kub, Osa, Strela-1 и Strela-10.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Чехословакия | Самоходный ПТРК на БРДМ-2 | 9P133 Malutka-P (AT-3 Sagger) | 1970-е — ЧСЛА получала BRDM-2 в специализированном противотанковом варианте в этом десятилетии; точный год первых 9P133 не указан | **153 машины поставлено** по ретроспективе Технического музея Брно; точный исправный остаток на 1.01.1988 не выделен | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Technické muzeum v Brně, Výroční zpráva 2016, p.11](https://www.technicalmuseum.cz/wp-content/uploads/2016/11/vyrocni_zprava_tmb_2016.pdf#page=11) | IISS: “AT-3 Sagger (on BRDM-2 SP)”; Технический музей: “Československá armáda převzala transportéry BRDM-2 v sedmdesátých letech”; “Počet dodaných kusů v této verzi byl 153” |
+| Чехословакия | Самоходный ПТРК на БРДМ-2 | 9P148 Konkurs (AT-5 Spandrel) | Точный год первой поставки до 1.01.1988 в открытом источнике не установлен; система находилась в составе ЧСЛА не позднее 1 июля 1988 года | **27 машин на 1.07.1988** — ближайшая найденная количественная контрольная точка, не точное число на 1.01.1988. До 1990 года было добавлено ещё 6 | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Valka.cz — 9P148](https://www.valka.cz/SOV-9P148-palebne-vozidlo-PTRK-9K113-t21963) | IISS: “AT-5 Spandrel”; Valka: “K 1.7.1988 bolo v ČSĽA zaradených 27 ks 9P148 s PTRK Konkurs”; “Do roku 1990 bolo ešte dodaných 6 ks 9P148” |
+
+Для AT-4 Fagot IISS подтверждает наличие в Чехословакии, но не выделяет специализированный самоходный носитель и его количество; переносные комплексы Fagot не включены в таблицу самоходных ПТРК.
+
+## Что уточнить в исходном equipment-1988.md после этой пары
+
+1. **Польша, 2S1:** год начала закупки — 1974; 533 — это число, введённое в войска в 1984–1994 годах, не парк на 1.01.1988. В таблице IISS количество 2S1 отдельно не выделено.
+2. **Польша, DANA:** дату поступления уточнить до 1983 года. 111 машин — закупки за весь период 1983–1988, а не доказанный остаток на 1 января.
+3. **Польша, ЗСУ:** сохранить 150 ZSU-23-4 и дату 1968; не смешивать их с буксируемыми ZU-23 и S-60.
+4. **Польша, мобильная ПВО:** не ограничиваться Kub и Osa. IISS подтверждает SA-4/6/8/9 и даёт 250 общих пусковых/систем без разбивки; SA-7 следует держать отдельно как ПЗРК. Kub — 1974, Osa — 1980; для Krug и Strela-1 год требует отдельной проверки.
+5. **Польша, самоходные ПТРК:** год 9P133 ограничен интервалом 1974–1981, но количество машин не найдено. 9P148 Konkurs не подтверждён в записи IISS 1987: не утверждать его наличие на старт без отдельного источника по срокам поставки.
+6. **ЧССР, 2S1:** исправить 1977 на 1976 как год начала ввода. Цифра 148 относится к общему числу, названному в чешской ретроспективе; 1987 operational inventory отдельно не выделен. Не использовать неоднозначное “690” в текстовой транскрипции IISS как точное число 2S1.
+7. **ЧССР, DANA:** 1981 — первые серийные машины в артиллерийском батальоне; IISS оценивает парк в 175 машин на срезе 1987 года. Прежняя дата 1977 отражает разработку/решение, а не фактическую выдачу серийных образцов.
+8. **ЧССР, ЗСУ:** PLdvK vz.53/59 поступил в армию в 1959 году. Не приписывать ему все 575 зенитных орудий IISS: в агрегате также присутствует S-60.
+9. **ЧССР, мобильные ЗРК:** кроме Kub и Osa, IISS указывает Krug, Strela-1 и Strela-10. В Западном военном округе подтверждены Krug с 1974 года, Kub с 1975-го и Osa-AKM в полку с 1984-го. 175 по IISS — смешанный агрегат, включая переносной SA-7.
+10. **ЧССР, самоходные ПТРК:** 153 9P133 — общее число поставленных машин по ретроспективе музея; 27 9P148 — на 1.07.1988, не на 1.01.1988. AT-4/Fagot не следует автоматически считать самоходным носителем.
+
+## Дополнительные источники по Польше и Чехословакии
+
+- IISS, The Military Balance 1987, пользовательская HTML-копия: https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml — содержимое проверено по загруженному файлу Темежников Евгений Александрович. The Military Balance 1987.html; зеркало не открылось в веб-браузере.
+- Biuro Bezpieczeństwa Narodowego, Podstawowe problemy modernizacji technicznej Wojsk Lądowych SZ RP, 2018, pp.144,147: https://www.bbn.gov.pl/download/1/24342/PROBLEMYMODERNIZACJITECHNICZNEJWOJSKLADOWYCHSZRP-gotowa.pdf
+- Fundacja Ad Arma, Tabele PST, January 2022, p.164, table 55: https://adarma.pl/wp-content/uploads/2022/01/2022-01-01-Tabele-PST.pdf
+- Forsal, “Wojsko na poligonie. Te wyrzutnie rakiet są starsze od większości Polaków”, 27 September 2024: https://forsal.pl/kraj/bezpieczenstwo/artykuly/9619896,wojsko-na-poligonie-te-wyrzutnie-rakiet-sa-starsze-od-wiekszosci-pola.html
+- Uniwersytet im. Adama Mickiewicza, “Modernizacja zdolności przeciwlotniczych Wojska Polskiego”, Nasze Historie 20 (2022), pp.144–145: https://historia.amu.edu.pl/__data/assets/pdf_file/0031/381667/Nasze_Historie_20.pdf
+- Czech Army, A-report 10/2011, history of the 2S1 Gvozdika and 148 imported vehicles, p.14: https://www.army.cz/assets/multimedia-a-knihovna/casopisy/a-report/a_report_10_2011.pdf
+- Army Guide, M77 Dana, service with Czech Army from 1981: https://www.army-guide.com/eng/product1224.html
+- Vojenský historický ústav Praha, PLdvK vz.53/59: https://www.vhu.cz/exhibit/30mm-protiletadlovy-dvojkanon-vz-5359/
+- Vojenský historický ústav Praha, Zdokonalení prostředků vojskové protivzdušné obrany Západního vojenského okruhu v první polovině 80. let: https://www.vhu.cz/zdokonaleni-prostredku-vojskove-protivzdusne-obrany-zapadniho-vojenskeho-okruhu-v-prvni-polovine-80-let/
+- Technické muzeum v Brně, Výroční zpráva 2016, p.11, BRDM-2 / 9P133: https://www.technicalmuseum.cz/wp-content/uploads/2016/11/vyrocni_zprava_tmb_2016.pdf
+- Valka.cz, 9P148, citing Pavel Minařík / vojenstvi.cz for Czechoslovak service and July 1988 count: https://www.valka.cz/SOV-9P148-palebne-vozidlo-PTRK-9K113-t21963
