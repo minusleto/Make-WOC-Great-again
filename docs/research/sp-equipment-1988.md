@@ -445,3 +445,113 @@ IISS также перечисляет буксируемые ZU-23 и S-60; и�
 - Vojenský historický ústav Praha, Zdokonalení prostředků vojskové protivzdušné obrany Západního vojenského okruhu v první polovině 80. let: https://www.vhu.cz/zdokonaleni-prostredku-vojskove-protivzdusne-obrany-zapadniho-vojenskeho-okruhu-v-prvni-polovine-80-let/
 - Technické muzeum v Brně, Výroční zpráva 2016, p.11, BRDM-2 / 9P133: https://www.technicalmuseum.cz/wp-content/uploads/2016/11/vyrocni_zprava_tmb_2016.pdf
 - Valka.cz, 9P148, citing Pavel Minařík / vojenstvi.cz for Czechoslovak service and July 1988 count: https://www.valka.cz/SOV-9P148-palebne-vozidlo-PTRK-9K113-t21963
+
+
+---
+
+# G1 — КНР и Ирак
+
+**Дата базового среза:** IISS *The Military Balance 1987* — данные на 1 July 1987. Это ближайший систематический срез перед 1.01.1988, а не ведомость на сам день старта. Китайская инвентарная запись IISS даёт крупные агрегаты, но не разбивает их по большинству отдельных образцов. Иракская таблица LOC за 1987 год прямо предупреждает, что оценки приблизительны из-за потерь в войне. Поступления, общий выпуск и поздние ретроспективные числа не выдаются за наличный парк на 1.01.1988.
+
+## КНР
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| КНР | САУ, 122 мм | Type 54-1, на шасси YW531 | **Не найдено.** Тип документирован как китайская самоходная гаубица не позднее 1987 года; точный год принятия НОАК отдельно не установлен | **Не найдено.** IISS включает тип в перечень армейской артиллерии, но не даёт модельного числа. Агрегат 12 800 артиллерийских систем нельзя распределить по Type 54-1 и другим моделям | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Field Artillery Journal, Jan–Feb 1987, pp.15–16](https://tradocfcoeccafcoepfwprod.blob.core.usgovcloudapi.net/fires-bulletin-archive/1987/JAN_FEB_1987/JAN_FEB_1987_FULL_EDITION.pdf#page=15) | IISS: “Type-54-1 SP (Type-531 chassis)”; Field Artillery Journal: “122-mm Self-Propelled Howitzer Type 54-1” |
+| КНР | САУ, 152 мм | Type 83, гусеничная | **Не найдено как точная дата принятия/поступления.** Первое наблюдение на параде — октябрь 1984 года; IISS в 1987 году уже включает Type-83 SP в перечень артиллерии НОАК | **Не найдено.** Отдельного количества Type 83 в IISS нет | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Field Artillery Journal, Jan–Feb 1987, p.17](https://tradocfcoeccafcoepfwprod.blob.core.usgovcloudapi.net/fires-bulletin-archive/1987/JAN_FEB_1987/JAN_FEB_1987_FULL_EDITION.pdf#page=17) | IISS: “Type-83 SP”; Field Artillery Journal: “152-mm Self-Propelled Gun Howitzer Type 83: First observed at the October 1984 Beijing parade” |
+
+**Не включать как строевой образец:** в Field Artillery Journal описана 122-мм САУ на шасси Type 77, но автор пишет, что она *может* стать преемником Type 54-1. Это предположение о будущем образце, а не подтверждение серийного поступления в войска. Источник: “The system might be an ideal follow-on to the aging 122-mm self-propelled Type 54-1.”
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| КНР | Возможная ЗСУ, спаренная пушка 37 мм | Type 63, на шасси T-34 | **Не подтверждено для НОАК на 1.01.1988.** FAS описывает тип как первую китайскую самоходную ЗСУ, но прямо сообщает о поставках нескольких машин Северному Вьетнаму в 1960-х; строевое наличие в Китае к 1987 году не установлено | **Не найдено.** В IISS тип упомянут в перечне пушечной ПВО, но отдельное число отсутствует; агрегат 15 000 относится ко всем зенитным пушкам | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [FAS — Type 63 Self-Propelled Anti-Aircraft Gun](https://man.fas.org/dod-101/sys/land/row/type-63-aaa.htm) | IISS: “37mm: Types-55, -63 twin SP”; FAS: “Several were sent to North Vietnam in the 1960’s” |
+| КНР | Возможная ЗСУ, спаренная пушка 57 мм | Type 80 | **Не подтверждено как поступившая в НОАК.** В июне 1986 года CIA писало, что тип *может* входить в производство; более поздняя профильная справка указывает, что он разрабатывался на экспорт и в НОАК не поступал | **Не найдено.** IISS упоминает Type 80 в составе зенитной артиллерии, но не выделяет число; CIA и поздняя справка не подтверждают развёртывание в НОАК | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [CIA, China’s New Land Armaments, 2 June 1986](https://www.cia.gov/readingroom/docs/CIA-RDP86T01017R000606020002-5.pdf#page=8); [Army Guide — Type 80](https://www.army-guide.com/eng/product.php?printmode=1&prodID=3492) | IISS: “57mm: Types-59, -80 SP”; CIA: “China’s first self-propelled antiaircraft gun may also be entering production”; Army Guide: “the weapon did not enter the PLA service” |
+
+**Вывод по китайским ЗСУ:** в строке IISS 1987 есть Type 63 и Type 80, но доступные уточняющие источники не позволяют считать ни один тип доказанным массовым строевым парком НОАК на 1.01.1988. Поэтому это спорные кандидаты, а не подтверждённые количественные строки. Не переносить на них совокупные 15 000 зенитных пушек.
+
+### Самоходные ЗРК войсковой ПВО
+
+В проверенных материалах **не найдено бесспорно подтверждённого самоходного войскового ЗРК НОАК, уже принятого и находившегося в строю на 1.01.1988**.
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| КНР | Спорная запись о мобильном ЗРК | “HJ-61 twin SP” в транскрипции IISS; возможно, имеется в виду HQ-61A | **Не подтверждено к 1.01.1988.** Разработка сухопутной версии HQ-61A началась в 1976 году; испытания шли в 1984–1986 годах, а утверждение конструкции датируется ноябрём 1988-го — после стартовой даты | **Не найдено.** Не считать упоминание IISS достаточным доказательством серийного строевого наличия на начало января 1988 года | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [GlobalSecurity — HQ-61A](https://www.globalsecurity.org/military/world/china/hq-61a.htm) | IISS: “HJ-61 twin SP”; GlobalSecurity: “In November 1988, the State Council and the Central Military Commission approved the design certification” |
+
+HN-5, HN-5A и HN-5C — переносные ПЗРК (IISS прямо даёт пояснение “SA-7 type”), поэтому они не включены в самоходные ЗРК. Объектовый HQ-2 также не следует превращать в армейскую самоходную систему.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| КНР | Возможный лёгкий самоходный ПТРК, автомобильный | HJ-8 на Beijing BJ212 | **Не найдено для носителя.** Сам HJ-8 прошёл утверждение в 1984 году, но год принятия на вооружение конкретной машины BJ212 не указан | **Не найдено.** Источник сообщает о применении такого носителя, но не даёт количества на 1987–1988 годы и не датирует его появление до 1.01.1988 | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Phoenix / Ifeng, Hongjian-8, 21 Sep 2009](https://news.ifeng.com/mil/special/weapon/phase/200909/0921_7822_1358376.shtml) | IISS: “HJ-73 ... HJ-8”; Ifeng: “1984年定型” (HJ-8 finalized in 1984); “将该导弹装在北京212型4X4越野机普车上” |
+| КНР | Самоходные/возимые носители ПТРК, платформа не установлена | HJ-73 на БМП или лёгком автомобильном шасси | **Не найдено для конкретного носителя.** Ракета принята в 1979 году; источник сообщает о её установке на машины, но не устанавливает конкретную модель и дату поступления носителя | **Не найдено.** IISS учитывает сам ПТРК, но не выделяет количество самоходных носителей | [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml); [Missilery.info — HJ-73](https://en.missilery.info/missile/hj73) | IISS: “HJ-73 (Hongjian = Red Arrow, Sagger-type)”; Missilery.info: “adopted in 1979”; “used to equip IFVs, light vehicle chassis and other carriers” |
+
+**Оговорка по китайским ПТРК:** принятие ракеты HJ-73 или HJ-8 не означает, что известны количество и состав самоходных пусковых установок. Портативные пусковые и ракеты в инвентаре не равны парку машин-носителей.
+
+## Ирак
+
+**Основная оговорка:** таблица 11 из *Iraq: A Country Study* за 1987 год основана на данных IISS, но сама публикация предупреждает: “Equipment estimates are tentative because of wartime losses.” Поэтому это оценка парка воюющей страны, а не точная ведомость исправных машин на 1.01.1988.
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---:|---|---|
+| Ирак | САУ, 155 мм | GCT 155 mm SP (AuF1) | **Не найдено** для иракской армии. В 1982 году Саудовская Аравия одалживала Ираку GCT для обучения расчётов, ожидавших заказ из Франции | **5** по таблице инвентаря 1987 года; отдельно IISS указывает ещё 80 машин в заказе. Заказ не включён в наличный парк | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=299); [Anthony Tucker-Jones, Modern Warfare: The Iraq War, p.4](https://api.pageplace.de/preview/DT0400.9781473836433_A23854769/preview-9781473836433_A23854769.pdf#page=17) | LOC: “155mm: GCT self-propelled” — “5”; Tucker-Jones: “in 1982, Saudi Arabia loaned Iraq some of its GCT 155mm self-propelled guns to train with while awaiting an order from France” |
+| Ирак | САУ, 122 мм | 2S1 / M-1974 | **Не найдено** для иракской армии | **Не найдено.** Таблица 1987 года подтверждает образец, но отдельного числа по нему не приводит | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=299); [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | LOC: “122mm: D-30 towed, M-1938, M-1974 (2S1)” |
+| Ирак | САУ, 152 мм | 2S3 / M-1973 | **Не найдено** для иракской армии | **Не найдено.** Наличие типа подтверждено таблицей 1987 года, количество отдельно не раскрыто | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=299); [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | LOC: “M-1943, M-1973 (2S3) self-propelled” |
+| Ирак | САУ, 155 мм | M109 | **Не найдено** для иракской армии | **Не найдено.** M109 указан среди самоходных 155-мм гаубиц, но модельное число не дано; M114 не следует автоматически считать самоходной машиной | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=299) | LOC: “155mm: M-114/M-109 self-propelled” |
+
+**Оговорка по GCT:** число 5 — оценка таблицы за 1987 год; в 1982 году Ирак ещё обучался на заимствованных саудовских машинах перед ожидавшимся французским заказом. В IISS также указаны 80 GCT on order; их нельзя добавлять к пяти наличным установкам.
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Ирак | ЗСУ, 23 мм | ZSU-23-4 Shilka | **Не найдено** для иракской армии | **Не найдено.** Таблица подтверждает наличие, но 4 000 — общий итог по всем зенитным пушкам, не число ZSU-23-4 | [Iraq: A Country Study, Table 11, 1987, p.265](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=300) | “23mm: ZSU-23-4 self-propelled” |
+| Ирак | ЗСУ, 57 мм | ZSU-57-2 (возможная неуточнённая идентификация китайского Type 80) | **Не найдено** для иракской армии | **Не найдено.** LOC/IISS перечисляет ZSU-57-2, но не даёт отдельного числа. Другая справка сообщает о ограниченном применении китайского Type 80 в Ираке во время ирано-иракской войны; это возможная альтернативная идентификация, не отдельная подтверждённая партия | [Iraq: A Country Study, Table 11, 1987, p.265](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=300); [Army Guide — Type 80](https://www.army-guide.com/eng/product.php?printmode=1&prodID=3492) | LOC: “57mm: includes ZSU-57-2 self-propelled”; Army Guide: “The weapon system saw some limited service with the Iraqi Army during the 1980s Iran-Iraq war” |
+
+### Самоходные / мобильные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Ирак | Мобильный войсковой ЗРК | SA-6 Gainful (2K12 Kub) | **Не найдено** для Ирака | Входит в общую группу **150 SA-3/SA-6/SA-7/SA-9**; отдельная численность SA-6 не указана. В этой же группе есть стационарный SA-3 и переносной SA-7, поэтому все 150 нельзя считать самоходными | [Iraq: A Country Study, Table 11, 1987, p.265](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=300) | “SA-3, SA-6, SA-7, SA-9” — “150” |
+| Ирак | Мобильный войсковой ЗРК на автомобильном шасси | SA-9 Gaskin (9K31 Strela-1) | **Не найдено** для Ирака | Входит в общую группу **150 SA-3/SA-6/SA-7/SA-9**; индивидуальное число не дано | [Iraq: A Country Study, Table 11, 1987, p.265](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=300) | “SA-3, SA-6, SA-7, SA-9” — “150” |
+| Ирак | Мобильный ЗРК, автомобильный носитель | Roland I/II | **Не найдено** для иракских частей | **60 систем** по таблице 1987 года. Forecast International сообщает, что иракский вариант размещался на грузовике MAN 8×8; таблица не раскрывает число машин по этому варианту | [Iraq: A Country Study, Table 11, 1987, p.265](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=300); [Forecast International — Roland, May 2002](https://www.forecastinternational.com/archive/disp_old_pdf.cfm?ARC_ID=1097#page=9) | LOC: “Roland” — “60”; Forecast International: “Iraq, the MAN 8x8 10-ton truck” |
+
+SA-3 — объектовый/стационарный комплекс, SA-7 — переносной ПЗРК. Они присутствуют в одном групповом числе 150 и не включаются в число самоходных машин. Roland в таблице 1987 года — 60 систем; число 13 AMX-30-mounted systems из более поздней карточки Army Guide — другая, не согласованная с этим срезом оценка, поэтому не заменяет 60 и не складывается с ним. В таблице IISS также отдельно встречается MOWAG Roland как название разведывательного бронетранспортёра; это не зенитный ЗРК.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| Ирак | Самоходный ПТРК на БРДМ-2 | 9K11 Malutka / AT-3 Sagger | **Не найдено** для иракской армии | **Не найдено.** IISS и LOC подтверждают BRDM-2 с AT-3, но количество носителей не выделено | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=264); [IISS, The Military Balance 1987](https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml) | LOC: “AT-3 Sagger (including BRDM-2)” |
+| Ирак | Самоходный ПТРК, колёсный БТР-носитель | Panhard VCR/TH (VC-TH в таблице LOC), HOT | **Не найдено** для даты поступления в иракские войска | **100 машин получено Ираком за период закупок**, по ретроспективному источнику; точное наличие/исправность на 1.01.1988 не установлены. Таблица 1987 года подтверждает сам вариант, но не число | [Iraq: A Country Study, Table 11, 1987, p.264](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf#page=264); [Anthony Tucker-Jones, Modern Warfare: The Iraq War, p.4](https://api.pageplace.de/preview/DT0400.9781473836433_A23854769/preview-9781473836433_A23854769.pdf#page=17) | LOC: “VC-TH (with HOT antitank guided weapons)”; Tucker-Jones: “The Iraqis received 100 of the VCR/TH (Tourelle HOT) anti-tank variant” |
+
+AT-4 Spigot, SS-11, Milan и HOT в перечнях вооружения — это названия ракетных комплексов/боеприпасов, а не подтверждённые количества специализированных самоходных носителей. 100 самоходных VCR/TH — историческая суммарная поставка, не точная инвентарная цифра на старт. Строка “105mm: 100 JPz SK-105 SP” в IISS описывает пушечную противотанковую машину SK-105, а не ПТРК-носитель.
+
+## Что уточнить в исходном equipment-1988.md после этой пары
+
+1. **КНР, САУ:** добавить Type 54-1 (122 мм, YW531) — в текущем списке техники не выделена; количество не найдено. Type 83 (152 мм) уже указан, но отдельное количество также не найдено. Type D30 на Type 77 остаётся проектом/возможным преемником, а не подтверждённой строевой системой.
+2. **КНР, ЗСУ:** полное отсутствие серийных типов слишком категорично: IISS 1987 перечисляет Type 63 и Type 80 как самоходные. Однако подтверждение фактического строевого парка НОАК противоречиво: по Type 63 есть данные о поставках во Вьетнам; CIA в 1986 году пишет о Type 80 как о системе, которая может входить в производство, а Army Guide указывает, что она не поступила в НОАК. Оставить оба типа как спорные кандидаты без количественной оценки.
+3. **КНР, войсковые ЗРК:** единственное упоминание “HJ-61 twin SP” в IISS требует сверки обозначения. Не записывать HQ-61A как строевой ЗРК на 1.01.1988: официальное утверждение конструкции относится к ноябрю 1988 года. HN-5 — ПЗРК и не должен считаться самоходной системой.
+4. **КНР, ПТРК:** наличие ракет HJ-73 и HJ-8 уже отмечено; можно дополнить кандидатные носители, но дата службы и количество машин на 1.01.1988 не найдены. Год утверждения HJ-8 (1984) не равен году поступления машины-носителя Beijing BJ212.
+5. **Ирак:** в текущем equipment-1988.md нет самостоятельного блока инвентаря сухопутной техники Ирака. Добавить 5 GCT; наличие 2S1, 2S3, M109 без отдельной численности; ZSU-23-4 и ZSU-57-2 без модельных количеств; мобильные SA-6/SA-9 внутри общей группы 150 SA-3/6/7/9; 60 Roland; BRDM-2 с AT-3 и колёсный Panhard VCR/TH с HOT.
+6. **Ирак, классификация:** не приписывать все 150 ЗРК самоходным пусковым — в сумме есть стационарный SA-3 и переносной SA-7. MOWAG Roland в разведывательном перечне ББМ — бронемашина, а не SAM. 100 VCR/TH — суммарная поставка, не гарантированный наличный парк на дату старта. SK-105 с 105-мм пушкой — не самоходный ПТРК.
+
+## Дополнительные источники по КНР и Ираку
+
+- IISS, *The Military Balance 1987*, пользовательская HTML-копия: https://ds05.budennovsk.ru/t/temezhnikow_e_a/mb1987.shtml — содержимое сверено с загруженным файлом “Темежников Евгений Александрович. The Military Balance 1987.html”; зеркало не является оригинальным сайтом IISS.
+- U.S. Army Field Artillery Journal, “The Asian Artillery Threat” / “The Chinese YW531 Family of Armored Vehicles”, Jan–Feb 1987, pp.15–17: https://tradocfcoeccafcoepfwprod.blob.core.usgovcloudapi.net/fires-bulletin-archive/1987/JAN_FEB_1987/JAN_FEB_1987_FULL_EDITION.pdf
+- CIA, *China’s New Land Armaments: Western Assistance Pays Off*, 2 June 1986: https://www.cia.gov/readingroom/docs/CIA-RDP86T01017R000606020002-5.pdf
+- FAS, “Type 63 Self-Propelled Anti-Aircraft Gun System”: https://man.fas.org/dod-101/sys/land/row/type-63-aaa.htm
+- Army Guide, “Type 80” anti-aircraft system: https://www.army-guide.com/eng/product.php?printmode=1&prodID=3492
+- GlobalSecurity, “HQ-61A”: https://www.globalsecurity.org/military/world/china/hq-61a.htm
+- Phoenix / Ifeng, “红箭-8反坦克导弹”, 21 September 2009: https://news.ifeng.com/mil/special/weapon/phase/200909/0921_7822_1358376.shtml
+- Missilery.info, “HJ-73”: https://en.missilery.info/missile/hj73
+- U.S. Library of Congress, *Iraq: A Country Study*, Table 11 “Major Army Equipment, 1987”, pp.264–265: https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/iraqcountrystudy00metz_0/iraqcountrystudy00metz_0.pdf
+- Anthony Tucker-Jones, *Modern Warfare: The Iraq War*, discussion of Iraqi Panhard VCR/TH and 155-mm artillery: https://api.pageplace.de/preview/DT0400.9781473836433_A23854769/preview-9781473836433_A23854769.pdf
+- Forecast International, “Roland”, archived report, May 2002: https://www.forecastinternational.com/archive/disp_old_pdf.cfm?ARC_ID=1097
