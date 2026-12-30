@@ -1,6 +1,6 @@
 # Лёгкие, воздушно-десантные, горные и морские формирования — 1 января 1988 года
 
-**G3 / часть 1: СССР, США и ФРГ.** Остальные страны G3 будут добавляться партиями после команды «дальше».
+**G3 / часть 1: СССР, США и ФРГ; часть 2: ГДР, Великобритания и Франция.** Следующие страны — ПНР, ЧССР и КНР — будут добавлены отдельной партией.
 
 ## 1. Методика и границы
 
@@ -156,3 +156,116 @@ Luftlandartillerieregiment 9 также не следует превращать
 4. Для 10th Mountain Division не смешиваются название дивизии, её фактическая лёгкая пехотная структура и дополнительная горно-климатическая задача.
 5. Для ФРГ не смешиваются три действующих парашютных батальона каждой десантной бригады и четвёртый кадрированный батальон GerEinh.
 6. Резервные соединения и мобилизационные кадры показаны для полноты, но не должны автоматически попадать в стартовый набор регулярно развёрнутых боевых дивизий и бригад.
+
+
+# G3 — ГДР, Великобритания и Франция
+
+## 7. ГДР
+
+### 7.1. Воздушно-десантные и десантно-штурмовые формирования
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| ГДР | Luftsturmregiment 40 (LStR-40), полк имени Вилли Зенгера | Воздушно-десантный / воздушно-штурмовой, сухопутные войска ННА | Отдельный полк; сформирован преобразованием FJB-40 1 декабря 1986 года | Lehnin | [Bund Deutscher Fallschirmjäger, история NVA Fallschirmjäger](https://www.fschjgbund.de/fallschirmtruppe/historisches); [Bundesarchiv, каталог расположения частей NVA](https://www.bundesarchiv.de/assets/bundesarchiv/de/Publikationen/BFi_34_Sperrgebiete_Auflage_04_barrierearm_reduziert.pdf#page=622) | «1981-82 verlegte das FJB-40 nach Lehnin»; «Umstrukturierung zum Luftsturmregiment-40» |
+
+FJB-40 был преобразован в Luftsturmregiment-40 в 1986 году. Для даты старта игры это уже полк, а не Fallschirmjägerbataillon. История ветеранов подтверждает переезд в Lehnin в 1981–1982 годах; каталог Bundesarchiv отдельно указывает Standort Luftsturmregiment 40 — Lehnin. Включать полк как отдельную десантную часть можно, но не превращать его в дивизию или бригаду.
+
+### 7.2. Горные формирования
+
+Отдельная горная дивизия или горная бригада сухопутных войск ГДР в изученных материалах не найдена. Это означает «не подтверждено», а не доказательство отсутствия любой горной подготовки в ННА. LStR-40 не следует классифицировать как горную часть только из-за десантной специализации.
+
+### 7.3. Амфибийные части и морская пехота
+
+У ННА не было отдельной морской пехоты в организационном смысле. Однако два мотострелковых полка сухопутных войск готовились к амфибийным высадкам и участвовали в совместных учениях с десантными кораблями Народного флота.
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| ГДР | Motorisiertes Schützenregiment 28 «Wilhelm Florin» | Мотострелковое; подготовка к амфибийной высадке, не морская пехота | Полк сухопутных войск | Rostock | [Library of Congress, East Germany: A Country Study, раздел о People’s Navy и amphibious forces](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=294) | «at Rostock, were trained as amphibious landing units» |
+| ГДР | Motorisiertes Schützenregiment 29 «Ernst Moritz Arndt» | Мотострелковое; подготовка к амфибийной высадке, не морская пехота | Полк сухопутных войск | Prora, остров Rügen | [Library of Congress, East Germany: A Country Study, раздел о People’s Navy и amphibious forces](https://tile.loc.gov/storage-services/master/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=294) | «stationed at Prora on Rügen Island» |
+
+Library of Congress прямо пишет, что в 1987 году у ННА «не было морской пехоты как таковой», но 28-й и 29-й мотострелковые полки проходили подготовку как десантные подразделения. Оба использовали плавающие БТР-60ПБ и тренировались вместе с десантными кораблями. В игровом списке их лучше показывать как обычные мотострелковые полки с амфибийной ролью, а не добавлять отдельную категорию морской пехоты.
+
+## 8. Великобритания
+
+### 8.1. Парашютные и аэромобильные формирования
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Великобритания | 5th Airborne Brigade | Парашютно-десантная бригада быстрого реагирования; также имела вертолётную пехоту | Действующая бригада. В составе — два парашютных батальона, два вертолётно-мобильных пехотных батальона и части поддержки | Aldershot | [Airborne Assault Museum / ParaData, Formation of 5 Airborne Brigade](https://paradata.org.uk/content/4663974-formation-of-5-airborne-brigade); [Hansard, 17 November 1983](https://hansard.parliament.uk/Commons/1983-11-17/debates/b0c462fb-d633-4549-9292-71c0f17c3749/CommonsChamber) | «two Parachute Battalions»; «at Aldershot» |
+| Великобритания | 6th Airmobile Brigade (6 Brigade) | Опытная аэромобильная / противотанковая бригада | На контрольную дату продолжала опытную аэромобильную роль; не считать новой постоянной специализированной десантной бригадой | BAOR; точный город штаба в использованных источниках не установлен | [Hansard, 23 May 1986](https://hansard.parliament.uk/Commons/1986-05-23/debates/6d7180dc-b9ff-4b5b-bddb-5e72bb2a43e3/6AirborneBrigade); [Hansard, 26 January 1988](https://hansard.parliament.uk/Commons/1988-01-26/debates/24f91e46-84c9-49ab-8aae-ae49353a0ecb/TheArmy) | «the trial of 6 Airmobile Brigade ... will finish in 1988» |
+
+**Важная дата по 6-й и 24-й бригадам.** В ответе парламента от 23 мая 1986 года говорится, что испытания аэромобильной роли 6-й бригады должны завершиться в 1988 году, после чего планировалось её перевооружение. 26 января 1988 года министр уже сообщил, что 6-я бригада четыре года испытывала эту роль и что её передадут 24-й пехотной бригаде в Catterick. Следовательно, на 1 января 1988 года 6-я бригада ещё относится к переходному аэромобильному эксперименту. **24th Infantry Brigade не включается в состав на 1 января 1988 года как уже сформированная аэромобильная бригада:** решение о передаче роли объявлено только 26 января. Нельзя переносить январское решение назад на начало месяца.
+
+По 5-й воздушно-десантной бригаде ParaData подтверждает два парашютных батальона, два вертолётно-мобильных пехотных батальона (один гуркхский), разведывательный эскадрон Household Cavalry и парашютные части поддержки. В источнике о формировании бригады названия двух парашютных батальонов не перечислены; поэтому здесь они не подписаны предположительно как конкретные номера.
+
+### 8.2. Морская пехота / Royal Marines
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Великобритания | 3 Commando Brigade, Royal Marines | Амфибийная морская пехота | Действующая бригада; оперативный штаб в Plymouth | Stonehouse, Plymouth | [Historic England, Military Command and Control Organisation, Vol. 1: The Royal Navy](https://historicengland.org.uk/research/results/reports/8748/MilitaryCommandandControlOrganisationVol1Navy#page=152); [Commandoveterans, история 3 Commando Brigade](https://www.commandoveterans.org/book/export/html/964) | «its HQ in Plymouth»; «Royal Marines Barracks, Stonehouse» |
+| Великобритания | 40 Commando, Royal Marines | Амфибийная морская пехота | Действующий коммандос-полк / батальонный уровень | Norton Manor Camp, Taunton | [Historic England, Military Command and Control Organisation, Vol. 1: The Royal Navy](https://historicengland.org.uk/research/results/reports/8748/MilitaryCommandandControlOrganisationVol1Navy#page=152) | «since May 1983» |
+| Великобритания | 42 Commando, Royal Marines | Амфибийная морская пехота | Действующий коммандос-полк / батальонный уровень | Bickleigh Barracks, Plymouth | [Historic England, Military Command and Control Organisation, Vol. 1: The Royal Navy](https://historicengland.org.uk/research/results/reports/8748/MilitaryCommandandControlOrganisationVol1Navy#page=152) | «since September 1971» |
+| Великобритания | 45 Commando, Royal Marines | Амфибийная морская пехота | Действующий коммандос-полк / батальонный уровень | RM Condor, Arbroath | [Historic England, Military Command and Control Organisation, Vol. 1: The Royal Navy](https://historicengland.org.uk/research/results/reports/8748/MilitaryCommandandControlOrganisationVol1Navy#page=152) | «RM Condor, Arbroath» |
+
+Historic England описывает оперативную структуру 3 Commando Brigade как штаб в Plymouth и три основных коммандос — 40, 42 и 45. Для 40 Commando место в Norton Manor Camp указано с мая 1983 года, для 42 Commando — Bickleigh Barracks с сентября 1971 года; 45 Commando размещался в RM Condor, Arbroath. Источник ретроспективный, но для двух первых гарнизонов содержит конкретные даты переезда, предшествующие контрольной дате.
+
+Отдельная британская горная дивизия или горная бригада на 1 января 1988 года в использованных материалах не установлена. Наличие у Royal Marines и отдельных подразделений подготовки к действиям в горах и холодном климате само по себе не создаёт отдельного соединения горной пехоты.
+
+## 9. Франция
+
+### 9.1. Воздушно-десантные формирования
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Франция | 11e Division Parachutiste (11e DP) | Парашютно-десантная | Действующая дивизия | Toulouse | [Le Monde, 1 February 1980, «La 11e division parachutiste garde ses trois régiments d'appelés»](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html); [Paratrooper combat manual, 1987](https://djvu.online/file/OdhTGnsRHYjHy) | «la 11e division parachutiste»; «Toulouse» |
+| Франция | 1er Régiment de Chasseurs Parachutistes (1er RCP) | Парашютная пехота | Действующий полк в составе 11e DP | Pau | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «1er R.C.P. (Pau)» |
+| Франция | 9e Régiment de Chasseurs Parachutistes (9e RCP) | Парашютная пехота | Действующий полк в составе 11e DP | Pamiers; переезд из Toulouse планировался на лето 1980 года | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «9e R.C.P. ... à Pamiers» |
+| Франция | 6e Régiment de Parachutistes d'Infanterie de Marine (6e RPIMa) | Парашютная пехота морской пехоты (Troupes de marine) | Действующий полк в составе 11e DP | Mont-de-Marsan | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «6e R.P.I.Ma. (Mont-de-Marsan)» |
+| Франция | 2e Régiment Étranger de Parachutistes (2e REP) | Парашютная пехота Иностранного легиона | Действующий полк в составе 11e DP | Calvi | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «2e régiment étranger parachutiste (Calvi)» |
+| Франция | 3e Régiment de Parachutistes d'Infanterie de Marine (3e RPIMa) | Парашютная пехота морской пехоты (Troupes de marine) | Действующий полк в составе 11e DP | Carcassonne | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «3e R.P.I.Ma. (Carcassonne)» |
+| Франция | 8e Régiment de Parachutistes d'Infanterie de Marine (8e RPIMa) | Парашютная пехота морской пехоты (Troupes de marine) | Действующий полк в составе 11e DP | Castres | [Le Monde, 1 February 1980](https://www.lemonde.fr/archives/article/1980/02/01/la-11e-division-parachutiste-garde-ses-trois-regiments-d-appeles-confirme-le-general-lagarde_2812427_1819218.html) | «8e R.P.I.Ma. (Castres)» |
+
+По 11e DP использована опубликованная в 1980 году схема шести пехотных полков и гарнизонов, а состав шести полков дополнительно сверяется со справочным материалом 1987 года. Это не обнаруженная штатная ведомость именно на 1 января 1988 года: в первую очередь надёжно подтверждаются существование дивизии, её штаб в Toulouse и перечисленные полки. Структурные детали, которые менялись в промежутке, здесь не реконструируются без отдельного первичного источника.
+
+### 9.2. Аэромобильные формирования
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Франция | 4e Division Aéromobile (4e DAM) | Аэромобильная противотанковая дивизия | Действующая дивизия в составе Force d'action rapide (FAR) | Nancy | [ALAT.FR, Historique de la 4e DAM](https://www.alat.fr/historique-grandes-unites-4-dam); [архивный документ штаба 4e DAM от 9 February 1987](https://docnum.univ-lorraine.fr/public/UPV-M/Theses/2009/Merot.Christian.LMZ0909_2.pdf#page=166) | «Créée à Nancy, le 1er juillet 1985»; «Commandant la 4ème Division Aéromobile» |
+| Франция | 1er Régiment de Combat Aéromobile (1er RCAM; прежний 1er RI) | Аэромобильная пехота / боевой полк 4e DAM | Действующий полк в составе 4e DAM с 1 July 1985 | Точное место дислокации на контрольную дату в использованных источниках не установлено | [ALAT.FR, Historique du 1er RCAM](https://www.alat.fr/historique-grandes-unites-4e-dam-1er-rcam) | «il devient le régiment de combat aéromobile» |
+
+В состав 4e DAM входили три вертолётных полка 1er, 3e и 5e RHC, 1er RCAM и 4e RHCMS. С 1 июля 1987 года в дивизию вошёл 23e bataillon du matériel, преобразованный в 9e régiment de soutien aéromobile (9e RSAM). Для остальных полков точные гарнизоны на 1 января 1988 года в использованных открытых материалах не установлены, поэтому города не подставляются по более поздним дислокациям. 4e DAM — отдельное аэромобильное соединение, её не следует смешивать с парашютной 11e DP.
+
+### 9.3. Горные формирования
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Франция | 27e Division Alpine | Горнопехотная / альпийская | Действующая дивизия, входила в Force d'action rapide | Grenoble | [Le Monde, 10 April 1987, «Deux compagnies de chasseurs alpins en Nouvelle-Calédonie»](https://www.lemonde.fr/archives/article/1987/04/10/deux-compagnies-de-chasseurs-alpins-en-nouvelle-caledonie_4058828_1819218.html) | «la 27e division alpine, à Grenoble» |
+
+На 1987 год 27e Division Alpine действовала как отдельное горное соединение. Источник прямо связывает с ней две роты chasseurs alpins, направленные в Новую Каледонию. В этой партии отдельная горная бригада, не подчинённая 27e Division Alpine, не подтверждена.
+
+### 9.4. Морская пехота и амфибийные войска
+
+| Страна | Полное наименование | Тип | Уровень / статус на 1.01.1988 | Штаб / основное место дислокации | Источник | Точная короткая формулировка |
+|---|---|---|---|---|---|---|
+| Франция | 9e Division d'Infanterie de Marine (9e DIMa) | Амфибийная пехота Troupes de marine; сухопутное соединение, не морская пехота ВМС | Действующая дивизия, входила в Force d'action extérieure / FAR | Saint-Malo, Ille-et-Vilaine | [Le Monde, 28 January 1981, «Premières manœuvres dans le Var…»](https://www.lemonde.fr/archives/article/1981/01/28/premieres-man-uvres-dans-le-var-d-un-nouveau-regiment-appele-a-renforcer-les-unites-francaises-d-intervention_2717119_1819218.html); [Le Monde, 7 March 1979](https://www.lemonde.fr/archives/article/1979/03/07/la-9e-dima-sera-composee-en-majorite-de-professionnels_2769116_1819218.html) | «installée à Saint-Malo»; «les opérations amphibies» |
+
+9e DIMa была дивизией сухопутных войск Troupes de marine, подготовленной к зарубежным операциям и амфибийным действиям; её не следует изображать как дивизию ВМС. В источнике 1979 года указано, что в дивизии было семь полков, но для точного состава именно на 1 января 1988 года отдельной ведомости в использованных материалах не найдено. Поэтому названия всех семи полков не восстанавливаются по списку 1979 года как будто он гарантированно неизменен.
+
+## 10. Сводка G3 после второй партии
+
+| Страна | Боевые парашютные / воздушно-десантные соединения | Аэромобильные / десантно-штурмовые соединения | Горные соединения | Морская пехота / амфибийные войска |
+|---|---|---|---|---|
+| ГДР | Luftsturmregiment 40 | Тот же LStR-40; отдельная аэромобильная бригада не установлена | Отдельная горная дивизия/бригада не найдена | Формальной морской пехоты нет; 28-й и 29-й мотострелковые полки обучались амфибийным высадкам |
+| Великобритания | 5th Airborne Brigade | 6th Airmobile Brigade — опытная роль на переходе к механизации; 24th Infantry Brigade не включать на 1.01.1988 | Отдельная горная дивизия/бригада не установлена | 3 Commando Brigade и 40, 42, 45 Commando |
+| Франция | 11e Division Parachutiste и шесть указанных парашютных полков | 4e Division Aéromobile | 27e Division Alpine | 9e Division d'Infanterie de Marine (армейские Troupes de marine, амфибийная роль) |
+
+## 11. Ограничения и открытые вопросы второй партии G3
+
+1. **ГДР:** для LStR-40 надёжно установлены переименование в 1986 году и дислокация в Lehnin. В отношении горных соединений отдельная специализированная дивизия или бригада не найдена. 28-й и 29-й мотострелковые полки нельзя называть морской пехотой: источник 1987 года прямо относит их к сухопутным войскам и описывает лишь подготовку к амфибийным высадкам.
+2. **Великобритания:** 5th Airborne Brigade подтверждена как действующая; 6th Airmobile Brigade включена только как опытная аэромобильная роль. Решение о передаче этой роли 24th Infantry Brigade датировано 26 января 1988 года и находится за пределами контрольной даты. Точный гарнизон штаба 6-й бригады и точные номера двух парашютных батальонов 5-й бригады в использованных источниках не установлены.
+3. **Великобритания, Royal Marines:** места 40, 42 и 45 Commando подтверждены историческими датами переезда, но использованный сводный доклад Historic England подготовлен ретроспективно. Для 3 Commando Brigade штаб указывается в Plymouth, с размещением в Stonehouse.
+4. **Франция, 11e DP:** детальный перечень шести парашютных полков и их гарнизоны основан на публикации 1980 года, а не на штатной ведомости ровно на 1 января 1988 года. Справочный материал 1987 года подтверждает состав шести полков, но не заменяет первичный приказ о дислокации.
+5. **Франция, 4e DAM:** подтверждены состав дивизии и преобразование 23e bataillon du matériel в 9e RSAM с 1 июля 1987 года. Гарнизоны отдельных RHC и 4e RHCMS на контрольную дату не установлены.
+6. **Франция, 9e DIMa:** штаб Saint-Malo и амфибийная роль подтверждены источником 1981 года; список семи полков из публикации 1979 года не перенесён в 1988 год без дополнительной проверки.
+7. Во всех трёх странах отсутствие найденной отдельной горной или морской части означает предел использованных источников, а не безусловное доказательство отсутствия любых специализированных рот, учебных центров или временно приданных частей.
