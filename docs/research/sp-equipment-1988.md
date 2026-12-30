@@ -125,3 +125,110 @@ M167 Vulcan (220 установок в записи IISS) — буксируем
 - CRS, John M. Collins and Elizabeth Ann Severns, *U.S./Soviet Military Balance: Statistical Trends, 1970–1980*, October 1981 — таблица первых развёртываний войсковых ЗРК.
 - FM 100-2-3, *The Soviet Army: Troops, Organization, and Equipment*, June 1991 — использован только для ретроспективного датирования SA-11/SA-12A/SA-13; не для численности на 1988 год.
 - Никакие данные 1989–1991 годов не переносились назад на 1.01.1988 как будто это точный инвентарный срез.
+
+
+---
+
+# G1 — ФРГ и ГДР
+
+**Граница учёта:** 1 января 1988 года. Для количества приоритетен источник, который прямо описывает 1987–1988 годы. Поздние ведомости 1990 года используются только как контроль типов, вариантов и более позднего состава; их числа не переносятся назад на 1.01.1988. Заказы, суммарные поставки и штатная структура отдельного корпуса не равны общенациональному наличию на дату старта.
+
+## ФРГ
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ФРГ | САУ, 155 мм | M109G | Поставки с 1961; германский вариант M109G — с 1965 | **Точное наличие на 1.01.1988 не найдено.** Panzerbaer говорит почти о 600 M109, полученных Бундесвером за период закупок, но это суммарные поставки. Отдельно, схема GDP 1987 для III корпуса предусматривала 7 бригад по 18 M109G (=126 машин только в этом корпусе), не национальный парк | [Panzerbaer — M109G](https://panzerbaer.de/guns/relaunch/bw_pzh_155mm_m109-a.htm); [Bundeswehr, сравнение сил 1987](https://zms.bundeswehr.de/de/publikationen-ueberblick/ungleiche-gegner-bundeswehr-nva-und-sowjetarmee-im-kraeftevergleich-1987-5852752) | “Die Germanisierung auf die deutsche Version M109G erfolgte ab 1965”; “Die nach GDP sieben Brigaden des Korps hatten je ein Panzerartilleriebataillon mit 18 155-mm-Panzerhaubitzen M109G.” |
+| ФРГ | САУ, 203 мм | M110A2 | Семейство M110 закупалось с 1964; точный год поступления варианта A2 отдельно не установлен. Перевооружение на A2 состоялось до конца 1980-х | **230 M110A2** — количество машин, включённых в IFAB по Panzerbaer; источник не датирует этот итог отдельным срезом ровно на 1.01.1988. В 1987 GDP III корпуса в двух дивизиях предусматривал по 18 M110 (=36 в этом корпусе) | [Panzerbaer — M107/M110](https://www.panzerbaer.de/guns/relaunch/bw_sfkan_175mm_m107-a.htm); [Bundeswehr, сравнение сил 1987](https://zms.bundeswehr.de/de/publikationen-ueberblick/ungleiche-gegner-bundeswehr-nva-und-sowjetarmee-im-kraeftevergleich-1987-5852752) | “beschaffte die Bundeswehr 1964 ... die schwere Haubitze 203 mm M110 SF”; “die Einbindung der 230 M110A2 Geschütze in das integrierte Feuerleitmittel Artillerie Batterie (IFAB)” |
+
+**Отдельно о M107:** Bundeswehr приобрела 175-мм M107 в 1964 году, но в ходе Heeresstruktur 4 150 таких орудий перестволили под 203 мм; после этого источник описывает парк как M110A2. Поэтому M107 не добавляю как отдельную подтверждённую модель на 1.01.1988. [Panzerbaer — M107/M110](https://www.panzerbaer.de/guns/relaunch/bw_sfkan_175mm_m107-a.htm): “die Umrohrung der 150 Feldkanonen M107 auf das Kaliber 203 mm”.
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ФРГ | ЗСУ, 35 мм | FlakPz 2 Gepard | Вторая половина 1970-х | **Точное наличие на 1.01.1988 не найдено.** Зафиксирован заказ на 420 машин; это контрактное количество, а не доказанный срез исправного/строевого парка на дату старта | [Panzerbaer — Gepard](https://www.panzerbaer.de/types/bw_flakpz_2_gepard-a.htm) | “führte die Bundeswehr in der zweiten Hälfte der 1970er Jahre ein”; “der Auftrag zur Lieferung von 420 FlakPz 2 Gepard erteilt” |
+
+FlakPz 1 M42 Duster в этой таблице не оставляю: в исходном исследовании он отмечен как выведенный до появления Gepard. Для M42 не найдено оснований считать его строевой ЗСУ ФРГ на 1.01.1988.
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ФРГ | Самоходный ЗРК, гусеничный | FlaRakPz Roland II на шасси Marder | С 1981 в сухопутных войсках | **143 FlaRakPz** первоначально закуплено; источник не уточняет, сколько из них оставалось в строю именно 1.01.1988 | [Wissenschaftliche Dienste des Bundestages — Roland, стр. 11](https://www.bundestag.de/resource/blob/576770/WD-2-070-18-pdf.pdf#page=11) | “im Heer ab 1981 als Flugabwehrraketenpanzer ... auf dem modifizierten Fahrgestell des Schützenpanzers ‘Marder’”; “Die Bundeswehr beschaffte zunächst 143 FlaRakPz” |
+
+**Не смешивать варианты Roland:** 115 FlaRakRad на автомобильном шасси были отдельной колёсной версией; Бундестаг указывает их использование Люфтваффе и ВМС с 1987 года. В эту таблицу они не входят, поскольку здесь учитывается самоходная армейская гусеничная машина.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ФРГ | Самоходный ПТРК, гусеничный | Raketenjagdpanzer Jaguar 1 (HOT) | Переделка Raketenjagdpanzer 2 в 1978–1981; служба Jaguar 1 указана с 1981 года | **316 по истории Panzerjägerkompanie 160; есть расхождение:** другая карточка техники указывает 156. Не выдаю одну из цифр за бесспорную численность на 1.01.1988 | [6. Panzergrenadierdivision — Panzerjägerkompanie 160](https://pzgrendiv6.de/brigaden/panzergrenadierbrigade-16/panzerjaegerkompanie-160.html); [Flugzeug-Lexikon — Jaguar 1](https://www.flugzeug-lexikon.de/Panzer_und_Kanonen/Jagdpanzer_Jaguar_1/jagdpanzer_jaguar_1.html) | “Insgesamt wurden 316 Fahrzeuge vom Raketenjagdpanzer 2 zum Jaguar 1 umgerüstet”; в альтернативной карточке: “Stückzahl: 156” |
+| ФРГ | Самоходный ПТРК, гусеничный | Jagdpanzer Jaguar 2 (TOW) | В Бундесвере с 1983; поставки с 1984 | **162** — общее количество машин, указанное в карточке типа; это не отдельный учёт боеготовности на 1.01.1988 | [Flugzeug-Lexikon — Jaguar 2](https://www.flugzeug-lexikon.de/Panzer_und_Kanonen/Jagdpanzer_Jaguar_2/jagdpanzer_jaguar_2.html); [история Panzerjägerkompanie 160](https://pzgrendiv6.de/brigaden/panzergrenadierbrigade-16/panzerjaegerkompanie-160.html) | “Auslieferung: ab 1984”; “Einsatz in der Bundeswehr: 1983-1997”; “Stückzahl: 162” |
+
+## ГДР
+
+### Самоходная артиллерия
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ГДР | САУ, 122 мм | 2С1 «Гвоздика» (M-1974) | По ведомости RWD период ввода 1981–1988; исследование LOC описывает M-1974 в артиллерии ННА в 1987 году | **Точное количество на 1987–1988 не найдено.** Ведомость RWD при ликвидации ННА показывает 374 машины в суммарном учёте 1990 года; это нельзя переносить на 1.01.1988 | [East Germany: A Country Study, данные 1987, стр. 252](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “self-propelled M-1974s (122mm)”; RWD: “Einführung 1981 – 1988”; “Gesamtbestand 374 Stück” (срез ведомости 1990 года) |
+| ГДР | САУ, 152 мм | 2С3 «Акация» (M-1973) | По RWD: 1978–1986; LOC подтверждает самоходную 152-мм артиллерию ННА в исследовании 1987 года | **Точное количество на 1987–1988 не найдено.** Ведомость RWD показывает 96 машин в учёте 1990 года, не на дату старта | [East Germany: A Country Study, данные 1987, стр. 252](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “54 self-propelled M-197 and D-20 (152mm) gun howitzers” и далее описание самоходной артиллерии; RWD: “Einführung 1978 – 1986”; “Gesamtbestand 96 Stück” (учёт 1990 года) |
+
+**Оговорка по количеству САУ ГДР:** доступная транскрипция IISS 1987–1988 приписывает ННА 180 2С1 и 100 2С3, однако сама страница транскрипции в этой проверке не открылась. Поэтому эти числа не включены как подтверждённые строки: для них не выполнено требование о реально открытой странице с цитатой. RWD — открываемый источник, но его таблицы были составлены в 1990 году.
+
+### Зенитные самоходные установки
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ГДР | ЗСУ, 23 мм | ZSU-23-4 «Шилка» (Fla-SFL 23/4) | Ввод в ННА в интервале 1968–1980 по ведомости RWD | **96 в справке LOC о ННА в 1987 году.** Другая вторичная сводка указывает 123 на 1988 год; ведомость RWD 1990 года — 128. Это разные даты и источники, цифры не усреднять | [East Germany: A Country Study, данные 1987, стр. 253](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [Armored Vehicles of East Germany 1950–1990](https://www.generalstaff.org/WW3/DDR_AFV/DDR_AFV_1950-1990.htm); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “the East German ground forces had ninety-six self-propelled ZSU-23-4 guns”; GeneralStaff: “1988 – 123”; RWD: “Einführung 1968 – 1980” |
+| ГДР | ЗСУ, 57 мм | ZSU-57-2 (Fla-SFL 57/2) | Серийное введение в ННА в конце 1950-х — начале 1960-х; точный год последующего снятия не найден | **На 1987–1988 не найдено.** Вторичная сводка, ссылающаяся на книгу по ННА, показывает 37 машин в 1984 году. Поэтому утверждение, что тип уже исчез к началу 1980-х, не подтверждено; наличие именно на 1.01.1988 также не доказано | [RWD — история войсковой ПВО ННА](https://www.rwd-mb3.de/tla-zeittafel/nva/1957.html); [Armored Vehicles of East Germany 1950–1990](https://www.generalstaff.org/WW3/DDR_AFV/DDR_AFV_1950-1990.htm) | RWD: “Die schrittweise Einführung der modernen Fla-Bewaffnung ist Ende 1960 Anfang 1961 abgeschlossen”; GeneralStaff: “1984 – 37” |
+
+### Самоходные ЗРК войсковой ПВО
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ГДР | Войсковой ЗРК, гусеничный | 2К11 «Круг» (SA-4) | По RWD: компоненты комплекса вводились в 1973–1981; LOC подтверждает SA-4 в ННА в 1987 году | **На 1987–1988 по пусковым не найдено.** RWD указывает 42 пусковые 2П24 в ведомости 1990 года, но не как срез на 1.01.1988 | [East Germany: A Country Study, данные 1987, стр. 253](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “as well as SA-4, SA-6, and SA-9 antiaircraft missiles”; RWD: “Einführung 1973 – 1981”; “42 Stück” в строке 2П24 (учёт 1990 года) |
+| ГДР | Войсковой ЗРК, гусеничный | 2К12 «Куб» (SA-6) | По RWD: 1975–1981; LOC подтверждает SA-6 в ННА в 1987 году | **На 1987–1988 по пусковым не найдено.** RWD показывает 107 пусковых 2П25 в учёте 1990 года; это поздняя контрольная цифра | [East Germany: A Country Study, данные 1987, стр. 253](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “as well as SA-4, SA-6, and SA-9 antiaircraft missiles”; RWD: “Einführung 1975 – 1981”; “107 Stück” в строке 2П25 (учёт 1990 года) |
+| ГДР | Войсковой ЗРК, колёсный самоходный | 9К33 «Оса» (SA-8) | По RWD: 1983–1987; конкретная дата первой боевой части не установлена | **На 1987–1988 не найдено.** В RWD указано 41 самоходная машина 9А33 в ведомости 1990 года. Это подтверждает наличие в последующей ННА, но не точное число на дату старта | [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | “Einführung 1983 – 1987”; “Gesamtbestand 41 Stück” в строке 9А33 (учёт 1990 года) |
+| ГДР | Войсковой ЗРК, автомобильный самоходный | 9К31 «Стрела-1» (SA-9) | Точный год ввода в войска ННА в использованных открытых источниках не найден | **Не найдено.** LOC подтверждает SA-9 в войсковой ПВО ННА в 1987 году, но без количества и разбивки по пусковым | [East Germany: A Country Study, данные 1987, стр. 253](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291) | “as well as SA-4, SA-6, and SA-9 antiaircraft missiles” |
+| ГДР | Войсковой ЗРК, гусеничный | 9К35 «Стрела-10» (SA-13) | RWD даёт интервал введения 1980–1987; точная дата первой поставки в ННА не установлена | **На 1987–1988 не найдено.** В RWD указано 36 машин 9А34/9А35 в ведомости 1990 года; это не точный запас на 1.01.1988 | [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | “Einführung 1980 – 1987”; “36 Stück” в строке 9А34/9А35 (учёт 1990 года) |
+
+SA-7 «Стрела-2» и SA-14 — переносные ПЗРК, поэтому не включены в самоходные ЗРК. Не использовать агрегат «270 SAM» из транскрипции IISS как количество самоходных ЗРК: он смешивает системы нескольких типов и переносной SA-7. Для SA-4/SA-6/SA-8/SA-9 количества по моделям не подтверждены на срезе 1987–1988.
+
+### Самоходные ПТРК
+
+| Страна | Класс | Образец | Год поступления в войска | Количество на 1987–1988 | Открытый источник | Точная фраза из источника |
+|---|---|---|---|---|---|---|
+| ГДР | Самоходный ПТРК на БРДМ-2 | Семейство 9К11 «Малютка»: 9П110 / 9П122 / 9П133 | RWD указывает для 9К11 период 1966–1975, для 9К11П — 1976–1982; LOC подтверждает самоходные BRDM-2 с AT-3 в ННА в 1987 году | **На 1987–1988 не найдено.** Ведомость RWD 1990 года разбивает парк на 79 9П110, 54 9П122 и 156 9П133; использовать это как число на 1.01.1988 нельзя | [East Germany: A Country Study, данные 1987, стр. 253](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291); [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm) | LOC: “AT-3 SAGGER (including self-propelled BRDM-2s)”; RWD: “Einführung 1966 – 1975” / “Einführung 1976 – 1982”; в ведомости 1990 года — “79 Stück” 9П110, “54 Stück” 9П122, “156 Stück” 9П133 |
+
+**Пограничный вариант 9П148 «Конкурс» (AT-5):** RWD указывает период введения 1983–1988 и 52 машины 9П148 в ведомости 1990 года. Но доступная справка ННА за июль 1987 говорит об AT-5 на BMP-2, а не доказывает наличие в строю именно отдельного BRDM-2/9П148 на 1.01.1988. Поэтому в подтверждённую стартовую строку 9П148 не включён. BMP-2 с интегрированным ПТРК также не посчитан как специализированный самоходный носитель. [RWD — Bestände](https://www.rwd-mb3.de/bestand/best.htm): “Einführung 1983 – 1988”; “52 Stück 9P148”. [LOC, 1987](https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf#page=291): “AT-5 SPANDREL antitank guided weapons”.
+
+## Что уточнить в исходном equipment-1988.md по этой паре
+
+1. **ФРГ, M109G:** оставить поступление немецкой версии с 1965 года, но не выдавать почти 600 полученных машин за подтверждённый оперативный парк 1.01.1988. В GDP 1987 можно отдельно показать 126 M109G в семи бригадах III корпуса.
+2. **ФРГ, M110:** учесть закупку M110 с 1964 года и последующую переделку 150 M107 плюс модернизацию 80 M110; Panzerbaer приводит 230 M110A2 в IFAB. Отделять это от точного боеготового количества на стартовую дату.
+3. **ФРГ, Gepard:** дату поступления уточнить как вторая половина 1970-х; 420 — заказанное количество, а не подтверждённый оперативный итог на 1.01.1988.
+4. **ФРГ, Roland:** подтвердить армейский гусеничный FlaRakPz на базе Marder с 1981 года и первоначальную закупку 143 машин. Не смешивать с 115 колёсными FlaRakRad Люфтваффе/ВМС.
+5. **ФРГ, Jaguar 1:** дата службы 1981 подтверждается; число 316 расходится с альтернативной карточкой (156). До выяснения не фиксировать единственное число как бесспорный парк.
+6. **ФРГ, Jaguar 2:** добавление 162 машин; служба указана с 1983 года, поставки — с 1984-го.
+7. **ГДР, САУ:** 2С1 и 2С3 подтверждаются для ННА; RWD даёт интервалы ввода и поздний (1990) парк. Не переносить 374 2С1 и 96 2С3 из ведомости 1990 года на 1987–1988.
+8. **ГДР, ЗСУ-23-4:** для 1987 LOC даёт 96; альтернативная сводка даёт 123 для 1988; RWD в ведомости 1990 — 128. Это три разных временных точки. По ZSU-57-2 утверждение о снятии к началу 1980-х слишком категорично: обнаружено 37 машин в 1984 году, но число на 1.01.1988 не найдено.
+9. **ГДР, войсковые ЗРК:** LOC подтверждает SA-4/SA-6/SA-9 в 1987 году; RWD помогает датировать компоненты 2К11/2К12 и подтверждает 9К33/9К35 в поздней ведомости. Числа из 1990 года не подставлять в стартовый парк, а агрегат 270 не считать количеством самоходных ЗРК.
+10. **ГДР, ПТРК:** в 1987 подтверждены AT-3 на самоходных BRDM-2, но точное число носителей не найдено. Количества 9П110/9П122/9П133/9П148 в RWD относятся к учёту 1990 года; не выдавать их за парк 1988 года. AT-4/AT-5 на БМП не равны отдельным специализированным самоходным ПТРК.
+
+## Дополнительные источники для этой пары
+
+- Bundeswehr, “Ungleiche Gegner? Bundeswehr, NVA und Sowjetarmee im Kräftevergleich 1987” — историческая реконструкция развёртывания 1987 года и состава III корпуса: https://zms.bundeswehr.de/de/publikationen-ueberblick/ungleiche-gegner-bundeswehr-nva-und-sowjetarmee-im-kraeftevergleich-1987-5852752
+- Panzerbaer, M109G: https://panzerbaer.de/guns/relaunch/bw_pzh_155mm_m109-a.htm
+- Panzerbaer, M107/M110: https://www.panzerbaer.de/guns/relaunch/bw_sfkan_175mm_m107-a.htm
+- Panzerbaer, Gepard: https://www.panzerbaer.de/types/bw_flakpz_2_gepard-a.htm
+- Wissenschaftliche Dienste des Bundestages, Roland, WD 2 - 3000 - 070/18, pp. 10–11: https://www.bundestag.de/resource/blob/576770/WD-2-070-18-pdf.pdf
+- 6. Panzergrenadierdivision, Panzerjägerkompanie 160: https://pzgrendiv6.de/brigaden/panzergrenadierbrigade-16/panzerjaegerkompanie-160.html
+- Flugzeug-Lexikon, Jaguar 1: https://www.flugzeug-lexikon.de/Panzer_und_Kanonen/Jagdpanzer_Jaguar_1/jagdpanzer_jaguar_1.html
+- Flugzeug-Lexikon, Jaguar 2: https://www.flugzeug-lexikon.de/Panzer_und_Kanonen/Jagdpanzer_Jaguar_2/jagdpanzer_jaguar_2.html
+- Library of Congress / Federal Research Division, *East Germany: A Country Study*, research data July 1987, pp. 252–253: https://tile.loc.gov/storage-services/master/frd/frdcstdy/ea/eastgermanycount00bura_0/eastgermanycount00bura_0.pdf
+- RWD NVA, Bestände; the site explains that the underlying inventory summaries were drawn up in 1990: https://www.rwd-mb3.de/bestand/best.htm
+- RWD NVA, history of troop air defence: https://www.rwd-mb3.de/tla-zeittafel/nva/1957.html
+- GeneralStaff, *Armored Vehicles of East Germany 1950–1990*, a secondary compilation whose stated main source is *Die Landstreitkräfte der NVA* (Kopenhagen, 2003): https://www.generalstaff.org/WW3/DDR_AFV/DDR_AFV_1950-1990.htm
