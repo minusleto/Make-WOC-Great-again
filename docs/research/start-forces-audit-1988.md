@@ -448,3 +448,350 @@
 | 6e Division Legere Blindee | `Division Legere Blindee` | Marseille | не найдено | 11834 |
 | 4e Division Aeromobile | `Division Aeromobile` | Nancy | 947 | 11516 |
 | Forces Francaises a Berlin | `Allied Berlin Brigade` | Berlin | 1046 | 13395 |
+
+
+### Продолжение таблиц: оставшиеся 6 стран
+
+### POL — 15 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Armoured Division | `Tank Division` | Warsaw | не найдено | 3544 |
+| 2nd Armoured Division | `Tank Division` | Łódź | 87 | 9508 |
+| 3rd Armoured Division | `Tank Division` | Katowice | 762 | 6464 |
+| 4th Armoured Division | `Tank Division` | Lublin | 92 | 11399 |
+| 5th Armoured Division | `Tank Division` | Białystok | не найдено | 11301 |
+| 1st Mechanised Division | `Motor Rifle Division` | Krakow | 88 | 9427 |
+| 2nd Mechanised Division | `Motor Rifle Division` | Warsaw | не найдено | 3544 |
+| 3rd Mechanised Division | `Motor Rifle Division` | Radom | не найдено | 3458 |
+| 4th Mechanised Division | `Motor Rifle Division` | Płock | не найдено | 3230 |
+| 5th Mechanised Division | `Motor Rifle Division` | Kielce | не найдено | 11430 |
+| 6th Mechanised Division | `Motor Rifle Division` | Tarnów | 88 | 442 |
+| 7th Mechanised Division | `Motor Rifle Division` | Siedlce | не найдено | 402 |
+| 8th Mechanised Division | `Motor Rifle Division` | Suwałki | не найдено | 3254 |
+| 6th Airborne Brigade | `Airborne Brigade` | Krakow | 88 | 9427 |
+| 7th Coastal Assault Brigade | `Airborne Brigade` | Lublin | 92 | 11399 |
+
+### CZE — 11 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Tank Division | `Tank Division` | Plzen | не найдено | 6418 |
+| 2nd Tank Division | `Tank Division` | Tábor | не найдено | 9569 |
+| 3rd Tank Division | `Tank Division` | Budweis | не найдено | 9541 |
+| 4th Tank Division | `Tank Division` | Brno | не найдено | 3569 |
+| 5th Tank Division | `Tank Division` | Prague | не найдено | 11542 |
+| 1st Motor Rifle Division | `Motor Rifle Division` | Carlsbad | не найдено | 3585 |
+| 2nd Motor Rifle Division | `Motor Rifle Division` | Plzen | не найдено | 6418 |
+| 3rd Motor Rifle Division | `Motor Rifle Division` | Bratislava | не найдено | 9692 |
+| 4th Motor Rifle Division | `Motor Rifle Division` | Žilina | не найдено | 11539 |
+| 5th Motor Rifle Division | `Motor Rifle Division` | Kosice | не найдено | 6573 |
+| 22nd Airborne Regiment | `Airborne Brigade` | Prague | не найдено | 11542 |
+
+### PRC — 169 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Tank Division | `Army Tank Division` | Beijing | 608 | 9843 |
+| 2nd Tank Division | `Army Tank Division` | Chamdo | не найдено | 10856 |
+| 3rd Tank Division | `Army Tank Division` | Changde | 750 | 7101 |
+| 4th Tank Division | `Army Tank Division` | Changsha | не найдено | 7097 |
+| 5th Tank Division | `Army Tank Division` | Chengdu | не найдено | 4925 |
+| 6th Tank Division | `Army Tank Division` | Chongqing | не найдено | 6999 |
+| 7th Tank Division | `Army Tank Division` | Dali | 747 | 7965 |
+| 8th Tank Division | `Army Tank Division` | Dalian | 745 | 1150 |
+| 9th Tank Division | `Army Tank Division` | Fuzhou | не найдено | 4196 |
+| 10th Tank Division | `Army Tank Division` | Golmud | не найдено | 7940 |
+| 11th Tank Division | `Army Tank Division` | Guangzhou | 592 | 1047 |
+| 12th Tank Division | `Army Tank Division` | Guilin | не найдено | 10404 |
+| 13th Tank Division | `Army Tank Division` | Guiyang | не найдено | 4504 |
+| 1st Infantry Division | `Army Infantry Division` | Beijing | 608 | 9843 |
+| 2nd Infantry Division | `Army Infantry Division` | Chamdo | не найдено | 10856 |
+| 3rd Infantry Division | `Army Infantry Division` | Changde | 750 | 7101 |
+| 4th Infantry Division | `Army Infantry Division` | Changsha | не найдено | 7097 |
+| 5th Infantry Division | `Army Infantry Division` | Chengdu | не найдено | 4925 |
+| 6th Infantry Division | `Army Infantry Division` | Chongqing | не найдено | 6999 |
+| 7th Infantry Division | `Army Infantry Division` | Dali | 747 | 7965 |
+| 8th Infantry Division | `Army Infantry Division` | Dalian | 745 | 1150 |
+| 9th Infantry Division | `Army Infantry Division` | Fuzhou | не найдено | 4196 |
+| 10th Infantry Division | `Army Infantry Division` | Golmud | не найдено | 7940 |
+| 11th Infantry Division | `Army Infantry Division` | Guangzhou | 592 | 1047 |
+| 12th Infantry Division | `Army Infantry Division` | Guilin | не найдено | 10404 |
+| 13th Infantry Division | `Army Infantry Division` | Guiyang | не найдено | 4504 |
+| 14th Infantry Division | `Army Infantry Division` | Haikou | не найдено | 1070 |
+| 15th Infantry Division | `Army Infantry Division` | Hangzhou | не найдено | 7191 |
+| 16th Infantry Division | `Army Infantry Division` | Harbin | не найдено | 10433 |
+| 17th Infantry Division | `Army Infantry Division` | Hefei | не найдено | 7222 |
+| 18th Infantry Division | `Army Infantry Division` | Hsinking | не найдено | 4572 |
+| 19th Infantry Division | `Army Infantry Division` | Huangshan | 749 | 12019 |
+| 20th Infantry Division | `Army Infantry Division` | Jinan | не найдено | 1069 |
+| 21st Infantry Division | `Army Infantry Division` | Kangding | 752 | 4999 |
+| 22nd Infantry Division | `Army Infantry Division` | Kashgar | не найдено | 2015 |
+| 23rd Infantry Division | `Army Infantry Division` | Kunming | не найдено | 1319 |
+| 24th Infantry Division | `Army Infantry Division` | Lanzhou | не найдено | 12732 |
+| 25th Infantry Division | `Army Infantry Division` | Lhasa | не найдено | 5033 |
+| 26th Infantry Division | `Army Infantry Division` | Liangshan | 751 | 7294 |
+| 27th Infantry Division | `Army Infantry Division` | Mukden | не найдено | 11771 |
+| 28th Infantry Division | `Army Infantry Division` | Nanchang | не найдено | 3992 |
+| 29th Infantry Division | `Army Infantry Division` | Nanjing | не найдено | 11913 |
+| 30th Infantry Division | `Army Infantry Division` | Nanning | 594 | 7137 |
+| 31st Infantry Division | `Army Infantry Division` | Ningbo | не найдено | 9974 |
+| 32nd Infantry Division | `Army Infantry Division` | Qingdao | 743 | 10000 |
+| 33rd Infantry Division | `Army Infantry Division` | Shanghai | не найдено | 7014 |
+| 34th Infantry Division | `Army Infantry Division` | Suzhou | не найдено | 10076 |
+| 35th Infantry Division | `Army Infantry Division` | Taiyuan | не найдено | 1519 |
+| 36th Infantry Division | `Army Infantry Division` | Tianjin | 608 | 10068 |
+| 37th Infantry Division | `Army Infantry Division` | Tianshui | не найдено | 2045 |
+| 38th Infantry Division | `Army Infantry Division` | Urumqi | не найдено | 4709 |
+| 39th Infantry Division | `Army Infantry Division` | Wuhan | не найдено | 4619 |
+| 40th Infantry Division | `Army Infantry Division` | Xi'an | 744 | 7418 |
+| 41st Infantry Division | `Army Infantry Division` | Xiamen | не найдено | 7071 |
+| 42nd Infantry Division | `Army Infantry Division` | Ya'an | 751 | 12141 |
+| 43rd Infantry Division | `Army Infantry Division` | Yan'an | не найдено | 8049 |
+| 44th Infantry Division | `Army Infantry Division` | Zhangbei | не найдено | 11752 |
+| 45th Infantry Division | `Army Infantry Division` | Zhengzhou | не найдено | 9958 |
+| 46th Infantry Division | `Army Infantry Division` | Zunyi | 748 | 1010 |
+| 47th Infantry Division | `Army Infantry Division` | Beijing | 608 | 9843 |
+| 48th Infantry Division | `Army Infantry Division` | Chamdo | не найдено | 10856 |
+| 49th Infantry Division | `Army Infantry Division` | Changde | 750 | 7101 |
+| 50th Infantry Division | `Army Infantry Division` | Changsha | не найдено | 7097 |
+| 51st Infantry Division | `Army Infantry Division` | Chengdu | не найдено | 4925 |
+| 52nd Infantry Division | `Army Infantry Division` | Chongqing | не найдено | 6999 |
+| 53rd Infantry Division | `Army Infantry Division` | Dali | 747 | 7965 |
+| 54th Infantry Division | `Army Infantry Division` | Dalian | 745 | 1150 |
+| 55th Infantry Division | `Army Infantry Division` | Fuzhou | не найдено | 4196 |
+| 56th Infantry Division | `Army Infantry Division` | Golmud | не найдено | 7940 |
+| 57th Infantry Division | `Army Infantry Division` | Guangzhou | 592 | 1047 |
+| 58th Infantry Division | `Army Infantry Division` | Guilin | не найдено | 10404 |
+| 59th Infantry Division | `Army Infantry Division` | Guiyang | не найдено | 4504 |
+| 60th Infantry Division | `Army Infantry Division` | Haikou | не найдено | 1070 |
+| 61st Infantry Division | `Army Infantry Division` | Hangzhou | не найдено | 7191 |
+| 62nd Infantry Division | `Army Infantry Division` | Harbin | не найдено | 10433 |
+| 63rd Infantry Division | `Army Infantry Division` | Hefei | не найдено | 7222 |
+| 64th Infantry Division | `Army Infantry Division` | Hsinking | не найдено | 4572 |
+| 65th Infantry Division | `Army Infantry Division` | Huangshan | 749 | 12019 |
+| 66th Infantry Division | `Army Infantry Division` | Jinan | не найдено | 1069 |
+| 67th Infantry Division | `Army Infantry Division` | Kangding | 752 | 4999 |
+| 68th Infantry Division | `Army Infantry Division` | Kashgar | не найдено | 2015 |
+| 69th Infantry Division | `Army Infantry Division` | Kunming | не найдено | 1319 |
+| 70th Infantry Division | `Army Infantry Division` | Lanzhou | не найдено | 12732 |
+| 71st Infantry Division | `Army Infantry Division` | Lhasa | не найдено | 5033 |
+| 72nd Infantry Division | `Army Infantry Division` | Liangshan | 751 | 7294 |
+| 73rd Infantry Division | `Army Infantry Division` | Mukden | не найдено | 11771 |
+| 74th Infantry Division | `Army Infantry Division` | Nanchang | не найдено | 3992 |
+| 75th Infantry Division | `Army Infantry Division` | Nanjing | не найдено | 11913 |
+| 76th Infantry Division | `Army Infantry Division` | Nanning | 594 | 7137 |
+| 77th Infantry Division | `Army Infantry Division` | Ningbo | не найдено | 9974 |
+| 78th Infantry Division | `Army Infantry Division` | Qingdao | 743 | 10000 |
+| 79th Infantry Division | `Army Infantry Division` | Shanghai | не найдено | 7014 |
+| 80th Infantry Division | `Army Infantry Division` | Suzhou | не найдено | 10076 |
+| 1st Garrison Division | `Regional Division` | Beijing | 608 | 9843 |
+| 2nd Garrison Division | `Regional Division` | Chamdo | не найдено | 10856 |
+| 3rd Garrison Division | `Regional Division` | Changde | 750 | 7101 |
+| 4th Garrison Division | `Regional Division` | Changsha | не найдено | 7097 |
+| 5th Garrison Division | `Regional Division` | Chengdu | не найдено | 4925 |
+| 6th Garrison Division | `Regional Division` | Chongqing | не найдено | 6999 |
+| 7th Garrison Division | `Regional Division` | Dali | 747 | 7965 |
+| 8th Garrison Division | `Regional Division` | Dalian | 745 | 1150 |
+| 9th Garrison Division | `Regional Division` | Fuzhou | не найдено | 4196 |
+| 10th Garrison Division | `Regional Division` | Golmud | не найдено | 7940 |
+| 11th Garrison Division | `Regional Division` | Guangzhou | 592 | 1047 |
+| 12th Garrison Division | `Regional Division` | Guilin | не найдено | 10404 |
+| 13th Garrison Division | `Regional Division` | Guiyang | не найдено | 4504 |
+| 14th Garrison Division | `Regional Division` | Haikou | не найдено | 1070 |
+| 15th Garrison Division | `Regional Division` | Hangzhou | не найдено | 7191 |
+| 16th Garrison Division | `Regional Division` | Harbin | не найдено | 10433 |
+| 17th Garrison Division | `Regional Division` | Hefei | не найдено | 7222 |
+| 18th Garrison Division | `Regional Division` | Hsinking | не найдено | 4572 |
+| 19th Garrison Division | `Regional Division` | Huangshan | 749 | 12019 |
+| 20th Garrison Division | `Regional Division` | Jinan | не найдено | 1069 |
+| 21st Garrison Division | `Regional Division` | Kangding | 752 | 4999 |
+| 22nd Garrison Division | `Regional Division` | Kashgar | не найдено | 2015 |
+| 23rd Garrison Division | `Regional Division` | Kunming | не найдено | 1319 |
+| 24th Garrison Division | `Regional Division` | Lanzhou | не найдено | 12732 |
+| 25th Garrison Division | `Regional Division` | Lhasa | не найдено | 5033 |
+| 26th Garrison Division | `Regional Division` | Liangshan | 751 | 7294 |
+| 27th Garrison Division | `Regional Division` | Mukden | не найдено | 11771 |
+| 28th Garrison Division | `Regional Division` | Nanchang | не найдено | 3992 |
+| 29th Garrison Division | `Regional Division` | Nanjing | не найдено | 11913 |
+| 30th Garrison Division | `Regional Division` | Nanning | 594 | 7137 |
+| 31st Garrison Division | `Regional Division` | Ningbo | не найдено | 9974 |
+| 32nd Garrison Division | `Regional Division` | Qingdao | 743 | 10000 |
+| 33rd Garrison Division | `Regional Division` | Shanghai | не найдено | 7014 |
+| 34th Garrison Division | `Regional Division` | Suzhou | не найдено | 10076 |
+| 35th Garrison Division | `Regional Division` | Taiyuan | не найдено | 1519 |
+| 36th Garrison Division | `Regional Division` | Tianjin | 608 | 10068 |
+| 37th Garrison Division | `Regional Division` | Tianshui | не найдено | 2045 |
+| 38th Garrison Division | `Regional Division` | Urumqi | не найдено | 4709 |
+| 39th Garrison Division | `Regional Division` | Wuhan | не найдено | 4619 |
+| 40th Garrison Division | `Regional Division` | Xi'an | 744 | 7418 |
+| 41st Garrison Division | `Regional Division` | Xiamen | не найдено | 7071 |
+| 42nd Garrison Division | `Regional Division` | Ya'an | 751 | 12141 |
+| 43rd Garrison Division | `Regional Division` | Yan'an | не найдено | 8049 |
+| 44th Garrison Division | `Regional Division` | Zhangbei | не найдено | 11752 |
+| 45th Garrison Division | `Regional Division` | Zhengzhou | не найдено | 9958 |
+| 46th Garrison Division | `Regional Division` | Zunyi | 748 | 1010 |
+| 47th Garrison Division | `Regional Division` | Beijing | 608 | 9843 |
+| 48th Garrison Division | `Regional Division` | Chamdo | не найдено | 10856 |
+| 49th Garrison Division | `Regional Division` | Changde | 750 | 7101 |
+| 50th Garrison Division | `Regional Division` | Changsha | не найдено | 7097 |
+| 51st Garrison Division | `Regional Division` | Chengdu | не найдено | 4925 |
+| 52nd Garrison Division | `Regional Division` | Chongqing | не найдено | 6999 |
+| 53rd Garrison Division | `Regional Division` | Dali | 747 | 7965 |
+| 54th Garrison Division | `Regional Division` | Dalian | 745 | 1150 |
+| 55th Garrison Division | `Regional Division` | Fuzhou | не найдено | 4196 |
+| 56th Garrison Division | `Regional Division` | Golmud | не найдено | 7940 |
+| 57th Garrison Division | `Regional Division` | Guangzhou | 592 | 1047 |
+| 58th Garrison Division | `Regional Division` | Guilin | не найдено | 10404 |
+| 59th Garrison Division | `Regional Division` | Guiyang | не найдено | 4504 |
+| 60th Garrison Division | `Regional Division` | Haikou | не найдено | 1070 |
+| 61st Garrison Division | `Regional Division` | Hangzhou | не найдено | 7191 |
+| 62nd Garrison Division | `Regional Division` | Harbin | не найдено | 10433 |
+| 63rd Garrison Division | `Regional Division` | Hefei | не найдено | 7222 |
+| 64th Garrison Division | `Regional Division` | Hsinking | не найдено | 4572 |
+| 65th Garrison Division | `Regional Division` | Huangshan | 749 | 12019 |
+| 66th Garrison Division | `Regional Division` | Jinan | не найдено | 1069 |
+| 67th Garrison Division | `Regional Division` | Kangding | 752 | 4999 |
+| 68th Garrison Division | `Regional Division` | Kashgar | не найдено | 2015 |
+| 69th Garrison Division | `Regional Division` | Kunming | не найдено | 1319 |
+| 70th Garrison Division | `Regional Division` | Lanzhou | не найдено | 12732 |
+| 71st Garrison Division | `Regional Division` | Lhasa | не найдено | 5033 |
+| 72nd Garrison Division | `Regional Division` | Liangshan | 751 | 7294 |
+| 73rd Garrison Division | `Regional Division` | Mukden | не найдено | 11771 |
+| 1st Airborne Division | `Airborne Division` | Beijing | 608 | 9843 |
+| 2nd Airborne Division | `Airborne Division` | Chamdo | не найдено | 10856 |
+| 3rd Airborne Division | `Airborne Division` | Changde | 750 | 7101 |
+
+### IRQ — 52 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Armoured Division | `Armoured Division IQ` | Basrah | 1011 | 2089 |
+| 2nd Armoured Division | `Armoured Division IQ` | Baghdad | не найдено | 2097 |
+| 3rd Armoured Division | `Armoured Division IQ` | Basrah | 1011 | 2089 |
+| 4th Armoured Division | `Armoured Division IQ` | Basrah | 1011 | 2089 |
+| 5th Armoured Division | `Armoured Division IQ` | Baghdad | не найдено | 2097 |
+| 1st Mechanised Division | `Mechanised Division IQ` | Basrah | 1011 | 2089 |
+| 2nd Mechanised Division | `Mechanised Division IQ` | Baghdad | не найдено | 2097 |
+| 3rd Mechanised Division | `Mechanised Division IQ` | Erbil | не найдено | 3916 |
+| 1st Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 2nd Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 12879 |
+| 3rd Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 4th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 5th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 12879 |
+| 6th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 7th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 8th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 12879 |
+| 9th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 10th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 11th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 12879 |
+| 12th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 13th Infantry Division | `Infantry Division IQ` | Basrah | 1011 | 2089 |
+| 14th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 12879 |
+| 15th Infantry Division | `Infantry Division IQ` | Baghdad | не найдено | 2097 |
+| 16th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 3795 |
+| 17th Infantry Division | `Infantry Division IQ` | Karbala | не найдено | 7994 |
+| 18th Infantry Division | `Infantry Division IQ` | Najaf | 1011 | 8001 |
+| 19th Infantry Division | `Infantry Division IQ` | Baghdad | не найдено | 2097 |
+| 20th Infantry Division | `Infantry Division IQ` | не найдено | не найдено | 3795 |
+| 21st Infantry Division | `Infantry Division IQ` | Karbala | не найдено | 7994 |
+| 22nd Infantry Division | `Infantry Division IQ` | Najaf | 1011 | 8001 |
+| 23rd Infantry Division | `Infantry Division IQ` | Erbil | не найдено | 3916 |
+| 24th Infantry Division | `Infantry Division IQ` | Mosul | 676 | 10106 |
+| 25th Infantry Division | `Infantry Division IQ` | Duhok | не найдено | 10811 |
+| 26th Infantry Division | `Infantry Division IQ` | Erbil | не найдено | 3916 |
+| 27th Infantry Division | `Infantry Division IQ` | Mosul | 676 | 10106 |
+| 28th Infantry Division | `Infantry Division IQ` | Duhok | не найдено | 10811 |
+| 29th Infantry Division | `Infantry Division IQ` | Erbil | не найдено | 3916 |
+| 30th Infantry Division | `Infantry Division IQ` | Mosul | 676 | 10106 |
+| 1st Republican Guard Division | `Republican Guard Division` | Baghdad | не найдено | 2097 |
+| 2nd Republican Guard Division | `Republican Guard Division` | Basrah | 1011 | 2089 |
+| 3rd Republican Guard Division | `Republican Guard Division` | Baghdad | не найдено | 2097 |
+| 4th Republican Guard Division | `Republican Guard Division` | Basrah | 1011 | 2089 |
+| 5th Republican Guard Division | `Republican Guard Division` | Baghdad | не найдено | 2097 |
+| 6th Republican Guard Division | `Republican Guard Division` | Basrah | 1011 | 2089 |
+| 7th Republican Guard Division | `Republican Guard Division` | Baghdad | не найдено | 2097 |
+| 8th Republican Guard Division | `Republican Guard Division` | Basrah | 1011 | 2089 |
+| 1st Special Forces Brigade | `Special Forces Brigade` | Baghdad | не найдено | 2097 |
+| 2nd Special Forces Brigade | `Special Forces Brigade` | Basrah | 1011 | 2089 |
+| 3rd Special Forces Brigade | `Special Forces Brigade` | Baghdad | не найдено | 2097 |
+| 4th Special Forces Brigade | `Special Forces Brigade` | Basrah | 1011 | 2089 |
+| 5th Special Forces Brigade | `Special Forces Brigade` | Baghdad | не найдено | 2097 |
+| 6th Special Forces Brigade | `Special Forces Brigade` | Basrah | 1011 | 2089 |
+
+### PER — 36 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Armoured Division | `Armoured Division IR` | Ahvaz | не найдено | 7953 |
+| 2nd Armoured Division | `Armoured Division IR` | Kermānshāhān | не найдено | 5098 |
+| 3rd Armoured Division | `Armoured Division IR` | Ahvaz | не найдено | 7953 |
+| 4th Armoured Division | `Armoured Division IR` | Tehran | не найдено | 10837 |
+| 1st Infantry Division | `Infantry Division IR` | Ahvaz | не найдено | 7953 |
+| 2nd Infantry Division | `Infantry Division IR` | Kermānshāhān | не найдено | 5098 |
+| 3rd Infantry Division | `Infantry Division IR` | Sanandaj | не найдено | 4943 |
+| 4th Infantry Division | `Infantry Division IR` | Ahvaz | не найдено | 7953 |
+| 5th Infantry Division | `Infantry Division IR` | Orumiyeh | не найдено | 7604 |
+| 6th Infantry Division | `Infantry Division IR` | Ahvaz | не найдено | 7953 |
+| 1st Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 2nd Guard Corps Division | `Sepah Division` | Kermānshāhān | не найдено | 5098 |
+| 3rd Guard Corps Division | `Sepah Division` | Sanandaj | не найдено | 4943 |
+| 4th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 5th Guard Corps Division | `Sepah Division` | Orumiyeh | не найдено | 7604 |
+| 6th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 7th Guard Corps Division | `Sepah Division` | Kermānshāhān | не найдено | 5098 |
+| 8th Guard Corps Division | `Sepah Division` | Sanandaj | не найдено | 4943 |
+| 9th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 10th Guard Corps Division | `Sepah Division` | Orumiyeh | не найдено | 7604 |
+| 11th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 12th Guard Corps Division | `Sepah Division` | Kermānshāhān | не найдено | 5098 |
+| 13th Guard Corps Division | `Sepah Division` | Sanandaj | не найдено | 4943 |
+| 14th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 15th Guard Corps Division | `Sepah Division` | Orumiyeh | не найдено | 7604 |
+| 16th Guard Corps Division | `Sepah Division` | Ahvaz | не найдено | 7953 |
+| 17th Guard Corps Division | `Sepah Division` | Tehran | не найдено | 10837 |
+| 18th Guard Corps Division | `Sepah Division` | Isfahan | не найдено | 2026 |
+| 19th Guard Corps Division | `Sepah Division` | Tabriz | не найдено | 1896 |
+| 20th Guard Corps Division | `Sepah Division` | Mashhad | не найдено | 5029 |
+| 21st Guard Corps Division | `Sepah Division` | Shiraz | не найдено | 8117 |
+| 22nd Guard Corps Division | `Sepah Division` | Tehran | не найдено | 10837 |
+| 23rd Guard Corps Division | `Sepah Division` | Isfahan | не найдено | 2026 |
+| 24th Guard Corps Division | `Sepah Division` | Tabriz | не найдено | 1896 |
+| 55th Airborne Brigade | `Airborne Brigade IR` | Shiraz | не найдено | 8117 |
+| 23rd Special Forces Brigade | `Airborne Brigade IR` | Tehran | не найдено | 10837 |
+
+### YUG — 31 записей
+
+| Соединение | Шаблон WOC | Город по VP-локализации | State ID | Province ID |
+|---|---|---|---:|---:|
+| 1st Tank Brigade | `Tank Brigade` | Belgrade | не найдено | 11586 |
+| 2nd Tank Brigade | `Tank Brigade` | Novi Sad | не найдено | 619 |
+| 3rd Tank Brigade | `Tank Brigade` | Zagreb | не найдено | 11581 |
+| 4th Tank Brigade | `Tank Brigade` | Sremska Mitrovica | не найдено | 13306 |
+| 5th Tank Brigade | `Tank Brigade` | Zrenjanin | не найдено | 13308 |
+| 6th Tank Brigade | `Tank Brigade` | Skopje | не найдено | 3882 |
+| 7th Tank Brigade | `Tank Brigade` | Belgrade | не найдено | 11586 |
+| 8th Tank Brigade | `Tank Brigade` | Novi Sad | не найдено | 619 |
+| 9th Tank Brigade | `Tank Brigade` | Zagreb | не найдено | 11581 |
+| 1st Mechanised Brigade | `Mechanised Brigade` | Belgrade | не найдено | 11586 |
+| 2nd Mechanised Brigade | `Mechanised Brigade` | Zagreb | не найдено | 11581 |
+| 3rd Mechanised Brigade | `Mechanised Brigade` | Ljubljana | 853 | 9627 |
+| 4th Mechanised Brigade | `Mechanised Brigade` | Sarajevo | не найдено | 11899 |
+| 5th Mechanised Brigade | `Mechanised Brigade` | Osijek | не найдено | 6647 |
+| 6th Mechanised Brigade | `Mechanised Brigade` | Pančevo | не найдено | 13305 |
+| 7th Mechanised Brigade | `Mechanised Brigade` | Užice | не найдено | 3956 |
+| 8th Mechanised Brigade | `Mechanised Brigade` | Belgrade | не найдено | 11586 |
+| 9th Mechanised Brigade | `Mechanised Brigade` | Zagreb | не найдено | 11581 |
+| 10th Mechanised Brigade | `Mechanised Brigade` | Ljubljana | 853 | 9627 |
+| 11th Mechanised Brigade | `Mechanised Brigade` | Sarajevo | не найдено | 11899 |
+| 1st Mountain Brigade | `Mountain Brigade` | Ljubljana | 853 | 9627 |
+| 2nd Mountain Brigade | `Mountain Brigade` | Sarajevo | не найдено | 11899 |
+| 3rd Mountain Brigade | `Mountain Brigade` | Mostar | не найдено | 9894 |
+| 4th Mountain Brigade | `Mountain Brigade` | Podgorica | не найдено | 13379 |
+| 5th Mountain Brigade | `Mountain Brigade` | Prizren | не найдено | 9849 |
+| 6th Mountain Brigade | `Mountain Brigade` | Tetovo | не найдено | 867 |
+| 7th Mountain Brigade | `Mountain Brigade` | Karlovac | не найдено | 3592 |
+| 8th Mountain Brigade | `Mountain Brigade` | Ljubljana | 853 | 9627 |
+| 9th Mountain Brigade | `Mountain Brigade` | Sarajevo | не найдено | 11899 |
+| 1st Proletarian Infantry Division | `Infantry Division YU` | Prishtina | не найдено | 6940 |
+| 2nd Proletarian Infantry Division | `Infantry Division YU` | Skopje | не найдено | 3882 |
