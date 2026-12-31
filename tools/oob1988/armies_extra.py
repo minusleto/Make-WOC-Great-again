@@ -8,19 +8,25 @@ T, Army, TEMPLATES = g['T'], g['Army'], g['TEMPLATES']
 
 # These countries have only the basic starting technologies: no support companies, no anti-air.
 TEMPLATES.update({
-    'Armoured Division IQ': T([('medium_armor', 5), ('armored_infantry', 3), ('mot_artillery_brigade', 2)], ''),
-    'Mechanised Division IQ': T([('medium_armor', 3), ('mechanized', 5), ('mot_artillery_brigade', 2)], ''),
-    'Infantry Division IQ': T([('infantry', 8), ('artillery_brigade', 2), ('anti_tank_brigade', 1)], ''),
-    'Republican Guard Division': T([('medium_armor', 4), ('armored_infantry', 4), ('mot_artillery_brigade', 3)], ''),
-    'Special Forces Brigade': T([('infantry', 3)], ''),
-    'Armoured Division IR': T([('medium_armor', 5), ('mechanized', 3), ('mot_artillery_brigade', 2)], ''),
-    'Infantry Division IR': T([('infantry', 7), ('artillery_brigade', 2)], ''),
-    'Sepah Division': T([('infantry', 8)], ''),
-    'Airborne Brigade IR': T([('paratrooper', 3)], ''),
-    'Tank Brigade': T([('medium_armor', 2), ('mechanized', 1), ('mot_artillery_brigade', 1)], ''),
-    'Mechanised Brigade': T([('mechanized', 3), ('medium_armor', 1), ('mot_artillery_brigade', 1)], ''),
-    'Mountain Brigade': T([('mountaineers', 3), ('artillery_brigade', 1)], ''),
-    'Infantry Division YU': T([('infantry', 7), ('artillery_brigade', 2), ('anti_tank_brigade', 1)], ''),
+    'IRQ': {
+        'Armoured Division IQ': T('3Т / 2Т / 3БМП / 2А'),
+        'Mechanised Division IQ': T('3Т / 5БТР / 2А'),
+        'Infantry Division IQ': T('4П / 4П / 2Абукс 1ПТбукс'),
+        'Republican Guard Division': T('4Т / 4БМП / 3А'),
+        'Special Forces Brigade': T('3П'),
+    },
+    'PER': {
+        'Armoured Division IR': T('3Т / 3БТР / 3БТР / 2А'),
+        'Infantry Division IR': T('3П / 3П / 1Т / 2Абукс'),
+        'Sepah Division': T('4Ирр / 4Ирр / 1Абукс'),
+        'Airborne Brigade IR': T('3ПД'),
+    },
+    'YUG': {
+        'Tank Brigade': T('2Т / 1БТР / 1А'),
+        'Mechanised Brigade': T('3БТР / 1Т / 1А'),
+        'Mountain Brigade': T('3Г / 1Абукс'),
+        'Infantry Division YU': T('4П / 3П / 2Абукс 1ПТбукс'),
+    },
 })
 
 A = {}

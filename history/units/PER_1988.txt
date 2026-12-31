@@ -7,13 +7,14 @@ division_template = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
 		medium_armor = { x = 0 y = 2 }
-		medium_armor = { x = 0 y = 3 }
-		medium_armor = { x = 0 y = 4 }
 		mechanized = { x = 1 y = 0 }
 		mechanized = { x = 1 y = 1 }
 		mechanized = { x = 1 y = 2 }
-		mot_artillery_brigade = { x = 2 y = 0 }
-		mot_artillery_brigade = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 	}
@@ -25,12 +26,12 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 0 y = 3 }
-		infantry = { x = 0 y = 4 }
 		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
-		artillery_brigade = { x = 2 y = 0 }
-		artillery_brigade = { x = 2 y = 1 }
+		infantry = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 	}
@@ -39,14 +40,15 @@ division_template = {
 division_template = {
 	name = "Sepah Division"
 	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
-		infantry = { x = 0 y = 3 }
-		infantry = { x = 0 y = 4 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
+		irregular_infantry = { x = 0 y = 0 }
+		irregular_infantry = { x = 0 y = 1 }
+		irregular_infantry = { x = 0 y = 2 }
+		irregular_infantry = { x = 0 y = 3 }
+		irregular_infantry = { x = 1 y = 0 }
+		irregular_infantry = { x = 1 y = 1 }
+		irregular_infantry = { x = 1 y = 2 }
+		irregular_infantry = { x = 1 y = 3 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 	}
@@ -102,6 +104,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "2nd Infantry Division"
@@ -109,6 +112,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "3rd Infantry Division"
@@ -116,6 +120,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "4th Infantry Division"
@@ -123,6 +128,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "5th Infantry Division"
@@ -130,6 +136,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "6th Infantry Division"
@@ -137,6 +144,7 @@ units = {
 		division_template = "Infantry Division IR"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.7
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PER" } }
 	}
 	division = {
 		name = "1st Guard Corps Division"
@@ -324,10 +332,10 @@ units = {
 
 instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
-	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = PER }
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2540 producer = PER }
-	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 100 producer = PER }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 50 producer = PER }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 110 producer = PER }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2210 producer = PER }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 90 producer = PER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 100 producer = PER }
 	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 30 producer = PER }
 
 	# Линии на старте.

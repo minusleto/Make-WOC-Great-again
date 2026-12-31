@@ -15,10 +15,14 @@ division_template = {
 		mot_artillery_brigade = { x = 2 y = 0 }
 		mot_artillery_brigade = { x = 2 y = 1 }
 		mot_artillery_brigade = { x = 2 y = 2 }
+		mot_anti_air_brigade = { x = 2 y = 3 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+		maintenance_company = { x = 0 y = 4 }
 	}
 }
 
@@ -28,8 +32,6 @@ division_template = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
 		motorized = { x = 0 y = 2 }
-		motorized = { x = 0 y = 3 }
-		motorized = { x = 0 y = 4 }
 		motorized = { x = 1 y = 0 }
 		motorized = { x = 1 y = 1 }
 		motorized = { x = 1 y = 2 }
@@ -39,6 +41,9 @@ division_template = {
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+		field_hospital = { x = 0 y = 4 }
 	}
 }
 
@@ -47,7 +52,9 @@ division_template = {
 	regiments = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
-		paratrooper = { x = 0 y = 2 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
@@ -117,17 +124,33 @@ units = {
 
 instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
+	add_equipment_to_stockpile = { type = anti_air_equipment_3 amount = 10 producer = ENG }
 	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 30 producer = ENG }
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 300 producer = ENG }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 280 producer = ENG }
 	add_equipment_to_stockpile = { type = mbt_equipment_2 amount = 60 producer = ENG }
 	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 50 producer = ENG }
-	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 producer = ENG }
-	add_equipment_to_stockpile = { type = support_equipment_2 amount = 20 producer = ENG }
+	add_equipment_to_stockpile = { type = motorized_equipment_2 amount = 90 producer = ENG }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 50 producer = ENG }
 
 	# Линии на старте.
 	add_equipment_production = {
 		equipment = { type = infantry_equipment_2 creator = "ENG" }
-		requested_factories = 3
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mbt_equipment_3 creator = "ENG" }
+		requested_factories = 4
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_3 creator = "ENG" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_2 creator = "ENG" }
+		requested_factories = 1
 		efficiency = 50
 	}
 	add_equipment_production = {
@@ -136,18 +159,13 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = motorized_equipment_1 creator = "ENG" }
+		equipment = { type = support_equipment_2 creator = "ENG" }
 		requested_factories = 1
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_3 creator = "ENG" }
-		requested_factories = 2
-		efficiency = 50
-	}
-	add_equipment_production = {
-		equipment = { type = mbt_equipment_3 creator = "ENG" }
-		requested_factories = 3
+		equipment = { type = anti_air_equipment_3 creator = "ENG" }
+		requested_factories = 1
 		efficiency = 50
 	}
 }

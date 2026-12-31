@@ -840,7 +840,7 @@ if = {
 	}
 	set_country_flag = woc_mbt_design_3
 }
-add_manpower = 197300
+add_manpower = 275200
 oob = "USA_1988"
 if = {
 	limit = { has_dlc = "No Step Back" }

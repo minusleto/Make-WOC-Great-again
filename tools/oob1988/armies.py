@@ -49,62 +49,90 @@ def cities(owner, names):
     return out
 
 
-# ------------------------------------------------------------------ battalions
-MP = dict(infantry=750, motorized=1200, mechanized=1200, armored_infantry=1200, medium_armor=500,
-          light_armor=500, artillery_brigade=500, mot_artillery_brigade=500, anti_air_brigade=500,
-          mot_anti_air_brigade=500, anti_tank_brigade=500, mot_anti_tank_brigade=500, paratrooper=1000,
-          mountaineers=1000, recon=500, mot_recon=500, engineer=300)
-
-
-def T(columns, support):
-    """columns: list of (battalion, count); one column per entry, at most five rows."""
-    cols = []
-    for name, n in columns:
-        while n > 0:
-            cols.append([name] * min(n, 5))
-            n -= 5
-    assert len(cols) <= 5, columns
-    return cols, support.split()
-
-
-HQ_M = 'mot_recon engineer'
-HQ_F = 'recon engineer'
-TEMPLATES = {
-    # Warsaw Pact
-    'Tank Division': T([('medium_armor', 6), ('armored_infantry', 3), ('mot_artillery_brigade', 2), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Motor Rifle Division': T([('medium_armor', 4), ('armored_infantry', 2), ('mechanized', 4), ('mot_artillery_brigade', 2), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Airborne Division': T([('paratrooper', 6), ('artillery_brigade', 1), ('anti_tank_brigade', 1)], HQ_F),
-    'Airborne Brigade': T([('paratrooper', 3)], HQ_F),
-    'Defence Division': T([('infantry', 6), ('artillery_brigade', 2)], HQ_F),
-    # NATO
-    'Armored Division': T([('medium_armor', 4), ('armored_infantry', 3), ('mot_artillery_brigade', 3), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Mechanized Division': T([('medium_armor', 3), ('armored_infantry', 2), ('mechanized', 2), ('mot_artillery_brigade', 3), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Motorized Infantry Division': T([('motorized', 8), ('mot_artillery_brigade', 2)], HQ_M),
-    'Light Infantry Division': T([('infantry', 8), ('artillery_brigade', 2)], HQ_F),
-    'Air Assault Division': T([('infantry', 7), ('artillery_brigade', 2), ('anti_tank_brigade', 1)], HQ_F),
-    'US Airborne Division': T([('paratrooper', 7), ('light_armor', 1), ('artillery_brigade', 2)], HQ_F),
-    'Marine Division': T([('motorized', 8), ('medium_armor', 1), ('mot_artillery_brigade', 2)], HQ_M),
-    'Panzer Division': T([('medium_armor', 5), ('armored_infantry', 3), ('mot_artillery_brigade', 3), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Panzergrenadier Division': T([('medium_armor', 3), ('armored_infantry', 4), ('mechanized', 1), ('mot_artillery_brigade', 3), ('mot_anti_air_brigade', 1)], HQ_M),
-    'Mountain Division': T([('mountaineers', 6), ('artillery_brigade', 2)], HQ_F),
-    'Parachute Division': T([('paratrooper', 6), ('anti_tank_brigade', 1)], HQ_F),
-    'Parachute Brigade': T([('paratrooper', 3)], HQ_F),
-    'Armoured Division': T([('medium_armor', 4), ('mechanized', 4), ('mot_artillery_brigade', 3)], HQ_M),
-    'Division Blindee': T([('medium_armor', 3), ('armored_infantry', 2), ('motorized', 1), ('mot_artillery_brigade', 2)], HQ_M),
-    'Division d\'Infanterie': T([('motorized', 3), ('light_armor', 1), ('mot_artillery_brigade', 1)], HQ_M),
-    'Division Legere Blindee': T([('light_armor', 3), ('motorized', 3), ('mot_artillery_brigade', 1)], HQ_M),
-    'Division Aeromobile': T([('infantry', 3), ('anti_tank_brigade', 2)], HQ_F),
-    'Allied Berlin Brigade': T([('infantry', 3)], 'engineer'),
-    # China
-    'Army Tank Division': T([('medium_armor', 6), ('mechanized', 2), ('mot_artillery_brigade', 2)], HQ_M),
-    'Army Infantry Division': T([('infantry', 9), ('artillery_brigade', 2), ('anti_air_brigade', 1)], HQ_F),
-    'Regional Division': T([('infantry', 6), ('artillery_brigade', 1)], 'engineer'),
+# ------------------------------------------------------------------ templates
+# Notation of docs/divisions-design-1988.md, section 4.3: one column per "/", a column may mix
+# battalions of one group only. Air assault, BMD and helicopter companies are not in the mod yet,
+# so plain infantry and paratroopers stand in for them.
+BATTALIONS = {
+    'Т': 'medium_armor', 'ЛТ': 'light_armor', 'БМП': 'armored_infantry', 'БТР': 'mechanized',
+    'МП': 'motorized', 'П': 'infantry', 'ПД': 'paratrooper', 'Г': 'mountaineers', 'МР': 'marine',
+    'Опч': 'militia', 'Ирр': 'irregular_infantry',
+    'А': 'mot_artillery_brigade', 'Абукс': 'artillery_brigade', 'РСЗО': 'mot_rocket_artillery_brigade',
+    'ЗА': 'mot_anti_air_brigade', 'ЗАбукс': 'anti_air_brigade',
+    'ПТ': 'mot_anti_tank_brigade', 'ПТбукс': 'anti_tank_brigade',
+}
+COMPANIES = {
+    'разв': 'recon', 'разв(м)': 'mot_recon', 'сап': 'engineer', 'связь': 'signal_company',
+    'снаб': 'logistics_company', 'рем': 'maintenance_company', 'мед': 'field_hospital',
 }
 
 
-def manpower(t):
-    cols, sup = TEMPLATES[t]
-    return sum(MP[b] for c in cols for b in c) + sum(MP[b] for b in sup)
+def T(columns, support=''):
+    cols = [[BATTALIONS[name] for n, name in re.findall(r'(\d+)(\S+)', col) for _ in range(int(n))]
+            for col in columns.split('/')]
+    return cols, [COMPANIES[c] for c in support.split()]
+
+
+ARMY = 'разв(м) сап связь снаб рем'    # five companies of the big armies
+PACT = 'разв(м) сап связь рем'
+BERLIN = T('3П', 'сап')
+
+# Warsaw Pact: one motor rifle and one tank division for the three smaller armies
+MRD = T('4Т / 2БМП / 4БТР / 2А / 1РСЗО 1ЗА 1ПТ', PACT)
+TD = T('3Т / 3Т / 2БМП / 3А / 1РСЗО 1ЗА', PACT)
+AB = T('3ПД', 'разв сап')
+
+TEMPLATES = {
+    'SOV': {
+        'Motor Rifle Division': T('4Т / 3БМП / 3БТР / 3А / 1РСЗО 1ПТ 1ЗА', ARMY),
+        'Tank Division': T('3Т / 3Т / 4БМП / 3А / 1РСЗО 1ЗА', ARMY),
+        'Airborne Division': T('3ПД / 3ПД / 1Абукс 1ПТбукс', 'разв сап связь мед'),
+        'Defence Division': T('5П / 1Т / 3Абукс 1ПТбукс', 'разв сап'),
+    },
+    'USA': {
+        'Mechanized Division': T('3Т / 2Т / 3БМП / 3БТР / 3А 1РСЗО 1ЗА', ARMY),
+        'Armored Division': T('3Т / 3Т / 3БМП / 2БТР / 3А 1РСЗО 1ЗА', ARMY),
+        'Light Infantry Division': T('3П / 3П / 2Абукс', 'разв сап связь мед снаб'),
+        # The design has 4МР / 4МР. Three such divisions and the 82nd make 32 special forces
+        # battalions, over the limit of 24, so the second regiment stays motorized.
+        'Marine Division': T('4МР / 4МП / 1Т / 3БТР / 2А 1ЗА', 'разв(м) сап связь снаб мед'),
+        'Motorized Infantry Division': T('4МП / 4МП / 2А 1ЗА', ARMY),
+        'Air Assault Division': T('3П / 3П / 3П / 2Абукс 1ПТбукс', 'разв сап связь снаб'),
+        'US Airborne Division': T('4ПД / 4ПД / 1ЛТ / 2Абукс 1ПТбукс', 'разв сап связь мед снаб'),
+        'Allied Berlin Brigade': BERLIN,
+    },
+    'GER': {
+        'Panzer Division': T('3Т / 3Т / 4БМП / 3А 1РСЗО 1ЗА', ARMY),
+        'Panzergrenadier Division': T('4Т / 3БМП / 2БМП 1БТР / 3А 1РСЗО 1ЗА', ARMY),
+        'Mountain Division': T('3Г / 3Г / 2Абукс 1ПТбукс', 'разв сап связь мед снаб'),
+        'Parachute Division': T('4ПД / 4ПД / 2ПТбукс', 'разв сап связь мед'),
+    },
+    'PRE': {'Motor Rifle Division': MRD, 'Tank Division': TD},
+    'POL': {'Motor Rifle Division': MRD, 'Tank Division': TD, 'Airborne Brigade': AB},
+    'CZE': {'Tank Division': TD, 'Motor Rifle Division': MRD, 'Airborne Brigade': AB},
+    'ENG': {
+        'Armoured Division': T('4Т / 4БТР / 3А 1ЗА', ARMY),
+        'Motorized Infantry Division': T('3МП / 3МП / 2А', 'разв(м) сап связь снаб мед'),
+        'Parachute Brigade': T('2ПД 2П / 1Абукс', 'разв сап'),
+        'Allied Berlin Brigade': BERLIN,
+    },
+    'FRA': {
+        'Division Blindee': T('3Т / 2БМП 1МП / 2А 1ЗА', 'разв(м) сап связь снаб'),
+        'Division d\'Infanterie': T('3МП / 1ЛТ / 2А', 'разв(м) сап связь'),
+        'Parachute Division': T('3ПД / 3ПД / 1ЛТ / 1Абукс 1ПТбукс', 'разв сап связь мед'),
+        'Mountain Division': T('3Г / 3Г / 2Абукс', 'разв сап связь мед'),
+        'Motorized Infantry Division': T('3МП / 2МП / 1ЛТ / 2А', 'разв(м) сап связь'),
+        'Division Legere Blindee': T('3ЛТ / 3МП / 1А 1ПТ', 'разв(м) сап связь'),
+        'Division Aeromobile': T('3П / 2ПТбукс', 'разв сап связь'),
+        'Allied Berlin Brigade': BERLIN,
+    },
+    'PRC': {
+        'Army Infantry Division': T('3П / 3П / 3П / 1Т / 2Абукс 1ЗАбукс', 'разв сап'),
+        'Regional Division': T('3Опч / 3Опч / 1Абукс', 'сап'),
+        'Army Tank Division': T('3Т / 3Т / 3БТР / 2А 1ЗА', 'разв(м) сап'),
+        'Airborne Division': T('3ПД', 'разв сап'),
+    },
+}
 
 
 # ------------------------------------------------------------------ orders of battle
@@ -249,6 +277,7 @@ def build():
 
 
 def write_oob(tag, army):
+    templates = TEMPLATES[tag]
     used = []
     for r in army.rows:
         if r[0] not in used:
@@ -256,7 +285,7 @@ def write_oob(tag, army):
     out = ['# Боёвка 1988: стартовые сухопутные войска. Один шаблон в игре — одно реальное соединение.\n'
            '# Числа по docs/research/forces-1988*.md и oob-1988.md, состав шаблонов и гарнизоны приблизительные.\n\n']
     for name in used:
-        cols, sup = TEMPLATES[name]
+        cols, sup = templates[name]
         out.append('division_template = {\n\tname = "%s"\n\tregiments = {\n' % name)
         out += ['\t\t%s = { x = %d y = %d }\n' % (b, x, y) for x, col in enumerate(cols) for y, b in enumerate(col)]
         out.append('\t}\n\tsupport = {\n')

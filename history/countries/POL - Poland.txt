@@ -272,7 +272,7 @@ if = {
 	}
 	set_country_flag = woc_mbt_design_2
 }
-add_manpower = 144100
+add_manpower = 164100
 oob = "POL_1988"
 if = {
 	limit = { has_dlc = "No Step Back" }

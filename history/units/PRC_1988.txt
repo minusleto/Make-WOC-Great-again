@@ -7,13 +7,15 @@ division_template = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
 		medium_armor = { x = 0 y = 2 }
-		medium_armor = { x = 0 y = 3 }
-		medium_armor = { x = 0 y = 4 }
 		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
 		mechanized = { x = 2 y = 0 }
 		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
 		mot_artillery_brigade = { x = 3 y = 0 }
 		mot_artillery_brigade = { x = 3 y = 1 }
+		mot_anti_air_brigade = { x = 3 y = 2 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
@@ -27,15 +29,16 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 0 y = 3 }
-		infantry = { x = 0 y = 4 }
 		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
 		infantry = { x = 1 y = 2 }
-		infantry = { x = 1 y = 3 }
-		artillery_brigade = { x = 2 y = 0 }
-		artillery_brigade = { x = 2 y = 1 }
-		anti_air_brigade = { x = 3 y = 0 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		medium_armor = { x = 3 y = 0 }
+		artillery_brigade = { x = 4 y = 0 }
+		artillery_brigade = { x = 4 y = 1 }
+		anti_air_brigade = { x = 4 y = 2 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
@@ -46,12 +49,12 @@ division_template = {
 division_template = {
 	name = "Regional Division"
 	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
-		infantry = { x = 0 y = 3 }
-		infantry = { x = 0 y = 4 }
-		infantry = { x = 1 y = 0 }
+		militia = { x = 0 y = 0 }
+		militia = { x = 0 y = 1 }
+		militia = { x = 0 y = 2 }
+		militia = { x = 1 y = 0 }
+		militia = { x = 1 y = 1 }
+		militia = { x = 1 y = 2 }
 		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
@@ -65,11 +68,6 @@ division_template = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
 		paratrooper = { x = 0 y = 2 }
-		paratrooper = { x = 0 y = 3 }
-		paratrooper = { x = 0 y = 4 }
-		paratrooper = { x = 1 y = 0 }
-		artillery_brigade = { x = 2 y = 0 }
-		anti_tank_brigade = { x = 3 y = 0 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
@@ -188,6 +186,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "2nd Infantry Division"
@@ -195,6 +194,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "3rd Infantry Division"
@@ -202,6 +202,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "4th Infantry Division"
@@ -209,6 +210,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "5th Infantry Division"
@@ -216,6 +218,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "6th Infantry Division"
@@ -223,6 +226,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "7th Infantry Division"
@@ -230,6 +234,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "8th Infantry Division"
@@ -237,6 +242,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "9th Infantry Division"
@@ -244,6 +250,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "10th Infantry Division"
@@ -251,6 +258,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "11th Infantry Division"
@@ -258,6 +266,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "12th Infantry Division"
@@ -265,6 +274,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "13th Infantry Division"
@@ -272,6 +282,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "14th Infantry Division"
@@ -279,6 +290,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "15th Infantry Division"
@@ -286,6 +298,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "16th Infantry Division"
@@ -293,6 +306,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "17th Infantry Division"
@@ -300,6 +314,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "18th Infantry Division"
@@ -307,6 +322,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "19th Infantry Division"
@@ -314,6 +330,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "20th Infantry Division"
@@ -321,6 +338,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "21st Infantry Division"
@@ -328,6 +346,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "22nd Infantry Division"
@@ -335,6 +354,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "23rd Infantry Division"
@@ -342,6 +362,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "24th Infantry Division"
@@ -349,6 +370,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "25th Infantry Division"
@@ -356,6 +378,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "26th Infantry Division"
@@ -363,6 +386,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "27th Infantry Division"
@@ -370,6 +394,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "28th Infantry Division"
@@ -377,6 +402,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "29th Infantry Division"
@@ -384,6 +410,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "30th Infantry Division"
@@ -391,6 +418,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "31st Infantry Division"
@@ -398,6 +426,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "32nd Infantry Division"
@@ -405,6 +434,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "33rd Infantry Division"
@@ -412,6 +442,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "34th Infantry Division"
@@ -419,6 +450,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "35th Infantry Division"
@@ -426,6 +458,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "36th Infantry Division"
@@ -433,6 +466,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "37th Infantry Division"
@@ -440,6 +474,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "38th Infantry Division"
@@ -447,6 +482,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "39th Infantry Division"
@@ -454,6 +490,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "40th Infantry Division"
@@ -461,6 +498,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "41st Infantry Division"
@@ -468,6 +506,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "42nd Infantry Division"
@@ -475,6 +514,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "43rd Infantry Division"
@@ -482,6 +522,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "44th Infantry Division"
@@ -489,6 +530,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "45th Infantry Division"
@@ -496,6 +538,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "46th Infantry Division"
@@ -503,6 +546,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "47th Infantry Division"
@@ -510,6 +554,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "48th Infantry Division"
@@ -517,6 +562,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "49th Infantry Division"
@@ -524,6 +570,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "50th Infantry Division"
@@ -531,6 +578,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "51st Infantry Division"
@@ -538,6 +586,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "52nd Infantry Division"
@@ -545,6 +594,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "53rd Infantry Division"
@@ -552,6 +602,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "54th Infantry Division"
@@ -559,6 +610,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "55th Infantry Division"
@@ -566,6 +618,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "56th Infantry Division"
@@ -573,6 +626,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "57th Infantry Division"
@@ -580,6 +634,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "58th Infantry Division"
@@ -587,6 +642,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "59th Infantry Division"
@@ -594,6 +650,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "60th Infantry Division"
@@ -601,6 +658,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "61st Infantry Division"
@@ -608,6 +666,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "62nd Infantry Division"
@@ -615,6 +674,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "63rd Infantry Division"
@@ -622,6 +682,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "64th Infantry Division"
@@ -629,6 +690,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "65th Infantry Division"
@@ -636,6 +698,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "66th Infantry Division"
@@ -643,6 +706,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "67th Infantry Division"
@@ -650,6 +714,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "68th Infantry Division"
@@ -657,6 +722,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "69th Infantry Division"
@@ -664,6 +730,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "70th Infantry Division"
@@ -671,6 +738,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "71st Infantry Division"
@@ -678,6 +746,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "72nd Infantry Division"
@@ -685,6 +754,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "73rd Infantry Division"
@@ -692,6 +762,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "74th Infantry Division"
@@ -699,6 +770,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "75th Infantry Division"
@@ -706,6 +778,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "76th Infantry Division"
@@ -713,6 +786,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "77th Infantry Division"
@@ -720,6 +794,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "78th Infantry Division"
@@ -727,6 +802,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "79th Infantry Division"
@@ -734,6 +810,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "80th Infantry Division"
@@ -741,6 +818,7 @@ units = {
 		division_template = "Army Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.9
+		force_equipment_variants = { mbt_equipment_1 = { owner = "PRC" } }
 	}
 	division = {
 		name = "1st Garrison Division"
@@ -1278,33 +1356,27 @@ units = {
 
 instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
-	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 290 producer = PRC }
-	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = PRC }
-	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 630 producer = PRC }
-	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12630 producer = PRC }
-	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 390 producer = PRC }
-	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 100 producer = PRC }
-	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = PRC }
+	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 330 producer = PRC }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 620 producer = PRC }
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12640 producer = PRC }
+	add_equipment_to_stockpile = { type = mbt_equipment_1 amount = 790 producer = PRC }
+	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 160 producer = PRC }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 170 producer = PRC }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 600 producer = PRC }
 
 	# Линии на старте.
 	add_equipment_production = {
 		equipment = { type = infantry_equipment_1 creator = "PRC" }
-		requested_factories = 5
-		efficiency = 50
-	}
-	add_equipment_production = {
-		equipment = { type = artillery_equipment_2 creator = "PRC" }
 		requested_factories = 2
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = motorized_equipment_1 creator = "PRC" }
-		requested_factories = 1
+		equipment = { type = mbt_equipment_2 creator = "PRC" }
+		requested_factories = 9
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = support_equipment_2 creator = "PRC" }
+		equipment = { type = artillery_equipment_2 creator = "PRC" }
 		requested_factories = 1
 		efficiency = 50
 	}
@@ -1315,12 +1387,17 @@ instant_effect = {
 	}
 	add_equipment_production = {
 		equipment = { type = mechanized_equipment_2 creator = "PRC" }
-		requested_factories = 2
+		requested_factories = 1
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mbt_equipment_2 creator = "PRC" }
-		requested_factories = 4
+		equipment = { type = support_equipment_2 creator = "PRC" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "PRC" }
+		requested_factories = 1
 		efficiency = 50
 	}
 }

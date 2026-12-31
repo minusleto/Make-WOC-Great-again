@@ -9,13 +9,16 @@ division_template = {
 		medium_armor = { x = 0 y = 2 }
 		armored_infantry = { x = 1 y = 0 }
 		armored_infantry = { x = 1 y = 1 }
-		motorized = { x = 2 y = 0 }
-		mot_artillery_brigade = { x = 3 y = 0 }
-		mot_artillery_brigade = { x = 3 y = 1 }
+		motorized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+		mot_anti_air_brigade = { x = 2 y = 2 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
 	}
 }
 
@@ -27,10 +30,12 @@ division_template = {
 		motorized = { x = 0 y = 2 }
 		light_armor = { x = 1 y = 0 }
 		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
 	}
 }
 
@@ -40,14 +45,18 @@ division_template = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
 		paratrooper = { x = 0 y = 2 }
-		paratrooper = { x = 0 y = 3 }
-		paratrooper = { x = 0 y = 4 }
 		paratrooper = { x = 1 y = 0 }
-		anti_tank_brigade = { x = 2 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+		paratrooper = { x = 1 y = 2 }
+		light_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+		anti_tank_brigade = { x = 3 y = 1 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
 	}
 }
 
@@ -57,15 +66,17 @@ division_template = {
 		mountaineers = { x = 0 y = 0 }
 		mountaineers = { x = 0 y = 1 }
 		mountaineers = { x = 0 y = 2 }
-		mountaineers = { x = 0 y = 3 }
-		mountaineers = { x = 0 y = 4 }
 		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+		mountaineers = { x = 1 y = 2 }
 		artillery_brigade = { x = 2 y = 0 }
 		artillery_brigade = { x = 2 y = 1 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
 	}
 }
 
@@ -75,17 +86,16 @@ division_template = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
 		motorized = { x = 0 y = 2 }
-		motorized = { x = 0 y = 3 }
-		motorized = { x = 0 y = 4 }
 		motorized = { x = 1 y = 0 }
 		motorized = { x = 1 y = 1 }
-		motorized = { x = 1 y = 2 }
-		mot_artillery_brigade = { x = 2 y = 0 }
-		mot_artillery_brigade = { x = 2 y = 1 }
+		light_armor = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 0 }
+		mot_artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
 	}
 }
 
@@ -99,10 +109,12 @@ division_template = {
 		motorized = { x = 1 y = 1 }
 		motorized = { x = 1 y = 2 }
 		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_anti_tank_brigade = { x = 2 y = 1 }
 	}
 	support = {
 		mot_recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
 	}
 }
 
@@ -118,6 +130,7 @@ division_template = {
 	support = {
 		recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
 	}
 }
 
@@ -242,28 +255,24 @@ units = {
 
 instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
-	add_equipment_to_stockpile = { type = afv_equipment_2 amount = 30 producer = FRA }
+	add_equipment_to_stockpile = { type = afv_equipment_2 amount = 40 producer = FRA }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = FRA }
 	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = FRA }
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = FRA }
 	add_equipment_to_stockpile = { type = ifv_equipment_2 amount = 50 producer = FRA }
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 640 producer = FRA }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 610 producer = FRA }
 	add_equipment_to_stockpile = { type = mbt_equipment_2 amount = 90 producer = FRA }
-	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 160 producer = FRA }
-	add_equipment_to_stockpile = { type = support_equipment_2 amount = 60 producer = FRA }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 210 producer = FRA }
+	add_equipment_to_stockpile = { type = support_equipment_2 amount = 100 producer = FRA }
 
 	# Линии на старте.
 	add_equipment_production = {
 		equipment = { type = infantry_equipment_2 creator = "FRA" }
-		requested_factories = 2
-		efficiency = 50
-	}
-	add_equipment_production = {
-		equipment = { type = artillery_equipment_2 creator = "FRA" }
 		requested_factories = 1
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = motorized_equipment_1 creator = "FRA" }
+		equipment = { type = mbt_equipment_2 creator = "FRA" }
 		requested_factories = 1
 		efficiency = 50
 	}
@@ -273,8 +282,23 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mbt_equipment_2 creator = "FRA" }
-		requested_factories = 2
+		equipment = { type = afv_equipment_2 creator = "FRA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "FRA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_2 creator = "FRA" }
+		requested_factories = 1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_2 creator = "FRA" }
+		requested_factories = 1
 		efficiency = 50
 	}
 }

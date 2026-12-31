@@ -66,7 +66,8 @@ SOV = (seq(('T-80U', 6), ('T-64', 4)) + seq(('T-64', 5), ('T-72', 4)) +         
        seq(('T-64', 5), ('T-72', 5), ('T-62', 10)) + seq(('T-55A', 20)) +           # MR: west, west cadre
        seq(('T-72', 4), ('T-62', 8)) + seq(('T-55A', 20)) +                        # MR: north, centre cadre
        seq(('T-55A', 10), ('T-62', 10)) + seq(('T-62', 10)) + seq(('T-55A', 8)) +   # MR: south, asia, ural
-       seq(('T-62', 15), ('T-55A', 10)))                                           # MR: east
+       seq(('T-62', 15), ('T-55A', 10)) +                                          # MR: east
+       seq(('T-55A', 2)))                                                          # coastal defence
 
 BY_NAME = {
     'USA': {**{n: 'M1A1 Abrams' for n in ('1st Armored Division', '3rd Armored Division', '3rd Infantry Division',
@@ -88,12 +89,12 @@ FIRST = {'PRE': ('T-72', 1, 'T-55'), 'POL': ('T-72', 1, 'T-55'), 'CZE': ('T-72',
          'YUG': ('T-55', 0, 'T-55')}
 
 
-def has_tanks(template):
-    return any(b == 'medium_armor' for col in TEMPLATES[template][0] for b in col)
+def has_tanks(tag, template):
+    return any(b == 'medium_armor' for col in TEMPLATES[tag][template][0] for b in col)
 
 
 def assign(tag, rows):
-    tanked = [i for i, row in enumerate(rows) if has_tanks(row[0])]
+    tanked = [i for i, row in enumerate(rows) if has_tanks(tag, row[0])]
     if tag == 'SOV':
         assert len(SOV) == len(tanked), (len(SOV), len(tanked))
         return dict(zip(tanked, SOV))
@@ -135,14 +136,25 @@ def chassis_of(tag):
 # ---------------------------------------------------------------- equipment
 ARCH, YEAR = equipments()
 EN = enables()
-NEED = {}
+NEED, MANPOWER = {}, {}
 for f in glob.glob(R + 'common/units/*.txt'):
     for k, b in top(rd(f)):
         if k == 'sub_units':
             for n, u in top(b):
+                m = re.search(r'\bmanpower\s*=\s*(\d+)', u)
+                if m:
+                    MANPOWER[n] = int(m[1])
                 for kk, nb in top(u):
                     if kk == 'need':
                         NEED[n] = {a: int(v) for a, v in re.findall(r'(\w+)\s*=\s*(\d+)', nb)}
+COST = {}
+for f in glob.glob(R + 'common/units/equipment/*.txt'):
+    for k, b in top(rd(f)):
+        if k == 'equipments':
+            for n, e in top(b):
+                c = re.search(r'\bbuild_cost_ic\s*=\s*([\d.]+)', e)
+                if c:
+                    COST[n] = float(c[1])
 FACTORIES = collections.Counter()
 for f in glob.glob(R + 'history/states/*.txt'):
     t = rd(f)
@@ -178,18 +190,34 @@ TANK_BUILDERS = {'SOV': ['T-80U', 'T-72'], 'USA': ['M1A1 Abrams'], 'GER': ['Leop
                  'POL': ['T-72'], 'CZE': ['T-72'], 'YUG': ['T-55']}
 
 
-def production(tag, need, factories):
+def production(tag, need, factories, chassis):
+    """Split the factories by what the army's equipment costs to build."""
     # IRQ and PER built no tanks or vehicles of their own in 1988
     local = tag not in ('IRQ', 'PER')
-    w = {'infantry_equipment': 30, 'artillery_equipment': 10}
-    if local:
-        w.update({'motorized_equipment': 10, 'support_equipment': 5, 'anti_air_equipment': 5})
-        w['ifv_equipment' if need.get('ifv_equipment') else 'mechanized_equipment'] = 15
-        if tag in TANK_BUILDERS:
-            w['tank'] = 25
-    w = {k: v for k, v in w.items() if k == 'tank' or (need.get(k) and newest(tag, k))}
+    cost = {}
+    for arch, amount in need.items():
+        if arch == 'mbt_equipment':
+            if tag in TANK_BUILDERS:
+                built = [COST['mbt_equipment_%d' % chassis[x]] for x in TANK_BUILDERS[tag]]
+                cost['tank'] = amount * sum(built) / len(built)
+        elif local or arch in ('infantry_equipment', 'artillery_equipment'):
+            model = newest(tag, arch)
+            if model:
+                cost[arch] = amount * COST.get(model, COST.get(arch))
     # 30% of the military factories stay free for the player and for aircraft later
-    return split(max(1, round(FACTORIES[tag] * 0.7)), w)
+    total = max(1, round(factories * 0.7))
+    # A country with twice as many factories as kinds of equipment builds every kind, a smaller
+    # one only the kinds worth 2% of the army. Small arms also feed garrisons and new divisions,
+    # so they get a tenth of the factories whatever their cost.
+    order = sorted(cost, key=lambda k: (k != 'infantry_equipment', -cost[k]))
+    floor = 0 if total >= 2 * len(cost) else 0.02 * sum(cost.values())
+    lines = {k: 1 for k in order[:total] if k == 'infantry_equipment' or cost[k] >= floor}
+    lines['infantry_equipment'] = max(1, round(total * 0.1))
+    # each further factory goes where the army needs the most per factory
+    for _ in range(total - sum(lines.values())):
+        k = max(order, key=lambda k: cost[k] / (lines.get(k, 0) + 1))
+        lines[k] = lines.get(k, 0) + 1
+    return {k: lines[k] for k in order if k in lines}
 
 
 def instant(tag, need, tanks, chassis, lines, nsb):
@@ -256,18 +284,18 @@ def hook(tag, manpower):
 rw(country_file('SOV'), sov_designs)
 for tag, army in ARMIES.items():
     ns = h['g'] if tag in h['A'] else g  # the module that knows this army's templates
-    TEMPLATES, write = ns['TEMPLATES'], ns['write_oob']
-    write(tag, army)
+    TEMPLATES = ns['TEMPLATES']
+    ns['write_oob'](tag, army)
     base = open(R + 'history/units/%s_1988.txt' % tag, encoding='utf-8-sig').read()
     tank = assign(tag, army.rows)
     chassis = chassis_of(tag)
     assert set(tank.values()) <= set(chassis), (tag, set(tank.values()) - set(chassis))
     need = collections.Counter()
     for template, *_ in army.rows:
-        cols, sup = TEMPLATES[template]
+        cols, sup = TEMPLATES[tag][template]
         for b in [b for c in cols for b in c] + sup:
             need.update(NEED.get(b, {}))
-    lines = production(tag, need, FACTORIES[tag])
+    lines = production(tag, need, FACTORIES[tag], chassis)
     for nsb in (False, True):
         it = iter(range(len(army.rows)))
 
@@ -285,6 +313,7 @@ for tag, army in ARMIES.items():
         text += instant(tag, need, list(tank.values()), chassis, lines, nsb)
         open(R + 'history/units/%s_1988%s.txt' % (tag, '_nsb' if nsb else ''), 'w',
              encoding='utf-8-sig', newline='\n').write(text)
-    manpower = sum(ns['manpower'](row[0]) for row in army.rows)
+    manpower = sum(MANPOWER[b] for row in army.rows
+                   for part in (*TEMPLATES[tag][row[0]][0], TEMPLATES[tag][row[0]][1]) for b in part)
     rw(country_file(tag), hook(tag, manpower))
     print(tag, 'tanks', dict(collections.Counter(tank.values())), 'mil', FACTORIES[tag], 'lines', lines)
