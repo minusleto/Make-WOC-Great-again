@@ -49,7 +49,7 @@ WOC: ветка `combat/1988`, HEAD `5aa2ef8c1aa05dacc9aebaf91697274ea138defd`; 
 | `infantry_weapons2` | 307 | 1985 | `infantry_equipment_2` | `adjustable_diopters`, `underbarrel_grenade_launcher`, `muzzle_brake_compensator` |
 | `adjustable_diopters` | 362 | 1990 | модификатор | `infantry_weapons3` |
 | `underbarrel_grenade_launcher` | 399 | 1988 | модификатор | — |
-| `muzzle_brake_compensator` | 430 | 1990 | модификатор | — |
+| `muzzle_brake_compensator` | 430 | 1988 | модификатор | — |
 | `infantry_weapons3` | 462 | 1995 | `infantry_equipment_3` | — |
 | `motorised_infantry` | 507 | 1965 | поколения 1 БТР/БМП/ББМ/танковых chassis и грузовиков; шесть типов линейных батальонов; 14 модулей конструктора; `load_oob = "unlock_motorized"` после исследования | `motorised_infantry1` |
 | `motorised_infantry1` | 599 | 1975 | поколение 2 mechanized/IFV/MBT/AFV и грузовиков; 10 модулей конструктора | `motorised_infantry2` |
@@ -189,7 +189,7 @@ WOC: ветка `combat/1988`, HEAD `5aa2ef8c1aa05dacc9aebaf91697274ea138defd`; 
 | ГДР `PRE` | `PRE - Prussia.txt:56` | 44 | `infantry_weapons2` | `motorised_infantry1` | `artillery1` | `rocket_artillery2` | `antiair2` | `antitank4` |
 | Великобритания `ENG` | `ENG - Britain.txt:23` | 51 | `infantry_weapons2` | `motorised_infantry2` | `artillery4` | — | `antiair4` | `antitank4` |
 | Франция `FRA` | `FRA - France.txt:37` | 42 | `infantry_weapons2` | `motorised_infantry1` | `artillery1` | — | `interwar_antiair` | `antitank4` |
-| Польша `POL` | `POL - Poland.txt:61` | 40 | `infantry_weapons2` | `motorised_infantry1` | `artillery1` | `rocket_artillery2` | `antiair2` | `antitank2` |
+| Польша `POL` | `POL - Poland.txt:61` | 39 | `infantry_weapons2` | `motorised_infantry1` | `artillery1` | `rocket_artillery2` | `antiair2` | `antitank2` |
 | ЧССР `CZE` | `CZE - Czechoslovakia.txt:29` | 42 | `infantry_weapons2` | `motorised_infantry1` | `artillery1` | `rocket_artillery2` | `antiair2` | `antitank4` |
 | КНР `PRC` | `PRC - ComChina.txt:22` | 36 | `infantry_weapons1` | `motorised_infantry1` | `artillery1` | `rocket_artillery2` | `antiair2` | `antitank4` |
 | Ирак `IRQ` | `IRQ - Iraq.txt:20` | 8 | `infantry_weapons2` | `motorised_infantry` | `artillery1` | — | — | `interwar_antitank` |
@@ -206,7 +206,7 @@ WOC: ветка `combat/1988`, HEAD `5aa2ef8c1aa05dacc9aebaf91697274ea138defd`; 
 | PRE | `protection_2` | `tech_support2` | `paratroopers2` | `woc_engineers_3` | `woc_night_vision_2` | есть | `improved_radio` | `improved_computing_machine` | `land_fort_tech_1` |
 | ENG | `protection_2` | `tech_support2` | `paratroopers2` | `woc_engineers_3` | `woc_night_vision_3` | есть | `advanced_radio` | `advanced_computing_machine` | `land_fort_tech_1` |
 | FRA | `protection_2` | `tech_support2` | `paratroopers2` | `woc_engineers_3` | `woc_night_vision_2` | есть | `advanced_radio` | `advanced_computing_machine` | `land_fort_tech_1` |
-| POL | `protection_2` | `tech_support2` | `paratroopers2` | `woc_engineers_2` | `woc_night_vision_1` | есть | `improved_radio` | `improved_computing_machine` | `land_fort_tech_1` |
+| POL | `protection_1` | `tech_support2` | `paratroopers2` | `woc_engineers_2` | `woc_night_vision_1` | есть | `improved_radio` | `improved_computing_machine` | `land_fort_tech_1` |
 | CZE | `protection_2` | `tech_support2` | `paratroopers2` | `woc_engineers_2` | `woc_night_vision_1` | есть | `improved_radio` | `improved_computing_machine` | `land_fort_tech_1` |
 | PRC | `protection_1` | `tech_support2` | `paratroopers2` | `woc_engineers_2` | `woc_night_vision_1` | есть | `radio` | `computing_machine` | `land_fort_tech_2` |
 | IRQ | — | — | — | — | — | — | — | — | — |
@@ -446,6 +446,26 @@ WOC: ветка `combat/1988`, HEAD `5aa2ef8c1aa05dacc9aebaf91697274ea138defd`; 
 4. `woc_sam_*`, `woc_sp_atgm_*` — вместе с этапом 2.
 
 Не проверено: как окно исследований отрисует переставленные узлы; ванильные файлы игры (их нет в репозитории); баланс.
+
+### 5.1. Состояние на 31.12.2026
+
+Шаги 1 и 2 в основном сделаны ещё 28–29.12 (коммиты `180c5f21`, `c254023d`, `3e512aef`). 31.12 они сверены с таблицами 3.2–3.7 и исправлены два расхождения (WOC, не проверено в игре):
+
+- `muzzle_brake_compensator`: год 1990 → 1988, как в 3.2;
+- Польша: убрана `protection_2`, остаётся `protection_1`, как в 3.7.
+
+ID технологий и техники не переименовывались. Связи проверены разбором файлов: ссылок на несуществующие технологии и путей «потомок раньше родителя» не найдено.
+
+Отличия от плана, оставленные сознательно:
+
+- `basic_encryption` и `basic_decryption` стоят на 1970, а не на 1965: их родитель `computing_machine` тоже 1970;
+- `woc_night_vision_1` — отдельный корень, а не потомок `infantry_weapons`;
+- у Британии `woc_night_vision_3`, а не 2 (решение по `infantry-tech-1988.md`).
+
+Ждёт решения владельца:
+
+- **Стрелковое оружие.** По таблице 3.7 у СССР должен быть `infantry_weapons1`, у США 2, у ГДР, Франции 1, у ФРГ, Польши, ЧССР только `infantry_weapons`, у Британии 2, у КНР 1. Сейчас у всех `infantry_weapons2`, у КНР `infantry_weapons1`. Понижение ослабит СССР и ОВД и изменит запасы и производство, после него Claude А должен перезапустить генератор.
+- **Ирак, Иран, Югославия:** есть `infantry_weapons1` и `2`, но нет стоящих перед ними `extended_magazine` и `low_impulse_cartridge`. Их технологии запланированы на волну 3.
 
 ## Приложение. Объём текущей проверки стартовых наборов
 

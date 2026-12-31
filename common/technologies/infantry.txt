@@ -433,7 +433,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1990
+		start_year = 1988
 		folder = {
 			name = infantry_folder
 			position = { x = 10 y = 4 }
