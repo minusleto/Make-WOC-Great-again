@@ -524,29 +524,58 @@ technologies = {
 			ifv_equipment_1
 			mbt_equipment_1
 			mbt_chassis_1
+			ifv_chassis_1
+			mechanized_chassis_1
 			afv_equipment_1
 			motorized_equipment_0
 		}
 
 		enable_equipment_modules = {
-			woc_mbt_gun_1
-			woc_mbt_turret_1
-			woc_mbt_susp_torsion
-			woc_mbt_armor_1
-			woc_mbt_diesel_1
-			woc_mbt_load_manual
-			woc_mbt_load_auto
-			woc_mbt_ammo_1
-			woc_mbt_ammo_he
-			woc_mbt_prot_spaced
-			woc_mbt_sup_smoke
-			woc_mbt_sup_mg
-			woc_mbt_fcs_1
+			woc_tank_base_tank_turret
+			woc_tank_soviet_turret
+			woc_tank_oscillating_turret
+			woc_tank_no_turret
+			woc_ifv_soviet_turret
+			woc_ifv_oscillating_turret
+			woc_ifv_no_turret
+			woc_tank_small_medium_cannon
+			woc_mixed_main_ammo_1
+			woc_anti_infantry_main_ammo_1
+			woc_anti_armor_main_ammo_1
+			woc_tank_steel_armor_gen1
+			woc_tank_diesel_engine_gen1
+			woc_afv_gasoline_engine_gen1
+			woc_tank_torsion_bar_suspension_medium
+			woc_tank_torsion_bar_suspension_light
+			woc_tank_wheeled_suspension_light
+			woc_tank_wheeled_suspension_medium
+			woc_manual_loading
+			woc_automatic_loading
+			woc_tank_dozer_blades
+			woc_additional_mg
+			woc_smoke_launchers
+			woc_spaced_armor_gen1
+			woc_tank_longer_gun
+			woc_tank_battlestation_1
+			woc_afv_coax_machine_gun
+			woc_tank_small_cannon
+			woc_small_autocannon
+			woc_afv_machine_gun
+			woc_mixed_autocannon_ammo_1
+			woc_anti_infantry_autocannon_ammo_1
+			woc_anti_armor_autocannon_ammo_1
+			woc_machine_gun_ammo_1
+			woc_afv_alum_armor_gen1
+			woc_afv_atgm_gen1
+			woc_afv_troop_capacity
+			woc_afv_gun_ports
+			woc_afv_mine_protection
+			woc_afv_reverse_doors
 			tank_wheeled_suspension
 		}
 
 		on_research_complete = {
-			woc_mbt_design_1 = yes
+			woc_armor_design_1 = yes
 			hidden_effect = {
 				load_oob = "unlock_motorized"
 			}
@@ -604,21 +633,33 @@ technologies = {
 			ifv_equipment_2
 			mbt_equipment_2
 			mbt_chassis_2
+			ifv_chassis_2
+			mechanized_chassis_2
 			afv_equipment_2
 			motorized_equipment_1
 		}
 
 		enable_equipment_modules = {
-			woc_mbt_gun_2
-			woc_mbt_turret_2
-			woc_mbt_susp_hydro
-			woc_mbt_armor_2
-			woc_mbt_diesel_2
-			woc_mbt_turbine_1
-			woc_mbt_ammo_2
-			woc_mbt_prot_era_1
-			woc_mbt_sup_stowage
-			woc_mbt_sup_atgm
+			woc_tank_medium_cannon
+			woc_tank_composite_armor_gen1
+			woc_tank_diesel_engine_gen2
+			woc_tank_gas_turbine_engine_gen1
+			woc_afv_gasoline_engine_gen2
+			woc_tank_pneumatic_suspension_medium
+			woc_tank_pneumatic_suspension_light
+			woc_wet_ammo_storage
+			woc_tank_aux_engine
+			woc_reactive_armor_gen1
+			woc_smoothbore_atgm_gen1
+			woc_tank_battlestation_2
+			woc_afv_coax_machine_gun_2
+			woc_afv_coax_autocannon_2
+			woc_small_autocannon_2
+			woc_big_autocannon
+			woc_afv_machine_gun_2
+			woc_afv_composite_armor_gen1
+			woc_afv_atgm_gen2
+			woc_front_mounted_engine
 		}
 
 		mot_fire_support = {
@@ -678,7 +719,7 @@ technologies = {
 		}
 
 		on_research_complete = {
-			woc_mbt_design_2 = yes
+			woc_armor_design_2 = yes
 		}
 	}
 	motorised_infantry2 = {
@@ -689,18 +730,34 @@ technologies = {
 			ifv_equipment_3
 			mbt_equipment_3
 			mbt_chassis_3
+			ifv_chassis_3
+			mechanized_chassis_3
 			afv_equipment_3
 			motorized_equipment_2
 		}
 
 		enable_equipment_modules = {
-			woc_mbt_gun_3
-			woc_mbt_turret_3
-			woc_mbt_armor_3
-			woc_mbt_diesel_3
-			woc_mbt_turbine_2
-			woc_mbt_ammo_3
-			woc_mbt_fcs_2
+			woc_tank_medium_cannon_2
+			woc_mixed_main_ammo_2
+			woc_anti_infantry_main_ammo_2
+			woc_anti_armor_main_ammo_2
+			woc_tank_composite_armor_gen2
+			woc_tank_diesel_engine_gen3
+			woc_tank_gas_turbine_engine_gen2
+			woc_afv_gasoline_engine_gen3
+			woc_smoke_launchers_2
+			woc_spaced_armor_gen2
+			woc_nera_armor_gen1
+			woc_smoothbore_atgm_gen2
+			woc_tank_battlestation_2_thermal
+			woc_afv_coax_machine_gun_3
+			woc_big_autocannon_2
+			woc_mixed_autocannon_ammo_2
+			woc_anti_infantry_autocannon_ammo_2
+			woc_anti_armor_autocannon_ammo_2
+			woc_machine_gun_ammo_2
+			woc_afv_composite_armor_gen2
+			woc_afv_atgm_gen3
 		}
 
 		mot_fire_support = {
@@ -755,7 +812,7 @@ technologies = {
 		}
 
 		on_research_complete = {
-			woc_mbt_design_3 = yes
+			woc_armor_design_3 = yes
 		}
 	}
 	motorised_infantry3 = {
@@ -766,19 +823,31 @@ technologies = {
 			ifv_equipment_4
 			mbt_equipment_4
 			mbt_chassis_4
+			ifv_chassis_4
+			mechanized_chassis_4
 			afv_equipment_4
 			motorized_equipment_3
 		}
 
 		enable_equipment_modules = {
-			woc_mbt_gun_4
-			woc_mbt_turret_4
-			woc_mbt_armor_4
-			woc_mbt_diesel_4
-			woc_mbt_ammo_4
-			woc_mbt_prot_era_2
-			woc_mbt_sup_rws
-			woc_mbt_fcs_3
+			woc_tank_unmanned_turret
+			woc_ifv_unmanned_turret
+			woc_tank_large_cannon
+			woc_tank_composite_armor_gen3
+			woc_tank_steel_armor_gen2
+			woc_tank_diesel_engine_gen4
+			woc_tank_gas_turbine_engine_gen3
+			woc_crows_mg
+			woc_tank_aux_engine_2
+			woc_smoke_launchers_3
+			woc_reactive_armor_gen2
+			woc_smoothbore_atgm_gen3
+			woc_tank_battlestation_3
+			woc_big_autocannon_3
+			woc_afv_machine_gun_3
+			woc_afv_composite_armor_gen3
+			woc_afv_alum_armor_gen2
+			woc_afv_atgm_gen4
 		}
 
 		mot_fire_support = {
@@ -829,7 +898,7 @@ technologies = {
 		}
 
 		on_research_complete = {
-			woc_mbt_design_4 = yes
+			woc_armor_design_4 = yes
 		}
 	}
 

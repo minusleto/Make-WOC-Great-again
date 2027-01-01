@@ -288,11 +288,19 @@ script_enum_equipment_bonus_type = {
 	mechanized_equipment_2
 	mechanized_equipment_3
 	mechanized_equipment_4
+	mechanized_chassis_1
+	mechanized_chassis_2
+	mechanized_chassis_3
+	mechanized_chassis_4
 	ifv_equipment
 	ifv_equipment_1
 	ifv_equipment_2
 	ifv_equipment_3
 	ifv_equipment_4
+	ifv_chassis_1
+	ifv_chassis_2
+	ifv_chassis_3
+	ifv_chassis_4
 	anti_tank_equipment_4
 	anti_air_equipment_4
 	rocket_artillery_equipment_4

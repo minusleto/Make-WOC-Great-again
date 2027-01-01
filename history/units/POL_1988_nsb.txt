@@ -73,7 +73,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "POL" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "POL" version_name = "T-72" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } }
 	}
 	division = {
 		name = "2nd Armoured Division"
@@ -81,7 +81,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -89,7 +89,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -97,7 +97,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } }
 	}
 	division = {
 		name = "5th Armoured Division"
@@ -105,7 +105,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } }
 	}
 	division = {
 		name = "1st Mechanised Division"
@@ -113,7 +113,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "2nd Mechanised Division"
@@ -121,7 +121,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "3rd Mechanised Division"
@@ -129,7 +129,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "4th Mechanised Division"
@@ -137,7 +137,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "5th Mechanised Division"
@@ -145,7 +145,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "6th Mechanised Division"
@@ -153,7 +153,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "7th Mechanised Division"
@@ -161,7 +161,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "8th Mechanised Division"
@@ -169,7 +169,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "POL" version_name = "T-55" } ifv_chassis_2 = { owner = "POL" version_name = "BWP-1" } mechanized_chassis_2 = { owner = "POL" version_name = "SKOT-2AP" } }
 	}
 	division = {
 		name = "6th Airborne Brigade"
@@ -192,10 +192,10 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 50 producer = POL }
 	add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 30 producer = POL }
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 70 producer = POL }
-	add_equipment_to_stockpile = { type = ifv_equipment_2 amount = 100 producer = POL }
+	add_equipment_to_stockpile = { type = ifv_chassis_2 variant_name = "BWP-1" amount = 100 producer = POL }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 730 producer = POL }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55" amount = 310 producer = POL }
-	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 130 producer = POL }
+	add_equipment_to_stockpile = { type = mechanized_chassis_2 variant_name = "SKOT-2AP" amount = 130 producer = POL }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 270 producer = POL }
 	add_equipment_to_stockpile = { type = rocket_artillery_equipment_2 amount = 30 producer = POL }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 120 producer = POL }
@@ -212,12 +212,12 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = ifv_equipment_2 creator = "POL" }
+		equipment = { type = ifv_chassis_2 creator = "POL" version_name = "BWP-1" }
 		requested_factories = 1
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_2 creator = "POL" }
+		equipment = { type = mechanized_chassis_2 creator = "POL" version_name = "SKOT-2AP" }
 		requested_factories = 1
 		efficiency = 50
 	}

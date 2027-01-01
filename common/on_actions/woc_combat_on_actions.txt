@@ -1,23 +1,23 @@
-# Боёвка 1988: стартовые проекты танков по изученным поколениям.
+# Боёвка 1988: стартовые проекты бронетехники по изученным поколениям.
 on_actions = {
 	on_startup = {
 		effect = {
 			every_possible_country = {
 				if = {
 					limit = { has_tech = motorised_infantry }
-					woc_mbt_design_1 = yes
+					woc_armor_design_1 = yes
 				}
 				if = {
 					limit = { has_tech = motorised_infantry1 }
-					woc_mbt_design_2 = yes
+					woc_armor_design_2 = yes
 				}
 				if = {
 					limit = { has_tech = motorised_infantry2 }
-					woc_mbt_design_3 = yes
+					woc_armor_design_3 = yes
 				}
 				if = {
 					limit = { has_tech = motorised_infantry3 }
-					woc_mbt_design_4 = yes
+					woc_armor_design_4 = yes
 				}
 			}
 		}

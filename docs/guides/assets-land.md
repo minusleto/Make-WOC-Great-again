@@ -9,6 +9,8 @@
 - Именные модели: Т-55А, Т-62, Т-72А, Т-64БВ, Т-80БВ, Т-80У, БМП-1/2/3, БТР-80, БТР-Д, M48A5, M60A1, M113A3, M2A2 Bradley, Leopard 2A4, AMX-10P, Ми-8, Ми-24, AH-64D, Puma. Отбор по годам сделан по памяти (**гипотеза**), исследование техники в `docs/archive/land-equipment-1988.md` имеет приоритет.
 - Значки технологий и техники с годом до 1999 включительно и значки наземных юнитов TDF.
 
+- Конструктор танков, БМП и БТР (01.01.2027): значки модулей и категорий (`interface/woc_armor_designer.gfx`, 59 новых `.dds` в `gfx/interface/technologies/modules/` и `gfx/interface/equipmentdesigner/afv/`), окна `interface/equipmentdesigner/tanks/woc_{mbt,ifv,mechanized}_equipment.gui` и названия модулей (`woc_armor_designer_l_english.yml`). Тот же источник и лицензия.
+
 ## Чего не хватает до работы в игре
 - `motorized`, `mechanized`, `armored_infantry`, `medium_armor`, `light_armor` переведены на `MD4_*`; остальные юниты пока на ванильных спрайтах.
 - Копии моделей для `WGR` (из `GER`) и `DDR` (из `SOV`): `gfx/entities/woc_zz_tag_clones.asset` (имя должно сортироваться после `woc_md_*`: копия читается только после оригинала).

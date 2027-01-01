@@ -193,16 +193,47 @@ if = {
 		type = mbt_chassis_1
 		parent_version = 0
 		modules = {
-			turret_type_slot = woc_mbt_turret_1
-			main_armament_slot = woc_mbt_gun_1
-			suspension_type_slot = woc_mbt_susp_torsion
-			armor_type_slot = woc_mbt_armor_1
-			engine_type_slot = woc_mbt_diesel_1
-			reload_type_slot = woc_mbt_load_manual
-			ammunition_load_slot = woc_mbt_ammo_1
+			main_armament_slot = woc_tank_small_medium_cannon
+			turret_type_slot = woc_tank_soviet_turret
+			suspension_type_slot = woc_tank_torsion_bar_suspension_medium
+			armor_type_slot = woc_tank_steel_armor_gen1
+			engine_type_slot = woc_tank_diesel_engine_gen1
+			reload_type_slot = woc_manual_loading
+			ammunition_load_slot = woc_mixed_main_ammo_1
 		}
 	}
-	set_country_flag = woc_mbt_design_1
+	create_equipment_variant = {
+		name = "BVP M-80"
+		type = ifv_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = woc_tank_small_cannon
+			turret_type_slot = woc_ifv_soviet_turret
+			suspension_type_slot = woc_tank_torsion_bar_suspension_light
+			armor_type_slot = woc_afv_alum_armor_gen1
+			engine_type_slot = woc_tank_diesel_engine_gen1
+			reload_type_slot = woc_manual_loading
+			ammunition_load_slot = woc_mixed_autocannon_ammo_1
+			secondary_armament_slot = woc_afv_atgm_gen1
+		}
+		icon = "GFX_YUG_ifv_chassis_1_medium"
+	}
+	create_equipment_variant = {
+		name = "M-60P"
+		type = mechanized_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = woc_afv_machine_gun
+			turret_type_slot = woc_ifv_soviet_turret
+			suspension_type_slot = woc_tank_torsion_bar_suspension_light
+			armor_type_slot = woc_afv_alum_armor_gen1
+			engine_type_slot = woc_afv_gasoline_engine_gen1
+			reload_type_slot = woc_manual_loading
+			ammunition_load_slot = woc_machine_gun_ammo_1
+		}
+		icon = "GFX_YUG_mechanized_chassis_1_medium"
+	}
+	set_country_flag = woc_armor_design_1
 }
 add_manpower = 119900
 oob = "YUG_1988"

@@ -72,7 +72,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } mechanized_chassis_1 = { owner = "PER" version_name = "M113A1" } }
 	}
 	division = {
 		name = "2nd Armoured Division"
@@ -80,7 +80,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } mechanized_chassis_1 = { owner = "PER" version_name = "M113A1" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -88,7 +88,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } mechanized_chassis_1 = { owner = "PER" version_name = "M113A1" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -96,7 +96,7 @@ units = {
 		division_template = "Armoured Division IR"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PER" version_name = "Chieftain" } mechanized_chassis_1 = { owner = "PER" version_name = "M113A1" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -335,7 +335,7 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 110 producer = PER }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2210 producer = PER }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Chieftain" amount = 90 producer = PER }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 100 producer = PER }
+	add_equipment_to_stockpile = { type = mechanized_chassis_1 variant_name = "M113A1" amount = 100 producer = PER }
 	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 30 producer = PER }
 
 	# Линии на старте.

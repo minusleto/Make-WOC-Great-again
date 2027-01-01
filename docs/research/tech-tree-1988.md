@@ -420,7 +420,7 @@ WOC: ветка `combat/1988`, HEAD `5aa2ef8c1aa05dacc9aebaf91697274ea138defd`; 
 
 **Проверка ложных совпадений:** в проверенных `common/ai_strategy/default.txt`, `common/ideas/zzz_generic.txt`, MIO и сухопутных доктринах не обнаружены новые прямые ссылки на перечисленные технологические ID. Найденные слова `paratroopers`, `infantry_weapons` и `rocket_artillery` там обозначают соответственно роль/шаблон ИИ, категорию исследований или тип техники. Не считать их ссылками на одноимённую технологию без проверки контекста.
 
-Файлы `common/units/equipment/infantry.txt`, `motorized.txt` и `support.txt`, а также `common/scripted_effects/woc_mbt_designs.txt` не содержат прямых вхождений ID этих трёх технологических деревьев в текущем HEAD. Это не исключает связи через категории, модули, эффекты или ванильные определения.
+Файлы `common/units/equipment/infantry.txt`, `motorized.txt` и `support.txt`, а также `common/scripted_effects/woc_armor_designs.txt` не содержат прямых вхождений ID этих трёх технологических деревьев в текущем HEAD. Это не исключает связи через категории, модули, эффекты или ванильные определения.
 
 ### 4.3. Категории исследований и бонусы
 

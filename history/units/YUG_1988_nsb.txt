@@ -63,7 +63,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "2nd Tank Brigade"
@@ -71,7 +71,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "3rd Tank Brigade"
@@ -79,7 +79,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "4th Tank Brigade"
@@ -87,7 +87,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "5th Tank Brigade"
@@ -95,7 +95,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "6th Tank Brigade"
@@ -103,7 +103,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "7th Tank Brigade"
@@ -111,7 +111,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "8th Tank Brigade"
@@ -119,7 +119,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "9th Tank Brigade"
@@ -127,7 +127,7 @@ units = {
 		division_template = "Tank Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "1st Mechanised Brigade"
@@ -135,7 +135,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "2nd Mechanised Brigade"
@@ -143,7 +143,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "3rd Mechanised Brigade"
@@ -151,7 +151,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "4th Mechanised Brigade"
@@ -159,7 +159,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "5th Mechanised Brigade"
@@ -167,7 +167,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "6th Mechanised Brigade"
@@ -175,7 +175,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "7th Mechanised Brigade"
@@ -183,7 +183,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "8th Mechanised Brigade"
@@ -191,7 +191,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "9th Mechanised Brigade"
@@ -199,7 +199,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "10th Mechanised Brigade"
@@ -207,7 +207,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "11th Mechanised Brigade"
@@ -215,7 +215,7 @@ units = {
 		division_template = "Mechanised Brigade"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "YUG" version_name = "T-55" } mechanized_chassis_1 = { owner = "YUG" version_name = "M-60P" } }
 	}
 	division = {
 		name = "1st Mountain Brigade"
@@ -302,7 +302,7 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 80 producer = YUG }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 940 producer = YUG }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55" amount = 140 producer = YUG }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 170 producer = YUG }
+	add_equipment_to_stockpile = { type = mechanized_chassis_1 variant_name = "M-60P" amount = 170 producer = YUG }
 	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 70 producer = YUG }
 
 	# Линии на старте.
@@ -317,7 +317,7 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_1 creator = "YUG" }
+		equipment = { type = mechanized_chassis_1 creator = "YUG" version_name = "M-60P" }
 		requested_factories = 1
 		efficiency = 50
 	}

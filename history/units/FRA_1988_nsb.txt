@@ -153,7 +153,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.45
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "3e Division Blindee"
@@ -161,7 +161,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.45
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "5e Division Blindee"
@@ -169,7 +169,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.45
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "FRA" version_name = "AMX-30B (20 mm)" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "2e Division Blindee"
@@ -177,7 +177,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "7e Division Blindee"
@@ -185,7 +185,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "10e Division Blindee"
@@ -193,7 +193,7 @@ units = {
 		division_template = "Division Blindee"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "FRA" version_name = "AMX-30B" } ifv_chassis_2 = { owner = "FRA" version_name = "AMX-10P" } }
 	}
 	division = {
 		name = "8e Division d'Infanterie"
@@ -259,7 +259,7 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = FRA }
 	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = FRA }
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 50 producer = FRA }
-	add_equipment_to_stockpile = { type = ifv_equipment_2 amount = 50 producer = FRA }
+	add_equipment_to_stockpile = { type = ifv_chassis_2 variant_name = "AMX-10P" amount = 50 producer = FRA }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 610 producer = FRA }
 	add_equipment_to_stockpile = { type = mbt_chassis_2 variant_name = "AMX-30B (20 mm)" amount = 90 producer = FRA }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 210 producer = FRA }
@@ -277,7 +277,7 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = ifv_equipment_2 creator = "FRA" }
+		equipment = { type = ifv_chassis_2 creator = "FRA" version_name = "AMX-10P" }
 		requested_factories = 1
 		efficiency = 50
 	}

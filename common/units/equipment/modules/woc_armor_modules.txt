@@ -1,0 +1,1276 @@
+# Модули бронетехники (танки, БМП, БТР). Состав и значки взяты из TDF (Millennium Dawn),
+# цифры свои. Стандартный набор поколения плюс корпус дают характеристики готовой машины.
+# Цифры стартовые (гипотеза), баланс не проверен в игре. Файл без BOM.
+equipment_modules = {
+
+	### Tank Turrets
+	woc_tank_base_tank_turret = {
+		category = woc_turret
+		abbreviation = "btt"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 15
+			breakthrough = 16
+			build_cost_ic = 2.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_soviet_turret = {
+		category = woc_turret
+		abbreviation = "tst1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 12
+			breakthrough = 14
+			maximum_speed = 0.5
+			build_cost_ic = 1.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_oscillating_turret = {
+		category = woc_turret
+		abbreviation = "tot"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 10
+			breakthrough = 18
+			reliability = -0.05
+			build_cost_ic = 2
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_no_turret = {
+		category = woc_turret
+		abbreviation = "tnt"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 10
+			breakthrough = 4
+			defense = 8
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_unmanned_turret = {
+		category = woc_turret
+		abbreviation = "tut"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 12
+			breakthrough = 18
+			defense = 4
+			build_cost_ic = 3.5
+		}
+		xp_cost = 5
+	}
+
+	### Light Vehicle Turrets
+	woc_ifv_soviet_turret = {
+		category = woc_ifv_turret
+		abbreviation = "ist1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 4
+			defense = 2
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_ifv_oscillating_turret = {
+		category = woc_ifv_turret
+		abbreviation = "iot"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 6
+			defense = 1
+			reliability = -0.05
+			build_cost_ic = 1.2
+		}
+		xp_cost = 2
+	}
+
+	woc_ifv_no_turret = {
+		category = woc_ifv_turret
+		abbreviation = "int"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 2
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_ifv_unmanned_turret = {
+		category = woc_ifv_turret
+		abbreviation = "iut"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 6
+			defense = 4
+			build_cost_ic = 2.5
+		}
+		xp_cost = 5
+	}
+
+	### Tank Guns
+	woc_tank_small_medium_cannon = {
+		category = woc_tank_gun
+		abbreviation = "smc1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_gun }
+		}
+		add_stats = {
+			soft_attack = 14
+			hard_attack = 24
+			ap_attack = 90
+			build_cost_ic = 4
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_medium_cannon = {
+		category = woc_tank_gun
+		abbreviation = "mc1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_gun }
+		}
+		add_stats = {
+			soft_attack = 18
+			hard_attack = 34
+			ap_attack = 125
+			build_cost_ic = 5.5
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_medium_cannon_2 = {
+		category = woc_tank_gun
+		abbreviation = "mc2"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_gun }
+		}
+		add_stats = {
+			soft_attack = 20
+			hard_attack = 42
+			ap_attack = 160
+			build_cost_ic = 7.5
+		}
+		xp_cost = 4
+	}
+
+	woc_tank_large_cannon = {
+		category = woc_tank_gun
+		abbreviation = "lc1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_gun }
+		}
+		add_stats = {
+			soft_attack = 24
+			hard_attack = 54
+			ap_attack = 200
+			build_cost_ic = 10
+		}
+		xp_cost = 5
+	}
+
+	### Gun Ammunition
+	woc_mixed_main_ammo_1 = {
+		category = woc_ammo_gun
+		abbreviation = "ala1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 4
+			hard_attack = 6
+			ap_attack = 10
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_anti_infantry_main_ammo_1 = {
+		category = woc_ammo_gun
+		abbreviation = "ala1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 12
+			hard_attack = 2
+			ap_attack = 4
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_anti_armor_main_ammo_1 = {
+		category = woc_ammo_gun
+		abbreviation = "ala1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 1
+			hard_attack = 9
+			ap_attack = 15
+			build_cost_ic = 0.75
+		}
+		xp_cost = 2
+	}
+
+	woc_mixed_main_ammo_2 = {
+		category = woc_ammo_gun
+		abbreviation = "ala2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 6
+			hard_attack = 10
+			ap_attack = 15
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	woc_anti_infantry_main_ammo_2 = {
+		category = woc_ammo_gun
+		abbreviation = "ala2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 15
+			hard_attack = 3
+			ap_attack = 6
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	woc_anti_armor_main_ammo_2 = {
+		category = woc_ammo_gun
+		abbreviation = "ala2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 2
+			hard_attack = 14
+			ap_attack = 22
+			build_cost_ic = 0.75
+		}
+		xp_cost = 4
+	}
+
+	### Tank Armour
+	woc_tank_steel_armor_gen1 = {
+		category = woc_armor_heavy
+		abbreviation = "ste1"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 35
+			build_cost_ic = 2.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_composite_armor_gen1 = {
+		category = woc_armor_heavy
+		abbreviation = "tca1"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 50
+			build_cost_ic = 3.5
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_composite_armor_gen2 = {
+		category = woc_armor_heavy
+		abbreviation = "tca2"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 70
+			build_cost_ic = 5
+		}
+		xp_cost = 4
+	}
+
+	woc_tank_composite_armor_gen3 = {
+		category = woc_armor_heavy
+		abbreviation = "cp3"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 90
+			build_cost_ic = 7
+		}
+		xp_cost = 5
+	}
+
+	woc_tank_steel_armor_gen2 = {
+		category = woc_armor_heavy
+		abbreviation = "ste2"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 60
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Diesel Engines
+	woc_tank_diesel_engine_gen1 = {
+		category = woc_engine_diesel
+		abbreviation = "die1"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 5
+			build_cost_ic = 1.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_diesel_engine_gen2 = {
+		category = woc_engine_diesel
+		abbreviation = "die2"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 6
+			build_cost_ic = 2
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_diesel_engine_gen3 = {
+		category = woc_engine_diesel
+		abbreviation = "die3"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 7
+			build_cost_ic = 3
+		}
+		xp_cost = 4
+	}
+
+	woc_tank_diesel_engine_gen4 = {
+		category = woc_engine_diesel
+		abbreviation = "die4"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 7
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Gas Turbines
+	woc_tank_gas_turbine_engine_gen1 = {
+		category = woc_engine_turbine
+		abbreviation = "gte1"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 7
+			fuel_consumption = 2
+			reliability = -0.05
+			build_cost_ic = 3.5
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_gas_turbine_engine_gen2 = {
+		category = woc_engine_turbine
+		abbreviation = "gte2"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 8
+			fuel_consumption = 2.5
+			reliability = -0.05
+			build_cost_ic = 4.5
+		}
+		xp_cost = 4
+	}
+
+	woc_tank_gas_turbine_engine_gen3 = {
+		category = woc_engine_turbine
+		abbreviation = "gte3"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 9
+			fuel_consumption = 2.5
+			reliability = -0.05
+			build_cost_ic = 5.5
+		}
+		xp_cost = 5
+	}
+
+	### Petrol Engines
+	woc_afv_gasoline_engine_gen1 = {
+		category = woc_engine_gasoline
+		abbreviation = "age1"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 5
+			fuel_consumption = 0.5
+			reliability = -0.02
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_gasoline_engine_gen2 = {
+		category = woc_engine_gasoline
+		abbreviation = "age2"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 6
+			fuel_consumption = 0.5
+			reliability = -0.02
+			build_cost_ic = 1.5
+		}
+		xp_cost = 3
+	}
+
+	woc_afv_gasoline_engine_gen3 = {
+		category = woc_engine_gasoline
+		abbreviation = "age3"
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			maximum_speed = 7
+			fuel_consumption = 0.5
+			reliability = -0.02
+			build_cost_ic = 2
+		}
+		xp_cost = 4
+	}
+
+	### Tank Suspension
+	woc_tank_torsion_bar_suspension_medium = {
+		category = woc_susp_medium
+		abbreviation = "tor"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			defense = 2
+			breakthrough = 4
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_pneumatic_suspension_medium = {
+		category = woc_susp_medium
+		abbreviation = "tps"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			defense = 2
+			breakthrough = 8
+			maximum_speed = 0.5
+			reliability = -0.05
+			build_cost_ic = 2.5
+		}
+		xp_cost = 3
+	}
+
+	### Light Tracked Suspension
+	woc_tank_torsion_bar_suspension_light = {
+		category = woc_susp_light
+		abbreviation = "tor"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			defense = 1
+			breakthrough = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_pneumatic_suspension_light = {
+		category = woc_susp_light
+		abbreviation = "tps"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			defense = 1
+			breakthrough = 4
+			maximum_speed = 0.5
+			reliability = -0.05
+			build_cost_ic = 1.2
+		}
+		xp_cost = 3
+	}
+
+	### Wheeled Suspension
+	woc_tank_wheeled_suspension_light = {
+		category = woc_susp_wheeled
+		abbreviation = "tws"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			maximum_speed = 1
+			hardness = -0.05
+			fuel_consumption = -0.5
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_wheeled_suspension_medium = {
+		category = woc_susp_wheeled
+		abbreviation = "tws"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			maximum_speed = 0.5
+			defense = 1
+			hardness = -0.03
+			fuel_consumption = -0.3
+			build_cost_ic = 0.8
+		}
+		xp_cost = 2
+	}
+
+	### Loading
+	woc_manual_loading = {
+		category = woc_reload
+		abbreviation = "man"
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 2
+	}
+
+	woc_automatic_loading = {
+		category = woc_reload
+		abbreviation = "aul"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 3
+			armor_value = 5
+			reliability = -0.05
+			build_cost_ic = 1.5
+		}
+		xp_cost = 2
+	}
+
+	### Equipment
+	woc_tank_dozer_blades = {
+		category = woc_special
+		abbreviation = "tdb"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 3
+			maximum_speed = -0.5
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_additional_mg = {
+		category = woc_special
+		abbreviation = "amg"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			air_attack = 3
+			soft_attack = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_wet_ammo_storage = {
+		category = woc_special
+		abbreviation = "wet"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.05
+			defense = 1
+			build_cost_ic = 0.5
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_aux_engine = {
+		category = woc_special
+		abbreviation = "tae"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.03
+			breakthrough = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 3
+	}
+
+	woc_crows_mg = {
+		category = woc_special
+		abbreviation = "cmg"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			air_attack = 2
+			soft_attack = 4
+			defense = 1
+			build_cost_ic = 1
+		}
+		xp_cost = 5
+	}
+
+	woc_tank_aux_engine_2 = {
+		category = woc_special
+		abbreviation = "tae2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.05
+			breakthrough = 3
+			build_cost_ic = 1
+		}
+		xp_cost = 5
+	}
+
+	### Smoke Launchers
+	woc_smoke_launchers = {
+		category = woc_smoke
+		abbreviation = "smok"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_smoke_launchers_2 = {
+		category = woc_smoke
+		abbreviation = "smok2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 3
+			breakthrough = 1
+			build_cost_ic = 0.75
+		}
+		xp_cost = 4
+	}
+
+	woc_smoke_launchers_3 = {
+		category = woc_smoke
+		abbreviation = "smok3"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 4
+			breakthrough = 2
+			build_cost_ic = 1
+		}
+		xp_cost = 5
+	}
+
+	### Additional Protection
+	woc_spaced_armor_gen1 = {
+		category = woc_protection
+		abbreviation = "spar1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 8
+			defense = 1
+			maximum_speed = -0.2
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_reactive_armor_gen1 = {
+		category = woc_protection
+		abbreviation = "era1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 20
+			defense = 2
+			maximum_speed = -0.3
+			build_cost_ic = 2
+		}
+		xp_cost = 3
+	}
+
+	woc_spaced_armor_gen2 = {
+		category = woc_protection
+		abbreviation = "spar2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 14
+			defense = 1
+			maximum_speed = -0.2
+			build_cost_ic = 1.5
+		}
+		xp_cost = 4
+	}
+
+	woc_nera_armor_gen1 = {
+		category = woc_protection
+		abbreviation = "nera1"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 18
+			maximum_speed = -0.2
+			build_cost_ic = 2.5
+		}
+		xp_cost = 4
+	}
+
+	woc_reactive_armor_gen2 = {
+		category = woc_protection
+		abbreviation = "era2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			armor_value = 30
+			defense = 3
+			maximum_speed = -0.4
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Gun Improvements
+	woc_tank_longer_gun = {
+		category = woc_gun_addon
+		abbreviation = "tlg"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 3
+			ap_attack = 10
+			maximum_speed = -0.25
+			reliability = -0.03
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	### Gun-Launched Missiles
+	woc_smoothbore_atgm_gen1 = {
+		category = woc_atgm_gun
+		abbreviation = "satgm1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 8
+			build_cost_ic = 2
+		}
+		xp_cost = 3
+	}
+
+	woc_smoothbore_atgm_gen2 = {
+		category = woc_atgm_gun
+		abbreviation = "satgm2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 12
+			ap_attack = 5
+			build_cost_ic = 2.5
+		}
+		xp_cost = 4
+	}
+
+	woc_smoothbore_atgm_gen3 = {
+		category = woc_atgm_gun
+		abbreviation = "satgm3"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 16
+			ap_attack = 10
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Fire Control
+	woc_tank_battlestation_1 = {
+		category = woc_fcs
+		abbreviation = "bat1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 4
+			hard_attack = 2
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_tank_battlestation_2 = {
+		category = woc_fcs
+		abbreviation = "rad2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 8
+			defense = 2
+			hard_attack = 4
+			build_cost_ic = 2
+		}
+		xp_cost = 3
+	}
+
+	woc_tank_battlestation_2_thermal = {
+		category = woc_fcs
+		abbreviation = "rad2thermal"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 10
+			defense = 3
+			hard_attack = 5
+			build_cost_ic = 2.5
+		}
+		xp_cost = 4
+	}
+
+	woc_tank_battlestation_3 = {
+		category = woc_fcs
+		abbreviation = "rad3"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 12
+			defense = 3
+			hard_attack = 6
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Coaxial Machine Guns
+	woc_afv_coax_machine_gun = {
+		category = woc_coax_mg
+		abbreviation = "acmg1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_coax_machine_gun_2 = {
+		category = woc_coax_mg
+		abbreviation = "acmg2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 3
+			build_cost_ic = 0.5
+		}
+		xp_cost = 3
+	}
+
+	woc_afv_coax_machine_gun_3 = {
+		category = woc_coax_mg
+		abbreviation = "acmg3"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 4
+			build_cost_ic = 0.75
+		}
+		xp_cost = 4
+	}
+
+	### Coaxial Autocannons
+	woc_afv_coax_autocannon_2 = {
+		category = woc_coax_cannon
+		abbreviation = "aca2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 3
+			hard_attack = 1
+			ap_attack = 3
+			build_cost_ic = 1.5
+		}
+		xp_cost = 3
+	}
+
+	### Low-Pressure Guns
+	woc_tank_small_cannon = {
+		category = woc_small_gun
+		abbreviation = "sc1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 2.5
+			hard_attack = 1.5
+			ap_attack = 28
+			build_cost_ic = 2.5
+		}
+		xp_cost = 2
+	}
+
+	### Autocannons
+	woc_small_autocannon = {
+		category = woc_autocannon
+		abbreviation = "sa1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 3
+			hard_attack = 1
+			ap_attack = 18
+			build_cost_ic = 2
+		}
+		xp_cost = 2
+	}
+
+	woc_small_autocannon_2 = {
+		category = woc_autocannon
+		abbreviation = "sa2"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 3.5
+			hard_attack = 2.5
+			ap_attack = 43
+			build_cost_ic = 3
+		}
+		xp_cost = 3
+	}
+
+	woc_big_autocannon = {
+		category = woc_autocannon
+		abbreviation = "ba1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 3
+			hard_attack = 2
+			ap_attack = 35
+			build_cost_ic = 3.5
+		}
+		xp_cost = 3
+	}
+
+	woc_big_autocannon_2 = {
+		category = woc_autocannon
+		abbreviation = "ba2"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 5
+			hard_attack = 4
+			ap_attack = 53
+			build_cost_ic = 4
+		}
+		xp_cost = 4
+	}
+
+	woc_big_autocannon_3 = {
+		category = woc_autocannon
+		abbreviation = "ba3"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_light }
+		}
+		add_stats = {
+			soft_attack = 7
+			hard_attack = 6
+			ap_attack = 68
+			build_cost_ic = 5
+		}
+		xp_cost = 5
+	}
+
+	### Heavy Machine Guns
+	woc_afv_machine_gun = {
+		category = woc_mg_main
+		abbreviation = "amg1"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_mg }
+		}
+		add_stats = {
+			ap_attack = 9
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_machine_gun_2 = {
+		category = woc_mg_main
+		abbreviation = "amg2"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_mg }
+		}
+		add_stats = {
+			ap_attack = 14
+			build_cost_ic = 0.75
+		}
+		xp_cost = 3
+	}
+
+	woc_afv_machine_gun_3 = {
+		category = woc_mg_main
+		abbreviation = "amg3"
+		sfx = sfx_ui_sd_module_turret
+		allowed_module_categories = {
+			ammunition_load_slot = { woc_ammo_mg }
+		}
+		add_stats = {
+			ap_attack = 19
+			build_cost_ic = 1
+		}
+		xp_cost = 5
+	}
+
+	### Autocannon Ammunition
+	woc_mixed_autocannon_ammo_1 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 0.5
+			hard_attack = 0.5
+			ap_attack = 2
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_anti_infantry_autocannon_ammo_1 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 1.5
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_anti_armor_autocannon_ammo_1 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 1
+			ap_attack = 5
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_mixed_autocannon_ammo_2 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 1
+			hard_attack = 1
+			ap_attack = 7
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	woc_anti_infantry_autocannon_ammo_2 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 2.5
+			ap_attack = 2
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	woc_anti_armor_autocannon_ammo_2 = {
+		category = woc_ammo_light
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 2
+			ap_attack = 12
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	### Machine Gun Ammunition
+	woc_machine_gun_ammo_1 = {
+		category = woc_ammo_mg
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			ap_attack = 2
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_machine_gun_ammo_2 = {
+		category = woc_ammo_mg
+		abbreviation = "pfaa"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			ap_attack = 7
+			build_cost_ic = 0.5
+		}
+		xp_cost = 4
+	}
+
+	### Light Armour
+	woc_afv_alum_armor_gen1 = {
+		category = woc_armor_light
+		abbreviation = "aaa1"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 8
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_composite_armor_gen1 = {
+		category = woc_armor_light
+		abbreviation = "aca1"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 14
+			build_cost_ic = 1.5
+		}
+		xp_cost = 3
+	}
+
+	woc_afv_composite_armor_gen2 = {
+		category = woc_armor_light
+		abbreviation = "aca2"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 22
+			build_cost_ic = 2.5
+		}
+		xp_cost = 4
+	}
+
+	woc_afv_composite_armor_gen3 = {
+		category = woc_armor_light
+		abbreviation = "aca3"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 30
+			build_cost_ic = 3.5
+		}
+		xp_cost = 5
+	}
+
+	woc_afv_alum_armor_gen2 = {
+		category = woc_armor_light
+		abbreviation = "aaa2"
+		sfx = sfx_ui_sd_module_sonar
+		add_stats = {
+			armor_value = 18
+			build_cost_ic = 2
+		}
+		xp_cost = 5
+	}
+
+	### Anti-Tank Missiles
+	woc_afv_atgm_gen1 = {
+		category = woc_atgm
+		abbreviation = "aag1"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 6
+			ap_attack = 10
+			build_cost_ic = 1.5
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_atgm_gen2 = {
+		category = woc_atgm
+		abbreviation = "aag2"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 9
+			ap_attack = 18
+			build_cost_ic = 2
+		}
+		xp_cost = 3
+	}
+
+	woc_afv_atgm_gen3 = {
+		category = woc_atgm
+		abbreviation = "aag3"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 12
+			ap_attack = 27
+			build_cost_ic = 2.5
+		}
+		xp_cost = 4
+	}
+
+	woc_afv_atgm_gen4 = {
+		category = woc_atgm
+		abbreviation = "aag4"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hard_attack = 16
+			ap_attack = 36
+			build_cost_ic = 3
+		}
+		xp_cost = 5
+	}
+
+	### Carrier Fittings
+	woc_afv_troop_capacity = {
+		category = woc_carrier
+		abbreviation = "atc"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 3
+			breakthrough = -1
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_gun_ports = {
+		category = woc_carrier
+		abbreviation = "agp"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 1
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_mine_protection = {
+		category = woc_carrier
+		abbreviation = "amp"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 2
+			maximum_speed = -0.25
+			build_cost_ic = 0.5
+		}
+		xp_cost = 2
+	}
+
+	woc_afv_reverse_doors = {
+		category = woc_carrier
+		abbreviation = "ard"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 1
+			breakthrough = 1
+			build_cost_ic = 0.25
+		}
+		xp_cost = 2
+	}
+
+	woc_front_mounted_engine = {
+		category = woc_carrier
+		abbreviation = "fme"
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 2
+			build_cost_ic = 0.25
+		}
+		xp_cost = 3
+	}
+
+}

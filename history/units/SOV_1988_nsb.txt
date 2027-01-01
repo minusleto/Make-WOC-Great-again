@@ -105,7 +105,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "2nd Guards Tank Division"
@@ -113,7 +113,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "3rd Guards Tank Division"
@@ -121,7 +121,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "4th Guards Tank Division"
@@ -129,7 +129,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "5th Guards Tank Division"
@@ -137,7 +137,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "6th Guards Tank Division"
@@ -145,7 +145,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "SOV" version_name = "T-80U" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "7th Guards Tank Division"
@@ -153,7 +153,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "8th Guards Tank Division"
@@ -161,7 +161,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "9th Guards Tank Division"
@@ -169,7 +169,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "10th Guards Tank Division"
@@ -177,7 +177,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "1st Guards Motor Rifle Division"
@@ -185,7 +185,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "2nd Guards Motor Rifle Division"
@@ -193,7 +193,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "3rd Guards Motor Rifle Division"
@@ -201,7 +201,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "4th Guards Motor Rifle Division"
@@ -209,7 +209,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "5th Guards Motor Rifle Division"
@@ -217,7 +217,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "6th Guards Motor Rifle Division"
@@ -225,7 +225,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "7th Guards Motor Rifle Division"
@@ -233,7 +233,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "8th Guards Motor Rifle Division"
@@ -241,7 +241,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "9th Guards Motor Rifle Division"
@@ -249,7 +249,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "1st Tank Division"
@@ -257,7 +257,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "1st Motor Rifle Division"
@@ -265,7 +265,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "2nd Tank Division"
@@ -273,7 +273,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "3rd Tank Division"
@@ -281,7 +281,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "2nd Motor Rifle Division"
@@ -289,7 +289,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "3rd Motor Rifle Division"
@@ -297,7 +297,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "4th Motor Rifle Division"
@@ -305,7 +305,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "4th Tank Division"
@@ -313,7 +313,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "5th Tank Division"
@@ -321,7 +321,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "5th Motor Rifle Division"
@@ -329,7 +329,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "6th Motor Rifle Division"
@@ -337,7 +337,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "6th Tank Division"
@@ -345,7 +345,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "7th Tank Division"
@@ -353,7 +353,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "8th Tank Division"
@@ -361,7 +361,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "9th Tank Division"
@@ -369,7 +369,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "10th Tank Division"
@@ -377,7 +377,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "11th Tank Division"
@@ -385,7 +385,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "12th Tank Division"
@@ -393,7 +393,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "13th Tank Division"
@@ -401,7 +401,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "14th Tank Division"
@@ -409,7 +409,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "15th Tank Division"
@@ -417,7 +417,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "16th Tank Division"
@@ -425,7 +425,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "17th Tank Division"
@@ -433,7 +433,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "18th Tank Division"
@@ -441,7 +441,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "19th Tank Division"
@@ -449,7 +449,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "20th Tank Division"
@@ -457,7 +457,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "21st Tank Division"
@@ -465,7 +465,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "22nd Tank Division"
@@ -473,7 +473,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "23rd Tank Division"
@@ -481,7 +481,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "24th Tank Division"
@@ -489,7 +489,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "25th Tank Division"
@@ -497,7 +497,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "26th Tank Division"
@@ -505,7 +505,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "27th Tank Division"
@@ -513,7 +513,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "28th Tank Division"
@@ -521,7 +521,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "29th Tank Division"
@@ -529,7 +529,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "30th Tank Division"
@@ -537,7 +537,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "31st Tank Division"
@@ -545,7 +545,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "32nd Tank Division"
@@ -553,7 +553,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "33rd Tank Division"
@@ -561,7 +561,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "34th Tank Division"
@@ -569,7 +569,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "35th Tank Division"
@@ -577,7 +577,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "36th Tank Division"
@@ -585,7 +585,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "37th Tank Division"
@@ -593,7 +593,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "38th Tank Division"
@@ -601,7 +601,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "39th Tank Division"
@@ -609,7 +609,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "40th Tank Division"
@@ -617,7 +617,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "41st Tank Division"
@@ -625,7 +625,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "42nd Tank Division"
@@ -633,7 +633,7 @@ units = {
 		division_template = "Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } }
 	}
 	division = {
 		name = "7th Motor Rifle Division"
@@ -641,7 +641,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "8th Motor Rifle Division"
@@ -649,7 +649,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "9th Motor Rifle Division"
@@ -657,7 +657,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "10th Motor Rifle Division"
@@ -665,7 +665,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "11th Motor Rifle Division"
@@ -673,7 +673,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-64" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "12th Motor Rifle Division"
@@ -681,7 +681,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "13th Motor Rifle Division"
@@ -689,7 +689,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "14th Motor Rifle Division"
@@ -697,7 +697,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "15th Motor Rifle Division"
@@ -705,7 +705,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "16th Motor Rifle Division"
@@ -713,7 +713,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "17th Motor Rifle Division"
@@ -721,7 +721,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "18th Motor Rifle Division"
@@ -729,7 +729,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "19th Motor Rifle Division"
@@ -737,7 +737,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "20th Motor Rifle Division"
@@ -745,7 +745,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "21st Motor Rifle Division"
@@ -753,7 +753,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "22nd Motor Rifle Division"
@@ -761,7 +761,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "23rd Motor Rifle Division"
@@ -769,7 +769,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "24th Motor Rifle Division"
@@ -777,7 +777,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "25th Motor Rifle Division"
@@ -785,7 +785,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "26th Motor Rifle Division"
@@ -793,7 +793,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "27th Motor Rifle Division"
@@ -801,7 +801,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "28th Motor Rifle Division"
@@ -809,7 +809,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "29th Motor Rifle Division"
@@ -817,7 +817,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "30th Motor Rifle Division"
@@ -825,7 +825,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "31st Motor Rifle Division"
@@ -833,7 +833,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "32nd Motor Rifle Division"
@@ -841,7 +841,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "33rd Motor Rifle Division"
@@ -849,7 +849,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "34th Motor Rifle Division"
@@ -857,7 +857,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "35th Motor Rifle Division"
@@ -865,7 +865,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "36th Motor Rifle Division"
@@ -873,7 +873,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "37th Motor Rifle Division"
@@ -881,7 +881,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "38th Motor Rifle Division"
@@ -889,7 +889,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "39th Motor Rifle Division"
@@ -897,7 +897,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "40th Motor Rifle Division"
@@ -905,7 +905,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "41st Motor Rifle Division"
@@ -913,7 +913,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "42nd Motor Rifle Division"
@@ -921,7 +921,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "43rd Motor Rifle Division"
@@ -929,7 +929,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "44th Motor Rifle Division"
@@ -937,7 +937,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "45th Motor Rifle Division"
@@ -945,7 +945,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "46th Motor Rifle Division"
@@ -953,7 +953,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "47th Motor Rifle Division"
@@ -961,7 +961,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "48th Motor Rifle Division"
@@ -969,7 +969,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "49th Motor Rifle Division"
@@ -977,7 +977,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "50th Motor Rifle Division"
@@ -985,7 +985,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "SOV" version_name = "T-72" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "51st Motor Rifle Division"
@@ -993,7 +993,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "52nd Motor Rifle Division"
@@ -1001,7 +1001,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "53rd Motor Rifle Division"
@@ -1009,7 +1009,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "54th Motor Rifle Division"
@@ -1017,7 +1017,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "55th Motor Rifle Division"
@@ -1025,7 +1025,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "56th Motor Rifle Division"
@@ -1033,7 +1033,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "57th Motor Rifle Division"
@@ -1041,7 +1041,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "58th Motor Rifle Division"
@@ -1049,7 +1049,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "59th Motor Rifle Division"
@@ -1057,7 +1057,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "60th Motor Rifle Division"
@@ -1065,7 +1065,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "61st Motor Rifle Division"
@@ -1073,7 +1073,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "62nd Motor Rifle Division"
@@ -1081,7 +1081,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "63rd Motor Rifle Division"
@@ -1089,7 +1089,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "64th Motor Rifle Division"
@@ -1097,7 +1097,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "65th Motor Rifle Division"
@@ -1105,7 +1105,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "66th Motor Rifle Division"
@@ -1113,7 +1113,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "67th Motor Rifle Division"
@@ -1121,7 +1121,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "68th Motor Rifle Division"
@@ -1129,7 +1129,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "69th Motor Rifle Division"
@@ -1137,7 +1137,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "70th Motor Rifle Division"
@@ -1145,7 +1145,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "71st Motor Rifle Division"
@@ -1153,7 +1153,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "72nd Motor Rifle Division"
@@ -1161,7 +1161,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "73rd Motor Rifle Division"
@@ -1169,7 +1169,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "74th Motor Rifle Division"
@@ -1177,7 +1177,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "75th Motor Rifle Division"
@@ -1185,7 +1185,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "76th Motor Rifle Division"
@@ -1193,7 +1193,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "77th Motor Rifle Division"
@@ -1201,7 +1201,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "78th Motor Rifle Division"
@@ -1209,7 +1209,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.4
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "79th Motor Rifle Division"
@@ -1217,7 +1217,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "80th Motor Rifle Division"
@@ -1225,7 +1225,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "81st Motor Rifle Division"
@@ -1233,7 +1233,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "82nd Motor Rifle Division"
@@ -1241,7 +1241,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "83rd Motor Rifle Division"
@@ -1249,7 +1249,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "84th Motor Rifle Division"
@@ -1257,7 +1257,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "85th Motor Rifle Division"
@@ -1265,7 +1265,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "86th Motor Rifle Division"
@@ -1273,7 +1273,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "87th Motor Rifle Division"
@@ -1281,7 +1281,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "88th Motor Rifle Division"
@@ -1289,7 +1289,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "89th Motor Rifle Division"
@@ -1297,7 +1297,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "90th Motor Rifle Division"
@@ -1305,7 +1305,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "91st Motor Rifle Division"
@@ -1313,7 +1313,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "92nd Motor Rifle Division"
@@ -1321,7 +1321,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "93rd Motor Rifle Division"
@@ -1329,7 +1329,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "94th Motor Rifle Division"
@@ -1337,7 +1337,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "95th Motor Rifle Division"
@@ -1345,7 +1345,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "96th Motor Rifle Division"
@@ -1353,7 +1353,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "97th Motor Rifle Division"
@@ -1361,7 +1361,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "98th Motor Rifle Division"
@@ -1369,7 +1369,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.6
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "99th Motor Rifle Division"
@@ -1377,7 +1377,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "100th Motor Rifle Division"
@@ -1385,7 +1385,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "101st Motor Rifle Division"
@@ -1393,7 +1393,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "102nd Motor Rifle Division"
@@ -1401,7 +1401,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "103rd Motor Rifle Division"
@@ -1409,7 +1409,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "104th Motor Rifle Division"
@@ -1417,7 +1417,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "105th Motor Rifle Division"
@@ -1425,7 +1425,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "106th Motor Rifle Division"
@@ -1433,7 +1433,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "107th Motor Rifle Division"
@@ -1441,7 +1441,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "108th Motor Rifle Division"
@@ -1449,7 +1449,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "109th Motor Rifle Division"
@@ -1457,7 +1457,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "110th Motor Rifle Division"
@@ -1465,7 +1465,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "111th Motor Rifle Division"
@@ -1473,7 +1473,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "112th Motor Rifle Division"
@@ -1481,7 +1481,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "113th Motor Rifle Division"
@@ -1489,7 +1489,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "114th Motor Rifle Division"
@@ -1497,7 +1497,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "115th Motor Rifle Division"
@@ -1505,7 +1505,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "116th Motor Rifle Division"
@@ -1513,7 +1513,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.1
 		start_equipment_factor = 0.35
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "117th Motor Rifle Division"
@@ -1521,7 +1521,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "118th Motor Rifle Division"
@@ -1529,7 +1529,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "119th Motor Rifle Division"
@@ -1537,7 +1537,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "120th Motor Rifle Division"
@@ -1545,7 +1545,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "121st Motor Rifle Division"
@@ -1553,7 +1553,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "122nd Motor Rifle Division"
@@ -1561,7 +1561,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "123rd Motor Rifle Division"
@@ -1569,7 +1569,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "124th Motor Rifle Division"
@@ -1577,7 +1577,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "125th Motor Rifle Division"
@@ -1585,7 +1585,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "126th Motor Rifle Division"
@@ -1593,7 +1593,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "127th Motor Rifle Division"
@@ -1601,7 +1601,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "128th Motor Rifle Division"
@@ -1609,7 +1609,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "129th Motor Rifle Division"
@@ -1617,7 +1617,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "130th Motor Rifle Division"
@@ -1625,7 +1625,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "131st Motor Rifle Division"
@@ -1633,7 +1633,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-62" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "132nd Motor Rifle Division"
@@ -1641,7 +1641,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "133rd Motor Rifle Division"
@@ -1649,7 +1649,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "134th Motor Rifle Division"
@@ -1657,7 +1657,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "135th Motor Rifle Division"
@@ -1665,7 +1665,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "136th Motor Rifle Division"
@@ -1673,7 +1673,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "137th Motor Rifle Division"
@@ -1681,7 +1681,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "138th Motor Rifle Division"
@@ -1689,7 +1689,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "139th Motor Rifle Division"
@@ -1697,7 +1697,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "140th Motor Rifle Division"
@@ -1705,7 +1705,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "141st Motor Rifle Division"
@@ -1713,7 +1713,7 @@ units = {
 		division_template = "Motor Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.8
-		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "SOV" version_name = "T-55A" } ifv_chassis_3 = { owner = "SOV" version_name = "BMP-2" } mechanized_chassis_3 = { owner = "SOV" version_name = "BTR-80" } }
 	}
 	division = {
 		name = "1st Guards Airborne Division"
@@ -1787,10 +1787,10 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = anti_air_equipment_3 amount = 730 producer = SOV }
 	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 570 producer = SOV }
 	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 1490 producer = SOV }
-	add_equipment_to_stockpile = { type = ifv_equipment_3 amount = 2630 producer = SOV }
+	add_equipment_to_stockpile = { type = ifv_chassis_3 variant_name = "BMP-2" amount = 2630 producer = SOV }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 12780 producer = SOV }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55A" amount = 4570 producer = SOV }
-	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 1800 producer = SOV }
+	add_equipment_to_stockpile = { type = mechanized_chassis_3 variant_name = "BTR-80" amount = 1800 producer = SOV }
 	add_equipment_to_stockpile = { type = motorized_equipment_2 amount = 5000 producer = SOV }
 	add_equipment_to_stockpile = { type = rocket_artillery_equipment_2 amount = 480 producer = SOV }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 2190 producer = SOV }
@@ -1812,12 +1812,12 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = ifv_equipment_3 creator = "SOV" }
+		equipment = { type = ifv_chassis_3 creator = "SOV" version_name = "BMP-2" }
 		requested_factories = 9
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_3 creator = "SOV" }
+		equipment = { type = mechanized_chassis_3 creator = "SOV" version_name = "BTR-80" }
 		requested_factories = 3
 		efficiency = 50
 	}

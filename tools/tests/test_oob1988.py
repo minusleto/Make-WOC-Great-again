@@ -166,7 +166,7 @@ class Armies1988(unittest.TestCase):
                 if key == 'add_equipment_to_stockpile':
                     self.assertNotIn(arch, stock)
                     stock[arch] = int(value(body, 'amount'))
-                    model[arch] = kind.replace('mbt_chassis', 'mbt_equipment')
+                    model[arch] = kind.replace('_chassis_', '_equipment_')
                 else:
                     lines[arch] += int(value(body, 'requested_factories'))
             self.assertEqual(stock, {k: int(round(v * 0.1, -1)) or 10 for k, v in need.items()})
@@ -190,6 +190,65 @@ class Armies1988(unittest.TestCase):
             if sum(lines.values()) > len(lines):
                 self.assertEqual(lines[dearest], max(lines.values()), dict(lines))
         self.each(check)
+
+    def test_designs_are_buildable(self):
+        """Every module of a history variant exists and fits its slot, required slots are filled."""
+        modules = {name: value(body, 'category') for name, body in
+                   definitions('common/units/equipment/modules/*.txt', 'equipment_modules')}
+        adds = {name: re.findall(r'\w+', dict(blocks(body)).get('allowed_module_categories', ''))
+                for name, body in definitions('common/units/equipment/modules/*.txt', 'equipment_modules')}
+        equipment = dict(definitions('common/units/equipment/*.txt', 'equipments'))
+        for tag in TAGS:
+            for key, block in blocks(country(tag)):
+                for kind, body in blocks(block) if key == 'if' else ():
+                    if kind != 'create_equipment_variant' or '_chassis_' not in (value(body, 'type') or ''):
+                        continue
+                    chassis = value(body, 'type')
+                    if chassis.split('_')[0] not in ('mbt', 'ifv', 'mechanized'):
+                        continue
+                    with self.subTest(tag=tag, variant=re.search(r'name = "([^"]*)"', body)[1]):
+                        slots = dict(blocks(dict(blocks(equipment[ARCHETYPE[chassis]]))['module_slots']))
+                        chosen = dict(re.findall(r'(\w+)\s*=\s*(\w+)', dict(blocks(body))['modules']))
+                        self.assertLessEqual(set(chosen), set(slots))
+                        extra = collections.defaultdict(set)
+                        for slot, module in chosen.items():
+                            self.assertIn(module, modules)
+                            # a gun opens its kind of ammunition in the ammunition slot
+                            extra['ammunition_load_slot'] |= set(adds.get(module, []))
+                        for slot, rules in slots.items():
+                            allowed = set(re.findall(
+                                r'\w+', dict(blocks(rules)).get('allowed_module_categories', ''))) | extra[slot]
+                            if value(rules, 'required') == 'yes':
+                                self.assertIn(slot, chosen)
+                            if slot in chosen:
+                                self.assertIn(modules[chosen[slot]], allowed, slot)
+
+    def test_technologies_give_modules_and_designs(self):
+        modules = {name for name, _ in definitions('common/units/equipment/modules/*.txt', 'equipment_modules')}
+        technologies = dict(definitions('common/technologies/*.txt', 'technologies'))
+        enabled = set()
+        for body in technologies.values():
+            for key, inner in blocks(body):
+                if key == 'enable_equipment_modules':
+                    enabled |= set(inner.split())
+        self.assertLessEqual({m for m in modules if m.startswith('woc_')}, enabled)
+        self.assertLessEqual({m for m in enabled if m.startswith('woc_')}, modules)
+        for n, name in enumerate(('motorised_infantry', 'motorised_infantry1',
+                                  'motorised_infantry2', 'motorised_infantry3'), 1):
+            done = dict(blocks(technologies[name]))['on_research_complete']
+            self.assertRegex(done, r'\bwoc_armor_design_%d\s*=\s*yes' % n)
+
+    def test_designs_of_the_armies(self):
+        """The No Step Back files name only designs that history/countries creates."""
+        for tag in TAGS:
+            made = set(re.findall(r'name = "([^"]+)"\s*\n\s*type = (\w+_chassis_\d)', country(tag)))
+            text = read(R + 'history/units/%s_1988_nsb.txt' % tag)
+            used = re.findall(r'(\w+_chassis_\d) = \{ owner = "\w+" version_name = "([^"]+)"', text)
+            used += re.findall(r'type = (\w+_chassis_\d)(?: creator = "\w+")? (?:variant|version)_name = "([^"]+)"', text)
+            with self.subTest(tag=tag):
+                self.assertTrue(used)
+                self.assertLessEqual({(n, c) for c, n in used}, made)
+                self.assertNotRegex(text, r'(?:mbt|ifv|mechanized)_equipment_\d')
 
     def test_manpower(self):
         def check(tag, templates, divisions, _):

@@ -108,7 +108,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "3. Panzerdivision"
@@ -116,7 +116,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "5. Panzerdivision"
@@ -124,7 +124,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "GER" version_name = "Leopard 2A4" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "12. Panzerdivision"
@@ -132,7 +132,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "10. Panzerdivision"
@@ -140,7 +140,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "7. Panzerdivision"
@@ -148,7 +148,7 @@ units = {
 		division_template = "Panzer Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "GER" version_name = "Leopard 2" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } }
 	}
 	division = {
 		name = "2. Panzergrenadierdivision"
@@ -156,7 +156,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } mechanized_chassis_3 = { owner = "GER" version_name = "TPz 1A4 Fuchs" } }
 	}
 	division = {
 		name = "4. Panzergrenadierdivision"
@@ -164,7 +164,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } mechanized_chassis_3 = { owner = "GER" version_name = "TPz 1A4 Fuchs" } }
 	}
 	division = {
 		name = "6. Panzergrenadierdivision"
@@ -172,7 +172,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } mechanized_chassis_3 = { owner = "GER" version_name = "TPz 1A4 Fuchs" } }
 	}
 	division = {
 		name = "11. Panzergrenadierdivision"
@@ -180,7 +180,7 @@ units = {
 		division_template = "Panzergrenadier Division"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "GER" version_name = "Leopard 1" } ifv_chassis_3 = { owner = "GER" version_name = "Marder 1 A2" } mechanized_chassis_3 = { owner = "GER" version_name = "TPz 1A4 Fuchs" } }
 	}
 	division = {
 		name = "1. Gebirgsdivision"
@@ -203,10 +203,10 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 40 producer = GER }
 	add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 10 producer = GER }
 	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 80 producer = GER }
-	add_equipment_to_stockpile = { type = ifv_equipment_3 amount = 180 producer = GER }
+	add_equipment_to_stockpile = { type = ifv_chassis_3 variant_name = "Marder 1 A2" amount = 180 producer = GER }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 730 producer = GER }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Leopard 1" amount = 260 producer = GER }
-	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 20 producer = GER }
+	add_equipment_to_stockpile = { type = mechanized_chassis_3 variant_name = "TPz 1A4 Fuchs" amount = 20 producer = GER }
 	add_equipment_to_stockpile = { type = motorized_equipment_2 amount = 230 producer = GER }
 	add_equipment_to_stockpile = { type = rocket_artillery_equipment_2 amount = 20 producer = GER }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 120 producer = GER }
@@ -223,7 +223,7 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = ifv_equipment_3 creator = "GER" }
+		equipment = { type = ifv_chassis_3 creator = "GER" version_name = "Marder 1 A2" }
 		requested_factories = 3
 		efficiency = 50
 	}

@@ -93,7 +93,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "2nd Armoured Division"
@@ -101,7 +101,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -109,7 +109,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -117,7 +117,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "5th Armoured Division"
@@ -125,7 +125,7 @@ units = {
 		division_template = "Armoured Division IQ"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "1st Mechanised Division"
@@ -133,7 +133,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } mechanized_chassis_1 = { owner = "IRQ" version_name = "OT-64" } }
 	}
 	division = {
 		name = "2nd Mechanised Division"
@@ -141,7 +141,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } mechanized_chassis_1 = { owner = "IRQ" version_name = "OT-64" } }
 	}
 	division = {
 		name = "3rd Mechanised Division"
@@ -149,7 +149,7 @@ units = {
 		division_template = "Mechanised Division IQ"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.9
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } mechanized_chassis_1 = { owner = "IRQ" version_name = "OT-64" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -367,7 +367,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "2nd Republican Guard Division"
@@ -375,7 +375,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "3rd Republican Guard Division"
@@ -383,7 +383,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "4th Republican Guard Division"
@@ -391,7 +391,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "5th Republican Guard Division"
@@ -399,7 +399,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "6th Republican Guard Division"
@@ -407,7 +407,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "7th Republican Guard Division"
@@ -415,7 +415,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "8th Republican Guard Division"
@@ -423,7 +423,7 @@ units = {
 		division_template = "Republican Guard Division"
 		start_experience_factor = 0.6
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "IRQ" version_name = "T-55" } ifv_chassis_1 = { owner = "IRQ" version_name = "BMP-1" } }
 	}
 	division = {
 		name = "1st Special Forces Brigade"
@@ -473,10 +473,10 @@ instant_effect = {
 	# Склад: 10% от штата всех дивизий страны.
 	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 110 producer = IRQ }
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 240 producer = IRQ }
-	add_equipment_to_stockpile = { type = ifv_equipment_1 amount = 190 producer = IRQ }
+	add_equipment_to_stockpile = { type = ifv_chassis_1 variant_name = "BMP-1" amount = 190 producer = IRQ }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3200 producer = IRQ }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "T-55" amount = 330 producer = IRQ }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 60 producer = IRQ }
+	add_equipment_to_stockpile = { type = mechanized_chassis_1 variant_name = "OT-64" amount = 60 producer = IRQ }
 	add_equipment_to_stockpile = { type = motorized_equipment_0 amount = 140 producer = IRQ }
 
 	# Линии на старте.

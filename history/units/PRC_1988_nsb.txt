@@ -82,7 +82,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "2nd Tank Division"
@@ -90,7 +90,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "3rd Tank Division"
@@ -98,7 +98,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "PRC" version_name = "Type 69" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "4th Tank Division"
@@ -106,7 +106,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "5th Tank Division"
@@ -114,7 +114,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "6th Tank Division"
@@ -122,7 +122,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "7th Tank Division"
@@ -130,7 +130,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "8th Tank Division"
@@ -138,7 +138,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "9th Tank Division"
@@ -146,7 +146,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "10th Tank Division"
@@ -154,7 +154,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "11th Tank Division"
@@ -162,7 +162,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "12th Tank Division"
@@ -170,7 +170,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "13th Tank Division"
@@ -178,7 +178,7 @@ units = {
 		division_template = "Army Tank Division"
 		start_experience_factor = 0.25
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } }
+		force_equipment_variants = { mbt_chassis_1 = { owner = "PRC" version_name = "Type 59" } mechanized_chassis_2 = { owner = "PRC" version_name = "Type 63-I" } }
 	}
 	division = {
 		name = "1st Infantry Division"
@@ -1360,7 +1360,7 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 620 producer = PRC }
 	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12640 producer = PRC }
 	add_equipment_to_stockpile = { type = mbt_chassis_1 variant_name = "Type 59" amount = 790 producer = PRC }
-	add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 160 producer = PRC }
+	add_equipment_to_stockpile = { type = mechanized_chassis_2 variant_name = "Type 63-I" amount = 160 producer = PRC }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 170 producer = PRC }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 600 producer = PRC }
 
@@ -1386,7 +1386,7 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_2 creator = "PRC" }
+		equipment = { type = mechanized_chassis_2 creator = "PRC" version_name = "Type 63-I" }
 		requested_factories = 1
 		efficiency = 50
 	}

@@ -37,84 +37,132 @@ equipments = {
 		}
 
 		module_slots = {
-			turret_type_slot = {
-				required = yes
-				allowed_module_categories = { woc_mbt_turret }
-			}
 			main_armament_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_gun }
+				allowed_module_categories = { woc_tank_gun }
+			}
+			turret_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_turret }
 			}
 			suspension_type_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_suspension }
+				allowed_module_categories = { woc_susp_medium }
 			}
 			armor_type_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_armor }
+				allowed_module_categories = { woc_armor_heavy }
 			}
 			engine_type_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_engine }
+				allowed_module_categories = { woc_engine_diesel woc_engine_turbine }
 			}
 			special_type_slot_1 = {
 				required = no
-				allowed_module_categories = { woc_mbt_protection }
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm_gun woc_gun_addon }
 			}
 			special_type_slot_2 = {
 				required = no
-				allowed_module_categories = { woc_mbt_support }
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm_gun woc_gun_addon }
 			}
 			special_type_slot_3 = {
 				required = no
-				allowed_module_categories = { woc_mbt_support }
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm_gun woc_gun_addon }
 			}
 			special_type_slot_4 = {
 				required = no
-				allowed_module_categories = { woc_mbt_fcs }
+				allowed_module_categories = { woc_fcs }
 			}
 			reload_type_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_loading }
+				allowed_module_categories = { woc_reload }
 			}
 			ammunition_load_slot = {
 				required = yes
-				allowed_module_categories = { woc_mbt_ammo }
+				allowed_module_categories = { }
+			}
+			secondary_armament_slot = {
+				required = no
+				allowed_module_categories = { woc_coax_mg woc_coax_cannon }
+			}
+			special_type_slot_5 = {
+				required = no
+				allowed_module_categories = { woc_special }
+			}
+			special_type_slot_6 = {
+				required = no
+				allowed_module_categories = { woc_protection }
 			}
 		}
 		module_count_limit = {
-			module = woc_mbt_sup_smoke
+			category = woc_smoke
 			count < 2
 		}
 		module_count_limit = {
-			module = woc_mbt_sup_stowage
+			category = woc_atgm_gun
 			count < 2
 		}
 		module_count_limit = {
-			module = woc_mbt_sup_mg
+			category = woc_gun_addon
 			count < 2
 		}
 		module_count_limit = {
-			module = woc_mbt_sup_rws
+			module = woc_tank_dozer_blades
 			count < 2
 		}
 		module_count_limit = {
-			module = woc_mbt_sup_atgm
+			module = woc_additional_mg
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_wet_ammo_storage
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_tank_aux_engine
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_crows_mg
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_tank_aux_engine_2
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_spaced_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_reactive_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_spaced_armor_gen2
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_nera_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_reactive_armor_gen2
 			count < 2
 		}
 		default_modules = {
-			turret_type_slot = woc_mbt_turret_1
 			main_armament_slot = empty
-			suspension_type_slot = woc_mbt_susp_torsion
-			armor_type_slot = woc_mbt_armor_1
+			turret_type_slot = woc_tank_base_tank_turret
+			suspension_type_slot = woc_tank_torsion_bar_suspension_medium
+			armor_type_slot = woc_tank_steel_armor_gen1
 			engine_type_slot = empty
-			reload_type_slot = woc_mbt_load_manual
+			reload_type_slot = woc_manual_loading
 			ammunition_load_slot = empty
 		}
 	}
 
 	mbt_equipment_1 = {
-		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_1).
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_armor_design_1).
 		can_be_produced = {
 			NOT = { has_dlc = "No Step Back" }
 		}
@@ -140,7 +188,7 @@ equipments = {
 	}
 
 	mbt_equipment_2 = {
-		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_2).
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_armor_design_2).
 		can_be_produced = {
 			NOT = { has_dlc = "No Step Back" }
 		}
@@ -167,7 +215,7 @@ equipments = {
 	}
 
 	mbt_equipment_3 = {
-		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_3).
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_armor_design_3).
 		can_be_produced = {
 			NOT = { has_dlc = "No Step Back" }
 		}
@@ -194,7 +242,7 @@ equipments = {
 	}
 
 	mbt_equipment_4 = {
-		# С No Step Back вместо готового танка есть проект в конструкторе (woc_mbt_design_4).
+		# С No Step Back вместо готового танка есть проект в конструкторе (woc_armor_design_4).
 		can_be_produced = {
 			NOT = { has_dlc = "No Step Back" }
 		}
@@ -276,14 +324,14 @@ equipments = {
 		maximum_speed = 4
 		reliability = 0.8
 		defense = 10
-		breakthrough = 26
+		breakthrough = 30
 		hardness = 0.92
-		armor_value = 40
+		armor_value = 45
 		soft_attack = 4
 		hard_attack = 0
 		ap_attack = 0
 		air_attack = 0
-		build_cost_ic = 7.5
+		build_cost_ic = 8
 		fuel_consumption = 5.5
 		lend_lease_cost = 8
 		resources = {
@@ -312,14 +360,14 @@ equipments = {
 		maximum_speed = 4
 		reliability = 0.8
 		defense = 13
-		breakthrough = 32
+		breakthrough = 42
 		hardness = 0.94
-		armor_value = 55
+		armor_value = 65
 		soft_attack = 4
 		hard_attack = 0
 		ap_attack = 0
 		air_attack = 0
-		build_cost_ic = 9
+		build_cost_ic = 10.5
 		fuel_consumption = 5.5
 		lend_lease_cost = 8
 		resources = {
@@ -348,14 +396,14 @@ equipments = {
 		maximum_speed = 4
 		reliability = 0.8
 		defense = 16
-		breakthrough = 38
+		breakthrough = 54
 		hardness = 0.95
-		armor_value = 70
+		armor_value = 85
 		soft_attack = 4
 		hard_attack = 0
 		ap_attack = 0
 		air_attack = 0
-		build_cost_ic = 11
+		build_cost_ic = 14
 		fuel_consumption = 5.5
 		lend_lease_cost = 8
 		resources = {

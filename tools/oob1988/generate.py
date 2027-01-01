@@ -109,28 +109,12 @@ def country_file(tag):
     return glob.glob(R + 'history/countries/%s - *.txt' % tag)[0]
 
 
-SOV_OLD = ''.join('''	create_equipment_variant = {
-		name = "%s"
-		type = mbt_chassis_1
-		parent_version = 0
-		obsolete = yes
-		modules = {
-			turret_type_slot = woc_mbt_turret_1
-			main_armament_slot = woc_mbt_gun_1
-			suspension_type_slot = woc_mbt_susp_torsion
-			armor_type_slot = woc_mbt_armor_1
-			engine_type_slot = woc_mbt_diesel_1
-			reload_type_slot = woc_mbt_load_manual
-			ammunition_load_slot = woc_mbt_ammo_%d
-		}
-		icon = "GFX_SOV_mbt_chassis_1_medium"
-	}
-''' % x for x in (('T-55A', 1), ('T-62', 2)))
-
-
-def chassis_of(tag):
+def designs_of(tag):
+    """The designer variants of history/countries: tanks by name, IFVs and APCs by generation."""
     s = open(country_file(tag), encoding='utf-8-sig').read()
-    return {m[1]: int(m[2]) for m in re.finditer(r'name = "([^"]+)"\s*\n\s*type = mbt_chassis_(\d)', s)}
+    found = re.findall(r'name = "([^"]+)"\s*\n\s*type = (mbt|ifv|mechanized)_chassis_(\d)', s)
+    return ({name: int(n) for name, kind, n in found if kind == 'mbt'},
+            {(kind + '_equipment', int(n)): name for name, kind, n in found if kind != 'mbt'})
 
 
 # ---------------------------------------------------------------- equipment
@@ -167,10 +151,20 @@ for f in glob.glob(R + 'history/states/*.txt'):
 def newest(tag, arch):
     have = set().union(*[EN.get(t, set()) for t in techs(tag)])
     c = [e for e in have if (ARCH.get(e) == arch or e == arch) and YEAR.get(e, 9999) <= 1988
-         and not e.startswith('mbt_')]
+         and not e.startswith('mbt_') and '_chassis_' not in e]
     if arch in have:  # the technology unlocks the archetype itself
-        c += [e for e, a in ARCH.items() if a == arch and YEAR[e] <= 1988]
+        c += [e for e, a in ARCH.items() if a == arch and YEAR[e] <= 1988 and '_chassis_' not in e]
     return max(c, key=lambda e: YEAR[e]) if c else None
+
+
+# Built in the tank designer with No Step Back: IFVs and APCs, as well as tanks.
+DESIGNED = ('ifv_equipment', 'mechanized_equipment')
+
+
+def design_of(tag, arch, designs):
+    """(chassis, variant name) of the newest ready model the country has unlocked."""
+    n = int(newest(tag, arch).rsplit('_', 1)[1])
+    return '%s_chassis_%d' % (arch[:-len('_equipment')], n), designs[arch, n]
 
 
 def split(total, weights):
@@ -220,7 +214,7 @@ def production(tag, need, factories, chassis):
     return {k: lines[k] for k in order if k in lines}
 
 
-def instant(tag, need, tanks, chassis, lines, nsb):
+def instant(tag, need, tanks, chassis, designs, lines, nsb):
     out = ['\ninstant_effect = {\n\t# Склад: 10% от штата всех дивизий страны.\n']
     for arch, v in sorted(need.items()):
         amount = int(round(v * 0.1, -1)) or 10
@@ -232,7 +226,10 @@ def instant(tag, need, tanks, chassis, lines, nsb):
             e = newest(tag, arch)
             if not e:
                 continue
-            eq = 'type = %s' % e
+            if nsb and arch in DESIGNED:
+                eq = 'type = %s variant_name = "%s"' % design_of(tag, arch, designs)
+            else:
+                eq = 'type = %s' % e
         out.append('\tadd_equipment_to_stockpile = { %s amount = %d producer = %s }\n' % (eq, amount, tag))
     out.append('\n\t# Линии на старте.\n')
     for arch, n in lines.items():
@@ -242,6 +239,9 @@ def instant(tag, need, tanks, chassis, lines, nsb):
             items = [(('type = mbt_chassis_%d creator = "%s" version_name = "%s"' % (chassis[x], tag, x)) if nsb
                       else 'type = mbt_equipment_%d creator = "%s"' % (chassis[x], tag), k)
                      for x, k in parts.items()]
+        elif nsb and arch in DESIGNED:
+            c, name = design_of(tag, arch, designs)
+            items = [('type = %s creator = "%s" version_name = "%s"' % (c, tag, name), n)]
         else:
             items = [('type = %s creator = "%s"' % (newest(tag, arch), tag), n)]
         for eq, k in items:
@@ -281,36 +281,45 @@ def hook(tag, manpower):
     return fn
 
 
-rw(country_file('SOV'), sov_designs)
 for tag, army in ARMIES.items():
     ns = h['g'] if tag in h['A'] else g  # the module that knows this army's templates
     TEMPLATES = ns['TEMPLATES']
     ns['write_oob'](tag, army)
     base = open(R + 'history/units/%s_1988.txt' % tag, encoding='utf-8-sig').read()
     tank = assign(tag, army.rows)
-    chassis = chassis_of(tag)
+    chassis, designs = designs_of(tag)
     assert set(tank.values()) <= set(chassis), (tag, set(tank.values()) - set(chassis))
     need = collections.Counter()
+    needs = []  # what each division uses
     for template, *_ in army.rows:
         cols, sup = TEMPLATES[tag][template]
+        needs.append(set())
         for b in [b for c in cols for b in c] + sup:
             need.update(NEED.get(b, {}))
+            needs[-1].update(NEED.get(b, {}))
     lines = production(tag, need, FACTORIES[tag], chassis)
     for nsb in (False, True):
         it = iter(range(len(army.rows)))
 
         def add(m):
             i = next(it)
-            if i not in tank:
+            v = []
+            if i in tank:
+                c = chassis[tank[i]]
+                v.append('mbt_chassis_%d = { owner = "%s" version_name = "%s" }' % (c, tag, tank[i]) if nsb
+                         else 'mbt_equipment_%d = { owner = "%s" }' % (c, tag))
+            if nsb:
+                for arch in DESIGNED:
+                    if arch in needs[i] and newest(tag, arch):
+                        c, name = design_of(tag, arch, designs)
+                        v.append('%s = { owner = "%s" version_name = "%s" }' % (c, tag, name))
+            if not v:
                 return m[0]
-            c = chassis[tank[i]]
-            v = ('mbt_chassis_%d = { owner = "%s" version_name = "%s" }' % (c, tag, tank[i]) if nsb
-                 else 'mbt_equipment_%d = { owner = "%s" }' % (c, tag))
-            return m[1] + '\t\tforce_equipment_variants = { %s }\n' % v + m[2]
+            return m[1] + '\t\tforce_equipment_variants = { %s }\n' % ' '.join(v) + m[2]
 
         text = re.sub(r'(\tdivision = \{\n(?:\t\t[^\n]*\n)*?)(\t\}\n)', add, base)
         assert next(it, None) is None
-        text += instant(tag, need, list(tank.values()), chassis, lines, nsb)
+        text += instant(tag, need, list(tank.values()), chassis, designs, lines, nsb)
         open(R + 'history/units/%s_1988%s.txt' % (tag, '_nsb' if nsb else ''), 'w',
              encoding='utf-8-sig', newline='\n').write(text)
     manpower = sum(MANPOWER[b] for row in army.rows

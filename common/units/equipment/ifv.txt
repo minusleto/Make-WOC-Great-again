@@ -8,6 +8,7 @@ equipments = {
 		picture = archetype_motorized_equipment
 		is_buildable = no
 		type = {
+			armor
 			mechanized
 		}
 
@@ -19,7 +20,7 @@ equipments = {
 		}
 		group_by = archetype
 
-		interface_category = interface_category_land
+		interface_category = interface_category_armor
 
 		reliability = 0.8
 		air_attack = 0
@@ -40,9 +41,153 @@ equipments = {
 		}
 
 		supply_truck = no
+
+		module_slots = {
+			main_armament_slot = {
+				required = yes
+				allowed_module_categories = { woc_small_gun woc_autocannon }
+			}
+			turret_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_ifv_turret }
+			}
+			suspension_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_susp_light woc_susp_wheeled }
+			}
+			armor_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_armor_light }
+			}
+			engine_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_engine_diesel woc_engine_gasoline }
+			}
+			special_type_slot_1 = {
+				required = no
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm woc_carrier }
+			}
+			special_type_slot_2 = {
+				required = no
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm woc_carrier }
+			}
+			special_type_slot_3 = {
+				required = no
+				allowed_module_categories = { woc_special woc_smoke woc_protection woc_atgm woc_carrier }
+			}
+			special_type_slot_4 = {
+				required = no
+				allowed_module_categories = { woc_fcs }
+			}
+			reload_type_slot = {
+				required = yes
+				allowed_module_categories = { woc_reload }
+			}
+			ammunition_load_slot = {
+				required = yes
+				allowed_module_categories = { }
+			}
+			secondary_armament_slot = {
+				required = no
+				allowed_module_categories = { woc_coax_mg woc_coax_cannon woc_atgm }
+			}
+			special_type_slot_5 = {
+				required = no
+				allowed_module_categories = { woc_carrier }
+			}
+			special_type_slot_6 = {
+				required = no
+				allowed_module_categories = { woc_protection }
+			}
+		}
+		module_count_limit = {
+			category = woc_smoke
+			count < 2
+		}
+		module_count_limit = {
+			category = woc_atgm
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_tank_dozer_blades
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_additional_mg
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_wet_ammo_storage
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_tank_aux_engine
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_crows_mg
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_tank_aux_engine_2
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_spaced_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_reactive_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_spaced_armor_gen2
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_nera_armor_gen1
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_reactive_armor_gen2
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_afv_troop_capacity
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_afv_gun_ports
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_afv_mine_protection
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_afv_reverse_doors
+			count < 2
+		}
+		module_count_limit = {
+			module = woc_front_mounted_engine
+			count < 2
+		}
+		default_modules = {
+			main_armament_slot = empty
+			turret_type_slot = woc_ifv_soviet_turret
+			suspension_type_slot = woc_tank_torsion_bar_suspension_light
+			armor_type_slot = woc_afv_alum_armor_gen1
+			engine_type_slot = empty
+			reload_type_slot = woc_manual_loading
+			ammunition_load_slot = empty
+		}
 	}
 
 	ifv_equipment_1 = {
+		# С No Step Back вместо готовой машины есть проект в конструкторе.
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1965
 
 		archetype = ifv_equipment
@@ -65,6 +210,10 @@ equipments = {
 	}
 
 	ifv_equipment_2 = {
+		# С No Step Back вместо готовой машины есть проект в конструкторе.
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1975
 
 		archetype = ifv_equipment
@@ -88,6 +237,10 @@ equipments = {
 	}
 
 	ifv_equipment_3 = {
+		# С No Step Back вместо готовой машины есть проект в конструкторе.
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1985
 
 		archetype = ifv_equipment
@@ -111,6 +264,10 @@ equipments = {
 	}
 
 	ifv_equipment_4 = {
+		# С No Step Back вместо готовой машины есть проект в конструкторе.
+		can_be_produced = {
+			NOT = { has_dlc = "No Step Back" }
+		}
 		year = 1995
 
 		archetype = ifv_equipment
@@ -127,6 +284,150 @@ equipments = {
 		hard_attack = 7
 		ap_attack = 75
 		build_cost_ic = 24
+		resources = {
+			steel = 4
+			rubber = 1
+		}
+	}
+
+	# Корпуса конструктора (нужен No Step Back). Без DLC остаются готовые ifv_equipment_N.
+	ifv_chassis_1 = {
+		year = 1965
+
+		archetype = ifv_equipment
+		priority = 41
+		visual_level = 0
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 5
+		reliability = 0.8
+		defense = 27
+		breakthrough = 6
+		hardness = 0.75
+		armor_value = 12
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 5.25
+		fuel_consumption = 3.2
+		lend_lease_cost = 5
+		resources = {
+			steel = 3
+			rubber = 1
+		}
+	}
+
+	ifv_chassis_2 = {
+		year = 1975
+
+		archetype = ifv_equipment
+		parent = ifv_chassis_1
+		priority = 41
+		visual_level = 1
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 5
+		reliability = 0.8
+		defense = 33
+		breakthrough = 12
+		hardness = 0.8
+		armor_value = 14
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 6.75
+		fuel_consumption = 3.2
+		lend_lease_cost = 5
+		resources = {
+			steel = 3
+			rubber = 1
+		}
+	}
+
+	ifv_chassis_3 = {
+		year = 1985
+
+		archetype = ifv_equipment
+		parent = ifv_chassis_2
+		priority = 41
+		visual_level = 2
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 5
+		reliability = 0.8
+		defense = 39
+		breakthrough = 18
+		hardness = 0.85
+		armor_value = 16
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 7.5
+		fuel_consumption = 3.2
+		lend_lease_cost = 5
+		resources = {
+			steel = 4
+			rubber = 1
+		}
+	}
+
+	ifv_chassis_4 = {
+		year = 1995
+
+		archetype = ifv_equipment
+		parent = ifv_chassis_3
+		priority = 41
+		visual_level = 3
+		module_slots = inherit
+		can_be_produced = {
+			has_dlc = "No Step Back"
+		}
+
+		upgrades = {
+			tank_nsb_armor_upgrade
+			tank_nsb_engine_upgrade
+		}
+
+		maximum_speed = 5
+		reliability = 0.8
+		defense = 45
+		breakthrough = 24
+		hardness = 0.85
+		armor_value = 18
+		soft_attack = 0
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+		build_cost_ic = 10.5
+		fuel_consumption = 3.2
+		lend_lease_cost = 5
 		resources = {
 			steel = 4
 			rubber = 1

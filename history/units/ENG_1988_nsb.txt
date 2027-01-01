@@ -81,7 +81,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_3 = { owner = "ENG" version_name = "Challenger 1" } }
+		force_equipment_variants = { mbt_chassis_3 = { owner = "ENG" version_name = "Challenger 1" } mechanized_chassis_3 = { owner = "ENG" version_name = "Saxon" } }
 	}
 	division = {
 		name = "3rd Armoured Division"
@@ -89,7 +89,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "ENG" version_name = "Chieftain Mk 5" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "ENG" version_name = "Chieftain Mk 5" } mechanized_chassis_3 = { owner = "ENG" version_name = "Saxon" } }
 	}
 	division = {
 		name = "4th Armoured Division"
@@ -97,7 +97,7 @@ units = {
 		division_template = "Armoured Division"
 		start_experience_factor = 0.55
 		start_equipment_factor = 1
-		force_equipment_variants = { mbt_chassis_2 = { owner = "ENG" version_name = "Chieftain Mk 5" } }
+		force_equipment_variants = { mbt_chassis_2 = { owner = "ENG" version_name = "Chieftain Mk 5" } mechanized_chassis_3 = { owner = "ENG" version_name = "Saxon" } }
 	}
 	division = {
 		name = "2nd Infantry Division"
@@ -128,7 +128,7 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 30 producer = ENG }
 	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 280 producer = ENG }
 	add_equipment_to_stockpile = { type = mbt_chassis_2 variant_name = "Chieftain Mk 5" amount = 60 producer = ENG }
-	add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 50 producer = ENG }
+	add_equipment_to_stockpile = { type = mechanized_chassis_3 variant_name = "Saxon" amount = 50 producer = ENG }
 	add_equipment_to_stockpile = { type = motorized_equipment_2 amount = 90 producer = ENG }
 	add_equipment_to_stockpile = { type = support_equipment_2 amount = 50 producer = ENG }
 
@@ -144,7 +144,7 @@ instant_effect = {
 		efficiency = 50
 	}
 	add_equipment_production = {
-		equipment = { type = mechanized_equipment_3 creator = "ENG" }
+		equipment = { type = mechanized_chassis_3 creator = "ENG" version_name = "Saxon" }
 		requested_factories = 1
 		efficiency = 50
 	}
