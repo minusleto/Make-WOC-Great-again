@@ -368,7 +368,7 @@
 
 | Страна | Поколение | Образец | Год | Сильное / слабое | В войсках 01.01.1988 | Источник |
 |---|:---:|---|---|---|---|---|
-| СССР | 1965 | Ми-4АВ, вооружённый | 1967–1968, переоборудование | Может нести ПТУР / уязвимая транспортная конструкция | Неясно. Сохранение АВ в строю не подтверждено | [militera.org][s259] · [НВО][s260] |
+| СССР | 1965 | Ми-4АВ, вооружённый | К-4В принят в 1967; 16va датирует ввод Ми-4АВ в строй 1968 годом; музей сообщает о 185 переоборудованных Ми-4А | Может нести ПТУР / уязвимая транспортная конструкция | Неясно. 185 — накопленное число переделок, а семейные оценки 20 машин на 1.10.1986 и 15 на 1.10.1988 не разделяют Ми-4АВ; остаток на 1.1.1988 не установлен | [Polish Aviation Museum][s343] · [16va][s342] · [militera.org][s259] · [НВО][s260] |
 | СССР | 1975 | Ми-24В | 1976 | ПТУР и десантная кабина / тяжёлый для ударной роли | **Да** | [Музей Победы][s261] · [aviastar.org][s262] · [неофициальная транскрипция IISS 1987–1988][mb87] |
 | СССР | 1985 | Ми-24П | 1981, серия | Мощная 30-мм пушка / неподвижная установка | Вероятно. В сводке Ми-24 без разбивки по версиям | [Музей Победы][s261] · [aviastar.org][s262] · [неофициальная транскрипция IISS 1987–1988][mb87] |
 | СССР | 1995 | нет | — | СССР прекратил существование в 1991 году | — | [ТАСС][s008] |
@@ -387,7 +387,7 @@
 | Британия | 1965 | нет | — | Scout уже служил, но его штатный противотанковый вариант документирован позже | — | [HAAF][s277] · [Hansard][s278] |
 | Британия | 1975 | Scout AH.1 с SS.11 | 1971, в британской Рейнской армии | Лёгкий многоцелевой носитель / ручное управление ракетой | Неясно. Вертолёты были, комплектация не уточнена | [Hansard][s278] · [HAAF][s277] · [неофициальная транскрипция IISS 1987–1988][mb87] |
 | Британия | 1985 | Lynx AH.1 с TOW | 1981, начало переоборудования | До восьми ПТУР / ограниченная бронезащита | **Да** | [Aeroflight][s279] · [неофициальная транскрипция IISS 1987–1988][mb87] · [RAeS][s280] |
-| Британия | 1995 | Lynx AH.7 с TOW | AH.7 с 1985 по Helis. С TOW подтверждён в 1991 | Доработанная силовая установка / лёгкая конструкция | Неясно. В перечне 1987 только AH.1 | [RAeS][s280] · [Aeroflight][s279] · [неофициальная транскрипция IISS 1987–1988][mb87] · [helis.com][s281] |
+| Британия | 1995 | Lynx AH.7 с TOW | Forecast International сообщает о 11 AH Mk7, поставленных к июлю 1987; официальный ISD Lynx Mk7 в ответе Минобороны указан как 1988; AH Mk7 с TOW надёжно документирован на фото 1991 года | Доработанные двигатели, трансмиссия и композитный рулевой винт; наличие TOW на AH Mk7 нельзя выводить из вооружения раннего AH.1 | Неясно: сам AH Mk7 существовал до старта, но установка TOW именно на эту модификацию и количество таких машин на 1.1.1988 не установлены | [Forecast International][s340] · [RAeS][s280] · [IISS MB1987][mb87] · [BAOR OOB][s341] |
 | Франция | 1965 | Alouette с AS.11 | 1965, боеготовность комплекса | Лёгкий носитель ПТУР / ручное наведение | **Да**. Подтверждена Alouette III | [IRSEM][s282] · [неофициальная транскрипция IISS 1987–1988][mb87] |
 | Франция | 1975 | SA 316 Alouette III с AS.11 | 1965 для связки Alouette и AS.11. Дата III отдельно неясна | Манёвренность / слабая защита | **Да** | [IRSEM][s282] · [неофициальная транскрипция IISS 1987–1988][mb87] |
 | Франция | 1985 | SA 342M Gazelle HOT | 1980, первые поставки | Лёгкий противотанковый вертолёт / мало брони | **Да** | [ALAT 1][s283] · [ALAT 2][s284] · [неофициальная транскрипция IISS 1987–1988][mb87] |
@@ -789,6 +789,10 @@
 [s338]: https://zbrojni.blob.core.windows.net/pzdata2/TinyMceFiles/psz2_2016.pdf#page=126 "Marek Depczyński, Ewolucja zestawu Śmiercz, Przegląd Sił Zbrojnych nr 2/2016, pp.126–127; принятие 9К58 и отдельная дата модернизированного варианта"
 
 [s339]: https://ipn.gov.pl/download/1/1290251/Polskiewojskaoperacyjnepdfdointenetu.pdf#page=251 "Jarosław Pałka, Polskie wojska operacyjne w Układzie Warszawskim, IPN, 2022, tables 22b–22j, printed pp.250–253; AIPN 02958/414/CD, k.24–42; 1.1.1986 baseline and 1990 plan, not 1.1.1988."
+[s340]: <https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=1464#page=4>
+[s341]: <https://www.scribd.com/document/470049078/BAOR-Order-of-Battle>
+[s342]: <https://www.16va.be/4.3_les_mi-4_eng.html>
+[s343]: <https://muzeumlotnictwa.pl/en/eksponaty/mil-mi-4a-2/>
 [s340]: https://allrefer.hksapientia.org/country-guide-study/germany-east/germany-east148.html "East Germany: A Country Study, Ground Forces; research completed July 1987; transcription of Library of Congress Federal Research Division text."
 [s341]: https://tile.loc.gov/storage-services/master/frd/frdcstdy/cz/czechoslovakiaco00gawd/czechoslovakiaco00gawd.pdf#page=271 "U.S. Marine Corps / Library of Congress, Czechoslovakia: A Country Study, 1987, printed p.237."
 [s342]: https://www.cia.gov/readingroom/docs/DOC_0000969816.pdf#page=14 "CIA, A Comparison of Soviet and US Defense Activities, 1973–87, SOV 88-10052, July 1988; estimate of 1987 inventories and approximately 1,000 deployed BM-22."
