@@ -1,19 +1,23 @@
 # Продолжение аудита A1-F: Иран, Ирак, Югославия и советские соединения
 
-> Тип: временное исследование · статус: пакет 1 из нескольких; A1-F остаётся открытой · срез: 1.01.1988 · ведёт: исследователь · главный по теме: forces-1988-audit-r.md · проверено: 2.01.2027
+> Тип: временное исследование · статус: пакеты 1–3; A1-F остаётся открытой · срез: 1.01.1988 · ведёт: исследователь · главный по теме: forces-1988-audit-r.md · проверено: 2.01.2027
 
 ## 1. Назначение и границы
 
-Этот файл продолжает остаточную задачу A1-F после завершённого A1-R. Пакет закрывает четыре узких вопроса, которые ранее оставались недостаточно разведены: численность и структура IRGC/Basij в Иране; переходная структура Республиканской гвардии Ирака; фактическое состояние реформы Jedinstvo и категории готовности JNA; количественная модель боеготовности советских сил в Центральной Европе.
+Этот файл продолжает остаточную задачу A1-F после завершённого A1-R. Пакеты 1–3 постепенно закрывают остаточные вопросы по Ирану, Ираку, Югославии, СССР, ГДР, Польше, ЧССР и основным армиям НАТО: национальные структуры, резервы, гарнизоны, сроки мобилизации и различие между мирным и военным OOB.
 
 Срез проекта — **1 января 1988 года**. Для каждого источника отдельно отмечены его реальная дата, географический охват и учётная категория. Данные 1987 года, ретроспективы по всей войне и планы на 1990 год не выдаются за точную ведомость на 1.01.1988.
 
 Не изменялись игровые OOB, файлы history/units, шаблоны, численность дивизий в проекте и другие игровые файлы. Выводы предназначены для исправления исторических обоснований и для следующего этапа проверки, а не для автоматического переноса в игру.
 
-## 2. Краткий итог пакета
+## 2. Краткий итог пакетов 1–3
 
 | Страна / система | Что стало яснее | Что нельзя пока утверждать |
 |---|---|---|
+| США | FY1987: 18 активных Army divisions и 10 дивизий ARNG в оценке AUSA; резервные бригады/батальоны усиливали активные дивизии; 6th/10th Light и 25th ID имели неодинаковые переходные стадии; POMCUS ускорял переброску, но зависел от комплектности и обслуживания | Полный unit-by-unit список round-out частей, фактическое состояние каждого POMCUS set и точная готовность всех дивизий на 1.1.1988 не установлены |
+| ФРГ | 12 дивизий, 38 активных бригад (36 полевых типов + HSB 51/56); отдельно шесть дополнительных HSB как мобилизационные Geräteeinheiten | Поимённый полный OOB и фактическая укомплектованность всех резервных HSB на 1.1.1988 не установлены |
+| Великобритания | BAOR: 55 тыс. мирного состава, три бронетанковые дивизии; 2nd ID и территориальные бригады развёртывались при мобилизации; Keystone проверял резервный компонент | Полный поимённый состав TA-бригад для BAOR и точный график развёртывания свыше 150 тыс. не найден |
+| Франция | Реформа 1984 разделила Corps blindé mécanisé, мирную FAR и территориальные силы, создаваемые после решения о мобилизации; в 1987 FAR проверена на учении в ФРГ | Полный бригадный OOB всех шести DB, двух DI, пяти компонентов FAR и территориальных частей на 1.1.1988 не найден |
 | Иран | Регулярная армия и IRGC — две разные структуры; LoC на декабрь 1987 описывает регулярные дивизии отдельно от «возможно восьми» дивизий Pasdaran; Basij — переменная массовая мобилизация, а не обычная армейская численность | Нельзя превращать ни «8», ни ретроспективные «15 lashkar» в бесспорную численность IRGC на 1.01.1988; нет полного списка дивизий, бригад, их личного состава и гарнизонов |
 | Ирак | К началу 1988 CSIS оценивает Республиканскую гвардию минимум в 28 бригад и около 100 тыс. человек; к концу 1987 уже существовали шесть командований/дивизионных эквивалентов | «Шесть эквивалентов» — не доказательство шести полностью укомплектованных стандартных дивизий; корпусная структура и общие 30 пехотных дивизий относятся к более широкому/позднему срезу |
 | ГДР | Шесть дивизий постоянной готовности плюс пять AZ-based мотострелковых дивизий для мобилизационного развёртывания; известны пять учебных центров и таблица пополнения 1987 года | Полный поединичный список оружия и подтверждение всех гарнизонов на 1.1.1988 не найдены; в итоговом мобилизационном балансе Wenzke есть арифметическая разница 30 человек |
@@ -373,3 +377,197 @@ CBO подчёркивает, что только категория I пост�
 - CBO 121 divisional units — театральная совокупность доступных подразделений, включающая 64 подкрепления из советских военных округов; не национальный мирный OOB.
 - Национальные гарнизоны, фактическая исправность техники и индивидуальные людские штаты на 1.01.1988 остаются в работе.
 - OOB, игровые файлы и balance не менялись.
+
+
+## 16. США: фактическая структура армии FY1987, резервное усиление и незавершённые дивизии
+
+### 16.1. Численность личного состава — не равна числу немедленно доступных частей
+
+Официальный *Department of the Army Historical Summary, Fiscal Year 1987* публикует фактические показатели на конец финансового года (30.09.1987). В таблице Total Army End Strength приведены:
+
+| Категория | Фактический показатель |
+|---|---:|
+| Active Army | 780 815 |
+| Army National Guard Selected Reserve | 462 143 |
+| в том числе Reserve / Inactive National Guard | 451 858 / 10 285 |
+| Army Reserve | 601 097 |
+| в том числе Selected Reserve / Individual Ready Reserve | 313 638 / 287 459 |
+| Total Military End Strength (строка источника) | 1 854 340 |
+
+Строки таблицы являются иерархическими компонентами, а не независимыми величинами для простого сложения. В частности, Army Reserve содержит и Selected Reserve, и IRR; National Guard содержит отдельную строку Inactive National Guard. Поэтому 1,854 млн — не численность одновременно находившихся в строю боевых солдат, не число готовых к немедленной отправке военнослужащих и не manpower дивизий. Это общая численность по отчётной классификации Army на конец FY1987. Для оценки немедленной боевой силы следует отдельно смотреть Active Army и состав конкретных Selected Reserve units, а для мобилизации — кто действительно приписан к конкретной части и имеет нужную подготовку. [Department of the Army Historical Summary FY1987, printed pp.11–12, Table 2](https://history.army.mil/portals/143/Images/Publications/catalog/101-19.pdf#page=15).
+
+В том же отчёте указано, что в FY1987 около **55 000 резервистов** участвовали в Overseas Deployment Training (ODT): примерно 2 200 резервных unit / unit cells прошли 25 крупных учений в более чем 50 странах и территориях. Это свидетельство регулярного обучения части резерва в районах будущего применения, но не означает, что все 55 тыс. человек одновременно составляли боевые пополнения европейского театра. Программа CAPSTONE ориентировала командиров резервных частей на их военную организацию и позволяла тренироваться с активными получающими командованиями. [Department of the Army Historical Summary FY1987, printed pp.27–28](https://history.army.mil/portals/143/Images/Publications/catalog/101-19.pdf#page=34).
+
+### 16.2. Дивизионная структура и зависимость от National Guard
+
+AUSA *FY1987 Defense Budget Analysis* показывает для **Army** 18 активных дивизий, 10 дивизий National Guard и 0 дивизий Army Reserve — всего 28 дивизионных штабов в этой классификации. Это не включает три активные дивизии Marine Corps, которые в иных сводках прибавляются к сухопутным силам США.
+
+AUSA прямо предупреждает: пять из 18 активных дивизий зависели от бригад National Guard, чтобы довести свою структуру до полного бригадного состава; ещё четыре дивизии использовали отдельные резервные боевые батальоны. Авторы отдельно оговаривают, что все дивизии, особенно недавно созданные лёгкие пехотные, ещё не были полностью боеготовы. Это более содержательная оценка, чем просто сумма «18 + 10»: число дивизионных штабов не равно числу соединений, полностью укомплектованных активными частями в мирное время. [AUSA, *FY1987 Defense Budget Analysis*, printed p.19](https://www.ausa.org/sites/default/files/SR-FY1987-Defense-Budget-Analysis.pdf#page=19). Печатная страница 19 визуально сверена.
+
+Официальный годовой отчёт армии описывает ещё одну, более широкую формулировку мобилизационного планирования: **пять бригад резервного компонента и шесть манёвренных батальонов должны были усиливать восемь активных дивизий**, включая две лёгкие. Эти 8 дивизий — плановый охват программы round-out, тогда как «пять из 18» у AUSA — более узкая оценка активных дивизий, которые полагались на целые Guard brigades для завершения бригадного состава. Показатели не следует механически складывать: они описывают разные уровни вклада резервов. [Department of the Army Historical Summary FY1987, printed p.32](https://history.army.mil/portals/143/Images/Publications/catalog/101-19.pdf#page=41).
+
+### 16.3. Лёгкие дивизии: штаб уже существует, но формирование ещё идёт
+
+Годовой отчёт FY1987 содержит важные различия по датам и наполнению:
+
+- **6th Infantry Division (Light)** была активирована в марте 1986 года и размещалась между Fort Wainwright и Fort Richardson на Аляске. В FY1987 её строили вокруг 172nd Infantry Brigade; активировали дивизионный артиллерийский батальон и Division Support Command, а 205th Separate Infantry Brigade (USAR, Миннесота) планировалась как brigade round-out. Значит, наличие штабной записи 6th Division не доказывает, что в 1987 году у неё уже были все штатные боевые бригады и тыл.
+- **10th Mountain Division (Light Infantry)** была активирована в FY1985 в Fort Drum, штат Нью-Йорк. В FY1987 она формировала штаб дивизионной артиллерии, батарею управления и артиллерийский батальон, добавила пятый лёгкий пехотный батальон и роту боевой авиации; в роли round-out выступала 27th Infantry Brigade New York Army National Guard. Отдельно указывается, что расширение в Fort Drum зависело от наличия жилой инфраструктуры.
+- **25th Infantry Division** на Гавайях завершила переход к лёгкой структуре в ноябре 1986 года, но батарея 155-мм артиллерии, добавленная к её штату, была запланирована к активации на 16 октября 1987 года; в отчёте на момент подготовки ещё шли комплектование личным составом и получение техники.
+- **29th Infantry Division (ARNG)** также проходила реорганизацию в лёгкую структуру, что не превращает её в активную дивизию регулярной армии.
+
+Следовательно, на дату сценария 1.1.1988 нельзя считать все пять лёгких дивизий полностью одинаковыми по составу и материальной готовности. Отчёт фиксирует переходные этапы, planned round-out units и незавершённые элементы; он не предоставляет одной общей даты, когда каждая дивизия достигла полного боевого штата. [Department of the Army Historical Summary FY1987, printed pp.30–31](https://history.army.mil/portals/143/Images/Publications/catalog/101-19.pdf#page=39).
+
+### 16.4. POMCUS: техника на месте сокращает переброску, но не устраняет мобилизационные ограничения
+
+GAO в докладе *U.S. Military Equipment Prepositioned in Europe* (5 December 1978) объясняет POMCUS как хранение комплектов техники и снабжения для частей, базировавшихся в континентальной части США и предназначенных к переброске в Европу. Каждый комплект был привязан к конкретной части и месту развёртывания; техника хранилась в контролируемых по влажности складах и проходила циклическое обслуживание. В программе «2 + 10» предусматривалось предварительное хранение для двух дивизий и частей обеспечения; позднее к ней добавлялись REFORGER, логистические и медицинские проекты.
+
+Сам GAO при этом отмечал, что даже после улучшений оставались нехватки отдельных видов техники, запасных частей и проблемы контроля компонентов комплектов. Учения по развёртыванию стали реалистичнее, но не моделировали ключевое условие кризиса — фактическое предупреждение/время тревоги. Поэтому «у дивизии есть POMCUS set» означает наличие заранее размещённого имущества для ускорения стратегической переброски, а не автоматическую боеготовность всей дивизии. [GAO, LCD-78-431A, 5 December 1978, printed pp.1–3 and appendices](https://www.gao.gov/assets/lcd-78-431a.pdf).
+
+Отдельный доклад GAO 1986 года выявил проблемы **только в медицинском компоненте POMCUS**: 11 довоенных госпитальных комплектов до перехода на DEPMEDS имели мало или почти не имели разрешённого медицинского оборудования; в пяти общих госпиталях дополнительно проверялись комплектность и подготовка площадок. Это не доказательство недоукомплектованности танковых/механизированных POMCUS sets, но показывает, что предварительное складирование медицинской инфраструктуры и поддерживающих компонентов требовало отдельного контроля. Не распространять этот вывод на весь парк POMCUS. [GAO, NSIAD-86-197, 9 September 1986](https://www.gao.gov/products/nsiad-86-197).
+
+**Вывод по США:** сохранять 18 активных дивизионных штабов Army, 10 дивизий ARNG и отдельную систему трёх активных дивизий USMC, но моделировать готовность по конкретным активным/резервным бригадам и battalion round-out. Для шести и десяти лёгких дивизий не подменять переходное комплектование полностью готовым OOB. POMCUS учитывать как материальный механизм быстрого усиления, а не как дополнительные дивизии, постоянно находившиеся в Европе.
+
+## 17. ФРГ: полевые дивизии, две активные Heimatschutzbrigaden и шесть мобилизационных Geräteeinheiten
+
+### 17.1. Что входит в 38 активных бригад Heerstruktur 4
+
+Официальная историческая справка Bundeswehr описывает Heerstruktur 4 как **три корпуса и двенадцать дивизий**. В составе Feldheer числились 38 активных бригад:
+
+| Тип | Количество |
+|---|---:|
+| Panzerbrigaden | 17 |
+| Panzergrenadierbrigaden | 15 |
+| Luftlandebrigaden | 3 |
+| Gebirgsjägerbrigaden | 1 |
+| Heimatschutzbrigaden 51 и 56, назначенные НАТО | 2 |
+| **Всего** | **38** |
+
+Это различие важно для подсчёта манёвренной структуры: 36 бригад относятся к перечисленным полевым типам, а две Heimatschutzbrigaden 51 (Eutin) и 56 (Neuburg an der Donau) являлись активными соединениями территориальной обороны, назначенными НАТО с 1982 года. Поэтому число «38» нельзя читать как 38 обычных танковых/мотопехотных бригад внутри 12 дивизий. [Bundeswehr, *The History of the German Army*, section Army Structure 4](https://www.bundeswehr.de/en/about-bundeswehr/history/history-german-army).
+
+### 17.2. Шесть дополнительных бригад — не мирные полевые соединения
+
+Правительство ФРГ в ответе Бундестагу от **16 августа 1982 года** прямо сообщило, что Heerstruktur 4 предусматривает ещё **шесть Heimatschutzbrigaden как Geräteeinheiten**, формирование которых должно было завершиться в 1986 году. Эти резервные крупные формирования предназначались для принятия задач активных Heimatschutzbrigaden в тыловых районах; их нельзя прибавлять к 38 активным бригадам как ещё шесть постоянно укомплектованных полевых соединений. [Deutscher Bundestag, Drucksache 9/1917, 16.08.1982, printed p.6](https://dserver.bundestag.de/btd/09/019/0901917.pdf#page=6). Печатная страница 6 визуально проверена.
+
+Конкретный пример даёт Heimatschutzbrigade 61: она была сформирована 1 апреля 1981 года в Schleswig, являлась Geräteeinheit, хранила материальную часть в депо и в случае войны должна была дорасти за счёт вызванных резервистов примерно до **2 800 человек**. Это именно военный целевой штат, а не её мирная численность. Использовать пример HSB 61 для объяснения категории Geräte­einheit, но не выдавать 2 800 как фактический состав каждой из шести бригад без отдельного подтверждения. [Chronik der 6. Panzergrenadierdivision, Heimatschutzbrigade 61](https://pzgrendiv6.de/territorialkommando-schleswig-holstein/verbaende/verfuegungstruppenkommando-41/heimatschutzbrigade-61.html).
+
+### 17.3. Резервисты: наличие списка приписки не означает 100-процентную готовность
+
+В том же ответе Бундестага 1982 года отмечено, что так называемая Verfügungsbereitschaft применялась к частям танковых и танково-гренадерских бригад, а с 1983 года должна была расширяться на Heimatschutz-, Luftlande- и Gebirgsjägerbrigaden. Однако вследствие недостатка специально подготовленных резервистов потребность в Verfügungsbereite в тот момент покрывалась лишь примерно на **73%**. Активные части и Geräteeinheiten регулярно тренировались с приписанными резервистами с интервалами от одного до трёх лет.
+
+73% — оценка ответа 1982 года, а не установленный показатель на 1.1.1988. Её нельзя прямо переносить на все бригады пяти/шести лет спустя; она доказывает лишь, что система зависела от наличия заранее подготовленного и приписанного резервного персонала и не была автоматически полной. [Bundestag, Drucksache 9/1917, printed pp.2–3](https://dserver.bundestag.de/btd/09/019/0901917.pdf#page=2).
+
+Вместе с уже описанным в основном исследовании примером Feldersatzbataillon 101 (Geräteeinheit, хранение имущества для будущих 781 военнослужащих) это подтверждает общий принцип: материальный комплект и мобилизационный штаб могут существовать в мирное время без постоянного батальона с полным личным составом.
+
+**Вывод по ФРГ:** 12 дивизий и 38 активных бригад Heerstruktur 4 сохраняются, но 38 делятся на 36 полевых бригад и две активные HSB 51/56. Шесть дополнительных HSB — мобилизационные Geräte­einheiten, сформированные в плановом порядке к 1986 году, и не должны отображаться как шесть дополнительных мирных бригад. OOB не менялся.
+
+## 18. Великобритания: BAOR, 2nd Infantry Division и Territorial Army — разные категории численности
+
+### 18.1. BAOR на 26 января 1988 года
+
+Министр обороны в Палате общин **26 января 1988 года** описал British Army of the Rhine как I (British) Corps с поддерживающими элементами. Мирная численность BAOR составляла **55 000**; увеличение до 56 000 относилось к плану на конец десятилетия, то есть не было фактом на дату ответа. В мирное время в ФРГ находились три бронетанковые дивизии с семью бронетанковыми бригадами, одна аэромобильная бригада и значительные корпусные части обеспечения.
+
+При мобилизации численность BAOR должна была превысить **150 000** за счёт переброски из Великобритании 2nd Infantry Division (одна регулярная пехотная бригада и две территориальные пехотные бригады) и других соединений. Следовательно, 2nd Infantry Division в мирное время не следует ставить в немецкий гарнизон как постоянно находившуюся там дивизию. Она была британским соединением, которое должно было перейти в BAOR после решения о мобилизации. [Hansard, HC Deb, 26 January 1988, “The Army”](https://api.parliament.uk/historic-hansard/commons/1988/jan/26/the-army).
+
+### 18.2. 6 Brigade и 24 Infantry Brigade: переходная организация именно на дату среза
+
+Тот же ответ уточняет, что **6 Brigade на момент выступления имела только два немеханизированных пехотных батальона**. После четырёхлетнего эксперимента в аэромобильной роли решено передать эту задачу 24 Infantry Brigade, которая находилась в Catterick и входила в 2nd Infantry Division. 24 Brigade должна была получить полк Army Air Corps с Lynx (универсальная и противотанковая роль с TOW) и пользоваться транспортной поддержкой RAF Puma/Chinook.
+
+Переоснащение 6 Brigade в бронетанковую с Challenger и Warrior должно было начаться **в апреле 1988 года**; следовательно, на 1 января 1988 года её нельзя считать уже полностью переведённой в новую бронетанковую бригаду. Нельзя и автоматически считать 24 Brigade в составе BAOR: она базировалась в Великобритании как часть 2nd Division, а её назначение вступало в действие после развёртывания. [Hansard, 26 January 1988, lines on 6 Brigade and 24 Brigade](https://api.parliament.uk/historic-hansard/commons/1988/jan/26/the-army).
+
+### 18.3. Territorial Army: 55 000 assigned to NATO — не BAOR 55 000
+
+В письменном ответе того же дня министр сообщил, что примерно **55 000 военнослужащих Territorial Army** планировалось назначить на задачи НАТО в случае войны; остальные должны были выполнять задачи обороны Великобритании. Это число не является мирной численностью BAOR, хотя численно совпадает с 55 000 её мирного состава. Речь идёт о другой группе людей, иной географии и мобилизационной функции. [Hansard, Written Answers, 26 January 1988, “Territorial Army”](https://api.parliament.uk/historic-hansard/written-answers/1988/jan/26/territorial-army).
+
+Ретроспективный официальный ответ 1991 года даёт годовые данные TA (без Home Service Force): в 1987 году штат составлял **84 400**, фактическая численность — **74 600**, то есть **88%** штата; в 1988 году — 85 300 и 71 800 (84%). Это годовые данные, не точное состояние на 1 января; отдельный ответ указывает 75 019 на 31 января 1988 года, что также позже стартовой даты. В январе 1988 года министр одновременно сообщал, что большинство новых пехотных подразделений второй фазы расширения TA, начатой в апреле 1986 года, уже сформированы и продолжали набор. [Hansard, 13 May 1991, TA strength table](https://hansard.parliament.uk/Commons/1991-05-13/debates/aa73f85a-0db6-450f-8e75-01315798935d/TerritorialArmy); [Hansard, 22 March 1988, exact strength at 31 January](https://hansard.parliament.uk/Commons/1988-03-22/debates/9329eea3-9f84-4a2f-85a7-bb5ffcc1b3c6/TerritorialArmy).
+
+### 18.4. Учения Keystone и Certain Strike — реальное использование резерва, но не полная мобилизация
+
+В том же парламентском выступлении сообщалось, что Exercise Keystone позволил базировавшейся в Великобритании 2nd Infantry Division отработать свою роль в BAOR совместно с элементами I (British) Corps и союзниками. На учения в BAOR прибыло **19 000 человек**, включая примерно **12 500 резервистов Territorial Army**. Это сильное подтверждение практической совместной подготовки регулярных и территориальных подразделений, но не доказательство, что весь штат 2nd Division или все 55 000 TA NATO-assigned были мобилизованы и развёрнуты.
+
+Отдельно на Exercise Certain Strike около 7 000 британских военнослужащих участвовали в учении общей численностью 78 000 человек, в ходе которого 3rd US Corps отрабатывал переброску из США на континент. Это даёт дополнительный пример межсоюзной практики стратегического усиления, не меняя штатный OOB. [Hansard, 26 January 1988, Exercise Keystone and Certain Strike](https://api.parliament.uk/historic-hansard/commons/1988/jan/26/the-army).
+
+**Вывод по Великобритании:** разделить BAOR (55 000 мирного состава), 2nd Infantry Division и TA как разные слои. 2nd Division и территориальные бригады усиливают BAOR после мобилизации; 6 Brigade на 1.1.1988 ещё не является новой бронетанковой бригадой, а её аэромобильную роль принимает 24 Brigade в составе британской 2nd Division. 55 000 TA assigned to NATO нельзя прибавлять к 55 000 BAOR как к уже находившимся в Германии войскам.
+
+## 19. Франция: Corps blindé mécanisé, Force d’action rapide и территориальные силы
+
+### 19.1. Реформа 1984 года: три разных компонента сухопутной армии
+
+Доклад Сената Франции по сухопутным войскам (24 November 1992) ретроспективно описывает реформу **1984 года** как разделение Armée de terre на три компонента:
+
+1. Corps blindé mécanisé и Force d’action rapide (FAR), действующие уже в мирное время;
+2. силы территориальной обороны, которые должны были формироваться после решения о мобилизации;
+3. предварительно размещённые силы в Африке и подразделения в DOM-TOM.
+
+В рамках реформы 1984 года число бронетанковых дивизий сократили с восьми до **шести**; согласно докладу, каждый корпус имел по две бронетанковые дивизии. Две пехотные дивизии были расформированы, а две оставшиеся переданы 1-й армии. Штаб III Corps d’armée был перемещён в Lille. Это важная поправка к попытке складывать все старые дивизионные записи 1977 года с FAR и территориальными формированиями: реорганизация создала разделение между мирным оперативным корпусом, FAR и мобилизационными территориальными частями. [Sénat, Avis n°59, 24 November 1992, printed pp.12–13, retrospective account of the 1984 reform](https://www.senat.fr/rap/1992-1993/i1992_1993_0059_06.pdf#page=12).
+
+### 19.2. Пять дивизионных компонентов FAR — не пять одинаковых дивизий в одном гарнизоне
+
+В том же докладе FAR описана как сочетание трёх существовавших дивизий — 11e Division parachutiste, 9e Division d’infanterie de marine и 27e Division alpine — с двумя новыми формированиями: 6e Division légère blindée и 4e Division aéromobile. FAR могла применяться в Европе, усиливая Corps blindé mécanisé, на территории Франции или за рубежом для урегулирования кризиса. Это подтверждает пять организационных дивизионных компонентов FAR, но не говорит, что все пять были постоянно сосредоточены в одном месте, имели идентичный штат или находились в полной готовности одновременно. [Sénat, Avis n°59, printed p.13](https://www.senat.fr/rap/1992-1993/i1992_1993_0059_06.pdf#page=13).
+
+### 19.3. Гарнизоны штабов FAR и двух новых дивизий
+
+Официальный парламентский сборник письменных вопросов Национального собрания Франции от **11 августа 1986 года** содержит таблицу Formations de l’armée de terre créées entre 1981 et 1985. Она даёт конкретные штабные размещения:
+
+| Формирование / штаб | Город по таблице Assemblée nationale | Что можно утверждать |
+|---|---|---|
+| État-major FAR | Maisons-Laffitte | Подтверждён штаб FAR |
+| État-major 6e DLB | Nîmes | Подтверждён штаб 6-й лёгкой бронетанковой дивизии |
+| État-major 4e DAM / 61e DMT | Nancy | Подтверждён штаб 4-й аэромобильной дивизии в Nancy |
+| 12e DLB / 14e DLB | Saumur / Montpellier | Указаны в списке созданных формирований, но эта таблица сама по себе не доказывает, что это две дополнительные полевые дивизии FAR |
+
+Тот же документ показывает, почему нежелательно использовать только названия дивизий для дислокации: в таблице есть штабы, учебные или специализированные формирования, отдельные полки и территориальные части. Список «созданных формирований» не является полным OOB всех оперативных дивизий на 1.1.1988. [Assemblée nationale, *Questions écrites et réponses des ministres*, 11 August 1986, table “Formations de l’armée de terre créées entre 1981 et 1985”](https://archives.assemblee-nationale.fr/8/qst/8-qst-1986-08-11.pdf#page=81). Текстовый слой таблицы прочитан; PDF endpoint не позволил визуально открыть эту страницу.
+
+### 19.4. Moineau Hardi / Kecker Spatz 87: проверка реального экспедиционного пакета FAR
+
+Совместное франко-западногерманское учение **Moineau Hardi / Kecker Spatz 87** проходило 15–25 сентября 1987 года в ФРГ. Официальная публикация французской Armée de terre 2026 года описывает французский вклад как FAR из **двух дивизий и воздушно-десантной группировки**: задача была показать возможность быстрого ввода сил за пределами Франции и проверить их взаимодействие с немецким корпусом. Это полезное подтверждение реального развёртывания FAR на иностранной территории до даты старта, но оно не подтверждает, что вся штатная пятёрка дивизионных компонентов одновременно перебрасывалась в учение. [Ministère des Armées / Armée de terre, “Redécouvrir la manœuvre dissuasive de l’armée de Terre”, section “L’exercice Moineau Hardi”](https://prod-pf-terre-admin.cloud.defense.gouv.fr/sites/default/files/ccf/NP_CCF_RMG62_WEB.pdf#page=35).
+
+Дополнительная реконструкция состава учения M136 указывает FAR-пакет численностью около **20 000 французских военнослужащих**, включавший штабы 4e DAM (Nancy), 6e DLB (Nîmes), 9e DIMa (Nantes), части 11e DP и 27e DA, 2e Régiment étranger d’infanterie и логистическую бригаду. Источник также приводит общий масштаб учения — 75 000 человек, в том числе 55 000 западногерманских участников (15 000 резервистов) и 20 000 французских. Это вторичная реконструкция порядка сил учения, а не французская штатная ведомость на 1.1.1988; её следует использовать только как подтверждение набора подразделений и реальной совместной практики, не как национальный OOB или полную численность FAR. [M136, “Kecker Spatz 87”](https://m136.de/portfolio-items/kecker-spatz-87/); контрольное современное сообщение: [Le Monde / AFP-AP, 20 September 1987](https://www.lemonde.fr/archives/article/1987/09/20/le-president-mitterrand-et-le-chancelier-kohl-assisteront-aux-grandes-manoeuvres-franco-allemandes_4043772_1819218.html).
+
+**Вывод по Франции:** на 1.1.1988 нужно разделять шесть бронетанковых дивизий Corps blindé mécanisé, две оставшиеся пехотные дивизии 1-й армии, пять дивизионных компонентов FAR и отдельные территориальные формирования, поднимаемые по решению о мобилизации. FAR была реальной мирной силой быстрого реагирования, но учение 1987 года задействовало определённый пакет, не обязательно все пять её дивизионных компонентов. Точный совокупный резервный штат и полный поимённый список территориальных мобилизационных соединений на 1.1.1988 этим пакетом не установлены.
+
+## 20. Обновлённый статус A1-F после пакета 3
+
+| Страна | Что теперь подтверждено | Что остаётся открытым |
+|---|---|---|
+| США | FY1987: 18 активных Army divisions и 10 ARNG divisions в классификации AUSA; резервные бригады/батальоны round-out; незавершённое формирование 6th/10th light divisions; POMCUS sets для усиления из США | Полный unit-by-unit roster 5 round-out brigades и 6 maneuver battalions на 1.1.1988; готовность каждого POMCUS set; точные сроки приёма всей техники и людей |
+| ФРГ | 12 дивизий и 38 активных бригад Heerstruktur 4; 36 полевых типов плюс активные HSB 51/56; шесть дополнительных HSB как мобилизационные Geräteeinheiten | Полный список и readiness каждого HSB 61–66 на дату старта; точные фактические muster figures и техника по каждой резервной бригаде |
+| Великобритания | BAOR: 55 тыс. мирного состава, 3 бронетанковые дивизии/7 бригад; 2nd Infantry Division и часть TA переходят на театр при мобилизации; 6 Brigade ещё не перевооружена в бронетанковую | Полный поимённый состав TA-бригад для 2nd Division, точные сроки развёртывания и полного формирования BAOR >150 тыс. |
+| Франция | Реформа 1984 разделила мирные Corps/FAR и территориальные силы, поднимаемые мобилизацией; подтверждены 6 DB, 2 DI, 5 компонентов FAR и штабные города отдельных формирований; учение 1987 проверило развертывание FAR | Полный OOB 6 DB/2 DI/5 FAR по бригадам на 1.1.1988; точная численность территориальных резервных формирований и сроки их развёртывания |
+
+## 21. Источники пакета 3 и ограничения
+
+9. **Department of the Army**, *Historical Summary, Fiscal Year 1987*, Center of Military History, 1995, printed pp.11–12, 27–32. Provides actual FY1987 end-strength reporting for active Army, National Guard, Army Reserve and IRR; details reserve-component exercises, division round-out, light-division formation and incomplete unit activation/equipment acquisition. The report’s figures refer to the end of FY1987, not a bespoke 1 January 1988 return. Text layer reviewed; the Army-hosted PDF screenshot endpoint was not accessible. [Official Army PDF](<https://history.army.mil/portals/143/Images/Publications/catalog/101-19.pdf>).
+
+10. **Association of the United States Army**, *FY1987 Defense Budget Analysis*, printed p.19. Shows 18 active Army divisions, 10 ARNG divisions, 0 USAR divisions, and says five of the 18 active divisions relied on National Guard brigades to complete their full brigade structure; four additional active divisions relied on one or more reserve combat battalions. Warns that divisions, especially newly activated light divisions, were not all fully combat ready. Printed page 19 visually inspected. [AUSA report](<https://www.ausa.org/sites/default/files/SR-FY1987-Defense-Budget-Analysis.pdf#page=19>).
+
+11. **U.S. General Accounting Office**, *U.S. Military Equipment Prepositioned in Europe: Significant Improvements Made but Some Problems Remain*, LCD-78-431A, 5 December 1978. Defines POMCUS as equipment stored in unit sets at the specific site to which U.S.-based formations would deploy; describes the 2 + 10 programme and reports remaining equipment/repair-part shortages and weaknesses in deployment readiness tests. Text layer reviewed; screenshot of the report’s contents/appendix page inspected, not used to verify numeric inventory tables. [GAO PDF](<https://www.gao.gov/assets/lcd-78-431a.pdf>).
+
+12. **U.S. General Accounting Office**, *Medical Readiness: The U.S. Army Can Improve Its Management of POMCUS Hospital Equipment in Europe*, NSIAD-86-197, 9 September 1986. Hospital-specific audit of POMCUS medical sets: 11 pre-DEPMEDS hospitals had little or no authorized medical equipment sets; follow-on recommendations and status refer to the medical-support component only. Not evidence of a general shortage in combat vehicle POMCUS stocks. [GAO report](<https://www.gao.gov/products/nsiad-86-197>).
+
+13. **Bundeswehr**, *The History of the German Army*, section “Heeresstruktur 4”. Official retrospective source for three corps, 12 divisions, 38 active brigades and the breakdown of 17 Panzer, 15 Panzergrenadier, 3 airborne, 1 mountain brigade and active NATO-assigned Heimatschutzbrigaden 51/56. [Bundeswehr](<https://www.bundeswehr.de/en/about-bundeswehr/history/history-german-army>).
+
+14. **Deutscher Bundestag**, Drucksache 9/1917, 16 August 1982, printed pp.2–6. Official government response on reserve planning: six additional Home Defence Brigades as equipment units due to be established by 1986; reserve readiness coverage reported at approximately 73% at the time due to insufficient specially trained reservists; active units and equipment units regularly trained with assigned reservists on one-to-three-year cycles. Printed p.6 visually inspected for the six additional brigades; text layer reviewed for pp.2–3. [Bundestag PDF](<https://dserver.bundestag.de/btd/09/019/0901917.pdf>).
+
+15. **Chronik der 6. Panzergrenadierdivision**, “Heimatschutzbrigade 61”. Secondary division-history site; documents HSB 61’s formation in Schleswig on 1 April 1981, its Geräteeinheit status, depot storage and wartime target strength of around 2,800 after reservist call-up. Used as a case study, not as the primary proof of the nationwide six-brigade programme. [HSB 61 history](<https://pzgrendiv6.de/territorialkommando-schleswig-holstein/verbaende/verfuegungstruppenkommando-41/heimatschutzbrigade-61.html>).
+
+16. **Hansard**, House of Commons, 26 January 1988, “The Army”. Official ministerial statement for BAOR’s peacetime strength, three armoured divisions/seven brigades, mobilization to more than 150,000 through the transfer of 2nd Infantry Division, 6 Brigade and 24 Brigade transition, and Exercises Keystone/Certain Strike. [Hansard](<https://api.parliament.uk/historic-hansard/commons/1988/jan/26/the-army>).
+
+17. **Hansard**, House of Commons Written Answers, 26 January 1988, “Territorial Army”; and 13 May 1991, annual TA strength table. Official statements distinguish 55,000 TA soldiers planned for NATO tasks from the separate 55,000 peacetime strength of BAOR; the 1991 answer retrospectively reports TA establishment/actual strength by year, excluding the Home Service Force. [26 January 1988](<https://api.parliament.uk/historic-hansard/written-answers/1988/jan/26/territorial-army>) · [13 May 1991](<https://hansard.parliament.uk/Commons/1991-05-13/debates/aa73f85a-0db6-450f-8e75-01315798935d/TerritorialArmy>).
+
+18. **Sénat**, Avis n°59, 24 November 1992, *Défense — Forces terrestres*, printed pp.12–13. Retrospective official account of the 1984 French Army reform: Corps blindé mécanisé and FAR operating in peacetime, territorial forces formed after mobilization, six armored divisions, two remaining infantry divisions and five divisional components of FAR. [Sénat PDF](<https://www.senat.fr/rap/1992-1993/i1992_1993_0059_06.pdf#page=12>).
+
+19. **Assemblée nationale**, *Questions écrites et réponses des ministres*, 11 August 1986, table “Formations de l’armée de terre créées entre 1981 et 1985”. Parliamentary government record listing the FAR headquarters in Maisons-Laffitte, HQ 6e DLB in Nîmes and HQ 4e DAM/61e DMT in Nancy; also lists 12e DLB in Saumur and 14e DLB in Montpellier, but not as a proof that each constituted an additional operational field division. PDF text layer reviewed; screenshot endpoint inaccessible. [Assemblée nationale PDF](<https://archives.assemblee-nationale.fr/8/qst/8-qst-1986-08-11.pdf#page=81>).
+
+20. **Ministère des Armées / Armée de terre**, “Redécouvrir la manœuvre dissuasive de l'armée de Terre”, section “L’exercice Moineau Hardi”. Official retrospective confirms the 15–25 September 1987 Moineau Hardi/Kecker Spatz exercise tested FAR in West Germany as a two-division and airborne-group package. [Armée de terre publication](<https://prod-pf-terre-admin.cloud.defense.gouv.fr/sites/default/files/ccf/NP_CCF_RMG62_WEB.pdf#page=35>).
+
+21. **M136**, “Kecker Spatz 87”, exercise reconstruction. Lists the participating French 4e DAM, 6e DLB, 9e DIMa and elements of the 11e DP and 27e DA; gives an approximate French contribution of 20,000 people. Used only as a secondary exercise OOB, not a national force-strength report. [M136](<https://m136.de/portfolio-items/kecker-spatz-87/>).
+
+## 22. История и ограничения пакета 3
+
+- Пакет 3 уточняет США, ФРГ, Великобританию и Францию; A1-F остаётся открытой.
+- Не складывать 55 000 BAOR и 55 000 TA NATO-assigned: это две разные категории военнослужащих.
+- Не прибавлять 6 дополнительных HSB как мирные бригады к 38 активным бригадам Bundeswehr; это мобилизационные Geräteeinheiten.
+- Не считать все резервные дивизии США и Франции немедленно готовыми к развёртыванию только на основании существования штаба или POMCUS-комплекта.
+- Не переносить французские территориальные формирования, британскую 2nd Infantry Division или немецкие Geräteeinheiten в мирный OOB как полностью укомплектованные соединения.
+- Показатели FY1987, 1982 и 1986 годов сохраняют свои фактические даты и не подменяют точную ведомость на 1.1.1988.
+- OOB, игровые файлы, templates и balance не менялись.
