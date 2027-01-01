@@ -891,3 +891,5 @@
 
 [s428]: https://missilery.info/missile/strela10m "Technical history of the Strela-10 family: 9K35M Strela-10M adopted in 1979; later modifications include 9K35M2 and 9K35M3, the latter adopted in 1989. Cross-checked against the MIET handbook chronology; a technical secondary source, not a Soviet unit return."
 [s429]: https://www.trngcmd.marines.mil/Portals/207/Docs/MCIS/ITEP/RITC-East/FM%20100-2-3.pdf "Headquarters, Department of the Army, FM 100-2-3, *The Soviet Army: Troops, Organization and Equipment*, 6 June 1991, printed p.5-119. Retrospective U.S. Army assessment reports that 2S6 Tunguska had been fielded with the Group of Soviet Forces in Germany from spring 1987. This is a deployment chronology for GSFG, not a total Soviet inventory; the PDF endpoint was inaccessible during verification."
+
+[s430]: https://www.kskdivniy.ru/museum/eksponaty/tunguska/ "Museum of National Military History, Tunguska exhibit. Dates the adoption of 2K22 to 8 September 1982 and describes it as a regimental-level air-defence system for motor-rifle and tank units. Used for adoption date, not quantity."
