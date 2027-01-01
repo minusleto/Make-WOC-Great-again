@@ -1,5 +1,7 @@
 # Ссылки на танковые шасси, модули и технологии в WOC
 
+> Тип: исследование · статус: исторический · срез: по коду · ведёт: Claude · главный по теме: tdf-tank-designer.md · проверено 1.01.2027: место и ссылки (факты не перепроверялись)
+
 Ветка `combat/1988`, коммит `a50964ec`. Пути — от корня WOC; `TDF:` — от `mdredux/` TDF (`992b572`).
 
 **Номера строк получены поиском по файлам. Всё, что сказано о поломках в игре, — вывод из кода (гипотеза): мод не запускался.**
@@ -110,7 +112,7 @@ ID они не называют, но перестанут действоват�
 | `gfx/interface/equipmentdesigner/graphic_db/00_tank_icons.txt:2–12890` | значки вариантов по шасси и странам; для `medium_tank_chassis_0…3` записи есть |
 | `localisation/equipment_l_english.yml:391–4656`, `localisation/english/woc_units_l_english.yml:4–131`, `localisation/replace/woc_units_apc_l_english.yml:2–40` | названия; ключи TDF для корпусов положить в `replace/` |
 
-3D-модели с ID готовой техники не связаны: в `gfx/` нет ссылок на `mbt_`/`afv_`/`ifv_`/`mechanized_equipment`, спрайты назначены подразделениям (`docs/assets-land.md:11`).
+3D-модели с ID готовой техники не связаны: в `gfx/` нет ссылок на `mbt_`/`afv_`/`ifv_`/`mechanized_equipment`, спрайты назначены подразделениям (`docs/guides/assets-land.md:11`).
 
 ## 4. Конструктор и готовая техника без No Step Back
 

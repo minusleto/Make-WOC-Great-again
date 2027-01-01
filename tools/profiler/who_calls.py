@@ -2,7 +2,7 @@
 """
 who_calls.py: какие метки скрипта отвечают за дорогой узел движка.
 
-Перенесено из TDF (mdredux/tools/analysis) с небольшими исправлениями, список в docs/profiling.md.
+Перенесено из TDF (mdredux/tools/analysis) с небольшими исправлениями, список в docs/guides/profiling.md.
 На реальном дампе WOC не проверено.
 
 Таблица self-time говорит, что `any_other_country` или `custom_trigger_tooltip` стоят десятки

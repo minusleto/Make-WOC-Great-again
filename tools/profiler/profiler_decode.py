@@ -2,7 +2,7 @@
 """
 profiler_decode.py: разбор profiler.log Hearts of Iron IV, куда ушло время.
 
-Перенесено из TDF (mdredux/tools/analysis) с исправлениями, список в docs/profiling.md.
+Перенесено из TDF (mdredux/tools/analysis) с исправлениями, список в docs/guides/profiling.md.
 На реальном дампе WOC не проверено.
 
 Формат по документации TDF: дерево с отступом в четыре пробела, узел выглядит как
