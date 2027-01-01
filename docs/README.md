@@ -23,7 +23,7 @@
 
 ## Исследования
 
-Каталог с оценкой доверия — [`research/README.md`](research/README.md).
+Общий каталог направлений исследований — [`research/README.md`](research/README.md). Военные исследования вынесены в отдельный каталог `research/military/`.
 
 ## Инструкции
 

@@ -21,9 +21,9 @@
 | Кто | Роль | Что меняет | Чего не трогает |
 |---|---|---|---|
 | **Claude А** | дивизии | `tools/oob1988/`, `common/units/*.txt` (батальоны и роты), `common/ai_templates/`, `history/units/` (только генератором), `interface/woc_land_unit_icons.gfx`, `localisation/english/woc_units_l_english.yml`, `docs/divisions-design-1988.md`, `docs/design/units-roster.md` | технологии и технику |
-| **Claude Б** | технологии и техника | `common/technologies/`, `common/units/equipment/`, блоки `set_technology` в `history/countries/`, значки техники и технологий, `localisation/equipment_l_english.yml`, `woc_tech_tree_l_english.yml`, `docs/research/tech-*.md`, `vehicle-designers-1988.md` | батальоны, `tools/oob1988/`, `history/units/` |
-| **GPT** | исторические таблицы | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/` | всё остальное, особенно код |
-| **GPT Астра** | штаты дивизий и бригад | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/` | то же |
+| **Claude Б** | технологии и техника | `common/technologies/`, `common/units/equipment/`, блоки `set_technology` в `history/countries/`, значки техники и технологий, `localisation/equipment_l_english.yml`, `woc_tech_tree_l_english.yml`, `docs/research/military/tech-*.md`, `vehicle-designers-1988.md` | батальоны, `tools/oob1988/`, `history/units/` |
+| **GPT** | исторические таблицы | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/military/` | всё остальное, особенно код |
+| **GPT Астра** | штаты дивизий и бригад | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/military/` | то же |
 | **Claude без репозитория** | независимая проверка проекта, потом доктрины | отдаёт вам текст; в репозиторий его кладёт Claude А | — |
 | **Вы** | решения и запуск игры | — | — |
 
@@ -62,7 +62,7 @@
 
 ## 4. Шасси: одно на всех или разные
 
-Решено владельцем 31.12: вариант А для танков, БМП и БТР, ID техники сохранены ([`combat-1988.md`](../combat-1988.md)). Разбор вариантов — в [`vehicle-designers-1988.md`](../research/vehicle-designers-1988.md).
+Решено владельцем 31.12: вариант А для танков, БМП и БТР, ID техники сохранены ([`combat-1988.md`](../combat-1988.md)). Разбор вариантов — в [`vehicle-designers-1988.md`](../research/military/vehicle-designers-1988.md).
 
 ## 5. Исследования
 
@@ -92,7 +92,7 @@
 |---|---|---|
 | Стартовые дивизии, танки по частям, склады, производство | чат Claude от 27–29.12 | `tools/oob1988/`, `combat-1988.md` |
 | Конструктор танков, БМП, БТР | тот же чат | `combat-1988.md`, `common/units/equipment/modules/woc_armor_modules.txt` |
-| Деревья технологий, значки и названия технологий | 2-й агент | `docs/research/tech-tree-1988.md` |
+| Деревья технологий, значки и названия технологий | 2-й агент | `docs/research/military/tech-tree-1988.md` |
 | Доктрины и юниты: концепты | тот же чат, но подробности там уже сжаты | Claude Docs владельца: [доктрины](https://claude.ai/artifact/BZ6aHzx7wBDiUpQqvZXEbW), [юниты](https://claude.ai/artifact/KhWH18p69yywqzDrTNTw7N) |
 
 Концепты доктрин и юнитов не лежат в репозитории, поэтому второй агент их не видит. Перед задачей 10 их нужно перенести в `docs/`.

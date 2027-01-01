@@ -369,13 +369,13 @@ Paradox в патчноутах 1.19.0 заявила **12 полковых ро
 
 ## Файлы этой ветки WOC
 
-- [`docs/combat-1988.md`](../combat-1988.md) — версия, страны, текущее состояние OOB, предупреждение о неполной игровой проверке.
-- [`docs/research/forces-1988.md`](forces-1988.md) и [`forces-1988-add.md`](forces-1988-add.md) — общая численность, дивизии, страны и уточнения по структурам.
-- [`docs/research/infantry-tech-1988.md`](infantry-tech-1988.md) — стрелковое оружие, связь, РЭБ, РХБЗ, ПТРК/ПЗРК.
-- [`docs/research/equipment-1988.md`](equipment-1988.md) — образцы техники, ПТРК/ПЗРК, авиационные носители и даты.
-- [`docs/research/oob-1988.md`](oob-1988.md) — исходные шаблоны и состав соединений.
-- [`common/defines/00_defines.lua`](../../common/defines/00_defines.lua), [`common/unit_tags/00_categories.txt`](../../common/unit_tags/00_categories.txt), [`common/technologies/infantry.txt`](../../common/technologies/infantry.txt), [`common/technologies/artillery.txt`](../../common/technologies/artillery.txt).
-- [`common/ai_templates/_documentation.md`](../../common/ai_templates/_documentation.md), [`common/ai_templates/*.txt`](../../common/ai_templates) и [`tools/oob1988`](../../tools/oob1988).
+- [`docs/combat-1988.md`](../../combat-1988.md) — версия, страны, текущее состояние OOB, предупреждение о неполной игровой проверке.
+- [`docs/research/military/forces-1988.md`](forces-1988.md) и [`forces-1988-add.md`](forces-1988-add.md) — общая численность, дивизии, страны и уточнения по структурам.
+- [`docs/research/military/infantry-tech-1988.md`](infantry-tech-1988.md) — стрелковое оружие, связь, РЭБ, РХБЗ, ПТРК/ПЗРК.
+- [`docs/research/military/equipment-1988.md`](equipment-1988.md) — образцы техники, ПТРК/ПЗРК, авиационные носители и даты.
+- [`docs/research/military/oob-1988.md`](oob-1988.md) — исходные шаблоны и состав соединений.
+- [`common/defines/00_defines.lua`](../../../common/defines/00_defines.lua), [`common/unit_tags/00_categories.txt`](../../../common/unit_tags/00_categories.txt), [`common/technologies/infantry.txt`](../../../common/technologies/infantry.txt), [`common/technologies/artillery.txt`](../../../common/technologies/artillery.txt).
+- [`common/ai_templates/_documentation.md`](../../../common/ai_templates/_documentation.md), [`common/ai_templates/*.txt`](../../../common/ai_templates) и [`tools/oob1988`](../../../tools/oob1988).
 
 ## Внешние источники
 

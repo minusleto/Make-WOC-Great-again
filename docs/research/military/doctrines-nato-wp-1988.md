@@ -324,17 +324,17 @@ Finnish Defence Studies описывает эшелонированную ата
 
 ## Файлы WOC
 
-- [AGENTS.md](../../AGENTS.md) — классы доказательности и правила работы.
-- [descriptor.mod](../../descriptor.mod) — целевая версия и `replace_path`.
-- [Документация доктрин WOC](../../common/doctrines/_documentation.md).
-- [Сухопутные grand doctrines](../../common/doctrines/grand_doctrines/land_grand_doctrines.txt).
-- [Сухопутные tracks](../../common/doctrines/tracks/land_doctrine_tracks.txt).
-- [Пехотные поддоктрины](../../common/doctrines/subdoctrines/land/infantry_subdoctrines.txt) — пустой файл на HEAD исследования.
-- [Бронетанковые поддоктрины](../../common/doctrines/subdoctrines/land/armor_subdoctrines.txt).
-- [Поддоктрины огневой поддержки](../../common/doctrines/subdoctrines/land/combat_support_subdoctrines.txt).
-- [Оперативные поддоктрины](../../common/doctrines/subdoctrines/land/operations_subdoctrines.txt).
-- [AI-стратегии доктрин](../../common/ai_strategy/doctrines.txt).
-- [Категории подразделений](../../common/unit_tags/00_categories.txt).
+- [AGENTS.md](../../../AGENTS.md) — классы доказательности и правила работы.
+- [descriptor.mod](../../../descriptor.mod) — целевая версия и `replace_path`.
+- [Документация доктрин WOC](../../../common/doctrines/_documentation.md).
+- [Сухопутные grand doctrines](../../../common/doctrines/grand_doctrines/land_grand_doctrines.txt).
+- [Сухопутные tracks](../../../common/doctrines/tracks/land_doctrine_tracks.txt).
+- [Пехотные поддоктрины](../../../common/doctrines/subdoctrines/land/infantry_subdoctrines.txt) — пустой файл на HEAD исследования.
+- [Бронетанковые поддоктрины](../../../common/doctrines/subdoctrines/land/armor_subdoctrines.txt).
+- [Поддоктрины огневой поддержки](../../../common/doctrines/subdoctrines/land/combat_support_subdoctrines.txt).
+- [Оперативные поддоктрины](../../../common/doctrines/subdoctrines/land/operations_subdoctrines.txt).
+- [AI-стратегии доктрин](../../../common/ai_strategy/doctrines.txt).
+- [Категории подразделений](../../../common/unit_tags/00_categories.txt).
 - [Исследование рот и полковой поддержки](infantry-companies-1988.md).
 
 ## Внешние исторические источники

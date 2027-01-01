@@ -664,11 +664,11 @@
 
 ### Внутренние материалы WOC (контекст, не историческое доказательство)
 
-- `docs/research/infantry-tech-1988.md` — исходная матрица, которую это исследование проверяет.
-- `docs/research/tech-tree-1988.md` — структура технологий 1965–1995.
+- `docs/research/military/infantry-tech-1988.md` — исходная матрица, которую это исследование проверяет.
+- `docs/research/military/tech-tree-1988.md` — структура технологий 1965–1995.
 - `docs/archive/land-equipment-1988.md`, `equipment-1988.md` — наземная техника и вооружение.
-- `docs/research/forces-1988.md`, `forces-1988-add.md`, `oob-1988.md` — силы и типовые соединения.
-- `docs/research/mobilization-readiness-1988.md` — мобилизационная готовность и уровень развёртывания.
+- `docs/research/military/forces-1988.md`, `forces-1988-add.md`, `oob-1988.md` — силы и типовые соединения.
+- `docs/research/military/mobilization-readiness-1988.md` — мобилизационная готовность и уровень развёртывания.
 - `history/countries/*.txt`, `common/technologies/infantry.txt`, `common/technologies/electronic_mechanical_engineering.txt` — фактические стартовые уровни и значения технологий в WOC.
 
 ---
@@ -682,4 +682,4 @@
 - Старый `infantry-tech-1988.md` не редактировался. Этот новый документ фиксирует, что в нём нужно уточнить.
 - Игровые технологии, локализация, OOB, шаблоны, техника, скрипты и генераторы не изменялись.
 - Игра не запускалась; статические тесты WOC не запускались. Исследование не является проверкой игрового баланса.
-- Изменение ограничено одним новым файлом: `docs/research/infantry-equipment-inventory-1988.md`.
+- Изменение ограничено одним новым файлом: `docs/research/military/infantry-equipment-inventory-1988.md`.
