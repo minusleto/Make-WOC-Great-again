@@ -21,7 +21,7 @@ guiTypes = {
 
 		iconType = {
 			name = "equipment_image_overlay"
-			spriteType = "GFX_TC_heavy_tank_chassis"
+			spriteType = "GFX_TC_woc_mbt_hull"
 			position = { x=0 y=0 }
 		}
 
@@ -49,7 +49,7 @@ guiTypes = {
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_main_armament_slot"
+						spriteType = "GFX_TM_woc_mbt_main_armament"
 						position = { x=0 y=0 }
 					}
 				}
@@ -81,7 +81,7 @@ guiTypes = {
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_turret_type_slot"
+						spriteType = "GFX_TM_woc_mbt_turret_type"
 						position = { x=0 y=0 }
 					}
 				}
@@ -155,7 +155,7 @@ guiTypes = {
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_engine_type_slot"
+						spriteType = "GFX_TM_woc_mbt_engine_type"
 						position = { x=0 y=0 }
 					}
 				}
@@ -180,7 +180,7 @@ guiTypes = {
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_suspension_type_slot"
+						spriteType = "GFX_TM_woc_mbt_suspension_type"
 						position = { x=0 y=0 }
 					}
 				}
@@ -210,11 +210,6 @@ guiTypes = {
 						position = { x=0 y=0 }
 					}
 
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_armor_type_slot"
-						position = { x=0 y=0 }
-					}
 				}
 			}
 		}

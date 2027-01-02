@@ -10,6 +10,7 @@
 - Значки технологий и техники с годом до 1999 включительно и значки наземных юнитов TDF.
 
 - Конструктор танков, БМП и БТР (01.01.2027): значки модулей и категорий (`interface/woc_armor_designer.gfx`, 59 новых `.dds` в `gfx/interface/technologies/modules/` и `gfx/interface/equipmentdesigner/afv/`), окна `interface/equipmentdesigner/tanks/woc_{mbt,ifv,mechanized}_equipment.gui` и названия модулей (`woc_armor_designer_l_english.yml`). Тот же источник и лицензия.
+- 02.01.2027: чертежи и подсветки конструктора (14 `.dds` в `gfx/interface/equipmentdesigner/{tanks,afv}/generic/`; `woc_mbt_engine.dds` — это `generic_heavy_tank_engine.dds` из TDF под новым именем) и 3D-модели Leopard 1A5, Chieftain, Challenger, FV432, Warrior, AMX-30, Type 59I (`gfx/entities/woc_md_armor_models.asset` и `.gfx`, меши, текстуры и анимации в `gfx/models/units/`). Тот же источник и лицензия. Меш FV432 ссылается на `ENG__tank_normal_texture.dds`, которой нет и в TDF.
 
 ## Чего не хватает до работы в игре
 - `motorized`, `mechanized`, `armored_infantry`, `medium_armor`, `light_armor` переведены на `MD4_*`; остальные юниты пока на ванильных спрайтах.

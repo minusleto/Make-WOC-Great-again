@@ -43,3 +43,18 @@ animation = {
 	name = "GER_APC_Fuchs_attack_animation"
 	file = "GER_APC_Fuchs_attack.anim"
 }
+
+animation = {
+	name = "Leopard1A5_attack_animation"
+	file = "Leopard1A5_attack.anim"
+}
+
+animation = {
+	name = "Leopard1A5_idle_animation"
+	file = "Leopard1A5_idle.anim"
+}
+
+animation = {
+	name = "Leopard1A5_move_animation"
+	file = "Leopard1A5_move.anim"
+}

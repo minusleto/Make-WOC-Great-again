@@ -250,3 +250,5 @@
  mechanized_chassis_4:0 "APC Chassis IV"
  mechanized_chassis_4_short:0 "APC IV"
  mechanized_chassis_4_desc:0 "Hull and basic fittings; pick the turret, armament, engine and armour in the designer."
+ tank_designer_ifv_equipment:0 "Infantry Fighting Vehicle"
+ tank_designer_mechanized_equipment:0 "Armored Personnel Carrier"

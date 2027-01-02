@@ -250,6 +250,40 @@ class Armies1988(unittest.TestCase):
                 self.assertLessEqual({(n, c) for c, n in used}, made)
                 self.assertNotRegex(text, r'(?:mbt|ifv|mechanized)_equipment_\d')
 
+    def test_designs_have_models(self):
+        """Every armored variant names a 3D model whose entity and mesh file are in the mod."""
+        entities, meshes = {}, {}
+        for path in glob.glob(R + 'gfx/entities/*'):
+            text = read(path)
+            for m in re.finditer(r'\b(entity|pdxmesh)\s*=\s*\{', text):
+                depth = 0
+                for k in range(m.end() - 1, len(text)):
+                    depth += {'{': 1, '}': -1}.get(text[k], 0)
+                    if not depth:
+                        break
+                body = text[m.end():k]
+                name = re.search(r'\bname\s*=\s*"([^"]+)"', body)
+                if m[1] == 'pdxmesh' and name:
+                    meshes[name[1]] = re.search(r'\bfile\s*=\s*"([^"]+)"', body)[1]
+                elif name:
+                    found = re.search(r'\bpdxmesh\s*=\s*"?([\w.-]+)', body)
+                    parent = re.search(r'\bclone\s*=\s*"([^"]+)"', body)
+                    entities[name[1]] = (found and found[1], parent and parent[1])
+        files = [R + 'common/scripted_effects/woc_armor_designs.txt'] + glob.glob(R + 'history/countries/*.txt')
+        for path in files:
+            text = read(path)
+            variants = len(re.findall(r'type = (?:mbt|ifv|mechanized)_chassis_\d', text))
+            models = re.findall(r'type = (?:mbt|ifv|mechanized)_chassis_\d\s*\n\s*model = "([^"]+)"', text)
+            with self.subTest(file=os.path.basename(path)):
+                self.assertEqual(len(models), variants)
+                for model in models:
+                    self.assertIn(model, entities)
+                    mesh, parent = entities[model]
+                    while not mesh and parent:
+                        mesh, parent = entities[parent]
+                    self.assertIn(mesh, meshes, model)
+                    self.assertTrue(os.path.isfile(R + meshes[mesh]), meshes[mesh])
+
     def test_manpower(self):
         def check(tag, templates, divisions, _):
             total = sum(UNITS[u]['manpower'] for u in battalions(templates, divisions))

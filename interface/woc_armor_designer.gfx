@@ -288,6 +288,20 @@ spriteTypes = {
 	spriteType = { name = "GFX_YUG_mechanized_chassis_2_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC3.dds" }
 	spriteType = { name = "GFX_YUG_mechanized_chassis_3_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC4.dds" }
 	spriteType = { name = "GFX_YUG_mechanized_chassis_4_medium" texturefile = "gfx/interface/technologies/SOV/LAND/APC4.dds" }
-	# Силуэт лёгкой бронемашины в конструкторе
-	spriteType = { name = "GFX_TC_afv_hull" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_blueprint_alt.dds" }
+	# Чертежи конструктора и подсветка частей (Millennium Dawn через TDF, CC BY-SA 4.0)
+	spriteType = { name = "GFX_TC_woc_mbt_hull" texturefile = "gfx/interface/equipmentdesigner/tanks/generic/generic_heavy_tank_blueprint_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mbt_main_armament" texturefile = "gfx/interface/equipmentdesigner/tanks/generic/generic_heavy_tank_gun_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mbt_turret_type" texturefile = "gfx/interface/equipmentdesigner/tanks/generic/generic_heavy_tank_turret_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mbt_suspension_type" texturefile = "gfx/interface/equipmentdesigner/tanks/generic/generic_heavy_tank_suspension_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mbt_engine_type" texturefile = "gfx/interface/equipmentdesigner/tanks/generic/woc_mbt_engine.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TC_afv_hull" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_blueprint_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_ifv_main_armament" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_gun_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_ifv_turret_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_turret_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_ifv_suspension_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_suspension_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_ifv_engine_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_afv_engine.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TC_woc_apc_hull" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_apc_blueprint_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mechanized_main_armament" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_apc_gun_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mechanized_turret_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_apc_turret_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mechanized_suspension_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_apc_suspension_alt.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_TM_woc_mechanized_engine_type" texturefile = "gfx/interface/equipmentdesigner/afv/generic/generic_apc_engine.dds" legacy_lazy_load = no }
 }
