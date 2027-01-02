@@ -15,17 +15,15 @@
 
 | Тема | Главный документ |
 |---|---|
-| Что сделано в боевой системе, как устроено, решения владельца | [`combat-1988.md`](combat-1988.md) |
-| Составы стартовых дивизий и их обоснование | [`divisions-design-1988.md`](divisions-design-1988.md) |
+| Что сделано в боевой системе, как устроено, решения владельца | [`combat-1988.md`](design/combat-1988.md) |
+| Составы стартовых дивизий: обоснование и что стоит в игре | [`divisions-design-1988.md`](design/divisions-design-1988.md) |
 | Батальоны, роты, ширина, эпохи после 1988, ванильные файлы (предложение) | [`design/units-roster.md`](design/units-roster.md) |
-
-`combat-1988.md` и `divisions-design-1988.md` лежат не в `design/`: на них по этим путям ссылаются документы, которые сейчас в работе и не редактируются.
 
 ## Исследования
 
-Общий каталог направлений исследований — [`research/README.md`](research/README.md). Военные исследования вынесены в отдельный каталог `research/military/`.
+Общий каталог направлений исследований — [`research/README.md`](research/README.md). Военные исследования — в [`research/military/README.md`](research/military/README.md); войска по странам — в [`forces-1988.md`](research/military/forces-1988.md).
 
-Текущий временный пакет A1-F по Ирану, Ираку, Югославии и советским соединениям — [`forces-1988-followup-audit.md`](research/military/forces-1988-followup-audit.md); он дополняет основной аудит и пока не архивирован.
+Текущий временный пакет A1-F по Ирану, Ираку, Югославии и советским соединениям — [`forces-1988-followup-audit.md`](research/military/forces-1988-followup-audit.md); он дополняет `forces-1988.md` и будет влит туда после завершения задачи.
 
 ## Инструкции
 

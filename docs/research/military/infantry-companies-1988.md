@@ -119,7 +119,7 @@ Paradox в патчноутах 1.19.0 заявила **12 полковых ро
 | Собственные категории полковой поддержки | Объявлены, но не привязаны к найденным ID | В просмотренных определениях WOC не найдено соответствующего использования этих четырёх специальных категорий. |
 | Шаблоны OOB | Полкового блока не найдено | В текущих `history/units/*_1988*.txt` используются `support` и `regiments`; `regimental_support` не найден. |
 | Шаблоны ИИ | Полкового блока не найдено | В 14 проверенных файлах `common/ai_templates` присутствуют `support` и `regiments`, но не `regimental_support`. |
-| Проверка в игре | Не подтверждена | `docs/combat-1988.md` предупреждает, что стартовые дивизии/шаблоны ещё не прошли полноценную игровую проверку. |
+| Проверка в игре | Не подтверждена | `docs/design/combat-1988.md` предупреждает, что стартовые дивизии/шаблоны ещё не прошли полноценную игровую проверку. |
 
 ### Важная оговорка о наследовании ванили
 
@@ -136,7 +136,7 @@ Paradox в патчноутах 1.19.0 заявила **12 полковых ро
 | Технологии РСЗО/мотопехоты | Есть бонусы для `rocket_battery` и `mot_fire_support`, но в проверенных блоках не найдено соответствующего `enable_subunits`. | Бонус к ID не доказывает, что ID доступен стране. Нужна проверка загрузки/разблокировки. |
 | `fire_support` | Явного открытия в просмотренных собственных технологиях не найдено. | Доступность не подтверждена. |
 
-Список обычных рот выше подтверждён блоком `enable_subunits` в `tech_support`; фактическая доступность по странам зависит от стартовых технологий и условий. Для шести кандидатов статус неодинаков: WOC включает `field_guns`, `anti_air_battery` и `anti_tank_battery` в технологические unlock; `rocket_battery` и `mot_fire_support` встречаются как цели модификаторов, но не как найденные unlock; для `fire_support` явного открытия не найдено. Ни для одного из этих ID это не заменяет отсутствующее определение подотряда. Согласно `docs/combat-1988.md`, у IRQ, PER и YUG сейчас только базовые технологии; в их текущих AI-шаблонах нет рот поддержки и ПВО.
+Список обычных рот выше подтверждён блоком `enable_subunits` в `tech_support`; фактическая доступность по странам зависит от стартовых технологий и условий. Для шести кандидатов статус неодинаков: WOC включает `field_guns`, `anti_air_battery` и `anti_tank_battery` в технологические unlock; `rocket_battery` и `mot_fire_support` встречаются как цели модификаторов, но не как найденные unlock; для `fire_support` явного открытия не найдено. Ни для одного из этих ID это не заменяет отсутствующее определение подотряда. Согласно `docs/design/combat-1988.md`, у IRQ, PER и YUG сейчас только базовые технологии; в их текущих AI-шаблонах нет рот поддержки и ПВО.
 
 ### Что уже занято в обычной поддержке и что пустует
 
@@ -146,7 +146,7 @@ Paradox в патчноутах 1.19.0 заявила **12 полковых ро
 - Полковые ячейки в существующих шаблонах OOB остаются пустыми, поскольку генератор и исходные массивы шаблонов не формируют блок `regimental_support`.
 - Шаблоны ИИ не заполняют полковые роты. Даже если интерфейс позволяет игроку выбрать роту, это не означает, что ИИ научится назначать её нужному полку.
 
-Источники по файлам: `descriptor.mod`, `common/defines/00_defines.lua`, `common/unit_tags/00_categories.txt`, `common/units/infantry.txt`, `common/units/artillery.txt`, `common/units/anti-air.txt`, `common/units/anti_tank.txt`, `common/technologies/infantry.txt`, `common/technologies/artillery.txt`, `interface/subuniticons.gfx`, `localisation/english/woc_units_l_english.yml`, `common/ai_templates/*.txt`, `common/ai_templates/_documentation.md`, `history/units/*_1988*.txt`, `tools/oob1988/generate.py`, `tools/oob1988/armies.py`, `tools/oob1988/armies_extra.py`, `docs/combat-1988.md`.
+Источники по файлам: `descriptor.mod`, `common/defines/00_defines.lua`, `common/unit_tags/00_categories.txt`, `common/units/infantry.txt`, `common/units/artillery.txt`, `common/units/anti-air.txt`, `common/units/anti_tank.txt`, `common/technologies/infantry.txt`, `common/technologies/artillery.txt`, `interface/subuniticons.gfx`, `localisation/english/woc_units_l_english.yml`, `common/ai_templates/*.txt`, `common/ai_templates/_documentation.md`, `history/units/*_1988*.txt`, `tools/oob1988/generate.py`, `tools/oob1988/armies.py`, `tools/oob1988/armies_extra.py`, `docs/design/combat-1988.md`.
 
 ## 1.5. Что потребуется для своей полковой роты
 
@@ -369,11 +369,11 @@ Paradox в патчноутах 1.19.0 заявила **12 полковых ро
 
 ## Файлы этой ветки WOC
 
-- [`docs/combat-1988.md`](../../combat-1988.md) — версия, страны, текущее состояние OOB, предупреждение о неполной игровой проверке.
-- [`docs/research/military/forces-1988.md`](forces-1988.md) и [`forces-1988-add.md`](forces-1988-add.md) — общая численность, дивизии, страны и уточнения по структурам.
+- [`docs/design/combat-1988.md`](../../design/combat-1988.md) — версия, страны, текущее состояние OOB, предупреждение о неполной игровой проверке.
+- [`docs/research/military/forces-1988.md`](forces-1988.md) и [`forces-1988.md`](forces-1988.md) — общая численность, дивизии, страны и уточнения по структурам.
 - [`docs/research/military/infantry-tech-1988.md`](infantry-tech-1988.md) — стрелковое оружие, связь, РЭБ, РХБЗ, ПТРК/ПЗРК.
 - [`docs/research/military/equipment-1988.md`](equipment-1988.md) — образцы техники, ПТРК/ПЗРК, авиационные носители и даты.
-- [`docs/research/military/oob-1988.md`](oob-1988.md) — исходные шаблоны и состав соединений.
+- [`docs/research/military/forces-1988.md`](forces-1988.md) — исходные шаблоны и состав соединений.
 - [`common/defines/00_defines.lua`](../../../common/defines/00_defines.lua), [`common/unit_tags/00_categories.txt`](../../../common/unit_tags/00_categories.txt), [`common/technologies/infantry.txt`](../../../common/technologies/infantry.txt), [`common/technologies/artillery.txt`](../../../common/technologies/artillery.txt).
 - [`common/ai_templates/_documentation.md`](../../../common/ai_templates/_documentation.md), [`common/ai_templates/*.txt`](../../../common/ai_templates) и [`tools/oob1988`](../../../tools/oob1988).
 

@@ -20,7 +20,7 @@
 
 | Кто | Роль | Что меняет | Чего не трогает |
 |---|---|---|---|
-| **Claude А** | дивизии | `tools/oob1988/`, `common/units/*.txt` (батальоны и роты), `common/ai_templates/`, `history/units/` (только генератором), `interface/woc_land_unit_icons.gfx`, `localisation/english/woc_units_l_english.yml`, `docs/divisions-design-1988.md`, `docs/design/units-roster.md` | технологии и технику |
+| **Claude А** | дивизии | `tools/oob1988/`, `common/units/*.txt` (батальоны и роты), `common/ai_templates/`, `history/units/` (только генератором), `interface/woc_land_unit_icons.gfx`, `localisation/english/woc_units_l_english.yml`, `docs/design/divisions-design-1988.md`, `docs/design/units-roster.md` | технологии и технику |
 | **Claude Б** | технологии и техника | `common/technologies/`, `common/units/equipment/`, блоки `set_technology` в `history/countries/`, значки техники и технологий, `localisation/equipment_l_english.yml`, `woc_tech_tree_l_english.yml`, `docs/research/military/tech-*.md`, `vehicle-designers-1988.md` | батальоны, `tools/oob1988/`, `history/units/` |
 | **GPT** | исторические таблицы | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/military/` | всё остальное, особенно код |
 | **GPT Астра** | штаты дивизий и бригад | документ своей задачи из [реестра](prompts_next_1988.md) в `docs/research/military/` | то же |
@@ -62,7 +62,7 @@
 
 ## 4. Шасси: одно на всех или разные
 
-Решено владельцем 31.12: вариант А для танков, БМП и БТР, ID техники сохранены ([`combat-1988.md`](../combat-1988.md)). Разбор вариантов — в [`vehicle-designers-1988.md`](../research/military/vehicle-designers-1988.md).
+Решено владельцем 31.12: вариант А для танков, БМП и БТР, ID техники сохранены ([`combat-1988.md`](../design/combat-1988.md)). Разбор вариантов — в [`vehicle-designers-1988.md`](../research/military/vehicle-designers-1988.md).
 
 ## 5. Исследования
 

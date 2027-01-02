@@ -50,7 +50,7 @@ def cities(owner, names):
 
 
 # ------------------------------------------------------------------ templates
-# Notation of docs/divisions-design-1988.md, section 4.3: one column per "/", a column may mix
+# Notation of docs/design/divisions-design-1988.md, section 4.3: one column per "/", a column may mix
 # battalions of one group only. Air assault, BMD and helicopter companies are not in the mod yet,
 # so plain infantry and paratroopers stand in for them.
 BATTALIONS = {

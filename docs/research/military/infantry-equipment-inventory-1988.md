@@ -667,7 +667,7 @@
 - `docs/research/military/infantry-tech-1988.md` — исходная матрица, которую это исследование проверяет.
 - `docs/research/military/tech-tree-1988.md` — структура технологий 1965–1995.
 - `docs/archive/land-equipment-1988.md`, `equipment-1988.md` — наземная техника и вооружение.
-- `docs/research/military/forces-1988.md`, `forces-1988-add.md`, `oob-1988.md` — силы и типовые соединения.
+- `docs/research/military/forces-1988.md` — силы и типовые соединения.
 - `docs/research/military/mobilization-readiness-1988.md` — мобилизационная готовность и уровень развёртывания.
 - `history/countries/*.txt`, `common/technologies/infantry.txt`, `common/technologies/electronic_mechanical_engineering.txt` — фактические стартовые уровни и значения технологий в WOC.
 

@@ -370,7 +370,7 @@ TDF не объявляет для вертолётов полностью от�
 ### Ванильный HOI4 и состояние WOC
 23. [HOI4 Wiki, “Unit modding”, блоки Units и How to add new Groups](https://github.com/thelight0211/hoi4-wiki/blob/main/Unit%20modding%20-%20Hearts%20of%20Iron%204%20Wiki.md), параметры sub_units, can_be_parachuted, need/essential и группы.
 24. [Public HOI4 modding documentation, “Division modding”](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/hoi4_wiki/division_modding.md), разделы Division template и How vanilla names and selects order of battle files: regiments/support, загрузка OOB и различия DLC. Это сторонняя документация по публичной wiki, не исходные файлы целевой игры 1.19.2.
-25. WOC, ветка combat/1988: common/units/helicopter_brigade.txt, common/units/infantry.txt, common/units/equipment/helicopter.txt, history/units/*_1988.txt, descriptor.mod и docs/combat-1988.md. Это источники только для состояния самого мода, не для исторических чисел.
+25. WOC, ветка combat/1988: common/units/helicopter_brigade.txt, common/units/infantry.txt, common/units/equipment/helicopter.txt, history/units/*_1988.txt, descriptor.mod и docs/design/combat-1988.md. Это источники только для состояния самого мода, не для исторических чисел.
 
 ### TDF — только внешнее сравнение (External)
 
@@ -397,7 +397,7 @@ TDF не объявляет для вертолётов полностью от�
 - Текстовые файлы WOC и указанные выше текстовые файлы TDF проверены через GitHub; TDF использован только как внешний пример, игровые файлы WOC не менялись.
 - Исходные ванильные файлы установленной версии 1.19.2 не предоставлены. Механика реального вертолётного транспорта и поведение ИИ на этой версии не проверялись в игре.
 - Статические тесты WOC не запускались: изменяется только исследовательская документация.
-- В качестве основы использованы [equipment-1988.md](equipment-1988.md) (сводка поколений, дат принятия/поставок и наличия), [infantry-companies-1988.md](infantry-companies-1988.md) (уровень подразделения и роль вертолётной поддержки) и [country-data-audit-1988.md](country-data-audit-1988.md) (сверка стран). Их таблицы техники не переписывались; B1 добавляет организационный, технический и интеграционный аудит.
+- В качестве основы использованы [equipment-1988.md](equipment-1988.md) (сводка поколений, дат принятия/поставок и наличия), [infantry-companies-1988.md](infantry-companies-1988.md) (уровень подразделения и роль вертолётной поддержки) и [forces-1988.md](forces-1988.md) (сверка стран). Их таблицы техники не переписывались; B1 добавляет организационный, технический и интеграционный аудит.
 - Два варианта интеграции и вопросы владельцу зафиксированы в §§6.1–7.1. Это проектные рекомендации, не утверждённые решения.
 
 ## 10. Количество вертолётов по странам на 1 января 1988 года
